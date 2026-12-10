@@ -404,3 +404,25 @@ Figure 5 的依賴表也把所有上游前置問題列入 Dep(q)，不是只列�
 - 不再把它當作經語義修復後的任務依賴深度分布；
 - 在任何難度分析前，先對異常任務建立人工修訂副本，並與官方原始資料並列；
 - 目前只確認 1 個傳遞祖先缺漏及 4 個 self-loop，尚未證明其他任務 dep 在語義上全部正確。
+
+
+## 14.13 論文分數的解讀邊界：DRFR 不是任務完整完成率
+
+官方論文 §4.2 將 DRFR 定義為所有評分問題經依賴聚合後的平均值：
+
+\[
+DRFR = \frac{\sum_{i,j} r'_{ij}}{\sum_i m_i}
+\]
+
+分母是評分問題總數，不是任務總數。因此論文 Table 5 的 GPT-4-1106 overall 0.800，應解讀為**依賴調整後的評分問題平均通過率**，不可表述成「80% 任務完整完成」。
+
+論文 §5.2.3 另外為 Selection 設計 Original Test（每個 instruction 的全部 scoring questions 是否通過）與 Coherent Test（同組不同分支指令是否全部通過）。論文報告多層 Selection 下 GPT-4 Coherent Test 僅 14.9%，顯示單題／評分點平均與整組一致完成之間可能有顯著落差。這是比單獨引用 DRFR 更接近「全部必要要求同時命中」的證據，但仍限於其 Selection 任務組與原論文實驗設定。
+
+### 論文與英文資料快照的數量差異
+
+- 論文 §4.3 報告 1,150 instructions、5,306 scoring questions。
+- 官方 README 記載 2025-01-29 釋出英文翻譯版本 data/data_final.json。
+- 直接解析目前官方英文檔案（blob SHA fc1ffa9a4affcfa67603a003c75ba77e2ac6a404）得到 1,150 tasks、5,297 scoring questions。
+- 差異為 9 個 scoring questions。類別平均值大致吻合論文 Table 2，但目前無法確認是論文統計誤差、翻譯版本調整、資料修訂或其他原因。
+- 暫列**版本／統計差異待釐清**；不可把 5,306 與 5,297 混用，也不可在沒有原始中文資料或 commit history 證據時聲稱英文翻譯刪除了 9 題。
+
