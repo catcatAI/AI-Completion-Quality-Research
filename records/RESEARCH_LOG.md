@@ -2161,3 +2161,13 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 新增 G10-01 至 G10-12 階段 Gate，分別追蹤 B/C 提示詞獨立審查、輸入組裝公平性、金標準／評分手冊審查、評估者試編碼、開發集收尾、隨機化／匿名化、執行環境凍結、封存測試集、預註冊、獨立評估者及正式比較。
 - 根 README 與 records 導覽已增加當前狀態入口；歷史日誌保留原文，不以摘要取代。
 - **狀態判定：** 當前狀態文件及導覽更新已建立並讀回；PILOT-10 研究階段本身未完成。外部獨立評估者及封存測試集不能由同一助手自行製造為獨立證據，必須明確保留為阻塞條件。
+
+## 2026-12-11 — PILOT-10 開發候選處置收尾與早期規程檔案可用性稽核
+
+- 完成 16 個開發候選的第一輪逐項處置：10 個已有 Task Packet 與 provisional Scoring Key；6 個因完整任務契約、必要性 Oracle、原始映射資料或構念適配不足而 deferred；0 個未分類。
+- G10-06 因而標記為「候選盤點與處置完成（限定範圍）」，不是 16 個候選全部可用或全部 packetize。Deferred 候選及重啟條件記錄於 `benchmarks/development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md`。
+- 核對 DOCUMENT_MAP 所列 PILOT-03、04、05、08、09 原始規程路徑，GitHub default branch 指定路徑均回傳 NOT_FOUND／404；對應結果文件及研究日誌摘要可取得。
+- 404 僅證明核對時指定路徑無法取得，不證明文件從未存在，也未排除其他分支、歷史 commit 或外部備份。DOCUMENT_MAP 已將這五項修正為原始規程檔目前不可取得，避免留下失效連結。
+- 不從結果摘要倒推原始任務文字或金標準；未來若有必要重建，必須標記為 retrospective reconstruction，並列明來源與不確定性。
+- 更新 `records/RESEARCH_CURRENT_STATUS.md`、PILOT-10 開發集索引、候選盤點、DOCUMENT_MAP 及 records 導覽。
+- **狀態判定：** G10-06 完成其候選盤點與處置範圍；G10-01 至 G10-05、G10-07 至 G10-12 不因本次工作而自動完成。沒有產生新的模型效能分數。
