@@ -76,6 +76,8 @@ Scoring Key paths: `development/pilot10/scoring-keys/<ID>.md`
 
 ## 5. Review questions — prompt and method
 
+The two additional keys have an author-side atomicity note: [C4N7 / V6T2 CCU review](development/pilot10/ADDITIONAL_TWO_KEY_ATOMICITY_REVIEW_2026-12-11.md). Treat it as a list of issues to independently assess, not as a reviewer decision.
+
 Before reviewing the packets, consult the [Task Packet leakage and common-envelope audit](development/pilot10/TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md). It records a limited author-side structural check, not independent fairness approval.
 
 The reviewer should explicitly answer:
