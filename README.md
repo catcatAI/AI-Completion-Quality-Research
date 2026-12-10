@@ -89,6 +89,7 @@
 - [證據要求](methodology/EVIDENCE_REQUIREMENTS.md)
 - [實驗規程](methodology/EXPERIMENT_PROTOCOL.md)
 - [EOD-01 三種分布受控試驗設計](methodology/EXPOSURE_LEARNING_OPERATIONAL_DISTRIBUTION_EXPERIMENT.md)
+- [CCET-01 計算機完成範圍擴張與未知缺失發現試驗](methodology/CCET_CALCULATOR_UNKNOWN_OMISSION_PROTOCOL.md)
 - [GHACT-01 GitHub 人類／AI 協作紀錄追蹤研究](methodology/GITHUB_HUMAN_AI_COLLABORATION_TRACE_STUDY.md)
 - [GHACT 事件級資料登錄表](case_studies/GHACT_EVENT_REGISTER.md)
 - [ACQJ-APP-01 應用／遊戲概念擴散與完成覆蓋研究](methodology/APP_GAME_CONCEPT_DIFFUSION_AND_COMPLETION_COVERAGE.md)
