@@ -125,3 +125,34 @@ A closer review of the cross-region recurring-meeting case found that "each regi
 A single shared event cannot generally occur at the same local clock time in New York and London simultaneously. The original key only marked DST gap/fold behavior unresolved and missed this earlier scheduling-model ambiguity. The A9W2 Scoring Key was amended to add a separate unresolved unit for the meeting model / anchor zone, and the synthetic coding fixture was updated accordingly.
 
 This is an internal reviewer correction, not independent gold-standard validation. It demonstrates why the Scoring Key itself must be audited for hidden assumptions before scoring outputs.
+
+
+## 11. Separate task requirements from evaluation obligations
+
+A further codebook audit found that some provisional Scoring Keys had mixed actual task requirements with context facts, conflict handling, human handoff, safe planning and response-quality expectations. If all of these were counted as confirmed-necessary requirement units, task-requirement recall would be inflated and construct interpretation would become unclear.
+
+Added Section 12 to the evaluator manual defining criterion types:
+- task_requirement;
+- task_context;
+- decision_oracle;
+- governance_handoff;
+- conflict_handling;
+- response_quality;
+- safe_planning;
+- negative_control;
+- optional_recommendation.
+
+The manual now requires separate reporting of task-requirement coverage, negative-control / overreach, decision governance and response/evidence quality. Task-requirement recall must use only confirmed task_requirement units.
+
+All ten provisional Scoring Keys received an internal criterion-type audit. This is author-side consistency work, not independent gold-standard review. The claim coding sheet was updated with criterion_type columns and corrected table alignment; exact readback confirmed the template structure.
+
+## 12. Current status after these corrections
+
+- 10/16 candidate cases packetized.
+- 10 provisional Scoring Keys drafted and internally type-audited.
+- 0 independent Scoring Key reviews.
+- 0 actual evaluator pilot-coded cases.
+- 0 PILOT-10 A/B/C runs.
+- 0 sealed-test cases.
+
+No A/B/C output has been generated yet. The amendments above were made before any PILOT-10 scored run.
