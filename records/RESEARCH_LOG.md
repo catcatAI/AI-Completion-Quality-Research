@@ -1025,3 +1025,19 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - Task 680：保留為待逐項核對，避免只憑依賴邊數推斷難度。
 - 本輪新增四種覆蓋概念：指令要求覆蓋、評分問題覆蓋、依賴關係覆蓋、結果判定覆蓋。它們不能用單一題數比值替代。
 - 更新任務樣本登錄表 §7、方法文件 §16。8 題仍是 pilot，沒有全資料集比例或模型能力推論。
+
+
+### 第七輪：依官方論文正式定義更正 evaluator 稽核結論
+
+#### 更正前一輪的錯誤判斷
+- 官方論文 §4.2 明確說明 Chain 後續任務依賴所有前序任務的評分問題，Selection 分支依賴正確分支選擇；依賴聚合公式為 r'_q = r_q AND all r_p for p in Dep(q)。
+- Figure 5 顯示 dep 清單含全部上游祖先。故 aggregation.py 讀取原始 point_judges 而不自行遞迴展開，是依照完整 Dep(q) 清單設計，不應判為 evaluator bug。
+- 撤回前次「aggregation.py 不遞迴傳播造成評分高估」的結論。研究焦點改為檢查資料集 dep 是否完整列出全部必要前置項目。
+
+#### 全資料集 dep 完整性
+- 對 1,150 任務、5,297 scoring questions、2,915 dep refs 做圖遍歷，檢查每題 dep 是否包含所有祖先。
+- 發現 1 個傳遞祖先缺漏：Task 69 point 1 dep=[4]，point 4 dep=[0]，但 point 1 未列 point 0。
+- 這是資料標註的 dep closure 缺口；若 point 0 失敗，point 1 可能不會被 point 0 直接 gating。
+- 找到 4 條 self-loop：Task 182 point 3；Task 412 point 4、point 5；Task 686 point 1。這些 self-loop 可能取代應有的前置邊，語義上可能造成下游 gating 缺漏；仍需人工／作者確認。
+- 自我依賴不會令目前函式遞迴，也不會改變自身原始判定；異常在於沒有連接真正的 prerequisite。
+- 更正 14.8 深度分布的解讀：原分布只是刪除 self-loop 後的已標註圖描述，因漏失真實前置邊可能低估 3 個異常任務的深度，不可當作修復後真實難度分布。
