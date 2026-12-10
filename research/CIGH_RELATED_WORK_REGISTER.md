@@ -1,0 +1,106 @@
+# CIGH-01 相關研究與外部證據登錄表
+
+**檢索日期：** 2026-12-10  
+**用途：** CIGH-01 的相關研究背景與反例檢查；不是 ACQJ 完成定義來源母體。  
+**狀態：** 初步檢索批次，尚非系統性文獻回顧；未做雙人篩選或品質評估。
+
+## 1. 已取得來源
+
+### CIGH-LIT-001 — Empirical research on requirements quality: a systematic mapping study
+
+- 作者：Lloyd Montgomery、Davide Fucci、Abir Bouraffa、Lisa Scholz、Walid Maalej 等。
+- 出版：Requirements Engineering，2022，27:183–209。
+- DOI：https://doi.org/10.1007/s00766-021-00367-z
+- 原文：https://link.springer.com/article/10.1007/s00766-021-00367-z
+- 研究方法／範圍：系統性映射研究；從六個學術資料庫檢索 6,905 篇，篩選 105 篇實證研究。
+- 主要發現：需求品質研究常見屬性包括歧義、完整性、一致性與正確性；作者指出真正以證據定義或評估需求品質的研究相對少，且需求工件類型多樣性不足。
+- 對 CIGH 的用途：支持把「要求是否完整、清楚、一致」視為成熟研究問題，而非只歸因於 AI；也提醒 CIGH 必須建立明確的需求單位與分類錨點。
+- 限制：研究對象是需求品質研究，不直接評估 AI 是否恢復使用者未表達意圖，也不證明某種提示策略有效。
+
+### CIGH-LIT-002 — A Unified Issue Resolution Benchmark for Requirement Clarification, Planning, and Code Generation for Coding Agents (SWE-RPG)
+
+- 作者：Xin Zhou、Chun Yong Chong、Kisub Kim、Yun Peng、Rui Shu、Zihan Wu、Xu Han、Guowen Yuan、Zeyang Zhuang、Jounghoon Kim、Jeongjin Ju、Seongmin Ju、Taein Yoon、David Lo。
+- 日期：2026-08-10，arXiv:2608.09072。
+- 原文：https://arxiv.org/abs/2608.09072
+- 基準資料：https://github.com/Xin-Zhou-smu/SWE-RPG-Bench
+- 研究設計：163 個任務、31 個 Python／Java 儲存庫；包含 113 個 bug fix 與 50 個 feature addition；同時評估需求澄清、實作規劃與可執行 patch。
+- 作者報告：受測 coding agents 平均 resolved rate 為 31.5%；依其階段診斷，隱含要求恢復被辨識為 24.5%–46.0% agent runs 的主要瓶頸之一。
+- 對 CIGH 的用途：直接支持把隱含要求恢復獨立於程式生成結果分析；也提供「需求理解—計畫—實作」分階段診斷的可比較設計。
+- 限制：這是特定基準與任務集上的結果，不能外推成所有 AI、所有軟體任務的失敗率；任務的 ground truth 由研究設計定義，並非直接讀取真實使用者未公開的全部心理意圖。論文與基準仍需逐項檢查任務構造、GT 建立程序及評估者獨立性。
+
+### CIGH-LIT-003 — Don't Guess, Just Ask: Evaluating Interactive Requirement Clarification for Repository-Level Software Development (ReqClarifyBench)
+
+- 作者：Mingyu Chen、Zhiqing Zhong、Manyi Wang、Linxi Liang、Rouyu Chen、Pinjia He。
+- 日期：2026-10-09，arXiv:2610.13022。
+- 原文：https://arxiv.org/abs/2610.13022
+- 研究設計：341 個遊戲、miniapp 與 web 開發任務；每項包含模糊意圖、人類驗證的需求文件與程式評估素材；使用不同 persona 的 LLM user simulator 評估互動澄清。
+- 作者報告：澄清效果較好不必然代表生成的需求文件品質較好；結果隨使用者 persona 有顯著差異；coding-agent harness 未比基礎模型進一步提升需求文件品質。
+- 對 CIGH 的用途：提醒「有提問」不等於「問對問題」，「澄清互動有效」也不等於「最終規格完整正確」。因此須分開記錄澄清行為、使用者回答、規格品質與後續成果。
+- 限制：使用模擬使用者與任務集；模擬 persona 不等同真實長期專案所有者，也未直接涵蓋多年專案脈絡與意圖演變。需檢查全文與資料集後才可細化評估。
+
+### CIGH-LIT-004 — Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?
+
+- 作者：Thibaud Gloaguen、Niels Mündler、Mark Müller、Veselin Raychev、Martin Vechev。
+- 日期：2026-02-12，arXiv:2602.11988。
+- 原文：https://arxiv.org/abs/2602.11988
+- 研究設計：比較沒有 context file、由模型生成 context file、開發者提交 context file 的 coding agent 任務；包含 SWE-bench 與 12 個較小型 repository 的 138 個任務。
+- 作者報告的摘要結果：context file 對任務成功率未呈現普遍顯著改善；開發者撰寫的 context file 在其特定 CTXbench 設定中平均優於模型生成版本約 7%；上下文檔案可能增加探索與測試行為及超過 20% 的推理成本。論文同時指出不必要的上下文要求會增加任務難度。
+- 對 CIGH 的用途：這是重要反例與邊界條件。不能假設「脈絡越多越好」或「把所有隱含期待寫進總提示」就能改善完成；脈絡必須相關、有效、去重且有優先級。CIGH 應研究脈絡的可用性、品質、選擇與檢索，而非只計算資訊量。
+- 限制：摘要結果依特定 benchmark、模型、agent 與 context file 構造；不能推論所有長期記憶或專案知識庫都降低成功率。應細讀論文分組結果、顯著性與任務分布，避免把不同實驗設定混為一談。
+
+### CIGH-LIT-005 — How do requirements evolve over time? A case study investigating the role of context and experiences in the evolution of enterprise software requirements
+
+- 作者：Stephan Schneider、Jan Wollersheim、Helmut Krcmar、Ali Sunyaev 等。
+- 出版：Journal of Information Technology，33(2)，151–170；線上先行 2016，卷期 2018。
+- DOI：https://doi.org/10.1057/s41265-016-0001-y
+- 原文：https://link.springer.com/article/10.1057/s41265-016-0001-y
+- 研究方法：單一組織的五年縱向探索性個案，追蹤企業軟體需求從採用決策、實作、使用到考慮退役的變化。
+- 主要發現：需求會隨脈絡、經驗、組織因素與實際使用而演變；實施後的使用經驗會改變使用者理解及需求。
+- 對 CIGH 的用途：支持將 Intent Evolution 獨立於早期 Expression Gap；不能把所有後續新增需求都判成初始溝通失敗。
+- 限制：企業軟體組織案例，不是 AI coding agent 研究；只能提供需求演變機制背景。
+
+### CIGH-LIT-006 — What stakeholders will or will not say: A theoretical and empirical study of topic importance in Requirements Engineering elicitation interviews
+
+- 作者：Corentin Burnay、Ivan J. Jureta、Stéphane Faulkner。
+- 出版：Information Systems，46，2014，61–81。
+- DOI：https://doi.org/10.1016/j.is.2014.05.006
+- 原文：https://www.sciencedirect.com/science/article/pii/S0306437914000908
+- 研究設計：識別需求訪談中的 30 個主題，研究利害關係人是否會在訪談中自發提及重要主題，並提出 Elicitation Topic Map。
+- 對 CIGH 的用途：支持「重要資訊不會必然由利害關係人主動說出」這一需求訪談問題；可用於設計澄清清單與主題覆蓋檢查。
+- 限制：訪談情境與傳統需求工程，不直接證明 AI 能或不能自行推知未說出的意圖。
+
+## 2. 初步綜合：已知與未知
+
+### 目前可支持的結論
+
+1. 需求完整性、歧義與一致性是長期需求工程研究問題，並非 AI 出現後才有。
+2. 新近 coding-agent benchmark 已把隱含要求恢復與需求澄清當作可獨立診斷的階段。
+3. 澄清行為、需求文件品質與最終實作成功不是同一指標。
+4. 專案脈絡可能幫助定位需求，也可能因過量、過期、互相衝突或不必要要求而增加負擔。
+5. 長期專案需求會因實際使用與情境變化而演進，故必須採時間序列而非事後靜態清單。
+
+### 目前不能支持的結論
+
+- 不能說所有 AI coding agents 都有固定比例的隱含要求失敗。
+- 不能說把完整對話、README 或 AGENTS.md 全部塞給模型就會改善。
+- 不能說使用者未明說的所有想法都是可推知需求。
+- 不能說模擬使用者的澄清 benchmark 等同真實使用者長期合作。
+- 不能以這些論文直接判定 Mainspace 或 Unified-AI-Project 的具體歷史事件；仍需回到該事件當時的資料。
+
+## 3. 對 CIGH 方法的修訂建議
+
+新增三個必要欄位／區分：
+
+1. **脈絡品質與可用性：** 資訊是否存在、是否可存取、是否最新、是否互相一致、是否與任務相關；不可把「資料量」當成「有效脈絡」。
+2. **澄清品質：** 不只記錄問了幾個問題，還要記錄問題是否觸及決策分歧、使用者回答是否被正確轉成規格、需求文件是否保留未決事項。
+3. **資訊成本與副作用：** 記錄檢索時間、token／推理成本、干擾性上下文、錯誤依賴、過時規則及過度擴大任務範圍。
+
+這三項先列為方法補強候選，待案例試編碼後再決定是否升版 CIGH-01。
+
+## 4. 下一輪檢索方向
+
+- 追查 SWE-RPG 的 ground-truth 建立程序、完整分類、benchmark 任務資料與 evaluator。
+- 追查 ReqClarifyBench 的 persona simulator、需求文件評分方式、任務與真實對話來源的界線。
+- 追查 CTXbench 的分組結果、統計顯著性與 context file 中不必要要求的具體失敗案例。
+- 蒐集長期軟體專案中「功能已交付但跨模組需求／使用者目的未達」的可追溯 Issue→PR→CI→release→後續缺陷鏈。
+- 為 Mainspace 選取 3–5 個有完整歷史的任務事件，先做時間切片與 R1–R5 試編碼，不急著計算比率。
