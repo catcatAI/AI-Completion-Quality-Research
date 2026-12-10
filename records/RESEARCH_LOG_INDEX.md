@@ -95,6 +95,7 @@
 | [2026-12-11 — P8C3 Run 5 首份結構化 MCU／CCU 配對演練](RESEARCH_LOG.md#L2222) | 2222 |
 | [2026-12-11 — T5R1 Run 6 結構化 MCU／CCU 編碼演練](RESEARCH_LOG.md#L2234) | 2234 |
 | [2026-12-11 — L2V9 Run 7 結構化 MCU／CCU 編碼與來源摘要差異更正](RESEARCH_LOG.md#L2245) | 2245 |
+| [2026-12-11 — Q7M4 Run 4 結構化 MCU／CCU 編碼演練](RESEARCH_LOG.md#L2255) | 2255 |
 
 ## 使用規則
 
