@@ -144,6 +144,7 @@
 
 ### 2026-12-11 — 開發候選處置收尾與原始規程歷史可用性更正
 
-- G10-06 改為已完成（限定範圍）：16 個候選全部有處置，10 個 packetized、6 個 deferred、0 個未分類。
-- 6 個 deferred 個案不計入可用測試案例；每項均有重啟條件，避免從摘要反推或虛構原始任務。
-- PILOT-03／04／05／08／09 的索引原列規程路徑在目前 repository default branch 均無法取得；結果文件與日誌摘要仍可取得，但不能替代原始規程。詳見開發候選處置與規程可用性稽核。
+- G10-06 完成限定範圍：16 個候選全部有處置，12 個 packetized、4 個 deferred、0 個未分類。
+- DEV-13 與 DEV-15 在讀取原始 PILOT-05／PILOT-08 規程後分別建立 C4N7、V6T2；DEV-06／07／08 因缺少完整契約或可重現資料仍 deferred；DEV-16 延後至 paired-condition study。
+- 初次對 PILOT-03／04／05／08／09 原始規程的 file-fetch 曾回傳 404；後續從 Git commit 歷史找到原始加入提交，並確認五份目前 default-branch blob SHA 與歷史內容一致。初次「文件不可取得」判斷已撤回。
+- 詳見 [開發候選處置與原始規程歷史可用性稽核](../benchmarks/development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md)。
