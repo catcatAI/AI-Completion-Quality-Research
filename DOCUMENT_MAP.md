@@ -185,6 +185,17 @@
 | [2026-12-10 參照基準與目標對齊更新](records/2026-12-10_REFERENCE_CRITERIA_UPDATE.md) | 變更紀錄 | Historical | 差異、基準與目標概念修訂 |
 | [2026-12-10 llama.cpp 可重現性紀錄](records/2026-12-10_LLAMA_CPP_REPRODUCIBILITY.md) | 實驗紀錄 | Historical | 初始環境與工具鏈保存 |
 
+## PILOT-10 補充導覽：近期流程與文件治理
+
+以下文件是在原始導覽建立後新增或深化的材料。它們屬於流程稽核與作者側演練，不是正式 A/B/C 效果結果：
+
+| 文件 | 副類 | 狀態 | 用途 |
+|---|---|---|---|
+| [A/B/C 組公平性與指示交互稽核](benchmarks/development/pilot10/ARM_FAIRNESS_AUDIT_2026-12-11.md) | 條件公平性稽核 | Exploratory | 共同任務邊界、提示詞不對稱與執行 manifest 限制 |
+| [評分手冊合成試編碼 fixtures](benchmarks/development/pilot10/CODING_MANUAL_DRY_RUN_FIXTURES.md) | 合成編碼測試資料 | Draft | F1–F7 規則壓力測試；不是模型輸出或評估者可靠性證據 |
+| [四案例主張編碼演練](benchmarks/development/pilot10/FOUR_CASE_CLAIM_CODING_REHEARSAL.md) | 作者側編碼演練 | Exploratory | Q7M4、P8C3、T5R1、L2V9；不是正式評分 |
+| [文件導覽與資訊架構修訂紀錄](records/2026-12-11_DOCUMENTATION_INFORMATION_ARCHITECTURE_REORGANIZATION.md) | 文件治理紀錄 | Historical | Navigation v1 的設計、已完成範圍及待辦稽核 |
+
 ## 📁 其他目錄入口
 
 | 路徑 | 主類 | 副類 | 用途 |
