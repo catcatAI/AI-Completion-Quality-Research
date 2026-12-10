@@ -28,7 +28,9 @@ Properties:
 - Reordering the input case list does not change block-to-order assignments.
 - Sampling seeds are independently derived per stable block ID.
 - The schedule has a canonical SHA-256 integrity field.
-- Generation writes through a temporary file and atomic rename.
+- Seed values are read from owner-only files, not command-line arguments (which may be exposed in process listings or shell history).
+- On POSIX systems, seed files with group/other permissions are rejected; generated schedule files are written owner-only (0600).
+- Generation writes through a unique temporary file and atomic rename.
 
 The seed values are experiment secrets / custody data where blinding requires it. Do not put them in evaluator-facing materials or publish them before the sealed study is closed.
 
