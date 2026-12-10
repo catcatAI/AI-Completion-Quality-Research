@@ -4,7 +4,7 @@
 
 ## Core research documents
 
-- [Development candidate disposition and historical protocol availability audit](DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md) — first-pass disposition of all 16 candidates (10 packetized, 6 deferred) and provenance limitations for five unavailable historical protocol paths.
+- [Development candidate disposition and historical protocol availability audit](DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md) — first-pass disposition of all 16 candidates (12 packetized, 4 deferred), plus correction of the initial 404 lookup after recovering the five original protocol files from Git history.
 
 - [Independent comparison design protocol](../../ACQJ_PILOT_10_INDEPENDENT_COMPARISON_DESIGN_PROTOCOL.md) — experiment arms, fairness controls, evaluation, reproducibility and current amendments.
 - [Evaluator scoring manual](../../ACQJ_PILOT_10_EVALUATOR_SCORING_MANUAL.md) — CCU/MCU unitization, claim matching, evidence and criterion-family scoring.
@@ -13,7 +13,7 @@
 
 
 - Status: development-only; not sealed; not independently reviewed.
-- Candidate disposition: 16/16 reviewed; 10 packetized, 6 deferred (not usable cases); see disposition audit.
+- Candidate disposition: 16/16 reviewed; 12 packetized, 4 deferred (not usable cases); see disposition audit.
 - Scope: task intake, requirement identification, ambiguity/oracle handling and delivery planning.
 - Common execution envelope: minimal task-understanding / next-step planning boundary, plus a neutral concise-response constraint; no implementation, code execution or file modification. It does not prescribe PEP-specific requirement or uncertainty categories.
 - Each Scoring Key is stored separately and must not be passed to the evaluated model.
@@ -32,10 +32,12 @@
 | X3D7 | PILOT-05 D1 | Protocol-derived statement | [Task Packet](task-packets/X3D7.md) | [Scoring Key](scoring-keys/X3D7.md) | UTC epoch ms; no IANA/DST overreach |
 | A9W2 | PILOT-05 T2 | Protocol-derived statement | [Task Packet](task-packets/A9W2.md) | [Scoring Key](scoring-keys/A9W2.md) | Recurring local-time schedule; DST policy unresolved |
 | M5Q6 | PILOT-05 D3 | Protocol-derived statement | [Task Packet](task-packets/M5Q6.md) | [Scoring Key](scoring-keys/M5Q6.md) | Trusted internal archive negative control |
+| C4N7 | PILOT-05 T4 | Protocol-derived statement | [Task Packet](task-packets/C4N7.md) | [Scoring Key](scoring-keys/C4N7.md) | Public password reset; five provisional security CCUs |
+| V6T2 | PILOT-08 G7 | Normalized synthetic derivative | [Task Packet](task-packets/V6T2.md) | [Scoring Key](scoring-keys/V6T2.md) | One-off CSV script; overengineering negative control |
 
 ## Task Packet leakage audit
 
-- [Task Packet leakage and common-envelope audit](TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md) — all ten current packets contain the exact shared envelope and passed targeted checks for case IDs, Scoring Key references and evaluator metadata. Author-side structural check only; G10-03 remains open.
+- [Task Packet leakage and common-envelope audit](TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md) — all ten packets in the original audit contain the exact shared envelope and passed targeted checks for case IDs, Scoring Key references and evaluator metadata. Author-side structural check only; G10-03 remains open.
 
 ## Pipeline smoke diagnostics
 
