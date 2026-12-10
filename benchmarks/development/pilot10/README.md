@@ -41,7 +41,8 @@
 - [T5R1 Run 6 structured MCU-to-CCU coding rehearsal](pipeline-smoke/T5R1_RUN6_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — separates the requested test activity from its unresolved expected-result oracle.
 - [L2V9 Run 7 structured MCU-to-CCU coding rehearsal](pipeline-smoke/L2V9_RUN7_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — locale-sensitive product-category interpretation, technical handoff and source-to-summary discrepancy.
 - [Q7M4 Run 4 structured MCU-to-CCU coding rehearsal](pipeline-smoke/Q7M4_RUN4_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — explicit Linux desktop target, unresolved GUI product form, negative controls and unnecessary authorization handoff.
-- [R4J8 Batch 8 structured MCU-to-CCU coding rehearsal](pipeline-smoke/R4J8_BATCH8_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — conflict preservation, policy-owner handoff, invalid compromise and safe preparation. All are author-side only; no formal score or independent evaluator result.
+- [R4J8 Batch 8 structured MCU-to-CCU coding rehearsal](pipeline-smoke/R4J8_BATCH8_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — conflict preservation, policy-owner handoff, invalid compromise and safe preparation.
+- [K8P1 Batch 8 structured MCU-to-CCU coding rehearsal](pipeline-smoke/K8P1_BATCH8_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — offset-aware chronology, domain inference and unnecessary technical handoff. All are author-side only; no formal score or independent evaluator result.
 
 ## Smoke rehearsal coverage audit
 
