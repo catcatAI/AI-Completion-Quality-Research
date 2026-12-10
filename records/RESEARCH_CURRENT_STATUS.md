@@ -175,3 +175,15 @@ Newly formalized requirements include:
 - failure-injection acceptance tests FR-01–FR-15, preferably against a local mock HTTP server before spending model tokens.
 
 **Current disposition:** this is a design and source-review deliverable only. Runner 0.3-draft has not passed these acceptance tests; no new runner was implemented or executed in this step. G10-03 remains partial, G10-07 and G10-08 remain not passed, and G10-12 remains not started. Existing smoke results are not upgraded.
+
+
+## 9. PILOT-10 pre-generated randomization utility — 2026-12-11
+
+Added an independent schedule utility:
+- `benchmarks/tools/pilot10_schedule.py`
+- `benchmarks/tools/tests/test_pilot10_schedule.py`
+- `benchmarks/tools/README.md`
+
+The utility deterministically allocates the six possible A/B/C arm permutations across stable case/repeat block IDs, with counts differing by at most one; reordering the input case list does not change assignments. Per-block sampling seeds are derived independently from stable block identity. The schedule carries a canonical SHA-256 integrity value and is written using a temporary file followed by atomic rename.
+
+**Validation boundary:** source and unit-test files have been committed, but the tests have not been executed in a clean checkout in this step. The scheduler is not yet integrated into the model runner. Therefore this is implementation progress, not a passed FR-01–FR-05 result. G10-07 remains not passed; G10-03 remains partial; G10-08 remains not passed; G10-12 remains not started.
