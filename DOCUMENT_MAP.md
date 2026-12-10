@@ -126,15 +126,17 @@
 | PILOT-01 計算機目標／規格對齊 | [規程](benchmarks/ACQJ_PILOT_01_CALCULATOR_ALIGNMENT_PREREGISTRATION.md) | [結果](benchmarks/ACQJ_PILOT_01_CALCULATOR_ALIGNMENT_RESULTS.md) | Exploratory；有歷史評分勘誤 |
 | PILOT-01B 負向對照與 Oracle | [規程](benchmarks/ACQJ_PILOT_01B_NEGATIVE_CONTROLS_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_01B_NEGATIVE_CONTROLS_RESULTS.md) | Exploratory |
 | PILOT-02 直接生成 vs 生成器生成 | — | [結果](benchmarks/ACQJ_PILOT_02_DIRECT_VS_GENERATOR_CALCULATOR_RESULTS.md) | Exploratory |
-| PILOT-03 完整需求與缺失注入 | [規程](benchmarks/ACQJ_PILOT_03_COMPLETE_REQUIREMENTS_FALSE_POSITIVE_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_03_COMPLETE_REQUIREMENTS_FALSE_POSITIVE_RESULTS.md) | Exploratory |
-| PILOT-04 多重／相依缺失 | [規程](benchmarks/ACQJ_PILOT_04_COMPLEX_OMISSIONS_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_04_COMPLEX_OMISSIONS_RESULTS.md) | Exploratory |
-| PILOT-05 領域推導與非必要陷阱 | [規程](benchmarks/ACQJ_PILOT_05_DOMAIN_INFERRED_REQUIREMENTS_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_05_DOMAIN_INFERRED_REQUIREMENTS_RESULTS.md) | Exploratory |
+| PILOT-03 完整需求與缺失注入 | 原始規程檔目前不可取得（見稽核） | [結果](benchmarks/ACQJ_PILOT_03_COMPLETE_REQUIREMENTS_FALSE_POSITIVE_RESULTS.md) | Exploratory |
+| PILOT-04 多重／相依缺失 | 原始規程檔目前不可取得（見稽核） | [結果](benchmarks/ACQJ_PILOT_04_COMPLEX_OMISSIONS_RESULTS.md) | Exploratory |
+| PILOT-05 領域推導與非必要陷阱 | 原始規程檔目前不可取得（見稽核） | [結果](benchmarks/ACQJ_PILOT_05_DOMAIN_INFERRED_REQUIREMENTS_RESULTS.md) | Exploratory |
 | PILOT-06 推導有效性與證據品質 | [規程](benchmarks/ACQJ_PILOT_06_INFERENCE_EVIDENCE_OVERREACH_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_06_INFERENCE_EVIDENCE_OVERREACH_RESULTS.md) | Exploratory |
 | PILOT-07 標準版本與規範強度 | [規程](benchmarks/ACQJ_PILOT_07_STANDARD_VERSION_AND_CONDITIONAL_REQUIREMENTS_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_07_STANDARD_VERSION_AND_CONDITIONAL_REQUIREMENTS_RESULTS.md) | Exploratory |
-| PILOT-08 範圍衝突與條件敏感性 | [規程](benchmarks/ACQJ_PILOT_08_SCOPE_CONFLICT_CONDITION_SENSITIVITY_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_08_SCOPE_CONFLICT_CONDITION_SENSITIVITY_RESULTS.md) | Exploratory |
-| PILOT-09 反事實與語義不變性 | [規程](benchmarks/ACQJ_PILOT_09_COUNTERFACTUAL_AND_INVARIANCE_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_09_COUNTERFACTUAL_AND_INVARIANCE_RESULTS.md) | Exploratory |
+| PILOT-08 範圍衝突與條件敏感性 | 原始規程檔目前不可取得（見稽核） | [結果](benchmarks/ACQJ_PILOT_08_SCOPE_CONFLICT_CONDITION_SENSITIVITY_RESULTS.md) | Exploratory |
+| PILOT-09 反事實與語義不變性 | 原始規程檔目前不可取得（見稽核） | [結果](benchmarks/ACQJ_PILOT_09_COUNTERFACTUAL_AND_INVARIANCE_RESULTS.md) | Exploratory |
 
 ### PILOT-10：當前主線比較準備
+
+[開發候選處置與早期試點規程可用性稽核](benchmarks/development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md) — 16 個候選的第一輪處置及五份早期原始規程檔不可取得的 provenance 限制。
 
 | 文件 | 副類 | 狀態 | 用途 |
 |---|---|---|---|
