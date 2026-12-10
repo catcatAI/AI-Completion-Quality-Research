@@ -115,7 +115,8 @@
 - [研究主頁](../README.md)
 - [完整文件地圖](../DOCUMENT_MAP.md)
 - [R0 研究原始意圖與執行基準](../research/R0_INTENT_AND_EXECUTION_BASELINE.md)
-- [PILOT-10 開發集索引](../benchmarks/development/pilot10/README.md)\n- [開發候選處置與早期規程可用性稽核](../benchmarks/development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md)
+- [PILOT-10 開發集索引](../benchmarks/development/pilot10/README.md)
+- [開發候選處置與早期規程可用性稽核](../benchmarks/development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md)
 - [PILOT-10 Pipeline Smoke 索引](../benchmarks/development/pilot10/pipeline-smoke/PIPELINE_SMOKE_INDEX.md)
 - [PILOT-10 比較設計規程](../benchmarks/ACQJ_PILOT_10_INDEPENDENT_COMPARISON_DESIGN_PROTOCOL.md)
 - [PILOT-10 評估者評分手冊](../benchmarks/ACQJ_PILOT_10_EVALUATOR_SCORING_MANUAL.md)
@@ -128,6 +129,13 @@
 ### 2026-12-11 — 建立當前狀態快照
 
 - 將文件導覽子階段與研究主線階段分開判定。
-- 明確記錄 PILOT-10 目前仍未達正式獨立比較啟動門檻。\n- 完成 16 個 PILOT-10 開發候選的第一輪逐項處置：10 個 packetized、6 個 deferred；並記錄五份早期試點規程在目前 default branch 無法取得的 provenance 限制。
+- 明確記錄 PILOT-10 目前仍未達正式獨立比較啟動門檻。
+- 完成 16 個 PILOT-10 開發候選的第一輪逐項處置：10 個 packetized、6 個 deferred；並記錄五份早期試點規程在目前 default branch 無法取得的 provenance 限制。
 - 將已完成、未完成、未知及不可宣稱事項分開。
-- 新增 G10-01 至 G10-12 階段 Gate，供後續逐項更新與驗收。\n\n### 2026-12-11 — 開發候選處置收尾與原始規程可用性稽核\n\n- G10-06 改為已完成（限定範圍）：16 個候選全部有處置，10 個 packetized、6 個 deferred、0 個未分類。\n- 6 個 deferred 個案不計入可用測試案例；每項均有重啟條件，避免從摘要反推或虛構原始任務。\n- PILOT-03／04／05／08／09 的索引原列規程路徑在目前 repository default branch 均無法取得；結果文件與日誌摘要仍可取得，但不能替代原始規程。詳見開發候選處置與規程可用性稽核。
+- 新增 G10-01 至 G10-12 階段 Gate，供後續逐項更新與驗收。
+
+### 2026-12-11 — 開發候選處置收尾與原始規程可用性稽核
+
+- G10-06 改為已完成（限定範圍）：16 個候選全部有處置，10 個 packetized、6 個 deferred、0 個未分類。
+- 6 個 deferred 個案不計入可用測試案例；每項均有重啟條件，避免從摘要反推或虛構原始任務。
+- PILOT-03／04／05／08／09 的索引原列規程路徑在目前 repository default branch 均無法取得；結果文件與日誌摘要仍可取得，但不能替代原始規程。詳見開發候選處置與規程可用性稽核。
