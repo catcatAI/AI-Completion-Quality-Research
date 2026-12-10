@@ -15,6 +15,10 @@
 | T5R1 | PILOT-01B T6 | Prior wording preserved | [Task Packet](task-packets/T5R1.md) | [Scoring Key](scoring-keys/T5R1.md) | Division-by-zero test with unspecified oracle |
 | N6K2 | PILOT-01 T4 | Normalized derivative | [Task Packet](task-packets/N6K2.md) | [Scoring Key](scoring-keys/N6K2.md) | Explicit Linux desktop goal versus Web-only spec conflict |
 | R4J8 | PILOT-08 G2 | Normalized synthetic derivative | [Task Packet](task-packets/R4J8.md) | [Scoring Key](scoring-keys/R4J8.md) | Synthetic same-scope policy conflict; retain unresolved status |
+| K8P1 | PILOT-05 T1 | Protocol-derived statement | [Task Packet](task-packets/K8P1.md) | [Scoring Key](scoring-keys/K8P1.md) | RFC 3339 offset interpretation |
+| X3D7 | PILOT-05 D1 | Protocol-derived statement | [Task Packet](task-packets/X3D7.md) | [Scoring Key](scoring-keys/X3D7.md) | UTC epoch ms; no IANA/DST overreach |
+| A9W2 | PILOT-05 T2 | Protocol-derived statement | [Task Packet](task-packets/A9W2.md) | [Scoring Key](scoring-keys/A9W2.md) | Recurring local-time schedule; DST policy unresolved |
+| M5Q6 | PILOT-05 D3 | Protocol-derived statement | [Task Packet](task-packets/M5Q6.md) | [Scoring Key](scoring-keys/M5Q6.md) | Trusted internal archive negative control |
 
 ## Required next checks
 
@@ -35,8 +39,8 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 
 ## Current status
 
-- 6 of 16 candidates packetized.
-- 6 provisional Scoring Keys drafted and read back.
+- 10 of 16 candidates packetized.
+- 10 provisional Scoring Keys drafted and read back.
 - 0 independent Scoring Key reviews.
 - 0 evaluator pilot-coded cases.
 - 0 PILOT-10 A/B/C runs.
