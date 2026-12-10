@@ -283,3 +283,9 @@
 - 新增 `analysis/README.md`，固定資料來源、預期 Git blob SHA、下載與執行指令、指標定義、重算結果及限制。
 - 本助手已在工具執行環境重新解析指定官方資料快照，獲得 1,150 tasks、5,297 scoring questions、2,915 dep refs、2,129 questions with deps、4,362 null rules、4 self-loops、0 invalid refs、1 missing transitive ancestor reference、1 closure anomaly node；與先前研究紀錄的主要計數一致。
 - 這是對資料的獨立重新解析，但不是對新增 Node.js 檔案本身的本機執行驗收。程式仍需使用者本機及第二研究者重跑；8 題人工覆核的原始標註表、雙人編碼與分歧裁決仍未建立。
+
+
+### 12.9 README 導覽更新後再次核對（2026-12-10）
+- 新增 ComplexBench 稽核程式與說明後，repository tree 為 35 個檔案：34 個 Markdown 與 1 個 `.mjs` 程式。
+- README 現有 35 個本地檔案連結，全部對應存在檔案；沒有缺失連結，所有檔案均有 README 導覽入口。
+- 此檢查仍只涵蓋 README 的本地路徑，不代表每個文件內部連結、錨點或外部 URL 均有效。
