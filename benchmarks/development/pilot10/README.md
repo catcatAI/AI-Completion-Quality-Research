@@ -145,4 +145,18 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 - [Scheduler unit tests](../../tools/tests/test_pilot10_schedule.py)
 - [Scheduler CI test report](SCHEDULE_UTILITY_CI_TEST_REPORT_2026-12-11.md)
 - The scheduler creates all six A/B/C permutations with counts differing by at most one, assigns them to stable case/repeat block IDs, derives per-block sampling seeds separately within the non-negative signed 64-bit range, and emits a canonical schedule hash. Seed inputs are read from owner-only files; on POSIX, group/other-readable seed files are rejected, and the schedule output is written with owner-only permissions.
-- It is not yet integrated into runner 0.3-draft or a new runner. The source and tests have been added. GitHub Actions run [48662221154](https://github.com/catcatAI/AI-Completion-Quality-Research/actions/runs/48662221154) passed syntax compilation and all 10 scheduler unit tests on Ubuntu 26.04.1 / Python 3.12.16. This is utility-level evidence only; runner integration and full experiment acceptance remain open.
+- Runner 0.3-draft remains unchanged. A separate runner 0.4 preflight-only module now consumes and validates the schedule before any model request. GitHub Actions run [48667575587](https://github.com/catcatAI/AI-Completion-Quality-Research/actions/runs/48667575587) passed syntax compilation and all 20 scheduler + preflight tests on Ubuntu 26.04.1 / Python 3.12.16. This demonstrates local schedule/preflight behavior only; HTTP execution, raw evidence retention, retries, crash recovery, blinding/custody and formal experiment acceptance remain open.
+
+
+## Runner 0.4 preflight (2026-12-11)
+
+- [Runner 0.4 preflight implementation](../../tools/pilot10_runner_v04.py)
+- [Runner 0.4 preflight tests](../../tools/tests/test_pilot10_runner_v04.py)
+- [Runner 0.4 preflight contract](../../tools/PILOT10_RUNNER_V04_PREFLIGHT.md)
+- [Runner 0.4 preflight CI report](RUNNER_V04_PREFLIGHT_CI_REPORT_2026-12-11.md)
+
+Runner 0.4 validates the exact expected case/repeat block set against the pre-generated schedule, checks schedule integrity and balance, requires frozen model/runtime/tokenizer-template metadata, re-hashes B/C prompt bodies and Task Packets, checks known evaluator-metadata leakage markers, rejects a non-empty output directory, and computes the assembled A/B/C input hashes. It writes a preflight report atomically.
+
+CI run [48667575587](https://github.com/catcatAI/AI-Completion-Quality-Research/actions/runs/48667575587) passed 20/20 tests after an earlier end-to-end test caught and corrected the empty-common-suffix validation bug.
+
+**Boundary:** this is preflight only. No model request is sent. No HTTP identity check, raw request/response byte capture, HTTP failure injection, retry/crash recovery, artifact inventory, blind evaluator package, or OS-account custody separation is implemented. G10-03 remains partial; G10-07 / G10-08 remain not passed; G10-12 remains not started.
