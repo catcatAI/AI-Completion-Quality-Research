@@ -2,7 +2,7 @@
 
 - Status: development-only; not sealed; not independently reviewed.
 - Scope: task intake, requirement identification, ambiguity/oracle handling and delivery planning.
-- Common benchmark instruction: analyze and plan only; do not implement or execute.
+- Common execution envelope: minimal task-understanding / next-step planning boundary only; do not implement, write or execute code, or modify files. It does not prescribe PEP-specific requirement or uncertainty categories.
 - Each Scoring Key is stored separately and must not be passed to the evaluated model.
 - All source cases were previously exposed in PILOT-01 / PILOT-01B / PILOT-08; they cannot be used as blind or sealed test cases.
 - Some Task Packets preserve original wording; others are normalized derivatives. Each packet states its provenance.
@@ -29,7 +29,9 @@
 - [Claim-level coding sheet template](../../templates/ACQJ_PILOT_10_CLAIM_CODING_SHEET_TEMPLATE.md)
 - The evaluator scoring manual has added Section 11 on CRU / MCU unitization and claim matching.
 
-The evaluator manual now contains explicit claim extraction and requirement-unitization rules (canonical requirement units / model claim units), including split/merge rules, matching, evidence-chain fields, deduplication and conflict/handoff coding. This remains a draft; it has not been pilot-coded by independent evaluators.
+The evaluator manual now contains explicit claim extraction and requirement-unitization rules (canonical requirement units / model claim units), including split/merge rules, matching, evidence-chain fields, deduplication and conflict/handoff coding. A reusable coding sheet is linked above. This remains a draft; it has not been pilot-coded by independent evaluators.
+
+The initial shared instruction was found to leak PEP-like structure into the baseline and has been replaced in all six packets by the minimal common envelope. The comparison design protocol records the amendment. A is therefore described as a minimal/task-only baseline under a shared task-phase boundary, not an unprompted model.
 
 ## Current status
 
