@@ -188,3 +188,154 @@
 8. METR Time Horizons — https://evals.alignment.org/time-horizons/
 9. OpenAI Evaluation Best Practices — https://developers.openai.com/api/docs/guides/evaluation-best-practices
 
+
+
+## 2.2 第二批跨領域來源（R01-009 至 R01-017）
+
+本批特別補足 UX／無障礙、設計流程、研究報告與資料管理、建築設計交付、服務維運。部分來源是相鄰規範或流程模型，不直接定義「整體任務完成」；仍登錄以避免把相鄰概念誤當成完成定義。
+
+### R01-009 — ISO 9241-11:2018 Usability
+
+- 原始來源：https://www.iso.org/standard/63500.html
+- 發布者：International Organization for Standardization（ISO）。
+- 版本／日期：ISO 9241-11:2018，第二版，2018-03；ISO 頁面表示 2023 review 後確認仍為現行版本。
+- 來源屬性：一手國際標準；標準全文付費，現階段依官方摘要及可公開核對的標準詞彙頁定位，不宣稱已全文抽取。
+- 明示程度：EX。
+- 規範功能：NOR（概念與應用框架）。
+- 操作程度：P+C；定義 usability 為指定使用者在指定使用情境中，以 effectiveness、efficiency、satisfaction 達成指定目標的程度；本標準本身不規定具體設計或評估程序。
+- 適用對象：UX／人因／交互系統、產品、服務及部分建成環境。
+- AI 關聯：未涉及。
+- 主要對象：使用者／情境結果、交付物／產品。
+- 外部任務必要條件覆蓋：UNK（需對指定使用者、目標與情境另立基準）。
+- 初步缺失觀察：易用性不是畫面看起來簡單，而是特定使用者在特定情境達成指定目標的使用結果；時間／資源只是效率部分，不可單獨替代效果與滿意度。標準未提供所有產品共用的數值門檻。
+
+### R01-010 — WCAG 2.2 Web Content Accessibility Guidelines
+
+- 原始來源：https://www.w3.org/TR/WCAG22/
+- 發布者：World Wide Web Consortium（W3C）。
+- 版本／日期：W3C Recommendation，2024-12-12。
+- 來源屬性：一手 W3C Recommendation；規範性、公開且版本固定。
+- 明示程度：EX。
+- 規範功能：NOR。
+- 操作程度：C+T；成功準則為可測試陳述，符合等級須滿足該級及其下層級所有準則，並遵守整頁等適用條件。
+- 適用對象：網頁內容可及性；包含桌機、筆電、資訊站與行動裝置等。
+- AI 關聯：未涉及；可作為 AI 產出網頁的品質驗收規準之一。
+- 主要對象：交付物／網頁內容、特定使用者群體的可及性。
+- 外部任務必要條件覆蓋：UNK（WCAG 不代表所有 UX 需求；官方摘要明確指出並非涵蓋所有身心障礙者需求）。
+- 初步缺失觀察：符合 WCAG 只支持指定範圍內的可及性符合，不等於完整 UX、任務有效性、效率、滿意度或商業目的達成。符合範圍須明確標示版本、等級、頁面及例外。
+
+### R01-011 — Design Council Double Diamond
+
+- 原始來源：https://www.designcouncil.org.uk/resources/the-double-diamond/
+- 歷史說明：https://www.designcouncil.org.uk/resources/the-double-diamond/history-of-the-double-diamond/
+- 發布者：UK Design Council。
+- 版本／日期：框架於 2003 年發展；現行網站為持續維護說明。
+- 來源屬性：專業設計機構的一手流程框架說明；不是法規或產品驗收標準。
+- 明示程度：EX（流程階段與階段活動明示）；完成條件多為 IM／未形成統一硬門檻。
+- 規範功能：NOR（設計流程建議）。
+- 操作程度：P+C；Discover、Define、Develop、Deliver，包含研究使用者需求、定義挑戰、發展／測試／迭代方案、選擇可行方案並準備交付／推出。
+- 適用對象：服務設計、產品設計、創新與設計流程。
+- AI 關聯：未涉及。
+- 主要對象：依流程執行的設計工作、設計方案／交付物、使用者需求。
+- 外部任務必要條件覆蓋：UNK。
+- 初步缺失觀察：這是流程模型，不是「作品符合什麼品質就算完成」的統一規準；Deliver 的推出也不保證長期使用者或組織結果。不得把流程走完等同設計目的達成。
+
+### R01-012 — RIBA Plan of Work 2020
+
+- 原始來源：https://www.riba.org/work/insights-and-resources/riba-plan-of-work
+- 發布者：Royal Institute of British Architects（RIBA）。
+- 版本／日期：官方頁介紹 RIBA Plan of Work 2020；本次存取 2026-12-10。
+- 來源屬性：專業機構方法框架與交付資訊指南。
+- 明示程度：EX（八階段、stage outcomes、core tasks、information exchanges 明示）。
+- 規範功能：NOR（建築專案工作流程指引）。
+- 操作程度：C；需取得完整 Plan of Work Overview、各階段 outcome 與資訊交付矩陣，才能進一步編碼 T。
+- 適用對象：建築專案簡報、設計、建造、營運。
+- AI 關聯：未涉及。
+- 主要對象：工作階段、建築設計／建造交付物、資訊交接。
+- 外部任務必要條件覆蓋：UNK。
+- 初步缺失觀察：階段完成、階段成果、信息交接與建築投入使用是不同判定；須以專案任務及階段具體要求驗收。當前只取得官方摘要頁，列為候選，待取得完整原始文件。
+
+### R01-013 — PRISMA 2020 Reporting Guideline
+
+- 原始來源：https://www.prisma-statement.org/prisma-2020
+- 論文：https://doi.org/10.1136/bmj.n71
+- 作者：Page MJ、McKenzie JE、Bossuyt PM 等。
+- 版本／日期：2021 年發表；官方網站提供 27-item checklist、expanded checklist、abstract checklist 及 flow diagrams。
+- 來源屬性：一手學術報告指引。
+- 明示程度：EX。
+- 規範功能：NOR（報告完整性指引）。
+- 操作程度：C+T（逐項清單與流程圖可執行檢查）。
+- 適用對象：系統性文獻回顧與證據整合研究。
+- AI 關聯：未涉及；可用於 AI 協助的研究報告。
+- 主要對象：研究報告／研究產物、研究程序透明度。
+- 外部任務必要條件覆蓋：UNK（PRISMA 是報告指引，不是研究真實性或結論正確性的完整驗收）。
+- 初步缺失觀察：報告符合 PRISMA 不代表研究問題有價值、檢索無遺漏、納入研究無偏差或結論必然正確；它主要提高報告透明度與可檢查性。
+
+### R01-014 — NIH Rigor and Reproducibility Guidance
+
+- 原始來源：https://grants.nih.gov/policy-and-compliance/policy-topics/reproducibility/guidance
+- 發布者：National Institutes of Health（NIH）。
+- 版本／日期：官方持續維護指引；本次存取 2026-12-10。
+- 來源屬性：政府科研資助機構指引與審查要求。
+- 明示程度：EX。
+- 規範功能：NOR。
+- 操作程度：C+T（研究設計、前期研究嚴謹性、相關變項、資源驗證與審查考量；具體要求依申請類型）。
+- 適用對象：NIH 資助研究及其科學審查，尤其生物醫學研究。
+- AI 關聯：未涉及。
+- 主要對象：研究規準、研究執行與結果證據。
+- 外部任務必要條件覆蓋：UNK。
+- 初步缺失觀察：研究程序嚴謹與可重現是知識可信度的重要條件，但研究完成不等於假設獲支持；負面或零結果也可能是有效研究結果。不能把「有顯著結果」當作唯一完成標準。
+
+### R01-015 — FAIR Guiding Principles for Scientific Data Management and Stewardship
+
+- 原始論文：https://pmc.ncbi.nlm.nih.gov/articles/PMC4792175/
+- 作者：Wilkinson MD 等。
+- 版本／日期：Scientific Data，2016。
+- 來源屬性：一手學術原則論文。
+- 明示程度：EX。
+- 規範功能：NOR（研究資料管理原則）。
+- 操作程度：C；Findable、Accessible、Interoperable、Reusable 四原則及子原則明確，但實際落地與評估仍需領域規準。
+- 適用對象：科學研究資料、資料管理與再利用。
+- AI 關聯：可涉及 AI 訓練／評估資料治理，但原則本身不專屬 AI。
+- 主要對象：研究資料／資料管理成果。
+- 外部任務必要條件覆蓋：UNK。
+- 初步缺失觀察：資料符合 FAIR 不等於研究已完成、分析正確或結論有效；它支持資料可發現、存取、互通及重用。資料可存取也不必然代表無限制公開，原則允許必要授權與身份驗證。
+
+### R01-016 — ISO/IEC 25010:2023 Product Quality Model
+
+- 原始來源：https://www.iso.org/standard/78176.html
+- 發布者：ISO／IEC JTC 1/SC 7。
+- 版本／日期：ISO/IEC 25010:2023，第二版，2023-11；取代已撤回的 2011 版。
+- 來源屬性：一手國際標準；標準全文付費，現階段依官方摘要。
+- 明示程度：EX。
+- 規範功能：NOR（產品品質模型參考）。
+- 操作程度：C；定義九項產品品質特性及子特性，作為需求規格、測量、評估、測試目標及接受條件的參考模型。
+- 適用對象：ICT 與軟體產品／資訊系統。
+- AI 關聯：未專屬 AI；可評估 AI 系統作為 ICT 產品時的產品品質。
+- 主要對象：產品品質規準、交付物／產品。
+- 外部任務必要條件覆蓋：UNK（品質模型不是特定產品的需求集合或完成狀態）。
+- 初步缺失觀察：品質模型提供分類框架，但不會自動生成每個產品的必要品質門檻；必須依利益關係人、風險與使用情境指定量測與接受條件。2023 版不可與 2011 版無差別混用。
+
+### R01-017 — Google SRE Error Budget Policy（示例政策）
+
+- 原始來源：https://sre.google/workbook/error-budget-policy/
+- 發布者／作者：Google SRE；頁面列示作者 Steven Thurgood，2018-02-19。
+- 來源屬性：專業工程實務書籍中的示例政策，不是普遍服務標準。
+- 明示程度：EX。
+- 規範功能：DES+NOR（示例政策呈現可操作規則，並示範如何治理可靠度目標）。
+- 操作程度：C+T（以 SLO 與 error budget 決定是否允許發布、何時暫停變更、何時進行事後檢討）。
+- 適用對象：線上服務維運、可靠度工程、發布治理。
+- AI 關聯：未涉及；可適用於 AI 服務營運，但不能直接推定為 AI Agent 完成標準。
+- 主要對象：服務運行結果、組織維運決策與時間窗口。
+- 外部任務必要條件覆蓋：UNK。
+- 初步缺失觀察：達到 SLO 只表示指定時間窗與指標內的服務可靠度目標符合，不等於功能需求、使用者目的或全部服務品質已完成；錯誤預算耗盡可能觸發停止發布，表示「功能已交付」與「服務可持續運作」是不同狀態。
+
+## 2.3 第二批來源的初步結構發現
+
+- UX 的可用性定義明確依賴「指定使用者、指定目標、指定情境」，因此不能只以介面功能或平均操作時間判定。
+- WCAG、PRISMA、FAIR 分別是可及性符合、研究報告完整性、研究資料管理原則；它們能補足特定品質面向，但都不是整體完成定義。
+- Design Council 與 RIBA 顯示設計／建築工作有階段成果與交接要求，但流程到達末階段不等於使用目的或長期效益已達成。
+- ISO/IEC 25010 提供產品品質分類，不替個別產品決定所有品質門檻；這再次顯示「品質模型」與「完成規準」不能混為一談。
+- Google SRE 的 SLO／error budget 將服務可靠度放進時間窗口及治理決策；服務可靠度與功能交付、使用者目的屬不同判定對象。
+- 本批仍未找到足以代表「個人藝術創作／美術作品完成」的高權威通用定義。這不能用軟體或設計流程標準代填，需另行找藝術家、委託契約、展覽／出版交付、保存修復等情境資料。
+
