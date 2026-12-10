@@ -111,6 +111,7 @@
 | [2026-12-11 — PILOT-10 排程器測試報告歸檔與文件導航](RESEARCH_LOG.md#L2352) | 2352 |
 
 | [2026-12-11 — PILOT-10 開發集 README 數量更正](RESEARCH_LOG.md#L2359) | 2359 |
+| [2026-12-11 — PILOT-10 runner 0.4 preflight integration 與端到端測試](RESEARCH_LOG.md#L2367) | 2367 |
 
 ## 使用規則
 
