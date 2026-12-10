@@ -62,3 +62,27 @@ A static script audit found that `scripts/run-smoke-tests.sh` still hard-coded `
 
 ## Resource gate at 2026-12-10 18:31 +0800
 The build was not resumed: available memory was approximately 1.6 GiB while a separate Python process held approximately 9.8 GiB RSS and used about 391% CPU. The existing `build/vulkan-portable-clean` directory and Ninja state were preserved. This is a deliberate resource-safety pause, not a build failure.
+
+
+## Final clean portable build and runtime validation
+
+### Build completion
+- Build directory: `build/vulkan-portable-clean`.
+- Command: `LLAMA_BUILD_DIR="$ROOT/build/vulkan-portable-clean" bash "$ROOT/scripts/build-vulkan-portable.sh"`.
+- Ninja completed all 352 scheduled steps; wrapper reported `Build complete` and process exit code 0.
+- Source commit: `e571a692a21a9588bbd591c1f730f77cb2d8e963`.
+- Cache confirmed: `GGML_NATIVE=OFF`, `GGML_VULKAN=ON`, `LLAMA_BUILD_UI=OFF`, `LLAMA_USE_PREBUILT_UI=OFF`.
+
+### Executable identity and Vulkan detection
+All three expected executables existed and ran their version command:
+- `llama-cli`: 1.1.1-dev, commit e571a69, GNU 13.3.0, Linux x86_64.
+- `llama-server`: 1.1.1-dev, commit e571a69, GNU 13.3.0, Linux x86_64.
+- `llama-bench`: same version/commit/compiler/platform; startup detected Intel Arc B570 (BMG G21) through the Intel open-source Mesa Vulkan driver.
+
+### Clean-build runtime smoke tests
+Commands were run with `LLAMA_BUILD_DIR="$ROOT/build/vulkan-portable-clean"` so they selected the clean-build binaries:
+- `bash scripts/run-smoke-tests.sh`: CLI output marker found; HTTP server health and chat endpoint passed; response marker `REPRODUCIBLE_HTTP_OK`; exit code 0.
+- `bash scripts/run-tool-call-test.sh`: model issued `add_numbers(a=19,b=23)`; local harness returned 42; model final answer contained 42; markers `TOOL_ROUNDTRIP_OK` and `TOOL_CALL_TEST_PASSED`; exit code 0.
+
+### Conclusion and boundaries
+The same-host clean portable build and its CLI, loopback HTTP health/chat, and simple function-tool round trip are now verified for the pinned source/model setup. This closes the previous clean-build blocker. It does not establish cross-machine reproduction, a hermetic dependency closure, HTTPS, embedded Web UI, long-duration stability, concurrency, broad tool-schema reliability, or performance equivalence with the host-native build. The HTTP server remains loopback-only and API-key protected.
