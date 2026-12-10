@@ -37,3 +37,16 @@
 - 下一步：
 
 不能只挑已知失敗案例。後續應加入 AI 正確拒絕宣告完成、成功完成、評估者分歧，以及使用者滿意但專家指出缺陷等案例，避免樣本偏差。
+
+
+## GHACT-001 — dmprav/merit：AI 參與的 GitHub 維護與 Agent scout 紀錄
+
+- 來源與版本：https://github.com/dmprav/merit；2026-12-10 公開紀錄擷取。
+- 領域：軟體工程、文件維護、測試維護、Agent 維護流程。
+- 原始材料：Issues #1004、#1005、#219；PR #64、#65；相關 commits c849ea24、76b7b410、50b31edf。
+- AI 參與證據：Claude Code 生成標記、Claude session／co-author、Claude GitHub commit account；Greptile Bot review 另列。
+- 已知產物：兩個 merged PR；兩個 open proposals；一個持續性 scout 狀態 issue。
+- 初步觀察：提案規格與驗收證據可以非常完整，但不能視為修復完成；已合併 PR 有範圍明確的修改、審查與測試披露。
+- 主要限制：人類編輯與批准比例未知；CI 原始 run 證據尚未取得；後續缺陷與長期結果未追蹤；無人類主導對照組。
+- 初步狀態：候選案例，部分事件鏈已核驗，非代表性樣本，無因果結論。
+- 詳細資料：methodology/GITHUB_HUMAN_AI_COLLABORATION_TRACE_STUDY.md 第 7 節。
