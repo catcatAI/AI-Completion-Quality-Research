@@ -169,7 +169,7 @@ def main(argv: list[str] | None = None) -> int:
         if errors:
             print(json.dumps({"valid": False, "errors": errors}), file=sys.stderr)
             return 2
-        atomic_write(args.output, json.dumps(schedule, ensure_ascii=False, indent=2).encode("utf-8") + b"\\n")
+        atomic_write(args.output, json.dumps(schedule, ensure_ascii=False, indent=2).encode("utf-8") + b"\n")
         print(json.dumps({
             "valid": True,
             "blocks": len(block_ids),
