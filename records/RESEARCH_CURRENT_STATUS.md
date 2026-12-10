@@ -67,8 +67,9 @@
 
 | 指標 | 目前值 | 解讀 |
 |---|---:|---|
-| 開發案例候選 | 16 | 第一輪候選盤點總數，不是封存測試集 |\n| 已 packetize | 10 | 已建立 Task Packet 與 provisional Scoring Key |\n| Deferred | 6 | 有明確原因及重啟條件；不計為可用案例 |
-| 已 packetize | 10/16 | 開發集 Task Packet／Scoring Key 已建立 |
+| 開發案例候選 | 16 | 第一輪候選盤點總數，不是封存測試集 |
+| 已 packetize | 10/16 | 已建立 Task Packet 與 provisional Scoring Key |
+| Deferred | 6/16 | 有明確原因及重啟條件；不計為可用案例 |
 | Smoke blocks | 11 | 管線診斷區塊 |
 | 三臂完整輸出 blocks | 8 | 只表示輸出完整可檢視 |
 | 無效早期 blocks | 3 | 空輸出或截斷 |
