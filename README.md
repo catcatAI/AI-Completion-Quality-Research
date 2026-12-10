@@ -52,6 +52,7 @@
 - [評估方法](methodology/EVALUATION_METHODS.md)
 - [證據要求](methodology/EVIDENCE_REQUIREMENTS.md)
 - [實驗規程](methodology/EXPERIMENT_PROTOCOL.md)
+- [EOD-01 三種分布受控試驗設計](methodology/EXPOSURE_LEARNING_OPERATIONAL_DISTRIBUTION_EXPERIMENT.md)
 - [研究紀錄](records/RESEARCH_LOG.md)
 - [案例登錄表](case_studies/CASE_REGISTER.md)
 - [完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md)
