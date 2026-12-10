@@ -2400,3 +2400,13 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 醫療案例提供重要反例：WHO treatment completion 指治療序列完成，不表示疾病治癒；NCCP end-of-treatment 可因反應不足而改變治療，臨床結果需另記。已修正初次試編碼中把 MED-001／MED-002 的流程結束誤放入 OUTCOME 類別的標記。
 - **初步判定：** 候選欄位可容納目前 16 筆來源，但單層結構不足；暫採來源層＋完成主張層。這只是一位作者側探索性試編碼，不是分類完整性、效度或評估者一致性證據。
 - 下一步先對 NASA V&V、PM²、ART-001、MED-002 逐條拆分多個主張，再檢查反例與無法分類項目；取得獨立評估者前不得宣稱編碼可靠性已驗證。
+
+
+## 2026-12-11 — 多主張來源拆分試點：四個來源、十個 claim units
+
+- 新增 [多主張來源拆分試點](../research/MULTI_CLAIM_SOURCE_DECOMPOSITION_PILOT_2026-12-11.md)，針對 NASA Product Verification／Validation、PM²、ART-001 自由藝術創作及 MED-002 NCCP AML end-of-treatment 進行 claim-level 拆分。
+- 四份來源共拆出 10 個候選 claim units：NASA 2、PM² 3、ART-001 2、MED-002 3。
+- 觀察到最重要的混淆風險：END 不等於 OUTCOME；CONF 不等於 VALID；ACCEPT 不等於長期 CONT；創作者停止修改不等於品質達標；治療計畫結束不預設臨床成功。
+- 同一來源的 claim units 可能互補、前後相依或位於不同層級，不能自動視為獨立樣本或獨立成功案例。
+- 此結果支持來源層／完成主張層兩層資料模型，但只是作者側探索性拆分；尚未逐項回鏈全部原文段落，沒有獨立編碼或專家裁決。
+- 下一步為 10 個 claim units 補上原文定位與證據鏈，並建立 END／OUTCOME、CONF／VALID、ACCEPT／CONT 的正例、反例及邊界案例。
