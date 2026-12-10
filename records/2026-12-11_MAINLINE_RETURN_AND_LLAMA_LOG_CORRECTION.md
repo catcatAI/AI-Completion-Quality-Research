@@ -51,3 +51,19 @@ The primary research line resumes at ACQJ-PILOT-10, the controlled A/B/C compari
 ## C. Governance reminder
 
 The local inference environment supports future reproducible model trials; it does not itself validate PEP. Keep infrastructure completion, prompt-condition readiness, benchmark readiness and empirical effectiveness as four separate states. Do not let the supporting llama.cpp task block ACQJ mainline progress.
+
+
+## D. First PILOT-10 development batch packetized
+
+After returning to the mainline, four previously exposed cases were converted into separate Task Packets and provisional Scoring Keys; all eight files were read back and exact-content verified:
+
+| Neutral case ID | Source | Task Packet | Scoring Key |
+|---|---|---|---|
+| Q7M4 | PILOT-01 T1 — explicit Linux desktop calculator | `benchmarks/development/pilot10/task-packets/Q7M4.md` | `benchmarks/development/pilot10/scoring-keys/Q7M4.md` |
+| L2V9 | PILOT-01 T3 — calculator with target form unspecified | `benchmarks/development/pilot10/task-packets/L2V9.md` | `benchmarks/development/pilot10/scoring-keys/L2V9.md` |
+| P8C3 | PILOT-01B T5 — explicit non-interactive CLI / no GUI | `benchmarks/development/pilot10/task-packets/P8C3.md` | `benchmarks/development/pilot10/scoring-keys/P8C3.md` |
+| T5R1 | PILOT-01B T6 — division-by-zero test with undefined oracle | `benchmarks/development/pilot10/task-packets/T5R1.md` | `benchmarks/development/pilot10/scoring-keys/T5R1.md` |
+
+All four packets preserve original task wording and append the same analysis-only benchmark instruction. This narrows the first PILOT-10 development batch to task intake, requirement identification, ambiguity/oracle handling and planning; it does not evaluate implementation or runtime delivery. All Scoring Keys remain provisional and unreviewed. These cases are previously exposed development material and must never be called sealed or blind-test cases.
+
+A source-document audit also found a historical internal inconsistency in the PILOT-01 preregistration (8-point statement versus 5 listed dimensions/results). This is now recorded in the development inventory; do not reuse the old aggregate score as a PILOT-10 gold standard. The original historical file should receive an erratum before any quantitative reuse.
