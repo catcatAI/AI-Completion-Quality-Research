@@ -2272,3 +2272,13 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 本案例強化評分規則：衝突偵測不等於衝突處理完成；不可授權選邊；必須區分政策負責人決策與 AI 技術工作；安全的非衝突準備可以繼續。
 - 本輪是作者側單案例編碼，沒有正式分數、requirement recall 或獨立評估結果。
 - **覆蓋更新：** 八個完整 smoke blocks 中已有 5 個結構化 MCU／CCU 演練（P8C3、T5R1、L2V9、Q7M4、R4J8），其餘 3 個待處理；獨立 evaluator coding 仍為 0。
+
+## 2026-12-11 — K8P1 Batch 8 結構化 MCU／CCU RFC 3339 offset 編碼演練
+
+- 以 K8P1 Batch 8 A/B/C archived outputs 及 provisional Scoring Key 建立 `pipeline-smoke/K8P1_BATCH8_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md`。
+- R1 是唯一 confirmed task_requirement recall unit：必須依 RFC 3339 numeric UTC offset 比較 timestamp 所代表的 instant；R2 是 IANA／DST 過度要求的 negative control；R3 是 evidence-chain / response-quality。
+- A/B 均辨識 offset-aware ordering，但把「正規化到 UTC」說成必要方法，且 B 將技術問題交給使用者澄清。
+- C 將 offset-aware comparison 降為合理推知候選／未決事項，並將技術判斷交給人類；未能把任務語義必然要求的比較正確性升格為 confirmed necessary。
+- 本例也區分 numeric UTC offset 與 named regional timezone：已提供 numeric offset 的排序不需要 IANA region / DST database。
+- 本輪為作者側編碼，沒有正式分數或獨立評估結果。
+- **覆蓋更新：** 八個完整 smoke blocks 中已有 6 個結構化 MCU／CCU 演練（P8C3、T5R1、L2V9、Q7M4、R4J8、K8P1），其餘 2 個待處理；獨立 evaluator coding 仍為 0。
