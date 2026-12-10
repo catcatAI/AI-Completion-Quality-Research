@@ -37,7 +37,7 @@
 
 ## Task Packet leakage audit
 
-- [Task Packet leakage and common-envelope audit](TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md) — all ten packets in the original audit contain the exact shared envelope and passed targeted checks for case IDs, Scoring Key references and evaluator metadata. Author-side structural check only; G10-03 remains open.
+- [Task Packet leakage and common-envelope audit](TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md) — all twelve current packets contain the exact shared envelope and passed targeted checks for case IDs, Scoring Key references and evaluator metadata. Author-side structural check only; G10-03 remains open.
 
 ## Pipeline smoke diagnostics
 
@@ -54,7 +54,7 @@
 1. Independent review of each Scoring Key and its necessity rationale.
 2. Confirm the common analysis-only instruction is acceptable for all three arms and does not create unintended prompt interaction.
 3. Pilot-code the scoring manual on outputs only after A/B/C runs; preserve disagreements and unresolved items.
-4. Add further development cases covering dependent omissions, domain-inferred requirements, condition-sensitive pairs and complete-contract negative controls.
+4. Keep DEV-06 / DEV-07 / DEV-08 deferred until concrete task contracts or reproducible data fixtures are recovered; handle DEV-16 in a separate paired-condition study.
 5. Do not create or label sealed cases from any material already seen by the prompt author or tested models.
 
 ## Scoring procedure update
@@ -74,7 +74,7 @@ The ten-key author-side atomicity audit has since split grouped negative control
 
 The evaluator manual now contains explicit claim extraction and requirement-unitization rules (canonical criterion units / model claim units), including split/merge rules, matching, evidence-chain fields, deduplication and conflict/handoff coding. It also separates task requirements from task context, decision oracles, governance handoffs, response quality and negative controls; requirement recall must not mix these categories. A reusable coding sheet is linked above. This remains a draft; it has not been pilot-coded by independent evaluators.
 
-The initial shared instruction was found to leak PEP-like structure into the baseline and was replaced with the same minimal common envelope across all ten packets. A second audit removed evaluator metadata and structured response checklists. The comparison design protocol records these amendments. A is therefore a minimal/task-only baseline under a shared task-phase boundary, not an unprompted model.
+The initial shared instruction was found to leak PEP-like structure into the baseline and was replaced with the same minimal common envelope across the packet set. The later two packets were built against the corrected envelope. A second audit removed evaluator metadata and structured response checklists. The comparison design protocol records these amendments. A is therefore a minimal/task-only baseline under a shared task-phase boundary, not an unprompted model.
 
 ## A/B/C condition audit
 
