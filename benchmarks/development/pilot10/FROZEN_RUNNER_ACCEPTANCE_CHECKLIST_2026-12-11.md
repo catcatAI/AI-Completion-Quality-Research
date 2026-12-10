@@ -180,3 +180,12 @@ A manifest path is only a reference. Completion requires the referenced bytes to
 6. Reassess G10-03 / 07 / 08 with actual artifacts and test reports.
 
 **Non-claim:** This document is a source-informed acceptance specification. It does not mean runner 0.3-draft or any later runner has passed these tests, nor that a real independent custodian/evaluator is available.
+
+
+## 9. Randomization utility implementation status
+
+A separate candidate utility now exists at `benchmarks/tools/pilot10_schedule.py`, with unit tests at `benchmarks/tools/tests/test_pilot10_schedule.py` and usage documentation at `benchmarks/tools/README.md`.
+
+It implements the pre-generated six-permutation schedule, stable block IDs, independent per-block sampling seeds, canonical schedule hash and atomic output write. This reduces coupling between randomization and model execution.
+
+**Not yet demonstrated:** clean-checkout test execution, integration with a new runner, preflight rejection tests, custody protection of seed material, or formal balance under the exact preregistered block set. Do not mark FR-01–FR-05 or G10-07 as passed from source inspection alone.
