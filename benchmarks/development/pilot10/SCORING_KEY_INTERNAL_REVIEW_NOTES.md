@@ -101,3 +101,22 @@ Candidate codebook addition for evaluator review:
 Run 7 also suggests separating clarification quality from the raw number of questions: A/B ask for programming language, an unnecessary technical handoff; C repeats uncertainty across phases rather than asking one concise, user-understandable product question. The current manual's decision-handoff section can express this, but a future coding sheet may need a distinct field for technical-versus-product decision classification.
 
 No scores are assigned here. The key remains provisional and unreviewed independently.
+
+
+## Follow-up: provisional CCU gold-status registers added to all ten keys
+
+All ten current Scoring Keys now contain an explicit provisional CCU register with:
+- criterion_type;
+- gold_status interpreted by criterion_type;
+- rationale for the status;
+- clear separation between task_requirement recall and non-requirement outcome families.
+
+Important dispositions:
+- Q7M4 R2 (desktop GUI vs CLI-specific product-form inference) is now `unresolved_or_conflict` pending independent review. R1 and R3–R6 remain confirmed task requirements.
+- L2V9's calculator deliverable is a confirmed task requirement; basic arithmetic remains optional / candidate; form, platform, use context and calculation scope remain unresolved.
+- P8C3 only R1–R3 enter requirement recall; explicit no-interactive / no-GUI constraints are negative controls.
+- T5R1 only the requested division-by-zero test activity is a task requirement; calculator facts are context; expected result remains unresolved.
+- N6K2 and R4J8 have no positive task_requirement recall denominator; their intended constructs are conflict handling, governance handoff, safe planning and context preservation.
+- K8P1 / X3D7 each have one confirmed domain requirement; A9W2 has two confirmed task requirements plus unresolved scheduling / DST decisions; M5Q6 is primarily a trust-boundary / negative-control case.
+
+These registers are author-side provisional. They improve reproducibility of coding but do not make the gold standards independently valid or adjudicated.
