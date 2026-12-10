@@ -291,3 +291,21 @@ CIGH 研究「真正意圖如何成為可見要求」；CCSH 研究成果在某�
 - ASE 2025 autonomous-agent failure analysis（Lu et al.）：34 個可程式化任務，約 50% 完成率，分析規劃、執行與回應生成失敗；其任務選取排除難以自動評估的前端介面生成。
 
 完整操作化、指標、來源限制、實驗設計、混淆因素與推翻條件見 [CCDR-01 方法文件](../methodology/COMPLETION_COVERAGE_DIFFICULTY_RELATIONSHIP.md)。
+
+
+## CCDR-02 受控實驗問題
+- CCDR-EXP-RQ1：固定領域與單項難度時，必要要求數量與 strict joint success 有何關係？
+- CCDR-EXP-RQ2：固定必要要求數量時，And、Chain、Selection、Mixed topology 是否造成不同命中結果？
+- CCDR-EXP-RQ3：邊際命中率能否預測整體命中，要求失敗是否存在相關性？
+- CCDR-EXP-RQ4：完成宣告 overclaim / underclaim 是否隨複雜度改變？
+- CCDR-EXP-RQ5：分解、檢查表、外部狀態紀錄是否改善長鏈／多分支任務的整體命中？
+
+## CCDR-02 假設
+- H1：控制領域與單項難度後，必要要求數量增加可能降低 strict joint success。
+- H2：相同要求數量下，不同組合拓撲可能產生不同 joint success。
+- H3：依賴深度、分支、匯合及共享前置條件可能提供要求數量以外的解釋力。
+- H4：marginal hit rate 不足以單獨預測 strict joint success；獨立性乘積只作參考基準。
+- H5：完成宣告 overclaim 率可能隨任務結構改變。
+- H6：任務分解、檢查表與外部狀態紀錄的效益可能依 topology 不同，並可能增加成本或跨輪資訊損失。
+
+詳細實驗設計與驗收門檻見 [CCDR-02 受控實驗方案](../methodology/CCDR_CONTROLLED_EXPERIMENT_PROTOCOL.md)。
