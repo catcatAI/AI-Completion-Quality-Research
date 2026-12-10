@@ -37,7 +37,8 @@
 
 ## Structured MCU / CCU coding rehearsal
 
-- [P8C3 Run 5 structured MCU-to-CCU coding rehearsal](pipeline-smoke/P8C3_RUN5_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — first author-side structured coding example; no formal score or independent evaluator result.
+- [P8C3 Run 5 structured MCU-to-CCU coding rehearsal](pipeline-smoke/P8C3_RUN5_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — stdin/CLI contradiction, negative controls and unsupported checklist claims.
+- [T5R1 Run 6 structured MCU-to-CCU coding rehearsal](pipeline-smoke/T5R1_RUN6_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — separates the requested test activity from its unresolved expected-result oracle. Both are author-side only; no formal score or independent evaluator result.
 
 ## Smoke rehearsal coverage audit
 
