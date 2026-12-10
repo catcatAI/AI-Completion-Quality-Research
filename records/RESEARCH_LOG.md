@@ -989,3 +989,14 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - dep 是評分問題依賴，不等同真實軟體系統的程式呼叫圖／資料流。
 - rule=null 不代表不可評估，但需依 LLM evaluator／人工判斷，另估評估者一致性與偏差。
 - 這次稽核發現 benchmark 自身也可能有依賴資料標註問題；AI 完成能力研究必須先驗證測試資料與 oracle，否則會把 benchmark 缺陷誤判成模型缺陷。
+
+
+### 第四輪：ComplexBench 8 類任務分層 pilot sample
+
+- 抽樣規則：每個 category 取最小 main_id，排除本輪已發現 self-loop 異常 task ID 182、412、686；共 8 題，分別為 ID 0、16、5、688、679、680、615、609。
+- 每題抽取 category、task_type、scoring question 數、dep 邊數、具有 dep 的問題數與 rule=null 數。
+- 样本結構：And 6 questions / 0 deps；Chain_1 4 / 2；Chain_2 7 / 1；Selection_1 2 / 1；Selection_2 3 / 3；Selection_3 5 / 7；Selection_and_Chain_2 3 / 3；Selection_and_Chain_3 8 / 12。
+- 此為任務結構試編碼，不含模型輸出或成功率；單類一題不能代表該類內部變異。
+- 新增 case_studies/CCDR_TASK_SAMPLE_REGISTER.md，記錄抽樣框、抽樣規則、任務摘要、資料欄位與下一步試編碼 schema。
+- methodology/COMPLETION_COVERAGE_DIFFICULTY_RELATIONSHIP.md 新增任務級抽樣導覽。
+- README 導覽與文件讀回驗證待完成。
