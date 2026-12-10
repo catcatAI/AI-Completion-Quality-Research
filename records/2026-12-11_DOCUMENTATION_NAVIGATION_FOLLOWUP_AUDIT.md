@@ -7,7 +7,7 @@
 
 ## 1. Result
 
-The repository tree contained 164 Markdown files. The following nine navigation pages were checked as a hierarchy:
+The inventory scan ran immediately before this follow-up audit record was created and contained 164 Markdown files. This audit record is an additional Markdown file, so the repository contains 165 Markdown files after the record and its navigation links were committed. The following nine navigation pages were checked as a hierarchy:
 
 - Root `README.md`
 - `DOCUMENT_MAP.md`
