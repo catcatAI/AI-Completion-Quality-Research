@@ -750,3 +750,35 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - research/CIGH_RELATED_WORK_REGISTER.md 新增 CIGH-LIT-009 至 CIGH-LIT-013。
 - research/RESEARCH_QUESTIONS.md 新增 RQ9–RQ12、H11–H14 與交付後追蹤要求。
 - 下一步應先做一個小型、可審核的跨階段事件編碼，不急著建綜合分數或宣稱某類 Agent 整體較差。
+
+
+## 2026-12-10 — ACQJ-DEF-02：文化資產保存與科學研究的後續完成邊界
+
+### 新增來源與文件
+更新 research/COMPLETION_DEFINITION_REGISTER.md，新增：
+- ART-002：AIC、Collections Trust、Thyssen-Bornemisza 的文化資產保存／修復程序來源群。
+- RES-001：NIH 臨床前研究嚴謹報告、統計、重複、排除資料及資料／材料分享原則。
+- RES-002：National Academies 對 reproducibility、replicability、generalizability 的區分。
+
+### 本輪核對重點
+1. Collections Trust 明確將 treatment end date、處理報告、照護建議與適用時的 recall date 納入程序；回訪檢查用來觀察較長期的保存處理成效。這支持把「處理結束」與「長期成功已確認」拆開。
+2. AIC 將永久紀錄與預防性保存責任列為專業原則；Thyssen-Bornemisza 的機構流程包括處理前檢查、材料／技術分析、過程監測、資料庫歸檔與定期監測建議。這些是保存修復案例，不是自由藝術創作的通用完成定義。
+3. NIH 指引要求透明報告重複次數、統計、隨機化、盲法、樣本數估計、排除標準及資料／材料／軟體可得性；並指出後續研究的 replication/reproduction 仍有必要。報告符合要求不等於研究主張必然正確。
+4. NASEM 區分使用同一資料與程式的 computational reproducibility、以新資料回答同一問題的 replicability，以及跨情境／族群的 generalizability。三者回答不同問題，不能合併為單一「研究完成」分數。
+
+### 研究方法上的修正與限制
+- 將「交付後追蹤」擴展為不同領域的時間性後續證據：保存修復的回訪觀察、研究的獨立重現／複製與泛化。
+- 不將這些後續證據視為所有任務都必須具備的同一條件；應由任務類型、風險與主張範圍決定。
+- 自由藝術創作的通用完成定義仍是缺口；不能用保存修復或委託合約代替。
+- 本批來源不修改 ACQJ-STD-02 v0.2.0；無外部專家審查或雙人編碼資料，仍屬單人探索性抽取。
+
+### 檢索紀錄
+- 搜尋詞組：fine art completion criteria artist statement exhibition acceptance artwork conservation project completion definition open ended art practice；scientific research project completion criteria experiment completion preregistration reporting reproducibility data sharing research lifecycle；museum conservation treatment completion criteria documentation post treatment monitoring ethical guidelines；NIH principles guidelines reporting preclinical research official data sharing reproducibility replication；National Academies reproducibility replicability research completion report reproducible research official。
+- 平台：公開網頁搜尋；優先開啟 AIC、Collections Trust、Thyssen-Bornemisza、NIH、National Academies 官方頁面。
+- 本輪核對來源：AIC Code of Ethics and Guidelines for Practice；Collections Trust suggested procedure（頁面標示 2022）；Thyssen-Bornemisza conservation protocol；NIH reporting principles（頁面最後更新 2024-09-09）；NASEM 2019 report Chapter 3。
+- 限制：此為目的性探索檢索，未取得完整跨資料庫搜尋命中數，也未做雙人篩選；不能宣稱藝術或研究領域已飽和。
+
+### 下一步
+1. 針對自由藝術創作蒐集藝術家自我判定、策展／競賽規則、開放式作品及版本／演出型作品的不同完成邊界。
+2. 尋找研究結果被撤回、無法重現或後續研究修正的具體縱向案例，區分原始研究報告完成、主張暫時可信與知識共識形成。
+3. 回到 ACQJ 定義地圖，將「交付時完成」與「延後驗證／持續照護」標記為時間維度候選，不把它升格為所有領域通用必要條件。
