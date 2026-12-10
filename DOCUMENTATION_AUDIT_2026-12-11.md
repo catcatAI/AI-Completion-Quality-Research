@@ -150,3 +150,16 @@ The Task Packet heading repetition is an intentional common type label; do not c
 The ten provisional Scoring Keys were reviewed for CCU atomicity and criterion-type separation. Six keys received author-side atomicity refinements: A9W2, L2V9, N6K2, Q7M4, R4J8 and T5R1. The changes split bundled negative controls and unresolved decision items into separately assessable units. K8P1, M5Q6, P8C3 and X3D7 required no immediate unit split in this pass.
 
 The review is recorded in `benchmarks/development/pilot10/SCORING_KEY_ATOMICITY_AUDIT_2026-12-11.md`. All six updated files were read back from GitHub. Their gold-status registers now contain separate rows for each negative-control CCU; a few criterion-type prose summaries still use ranges such as `NC1–NC3` to refer to already-separated rows. L2V9's four unresolved clarification dimensions were also split into separate register rows. The keys remain provisional and not independently reviewed. No model outputs were scored.
+
+
+## 11. Long-document navigation and heading cleanup follow-up
+
+Added line-addressable indexes without modifying the source records:
+- `records/RESEARCH_LOG_INDEX.md`: 65 top-level historical sections, each linked by line anchor.
+- `research/COMPLETION_DEFINITION_REGISTER_INDEX.md`: 12 definition entries.
+- `research/ACQJ_RECOLLECTION_ROUND_01_REGISTER_INDEX.md`: 20 source entries.
+- `benchmarks/development/pilot10/pipeline-smoke/PIPELINE_SMOKE_INDEX.md`: run-level summary and artifact navigation.
+
+The PILOT-10 comparison protocol's duplicate section number 20 was corrected to sequential numbering 1–29 after confirming there were no inbound Markdown heading-anchor links to that protocol. The development inventory's duplicate L2V9 section 17 was corrected; a duplicated corrected-N6K2 summary was consolidated into one detailed section 21, preserving all unique run metadata and artifact links. The inventory now has sequential numbered sections.
+
+The ACQJ-R01 recollection register still has legacy non-sequential top-level numbering (2.2–2.5 appears after sections 3–5). This is left unchanged pending a deliberate restructuring decision because moving or renumbering source-register sections could alter anchors and historical references. Its line-addressable index provides navigation in the meantime.
