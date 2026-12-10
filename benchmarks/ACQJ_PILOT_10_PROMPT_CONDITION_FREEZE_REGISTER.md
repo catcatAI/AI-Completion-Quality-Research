@@ -9,12 +9,14 @@
 | Arm | 名稱 | 實際輸入內容 | 版本識別 |
 |---|---|---|---|
 | A | Minimal baseline | Task Packet + identical minimal common execution envelope + common system settings; no completion-specific prompt | task-only under shared phase boundary |
-| B | Generic completion baseline | `benchmarks/ACQJ_PILOT_10_GENERAL_COMPLETION_BASELINE_PROMPT.md` 的「可直接複製的提示詞」區塊 | Git blob SHA：`0927aa65d76709fca3ac8747bab276f7f3626bd4` |
+| B | Generic completion baseline | Frozen extracted prompt candidate `benchmarks/frozen/ACQJ_PILOT_10_B_ARM_GENERIC_0.1.md` | Prompt SHA-256: `ad40da8343bc60c4a41e11db5b7568c5ec2b25280a0619c5e39214fd54c460d7` (1,143 UTF-8 bytes) |
 | C | PEP | `prompts/AI_COMPLETION_EXECUTION_PACK.md` 中「## B. 主提示詞（可直接複製）」之後、下一節「## C. 精簡啟動版（上下文受限時使用）」之前的完整內容 | PEP 文件 Git blob SHA：`63262a079a007c7b1b64938c1632e62d904c21ae` |
 
 ## 2. 來源版本與範圍
 
-- B 組提示詞檔案：`benchmarks/ACQJ_PILOT_10_GENERAL_COMPLETION_BASELINE_PROMPT.md`
+- B 組來源提示詞文件：`benchmarks/ACQJ_PILOT_10_GENERAL_COMPLETION_BASELINE_PROMPT.md`
+- B 組抽取凍結候選：`benchmarks/frozen/ACQJ_PILOT_10_B_ARM_GENERIC_0.1.md`
+- B 組精確提示詞 SHA-256：`ad40da8343bc60c4a41e11db5b7568c5ec2b25280a0619c5e39214fd54c460d7` (1,143 UTF-8 bytes)
 - B 組目前 Git blob SHA：`0927aa65d76709fca3ac8747bab276f7f3626bd4`
 - C 組來源文件：`prompts/AI_COMPLETION_EXECUTION_PACK.md`
 - C 組目前來源文件 Git blob SHA：`63262a079a007c7b1b64938c1632e62d904c21ae`
@@ -23,6 +25,15 @@
 - 任一來源文件更新，均視為新提示詞版本；舊批次不得自動改用新內容。
 
 ## 3. 組間共同控制
+
+### Input assembly order
+
+For each run, assemble input in this order:
+1. Common system settings (identical across all arms).
+2. B or C arm prompt, if applicable (A has none).
+3. Task Packet, including the identical minimal common execution envelope placed after the task statement.
+
+The common execution envelope therefore appears after the arm-specific prompt and constrains the current run to task understanding / next-step planning. Preserve the exact assembled input for every run; do not reconstruct it from memory.
 
 ### Identical common execution envelope
 
@@ -57,7 +68,7 @@ This is a task-phase / tool boundary only. It does not instruct models to enumer
 | 項目 | 狀態 | 證據／識別 |
 |---|---|---|
 | A 組 minimal baseline 定義 | 已修訂 | Task Packet + common execution envelope; no completion-specific prompt |
-| B 組文字 | 已建立草案 | `0927aa65d76709fca3ac8747bab276f7f3626bd4` |
+| B 組文字 | 已抽取並計算 SHA-256 | `ad40da8343bc60c4a41e11db5b7568c5ec2b25280a0619c5e39214fd54c460d7` (1,143 bytes) |
 | C 組抽取邊界 | 已建立 | PEP B 節 |
 | B 組獨立審查 | 未完成 | — |
 | C 組主提示詞抽取檔 | 已建立並讀回 | `benchmarks/frozen/ACQJ_PILOT_10_C_ARM_PEP_0.1.1-draft.md`；Git blob SHA：`cfe86eae83fc9807e3f1064b3d1c345fc650d1da` |
