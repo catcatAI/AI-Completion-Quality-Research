@@ -146,6 +146,14 @@
 - [完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md)
 - [Benchmark 規劃](benchmarks/README.md)
 
+## 本機推論實驗環境
+
+- [llama.cpp 本機 Vulkan 實驗環境與狀態](experiments/llama.cpp/README.md)
+- [重裝系統／換電腦重建指南](experiments/llama.cpp/REBUILD.md)
+- [可重現性清單、模型雜湊及工具鏈鎖定](experiments/llama.cpp/experiments/reproducibility-manifest-2026-12-10.md)
+- [工具呼叫往返測試證據](experiments/llama.cpp/experiments/tool-call-roundtrip-evidence-2026-12-10.md)
+- [2026-12-10 實驗環境保存紀錄](records/2026-12-10_LLAMA_CPP_REPRODUCIBILITY.md)
+
 ## 目前研究工作階段
 
 目前先執行 R0「研究原始意圖與執行基準校準」，避免助手的整理方式或既有研究文件結構無意間取代研究者原意。R0 包含研究主線盤點、原始意圖事件表、研究方案與實際執行狀態核對，以及差距案例試編碼。詳見 [R0-01 研究原始意圖與執行基準](research/R0_INTENT_AND_EXECUTION_BASELINE.md)。
