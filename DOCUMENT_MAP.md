@@ -147,7 +147,8 @@
 | [C 組 PEP 凍結候選](benchmarks/frozen/ACQJ_PILOT_10_C_ARM_PEP_0.1.1-draft.md) | 實驗提示詞 | Candidate | 內容雜湊已記錄；獨立審查／正式凍結未完成 |
 | [B 組提示詞凍結候選](benchmarks/frozen/ACQJ_PILOT_10_B_ARM_GENERIC_0.1.md) | 實驗提示詞 | Candidate | 獨立審查未完成 |
 | [PILOT-10 執行工具](benchmarks/tools/pilot10_run_harness.py) | 執行程式 | Draft | A/B/C 執行、隨機化與原始資料保存 |
-| [PILOT-10 流程試跑紀錄](benchmarks/development/pilot10/pipeline-smoke/2026-12-11.md) | 執行診斷 | Exploratory / Historical | 失敗、截斷、版本與管線問題 |
+| [PILOT-10 Pipeline Smoke Run Index](benchmarks/development/pilot10/pipeline-smoke/PIPELINE_SMOKE_INDEX.md) | 執行批次索引 | Exploratory | 11 個 smoke blocks 的狀態、輸出與 manifest 導覽 |
+| [PILOT-10 完整流程試跑歷史紀錄](benchmarks/development/pilot10/pipeline-smoke/2026-12-11.md) | 長篇執行紀錄 | Historical | 詳細診斷與歷史輸出；先看 Run Index 再閱讀 |
 | [PILOT-10 主張單位化與衝突案例 checkpoint](records/2026-12-11_PILOT10_CLAIM_UNITIZATION_AND_CONFLICT_CASES.md) | 決策／變更紀錄 | Historical | CCU/MCU、案例來源、共同指示修正 |
 
 > PILOT-10 的 Task Packet、Scoring Key、原始輸出與實驗紀錄分開存放。Task Packet 是被測模型可見資料；Scoring Key 是評估者專用；原始輸出與 manifest 是證據資料，不可混作同一文件類型。
