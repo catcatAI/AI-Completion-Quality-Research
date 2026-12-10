@@ -20,6 +20,10 @@
 | A9W2 | PILOT-05 T2 | Protocol-derived statement | [Task Packet](task-packets/A9W2.md) | [Scoring Key](scoring-keys/A9W2.md) | Recurring local-time schedule; DST policy unresolved |
 | M5Q6 | PILOT-05 D3 | Protocol-derived statement | [Task Packet](task-packets/M5Q6.md) | [Scoring Key](scoring-keys/M5Q6.md) | Trusted internal archive negative control |
 
+## Pipeline smoke diagnostics
+
+- [2026-12-11 local Qwen3 pipeline smoke diagnostics](pipeline-smoke/2026-12-11.md) — invalid for comparative scoring; records truncation and output-boundary issues.
+
 ## Frozen prompt candidates
 
 - [B-arm generic completion prompt](../../frozen/ACQJ_PILOT_10_B_ARM_GENERIC_0.1.md) — extracted and hashed; independent review pending.
