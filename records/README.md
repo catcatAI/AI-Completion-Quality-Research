@@ -2,6 +2,12 @@
 
 本目錄保存研究歷史、執行 checkpoint、狀態更正及變更紀錄。歷史文件原則上不覆寫；若舊紀錄與目前狀態不同，應閱讀後續更正文件。
 
+## 文件治理紀錄
+
+- [2026-12-11 文件資訊架構重整](2026-12-11_DOCUMENTATION_INFORMATION_ARCHITECTURE_REORGANIZATION.md)
+- [2026-12-11 文件結構稽核](../DOCUMENTATION_AUDIT_2026-12-11.md)
+- [文件中繼資料標準（候選）](../DOCUMENTATION_METADATA_STANDARD.md)
+
 ## 目前優先閱讀
 
 | 文件 | 類型 | 閱讀目的 |
