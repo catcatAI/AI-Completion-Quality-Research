@@ -1,0 +1,9 @@
+Repository: https://github.com/ggml-org/llama.cpp
+Local path: src/llama.cpp
+Git commit: e571a692a21a9588bbd591c1f730f77cb2d8e963
+Commit date: 2026-12-10
+Commit subject: sycl: reject unsupported GQA ratios for DKQ=576/DV=512 flash attention (#33323)
+Clone method: git clone --depth 1
+Build configuration: Release; GGML_VULKAN=ON; GGML_NATIVE=ON; Ninja; one build job.
+Vulkan device observed: Intel(R) Arc(tm) B570 Graphics (BMG G21)
+Vulkan driver: Intel open-source Mesa 25.2.8
