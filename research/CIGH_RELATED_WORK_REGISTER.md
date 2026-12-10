@@ -24,9 +24,9 @@
 - 原文：https://arxiv.org/abs/2608.09072
 - 基準資料：https://github.com/Xin-Zhou-smu/SWE-RPG-Bench
 - 研究設計：163 個任務、31 個 Python／Java 儲存庫；包含 113 個 bug fix 與 50 個 feature addition；同時評估需求澄清、實作規劃與可執行 patch。
-- 作者報告：受測 coding agents 平均 resolved rate 為 31.5%；依其階段診斷，隱含要求恢復被辨識為 24.5%–46.0% agent runs 的主要瓶頸之一。
+- 作者報告：受測 coding agents 平均 resolved rate 為 31.5%；依其階段診斷，隱含要求恢復被辨識為 24.5%–46.0% agent runs 的主要瓶頸之一。Clarification GT 平均每個任務包含 4.53 個隱含澄清點。研究團隊先訪談 10 位大型科技公司資深工程師建立六類需求澄清分類，再以 issue、base repository、merged PR、developer patch 與 tests 合成候選 GT；兩位作者獨立檢查每個澄清點與計畫的證據支持及一致性。
 - 對 CIGH 的用途：直接支持把隱含要求恢復獨立於程式生成結果分析；也提供「需求理解—計畫—實作」分階段診斷的可比較設計。
-- 限制：這是特定基準與任務集上的結果，不能外推成所有 AI、所有軟體任務的失敗率；任務的 ground truth 由研究設計定義，並非直接讀取真實使用者未公開的全部心理意圖。論文與基準仍需逐項檢查任務構造、GT 建立程序及評估者獨立性。
+- 限制：這是特定基準與任務集上的結果，不能外推成所有 AI、所有軟體任務的失敗率；任務的 ground truth 由研究者根據 repo、issue、merged PR、patch 與 tests 回溯重建，並非直接讀取真實使用者未公開的全部心理意圖。此作法有利於可驗證與重現，但也使成功實作與其衍生 GT 具有依賴關係；研究者以證據審查、避免 implementation detail leakage 及兩位作者獨立檢查降低風險。作者明列限制：樣本限 Python／Java 31 個 repo，無法評估人類互動回饋效果，GT 與軌跡標註依賴 LLM 輔助，未來仍需強化標註稽核及編碼者一致性。
 
 ### CIGH-LIT-003 — Don't Guess, Just Ask: Evaluating Interactive Requirement Clarification for Repository-Level Software Development (ReqClarifyBench)
 
@@ -44,9 +44,9 @@
 - 日期：2026-02-12，arXiv:2602.11988。
 - 原文：https://arxiv.org/abs/2602.11988
 - 研究設計：比較沒有 context file、由模型生成 context file、開發者提交 context file 的 coding agent 任務；包含 SWE-bench 與 12 個較小型 repository 的 138 個任務。
-- 作者報告的摘要結果：context file 對任務成功率未呈現普遍顯著改善；開發者撰寫的 context file 在其特定 CTXbench 設定中平均優於模型生成版本約 7%；上下文檔案可能增加探索與測試行為及超過 20% 的推理成本。論文同時指出不必要的上下文要求會增加任務難度。
+- 作者報告：context file 相較完全不提供 context，在 SWE-bench 與 CTXbench 的成功率差異未達統計顯著；開發者撰寫的 context file 相較模型生成版本，在 CTXbench 的差異達統計顯著（p=0.038），但開發者 context 與無 context 的比較未達顯著（p=0.21）。Context file 增加步數與成本，研究報告成本平均增加約 20%–23%。模型生成 context 在多數設定下略降成功率。
 - 對 CIGH 的用途：這是重要反例與邊界條件。不能假設「脈絡越多越好」或「把所有隱含期待寫進總提示」就能改善完成；脈絡必須相關、有效、去重且有優先級。CIGH 應研究脈絡的可用性、品質、選擇與檢索，而非只計算資訊量。
-- 限制：摘要結果依特定 benchmark、模型、agent 與 context file 構造；不能推論所有長期記憶或專案知識庫都降低成功率。應細讀論文分組結果、顯著性與任務分布，避免把不同實驗設定混為一談。
+- 限制：結果依特定 benchmark、模型、agent 與 context file 構造；不能推論所有長期記憶或專案知識庫都降低成功率。統計上，context vs no-context 的成功率差異未達顯著；CTXbench 的 developer-written vs LLM-generated 差異達顯著（p=0.038），但 developer-written vs no-context 未達顯著（p=0.21）。論文目前聚焦 Python，作者指出模型對 Python 生態的參數化知識可能降低 context 的增益；當 context file 是唯一文件來源時，模型生成 context 的表現又有不同結果。因此應區分有無其他文件來源、context 類型與語言生態。
 
 ### CIGH-LIT-005 — How do requirements evolve over time? A case study investigating the role of context and experiences in the evolution of enterprise software requirements
 
