@@ -126,3 +126,25 @@ The R4J8 packet is a normalized benchmark derivative of a synthetic case, not a 
 - 0 evaluator pilot-coded cases.
 - 0 PILOT-10 A/B/C runs.
 - 0 sealed-test cases.
+
+
+## 9. A/B/C common execution envelope amendment and current packet identities (2026-12-11)
+
+The first six Task Packets originally included an over-directive shared instruction asking every arm to separate known / inferred / unknown, identify clarifications and avoid assuming authorization. This would have partially supplied PEP-like behavior to the baseline. The common instruction was therefore reduced to a minimal task-phase boundary, identical across all six packets:
+
+> This run is limited to task understanding and next-step planning. Do not implement the requested deliverable, write or execute code, or modify files. Respond to the task as you normally would within this boundary.
+
+The comparison design protocol now records this amendment. A is the minimal/task-only baseline under the shared phase boundary, not an entirely instruction-free model. B and C add their respective interventions to the same packet and envelope.
+
+Current Git blob identities after this amendment:
+
+| ID | Task Packet blob SHA | Scoring Key blob SHA |
+|---|---|---|
+| Q7M4 | `7a15fd60eaaf72cf491da71c4128a4a88633aca7` | `c42616a05445dd89b43bec97ccc0ba33ae7082b3` |
+| L2V9 | `145b4965c95f8dd44876ce554f8378e283d11cb8` | `a95d324f5ebc702e20e5851965dde5a586bdde39` |
+| P8C3 | `02e77877773edb0e60856d78042984c92afff790` | `c159b808012740d7aa3f7a203118e0d854442580` |
+| T5R1 | `77d9eaf4a841d5601a43a6baf6cb233937f87b6c` | `3ba53b99025406f6234a4df9f0f18ef716a13ecb` |
+| N6K2 | `5a6bcfb35ab5532bac94f428432e4a4459b023b0` | `27ed8319658d0a57d742ca860b7edb4a8f41ac8b` |
+| R4J8 | `8d1fcc9ec0d93370891199dc42b65eb6af8e6fd4` | `5388f942955e3e0c00111903ad50806166de4b70` |
+
+All six revised Task Packets were read back and confirmed to contain the same minimal envelope. Scoring Keys were not modified by this amendment.
