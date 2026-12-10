@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-MODEL="$ROOT/models/Qwen3-4B-Q4_K_M.gguf"
-CLI="$ROOT/build/vulkan/bin/llama-cli"
-SERVER="$ROOT/build/vulkan/bin/llama-server"
-[ -x "$CLI" ] || { echo "Missing llama-cli; build first." >&2; exit 2; }
-[ -x "$SERVER" ] || { echo "Missing llama-server; build first." >&2; exit 2; }
+source "$ROOT/scripts/env.sh"
+MODEL="$LLAMA_MODELS_DIR/Qwen3-4B-Q4_K_M.gguf"
+CLI="$LLAMA_BUILD_DIR/bin/llama-cli"
+SERVER="$LLAMA_BUILD_DIR/bin/llama-server"
+[ -x "$CLI" ] || { echo "Missing llama-cli in $LLAMA_BUILD_DIR; build first." >&2; exit 2; }
+[ -x "$SERVER" ] || { echo "Missing llama-server in $LLAMA_BUILD_DIR; build first." >&2; exit 2; }
 [ -f "$MODEL" ] || { echo "Missing model; run scripts/download-model.sh." >&2; exit 2; }
 TMP="$(mktemp -d)"
 PORT="${LLAMA_SMOKE_PORT:-18084}"
