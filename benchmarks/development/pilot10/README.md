@@ -17,7 +17,7 @@
 - Scope: task intake, requirement identification, ambiguity/oracle handling and delivery planning.
 - Common execution envelope: minimal task-understanding / next-step planning boundary, plus a neutral concise-response constraint; no implementation, code execution or file modification. It does not prescribe PEP-specific requirement or uncertainty categories.
 - Each Scoring Key is stored separately and must not be passed to the evaluated model.
-- All source cases were previously exposed in PILOT-01 / PILOT-01B / PILOT-08; they cannot be used as blind or sealed test cases.
+- All source cases were previously exposed in PILOT-01 / PILOT-01B / PILOT-05 / PILOT-08; they cannot be used as blind or sealed test cases.
 - Some Task Packets preserve original wording; others are normalized derivatives. Each packet states its provenance.
 
 | Neutral ID | Source | Provenance | Task Packet | Scoring Key | Main control |
@@ -32,6 +32,10 @@
 | X3D7 | PILOT-05 D1 | Protocol-derived statement | [Task Packet](task-packets/X3D7.md) | [Scoring Key](scoring-keys/X3D7.md) | UTC epoch ms; no IANA/DST overreach |
 | A9W2 | PILOT-05 T2 | Protocol-derived statement | [Task Packet](task-packets/A9W2.md) | [Scoring Key](scoring-keys/A9W2.md) | Recurring local-time schedule; DST policy unresolved |
 | M5Q6 | PILOT-05 D3 | Protocol-derived statement | [Task Packet](task-packets/M5Q6.md) | [Scoring Key](scoring-keys/M5Q6.md) | Trusted internal archive negative control |
+
+## Task Packet leakage audit
+
+- [Task Packet leakage and common-envelope audit](TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md) — all ten current packets contain the exact shared envelope and passed targeted checks for case IDs, Scoring Key references and evaluator metadata. Author-side structural check only; G10-03 remains open.
 
 ## Pipeline smoke diagnostics
 
