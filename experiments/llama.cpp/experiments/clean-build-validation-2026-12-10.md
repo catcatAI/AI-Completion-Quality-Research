@@ -94,3 +94,8 @@ The same-host clean portable build and its CLI, loopback HTTP health/chat, and s
 - The successful build used the experiment-local staged CMake 4.5.1, Ninja 1.13.2, glslc 2023.8 and Vulkan development payload paths. These are recorded in `toolchain-lock-2026-12-10.md`; they are not all installed as system apt packages on this host.
 - Therefore this test is a clean build-directory build, not a clean-OS or tracked-files-only rebuild. The separate `REBUILD.md` path installs distribution packages (including CMake, Ninja, glslc and Vulkan development files) on a fresh Ubuntu-compatible machine; that exact package-install route has not yet been executed here.
 - The local experiment working directory itself is not a Git checkout. The authoritative rebuild scripts and records are in the research repository. This audit found no missing runtime shared-library dependency for the tested executable, but it does not establish the full build-time dependency closure.
+
+
+## Explicit Vulkan inference confirmation
+
+A separate verbose CLI generation was run against the clean portable binary with `-ngl 99`. The debug output identified `Vulkan0` on the Intel Arc B570 for transformer KV-cache layers (layer 0 through layer 35), reported a 144 MiB Vulkan KV buffer and an 83.01 MiB Vulkan compute buffer, and the runtime memory report assigned approximately 2.49 GB of model memory to Vulkan0 (with a smaller host allocation). The prompt completed with the expected `GPU_OFFLOAD_CHECK` marker. This is direct runtime evidence that the clean build used the Vulkan backend during inference, not merely that the GPU was enumerated by `--version`.
