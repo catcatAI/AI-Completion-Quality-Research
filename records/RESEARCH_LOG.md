@@ -266,3 +266,37 @@
 3. 把 #219 comments 聚合成 scout run 事件資料，不按 comment 數計成果。
 4. 尋找同一專案內有可驗證人類主導證據的對照事件。
 5. 再擴展其他專案，避免單一專案與單一維護者偏差。
+
+
+## 2026-12-10 — GHACT-01 第三輪：加入 Goose 作為跨專案候選
+
+### 候選專案
+- Repository：aaif-goose/goose。
+- 深度核驗 PR #13673、#13684、#12105；Issue #13672、#11726、#13736、#14143。
+
+### 主要觀察
+- PR #13673：Claude Code 生成的 Gemini 4 thinking-level 修改，Codex review 提出 P2 catalog 缺口及 P1 Ready 流程問題；PR 合併前可見人類批准。P2 後續由 PR #13684 新增 Gemini 4 Neon catalog entries 與 tests 補上；P1 是否有例外批准或處置，目前資料不足。
+- PR #13684：Claude Code 生成披露、Claude co-author、catalog entries 與 xhigh tests；Codex review summary 無 findings，maintainer approval，已合併。
+- PR #12105：Claude Fable 5.2 co-author，ADC source continuity 安全修正；PR body 記錄 focused tests、Rustls build、Clippy、formatting 通過；Codex review 無 findings，maintainer approval。
+- Issue #13736：指出 Databricks v2 Gemini 4 Neon Max 仍傳 high 而非 xhigh，顯示另一條 provider-specific 路徑仍有獨立缺口；不可直接推論 #13673 的 Google native provider 修復失敗。
+- Issue #14143：內容有完整技術分析但無 AI 披露，分類 U／未披露，不可自動列為人類主導。
+
+### 方法修正
+- 增加跨 PR 的 review finding → follow-up PR → 後續缺陷鏈追蹤。
+- 分開記錄 AI 產出者、AI reviewer、Bot reviewer、人類 maintainer approval、CI automation。
+- 對 AI review finding 記錄 finding severity、提出時間、被處理方式、修復 PR 與殘留缺陷。
+- 技術修復範圍與 repository governance/process compliance 分開驗收。
+- 同一功能在不同 provider、model mapping 或 adapter 路徑的行為應獨立列出，不以單一路徑測試推論全域完成。
+
+### 限制
+- Issue #14143 沒有 AI 披露不等於已確認人類獨立撰寫。
+- PR #13673 的 P1 process finding 未找到明確處置證據；目前只記錄疑似流程缺口，不定性違規。
+- PR body 的測試描述仍是提交者聲明；原始 CI runs 尚待核實。
+- PR #13684 只補上 catalog entry 與相關測試；Issue #13736 顯示 Databricks v2 路徑仍有獨立問題。
+
+### 下一步
+1. 追蹤 Issue #13736 的後續修復鏈。
+2. 查明 PR #13673 P1 process finding 是否有例外／治理核准。
+3. 取得 Goose PR 的 CI/check runs 與測試 job。
+4. 在 merit 與 Goose 內尋找直接證據確認的人類主導事件。
+5. 擴展第三個專案，並建立跨專案事件資料表。
