@@ -30,6 +30,8 @@
 
 ## Scoring procedure update
 
+- [Synthetic coding-manual dry-run fixtures](CODING_MANUAL_DRY_RUN_FIXTURES.md) — deliberately authored, not model outputs or reliability evidence.
+
 - [Claim-level coding sheet template](../../templates/ACQJ_PILOT_10_CLAIM_CODING_SHEET_TEMPLATE.md)
 - The evaluator scoring manual has added Section 11 on CRU / MCU unitization and claim matching.
 
