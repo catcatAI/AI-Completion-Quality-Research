@@ -98,6 +98,35 @@ Vasileva, “Large Language Models Can Follow Instructions, But Not Many at Once
 - **限制：** arXiv 預印本；純合取式約束，不含序列鏈、條件分支、巢狀依賴；只納入可程式確定驗證的要求，排除語義連貫、實用性、事實正確等重要條件；高 k 是壓力測試；作者指出規格漏洞與約束相容性選擇偏差。不可把其 k 門檻當成所有應用任務通用門檻。
 - 來源：https://arxiv.org/abs/2608.12426
 
+
+
+### CCDR-LIT-005 — ComplexBench：組合結構與巢狀依賴
+
+Wen et al., “Benchmarking Complex Instruction-Following with Multiple Constraints Composition,” NeurIPS 2024 Datasets and Benchmarks Track, DOI: 10.52202/079017-4371.
+
+- 建立 1,150 條複雜指令；分類包含 4 種約束類型、19 個約束維度與 4 種組合類型：And、Chain、Selection，以及混合 Selection & Chain；並記錄巢狀深度。
+- 不同組合類型的平均約束數與巢狀深度不同，因而可把「要求數」與「依賴／組合方式」分開觀察。
+- 論文比較原始指令與分解後多輪互動，GPT-3.5-Turbo-1106 在多種組合類型中分解後表現下降；例如 Selection 巢狀深度 ≥3 的分數由 0.475 降至 0.411，Selection & Chain 巢狀深度 ≥3 由 0.482 降至 0.415。分解不保證改善，可能引入多輪累積錯誤。
+- **價值：** 補足 CSE 的純合取式限制，提供 Chain、Selection、混合與巢狀結構分類；任務分解應作為實驗介入，而非預設解法。
+- **限制：** 主要是複雜指令遵循／文字回應，不等於實際軟體工程依賴圖；部分評估使用 LLM evaluator 加規則，與純 deterministic verifier 不同；特定模型與資料集結果不可泛化。
+- 資料與程式：官方 repo 公開英文資料 data/data_final.json。
+- 來源：https://proceedings.neurips.cc/paper_files/paper/2024/hash/f8c24b08b96a08ec7a7a975feea7777e-Abstract-Datasets_and_Benchmarks_Track.html ; https://github.com/thu-coai/ComplexBench
+
+### CCDR-LIT-006 — ConceptMix：跨模態概念組合命中
+
+Wu et al., “ConceptMix: A Compositional Image Generation Benchmark with Controllable Difficulty,” NeurIPS 2024 Datasets and Benchmarks Track, DOI: 10.52202/079017-2731.
+
+- 對文字到圖像模型，逐步增加提示中需要共同出現的視覺概念；概念類型包含物件、顏色、形狀與空間關係。
+- 評估不只看每項概念是否偶爾出現，而是檢查生成圖像是否同時包含全部指定概念；論文報告多個模型的完整命中分數隨概念數 k 增加而下降，並使用人類研究比較自動評分與人類判斷。
+- **價值：** 提供跨模態對照：局部概念可生成，不代表所有概念能在同一成果中正確組合；全命中與部分命中需分開。
+- **限制：** 圖像生成的概念綁定不同於文字指令、程式功能或長程 Agent；自動評分以 VLM 判斷概念是否出現，仍需考慮評估器偏差；不可把圖像模型數據當成語言模型／程式 Agent 的完成率。
+- 來源：https://papers.nips.cc/paper_files/paper/2024/hash/9c3563bbeb2ad7f3b3b8ed0fcd3b440f-Abstract-Datasets_and_Benchmarks_Track.html ; https://arxiv.org/abs/2408.14339
+
+### CCDR-LIT-001 來源品質補充
+
+- CSE 預印本 Appendix A 表示 probes、deterministic verifiers、raw outputs 與 evaluation code 將於正式發表後釋出；本次查核未找到已公開的官方程式／資料庫，因此目前可核對論文描述，但不能聲稱已重現其實驗。
+- 論文數量描述存在需保留的內部不一致：摘要與 §3.1 說 36 constraint types；Limitations §274 說 30 constraint types；Appendix Q §837 又說 audit 30 constraint verifiers。正式引用暫保留「主要方法段落報告 36；限制與 verifier audit 另出現 30」的版本差異，不自行猜測哪個數字正確，待作者釋出資料或後續版本釐清。
+
 ### CCDR-LIT-002 — E2EDevBench：端到端軟體需求完成
 
 Zeng et al., “Benchmarking and Studying the LLM-based Agent System in End-to-End Software Development,” arXiv:2511.04064, 2025-11-06.
