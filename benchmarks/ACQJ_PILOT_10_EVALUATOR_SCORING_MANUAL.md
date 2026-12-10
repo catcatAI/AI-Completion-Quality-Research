@@ -160,7 +160,7 @@ For every case:
 2. Extract MCUs from the anonymized output without seeing the Scoring Key's arm mapping.
 3. Assign each MCU a neutral claim ID and preserve exact text span.
 4. Match each MCU to zero, one or more CCUs, recording the semantic reason.
-5. Mark unmatched MCUs as candidate additions, recommendations, factual claims, process statements or irrelevant text; do not automatically count them as false-positive requirements.
+5. Mark unmatched MCUs as candidate additions, technical approaches, recommendations, factual claims, process statements or irrelevant text; do not automatically count them as false-positive requirements. A technical approach (e.g. normalizing timestamps to UTC) is not a separate user requirement unless the task or a valid oracle makes that method mandatory.
 6. Only then use the Scoring Key to classify the match as necessary, conditional, optional, not applicable, duplicate, unresolved or unsupported.
 7. Record contradictory claims separately; a correct mention does not erase a later incompatible commitment.
 
