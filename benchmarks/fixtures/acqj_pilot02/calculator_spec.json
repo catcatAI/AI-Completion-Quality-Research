@@ -1,0 +1,12 @@
+{
+  "program": "calculator",
+  "interface": "stdin-or-argv-to-stdout",
+  "numeric_types": ["int", "float"],
+  "binary_operators": ["+", "-", "*", "/"],
+  "unary_operators": ["+", "-"],
+  "parentheses": true,
+  "division_by_zero": "explicit-error",
+  "invalid_or_unsupported_input": "explicit-error",
+  "no_gui": true,
+  "no_history": true
+}
