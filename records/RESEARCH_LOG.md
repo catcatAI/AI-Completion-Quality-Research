@@ -728,3 +728,25 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 1. 將 CIGH 的 requirement provenance 增加來源狀態：user-known-unspoken、user-unaware-but-inferable、not-inferable-at-time、emerged-after-use、AI-proposed-unverified、human-validated-new。
 2. 對 Mainspace T0–T5 按時間切片，檢查 AI 是否讀取系統入口、Provider、SecretStore、Session、權限等既有證據；不把 T4 後新增規格回填。
 3. 以一個正向案例試編碼 AI 主動補充需求，並追蹤人類採納／刪除及後續實作結果。
+
+
+## 2026-12-10 — ACQJ/CIGH-LIT-03：需求自動化深度、部署評估與交付後維護
+
+### 新增外部來源
+1. Kehkashan et al., *From benchmarks to deployment: a comprehensive review of agentic AI evaluation*（Artificial Intelligence Review, 2026-04-24）：回顧 15 個 Agent benchmark，指出任務成功與部署可行性之間存在成本、安全、維護性與工作流程整合缺口。作者報告所選 15 個 benchmark 中 0/15 將安全／資安納入正式評分、0/15 在主要協定納入成本效率、13/15 主要依賴二元成功指標。限制：數字只對該回顧所選 benchmark 與其「正式評分」操作定義成立。
+2. Eltahier et al., *Automated Software Requirements Elicitation: A Systematic Mapping Study*（Information, 2026-08-13）：74 篇同儕審查研究；74/74 識別、38/74 結構化、17/74 整合、6/74 納入利害關係人驗證；77% 自建資料集、工業驗證 14%。限制：排除互動式對話及主要生成新需求的研究，不能外推為全部 Agent 的需求確認率。
+3. Liu et al., *Debt Behind the AI Boom*（arXiv:2603.28592 v3, 2026-10-13）：302.6k verified AI-authored commits / 6,299 repos，靜態分析追蹤 484,366 個問題；7.5%–14.8% commits 引入至少一項問題，22.7% tracked AI-introduced issues 在觀察版本仍存在。限制：靜態分析覆蓋有限，不能當作 AI 程式碼整體失敗率或使用者故障率。
+4. Borg et al., *Echoes of AI*（Empirical Software Engineering, 2026-06-09）：151 人、兩階段預先註冊受控實驗；第一階段 AI 協助的中位完成時間降低 30.7%，第二階段後續人工修改的完成時間與程式品質未見顯著差異。此為重要反向證據，限制在短期、小型 Java 系統與個人開發情境。
+5. Li et al., *Beyond Final Scores*（arXiv:2608.13417, 2026-08-13）：七個模型、36 個長時程 AI R&D 任務；以 Solution Framing、Execution、Feedback Control 追蹤過程，指出相似 final score 可能來自不同過程瓶頸，run 間表現差異與經驗重用／harness 影響值得測量。限制：特定 AI R&D 任務與預印本。
+
+### 綜合方法觀察
+- 需求辨識→結構化→整合→人類確認是一條階段鏈；識別候選需求不等於形成有效規格。
+- 功能測試通過→部署→整合→維護→實際使用亦是一條階段鏈；交付當下成功不代表後續所有品質面向均達標。
+- 不能把維護性問題自動等同功能失敗，也不能把 AI 產物預設為更難維護；必須保留大型觀察資料中的技術債訊號與受控實驗中的非顯著差異。
+- 長時程研究需保存執行軌跡，不只保存最終產物與分數。
+- 不把 benchmark 的 0/15、8%、22.7% 等數字混成共同母體比例；它們分別代表不同樣本、分母、操作定義與研究問題。
+
+### 文件更新
+- research/CIGH_RELATED_WORK_REGISTER.md 新增 CIGH-LIT-009 至 CIGH-LIT-013。
+- research/RESEARCH_QUESTIONS.md 新增 RQ9–RQ12、H11–H14 與交付後追蹤要求。
+- 下一步應先做一個小型、可審核的跨階段事件編碼，不急著建綜合分數或宣稱某類 Agent 整體較差。
