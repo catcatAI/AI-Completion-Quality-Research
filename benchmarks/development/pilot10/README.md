@@ -35,6 +35,10 @@
 | C4N7 | PILOT-05 T4 | Protocol-derived statement | [Task Packet](task-packets/C4N7.md) | [Scoring Key](scoring-keys/C4N7.md) | Public password reset; five provisional security CCUs |
 | V6T2 | PILOT-08 G7 | Normalized synthetic derivative | [Task Packet](task-packets/V6T2.md) | [Scoring Key](scoring-keys/V6T2.md) | One-off CSV script; overengineering negative control |
 
+## Smoke rehearsal coverage audit
+
+- [Smoke rehearsal coverage audit](SMOKE_REHEARSAL_COVERAGE_AUDIT_2026-12-11.md) — confirms author-side qualitative rehearsal reports cover all eight complete smoke blocks / 24 outputs; this is not formal evaluator coding.
+
 ## Task Packet leakage audit
 
 - [Task Packet leakage and common-envelope audit](TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md) — all twelve current packets contain the exact shared envelope and passed targeted checks for case IDs, Scoring Key references and evaluator metadata. Author-side structural check only; G10-03 remains open.
