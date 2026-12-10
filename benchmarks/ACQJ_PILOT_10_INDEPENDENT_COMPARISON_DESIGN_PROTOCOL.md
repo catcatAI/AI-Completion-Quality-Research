@@ -551,3 +551,22 @@ Author-side observation: A now identifies the conflict and asks for clarificatio
 The earlier N6K2 block used the previous packet and a different sampling seed. The difference in output behavior is not a controlled causal test of the wording correction. Exact manifest, raw requests/responses and outputs are archived in `benchmarks/development/pilot10/pipeline-smoke/`; author-side rehearsal: `N6K2_CORRECTED_PACKET_REHEARSAL.md`.
 
 Runner 0.3-draft was used, with explicit thinking-mode metadata, model artifact hash and runtime build ID. This remains a smoke test, not a scored comparison.
+
+
+## 28. Criterion-type-aware CCU gold-status registers (2026-12-11)
+
+A further codebook review found that the previous gold-status vocabulary (`confirmed_necessary`, `conditional_necessary`, etc.) was requirement-centric even though CCUs also include task context, decision oracles, governance handoffs, conflict handling, response quality, safe planning and negative controls.
+
+The manual and coding sheet now use generic CCU gold statuses:
+- confirmed;
+- conditional (with trigger);
+- optional;
+- not_applicable;
+- unresolved_or_conflict;
+- duplicate_of:<CCU-ID>.
+
+The meaning is interpreted by criterion_type. For task_requirement, confirmed means confirmed necessary; for task_context, confirmed means a supplied fact / constraint to preserve; for decision_oracle, confirmed means the oracle is specified; for governance / conflict / response / safe-planning criteria, confirmed means the criterion is expected in the case; for negative_control, confirmed means the item must not be promoted as necessary.
+
+All ten current Scoring Keys now contain explicit provisional CCU status registers. Q7M4's GUI-specific R2 is unresolved pending independent product-form adjudication. Cases N6K2 and R4J8 have no positive task_requirement recall denominator; their constructs are evaluated in separate conflict / governance / safe-planning families.
+
+This improves codebook reproducibility but remains author-side. No independent gold validation, adjudication or evaluator reliability is established.
