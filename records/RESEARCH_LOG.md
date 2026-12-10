@@ -2005,3 +2005,5 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 狀態：原機重現腳本已實際通過；乾淨系統／第二台電腦重建尚未執行，因此跨機可重現性仍是待驗證，不宣稱已完成。
 
 補充：最後一輪將 API key 從 server 子程序環境移除，並重新執行工具呼叫往返測試；`add_numbers(19,23)` 與最終答案 42 再次通過。重建指南亦補上 Intel/AMD Mesa Vulkan driver 套件，並改成同一 shell 啟動 server 與測試，避免跨終端傳遞 API key。跨機乾淨重建仍未執行，維持待驗證狀態。
+
+補充：新增 `scripts/run-tool-call-test.sh`，將暫時 API key、loopback server、health check、工具呼叫 round trip 及 server 清理整合為單一命令；原機執行通過，退出碼 0。結束後沒有殘留測試 server 或監聽埠。
