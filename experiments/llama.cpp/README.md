@@ -36,6 +36,7 @@ bash scripts/run-cli.sh "$LLAMA_MODELS_DIR/Qwen3-4B-Q4_K_M.gguf" \
 
 ```bash
 source scripts/env.sh
+export LLAMA_API_KEY="$(openssl rand -hex 32)"
 bash scripts/run-server-local.sh "$LLAMA_MODELS_DIR/Qwen3-4B-Q4_K_M.gguf"
 ```
 
