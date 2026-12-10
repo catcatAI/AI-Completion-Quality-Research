@@ -142,6 +142,7 @@
 | [PILOT-10 提示詞凍結登錄表](benchmarks/ACQJ_PILOT_10_PROMPT_CONDITION_FREEZE_REGISTER.md) | 版本登錄 | Candidate | A/B/C 組提示詞版本與雜湊 |
 | [PILOT-10 開發集索引](benchmarks/development/pilot10/README.md) | 開發資料導覽 | Active | Task Packet、Scoring Key、流程檢查與待辦 |
 | [PILOT-10 Claim Coding Sheet](benchmarks/templates/ACQJ_PILOT_10_CLAIM_CODING_SHEET_TEMPLATE.md) | 評分模板 | Draft | 評估者逐項編碼 |
+| [PILOT-10 十份 Scoring Key 原子性審查](benchmarks/development/pilot10/SCORING_KEY_ATOMICITY_AUDIT_2026-12-11.md) | 金標準稽核 | Exploratory | CCU 原子性、負向控制及 criterion type 審查 |
 | [PILOT-10 Task Packet 模板](benchmarks/templates/ACQJ_TASK_PACKET_TEMPLATE.md) | 被測輸入模板 | Draft | 被測模型可見 |
 | [PILOT-10 Scoring Key 模板](benchmarks/templates/ACQJ_SCORING_KEY_TEMPLATE.md) | 評估者模板 | Draft | 不得提供給被測模型 |
 | [C 組 PEP 凍結候選](benchmarks/frozen/ACQJ_PILOT_10_C_ARM_PEP_0.1.1-draft.md) | 實驗提示詞 | Candidate | 內容雜湊已記錄；獨立審查／正式凍結未完成 |
