@@ -1,0 +1,32 @@
+name: PILOT-10 schedule utility tests
+
+on:
+  push:
+    paths:
+      - "benchmarks/tools/pilot10_schedule.py"
+      - "benchmarks/tools/tests/test_pilot10_schedule.py"
+      - ".github/workflows/pilot10-schedule-tests.yml"
+  pull_request:
+    paths:
+      - "benchmarks/tools/pilot10_schedule.py"
+      - "benchmarks/tools/tests/test_pilot10_schedule.py"
+      - ".github/workflows/pilot10-schedule-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  schedule-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile scheduler and tests
+        run: python -m py_compile benchmarks/tools/pilot10_schedule.py benchmarks/tools/tests/test_pilot10_schedule.py
+      - name: Run scheduler unit tests
+        run: python -m unittest discover -s benchmarks/tools/tests -v
