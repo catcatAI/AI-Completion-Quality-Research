@@ -496,12 +496,12 @@ This remains a development-only pipeline observation, not a PEP effectiveness re
 
 
 
-## 14. Final first-pass disposition of all 16 candidates (2026-12-11)
+## 14. Initial first-pass disposition snapshot (superseded by Section 15; 2026-12-11)
 
 The first-pass candidate audit is complete. This means every candidate has an explicit disposition; it does **not** mean every candidate was packetized or independently validated.
 
-- 12/16 packetized with separate provisional Scoring Keys.
-- 4/16 deferred with documented reasons and restart conditions.
+- 10/16 packetized with separate provisional Scoring Keys.
+- 6/16 deferred with documented reasons and restart conditions.
 - 0/16 left without a disposition.
 - 0 independently reviewed Scoring Keys.
 
@@ -509,13 +509,13 @@ Deferred cases:
 - DEV-06: PILOT-03 C2 complete pure-Python library API — full original contract not available in the current evidence.
 - DEV-07: PILOT-04 M5 CSV encoding/output collision — exact task and acceptance conditions not recoverable from the result summary alone.
 - DEV-08: PILOT-04 M8 field-mapping root cause — original mapping data and causal oracle unavailable.
-- DEV-13: PILOT-05 T4 public password reset — packetized as C4N7; protocol-derived; independent security review pending.
-- DEV-15: PILOT-08 G7 one-off CSV script — packetized as V6T2; normalized synthetic derivative; independent review pending.
+- DEV-13: PILOT-05 T4 public password reset — initially deferred pending recovery and review of the original protocol; subsequently packetized as C4N7 in Section 15.
+- DEV-15: PILOT-08 G7 one-off CSV script — initially deferred pending recovery and review of the original protocol; subsequently packetized as V6T2 in Section 15.
 - DEV-16: PILOT-09 P1 read-only versus write access — deferred to a paired-condition study because it is a two-task contrast and the construct has already been exposed.
 
-See [candidate disposition and early protocol availability audit](development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md) for the detailed rationale and the separate finding that five historical protocol paths are not retrievable from the current default branch.
+See [candidate disposition and protocol availability correction](development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md) for the corrected disposition and the withdrawal of the initial 404 finding.
 
-**G10-06 status:** candidate inventory and disposition complete (10 packetized, 6 deferred). This is not a claim that all 16 candidates are usable test cases.
+**Historical status at this checkpoint:** candidate inventory and disposition complete (10 packetized, 6 deferred). This snapshot is superseded by Section 15 (12 packetized, 4 deferred).
 
 
 ## 15. Correction after historical protocol recovery and second disposition pass (2026-12-11)
