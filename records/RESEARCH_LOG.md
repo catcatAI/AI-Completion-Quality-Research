@@ -2313,3 +2313,14 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 此結果不證明使用者本機或其他儲存位置沒有原始檔；但目前公開研究庫不能單獨重建 assembled request bytes、核驗 raw response bytes 或驗證 output anonymization。
 - 更新 smoke run condition audit、smoke rehearsal coverage audit、cross-case coding audit、current status、PILOT-10 README、Pipeline Smoke Index 及 DOCUMENT_MAP。
 - **Gate 判定：** G10-03 仍部分完成；G10-07 未通過；G10-08 未通過。Run 4–7 仍可供 arm-labelled author-side qualitative coding，但不得作盲評或正式效果估計。
+
+
+## 2026-12-11 — PILOT-10 runner 0.3-draft source review與凍結執行驗收規格
+
+- 讀回 `benchmarks/tools/pilot10_run_harness.py` 的 runner 0.3-draft 原始碼，將已知風險與程式現況分開記錄：單一 RNG stream 在執行期間洗牌、sampling seed 依 case list index 派生、成功回應才保存 parsed/safe response、錯誤回應未有一致 raw artifact、檔案直接寫入 final path、arm mapping 與 blind-output 路徑共存於同一 custodian manifest、建立目錄但不驗證權限／加密／備份。
+- 新增 `benchmarks/development/pilot10/FROZEN_RUNNER_ACCEPTANCE_CHECKLIST_2026-12-11.md`，定義 R1–R8：runner identity、模型/runtime freeze、預先生成且跨六種排列平衡的 arm-order schedule、exact request preservation、raw response/error retention、atomic writes／crash recovery、custodian/evaluator separation、preflight／stop rules。
+- 增加 FR-01–FR-15 acceptance-test matrix，涵蓋可重現與平衡隨機化、案例列表重排穩定性、輸入 hash drift、HTTP error、timeout、invalid JSON、empty/truncated output、process interruption、artifact tampering、evaluator access boundary、model identity drift、storage failure 及 credential leakage。
+- 明確要求 sampling seed 與 order-randomization seed 分離；block ID 使用穩定 case/repeat identity，不能依賴輸入清單順序。六種 arm permutation 在總 block 數可整除六時等量分配，否則次數差不得超過一。
+- 將資料保存分為 restricted custodian archive 與 evaluator package；arm mapping、raw payload、Scoring Key、credentials 不得混入 evaluator package。僅建立資料夾不構成權限隔離或備份證據。
+- 更新 PILOT-10 README、獨立比較規程及 current status，保留 runner 0.3-draft 與歷史 smoke 結果，不覆寫或升格。
+- **限制與 Gate 判定：** 本輪只完成原始碼閱讀與驗收規格，未修改或執行 runner，未跑 FR-01–FR-15，未驗證 OS 帳號隔離或備份。G10-03 仍部分完成；G10-07、G10-08 仍未通過；G10-12 未開始。沒有新增模型輸出或效能分數。
