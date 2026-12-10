@@ -2,12 +2,12 @@
 
 **Type:** Documentation audit  
 **Status:** Exploratory structural scan; not a semantic peer review  
-**Scope:** 157 Markdown files in the repository snapshot cloned on 2026-12-11  
+**Scope:** 157 Markdown files in repository snapshot commit `25a83bac1cacd6dae8ffc2ffacf1b14273054162`, cloned on 2026-12-11  
 **Purpose:** Identify navigation, structure, metadata and maintainability risks before continuing the PILOT-10 research workflow.
 
 ## 1. Scope and method
 
-A fresh shallow clone of the public research repository was created in a separate local audit directory. A Python script scanned Markdown files for:
+A fresh shallow clone of the public research repository was created in a separate local audit directory. The exact audited HEAD was `25a83bac1cacd6dae8ffc2ffacf1b14273054162`; the metadata standard and this audit report were added after that snapshot and are therefore not included in the 157-file scan. A Python script scanned Markdown files for:
 - first-level title presence;
 - status-like metadata in the first 1,800 characters;
 - purpose-like headings near the beginning;
