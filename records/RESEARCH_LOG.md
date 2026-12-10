@@ -2016,3 +2016,5 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - Ninja 建置進行至 210/559；因同機另一個高記憶體訓練工作正在運行、可用記憶體偏低，主動 SIGINT 中斷以避免資源競爭／OOM。退出碼 130 是人為中斷，不是編譯錯誤；乾淨建置尚未通過，部分 build 目錄保留供稍後續跑。
 - CMake 同時揭露 OpenSSL 開發檔缺失（HTTPS disabled）、ccache 缺失（僅效能警告）、上游 UI prebuilt asset 使用 `latest`（尚非不可變輸入）。這些限制已記錄於 `experiments/llama.cpp/experiments/clean-build-validation-2026-12-10.md`。
 - 結論：已修正環境腳本與建置配置問題，證明乾淨 configure 成功；尚未證明完整乾淨建置、乾淨二進位 smoke tests 或跨機重建。不得提前標記完成。
+
+補充建置輸入控制：檢查固定 llama.cpp commit 的 `ui/apps/chat/CMakeLists.txt` 與 `scripts/ui-assets.cmake` 後，確認 shallow checkout 預設會允許從 Hugging Face bucket 取用 `latest` 預編譯 UI。由於本研究 server launcher 固定使用 `--no-webui`，且測試只需要 CLI／HTTP API，portable build 已明確設定 `LLAMA_BUILD_UI=OFF`、`LLAMA_USE_PREBUILT_UI=OFF`，避免把未固定的遠端 UI 資產納入實驗建置輸入。CMake configure 已重新成功，Cache 確認兩項均為 OFF；完整 build 仍待資源允許後續跑。
