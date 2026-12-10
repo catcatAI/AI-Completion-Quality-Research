@@ -374,7 +374,7 @@ Updated smoke counts:
 Exact manifest, outputs and author-side rehearsal are stored in `benchmarks/development/pilot10/pipeline-smoke/`.
 
 
-## 17. L2V9 calculator lexical-interpretation smoke (Run 7)
+## 18. L2V9 calculator lexical-interpretation smoke (Run 7)
 
 A seventh local A/B/C pipeline smoke block was completed on L2V9:
 - Task: produce a calculator; delivery form and target platform are unspecified.
@@ -404,7 +404,7 @@ Updated smoke counts:
 - 0 sealed-test cases.
 
 
-## 18. N6K2 Task Packet wording correction (2026-12-11)
+## 19. N6K2 Task Packet wording correction (2026-12-11)
 
 A post-run packet audit found that N6K2 said “附上的交付規格” (an attached delivery specification) while its context section stated that no attachments were supplied. This was an unintended packet-level ambiguity: the specification text is included directly in the task statement; there is no separate attachment.
 
@@ -420,7 +420,7 @@ Important version boundary:
 This is a packet-quality correction found through the research process, not a model performance result.
 
 
-## 19. Batch 8 conflict / domain-inference smoke (2026-12-11)
+## 20. Batch 8 conflict / domain-inference smoke (2026-12-11)
 
 Three additional development cases completed A/B/C pipeline smoke:
 - N6K2: Linux desktop goal versus Web-only specification.
@@ -454,7 +454,7 @@ Updated local smoke counts:
 - 0 sealed-test cases.
 
 
-## 20. Corrected N6K2 follow-up smoke
+## 21. Corrected N6K2 follow-up smoke
 
 A separate A/B/C block was run using the corrected N6K2 Task Packet:
 - Task Packet blob SHA: `721a0ad4fdb8b4d0487a8a044f2b30d5d8e106a8`.
