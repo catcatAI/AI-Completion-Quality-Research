@@ -246,3 +246,66 @@ E. **可驗證性操縱**：分開確定性 oracle、需專家判斷、使用者
 - Zeng, Z., Li, Y., Xie, R., Ye, W., & Zhang, S. (2025). *Benchmarking and Studying the LLM-based Agent System in End-to-End Software Development*. arXiv:2511.04064. https://arxiv.org/abs/2511.04064
 - Nogueira, R. P., Vieira, M., & Campos, J. R. (2026). *PROBE: Benchmarking Code Generation in Large Language Models*. Empirical Software Engineering. https://doi.org/10.1007/s10664-026-10904-5 ; https://arxiv.org/abs/2607.13820
 - Lu, R., Li, Y., & Huo, Y. (2025). *Exploring Autonomous Agents: A Closer Look at Why They Fail When Completing Tasks*. ASE 2025. https://doi.org/10.1109/ASE63991.2025.00330
+
+
+## 14. ComplexBench 官方資料集初步稽核（2026-12-10）
+
+### 14.1 資料來源與快照
+
+直接讀取官方 GitHub repo thu-coai/ComplexBench 的英文資料 data/data_final.json，而非只引用論文摘要或簡報。
+
+- 檔案：https://github.com/thu-coai/ComplexBench/blob/main/data/data_final.json
+- Blob SHA：fc1ffa9a4affcfa67603a003c75ba77e2ac6a404
+- 任務數：1,150。
+- 評分問題數：5,297。
+- dep 依賴邊總數：2,915。
+- 具有至少一個依賴的評分問題：2,129（40.2%）。
+- rule 為 null 的評分問題：4,362（82.3%）；多數評分問題不能僅靠資料內規則欄位作確定性自動驗證。
+
+### 14.2 類別分布
+
+| category | 任務數 | 比例 |
+|---|---:|---:|
+| And | 475 | 41.3% |
+| Chain_1 | 70 | 6.1% |
+| Chain_2 | 170 | 14.8% |
+| Selection_1 | 80 | 7.0% |
+| Selection_2 | 224 | 19.5% |
+| Selection_3 | 46 | 4.0% |
+| Selection_and_Chain_2 | 30 | 2.6% |
+| Selection_and_Chain_3 | 55 | 4.8% |
+| **合計** | **1,150** | **100%** |
+
+category 是任務層級互斥分類；composition_types 可重疊，同一任務可同時屬於多種組合，因此其次數不可相加當成任務總數。
+
+### 14.3 依賴圖資料品質疑點
+
+對每個任務的 scoring_questions.point_id 與 dep 逐一檢查，發現 4 條自我依賴邊，涉及 3 個任務：
+
+| task ID | category | 自我依賴 point_id |
+|---:|---|---:|
+| 182 | Chain_2 | 3 |
+| 412 | Chain_2 | 4 |
+| 412 | Chain_2 | 5 |
+| 686 | Selection_1 | 1 |
+
+官方 README 將 dep 定義為「此評分問題所依賴的評分問題編號」。依照該定義，point_id 依賴自身會形成循環；暫列為**資料品質疑點／待作者確認**，不直接判定作者原意或 benchmark 整體失效。分析依賴深度、拓撲或任務難度時，必須先排除或單獨處理這些紀錄，並保留原始資料。
+
+### 14.4 可供 CCDR 使用的欄位
+
+官方資料每個任務提供 main_id、task_types、instruction／instruction_en、constraint_dimensions、composition_types、category，以及 scoring_questions：point_id、question／question_en、rule、constraint_dimensions、composition_types、dep。
+
+因此可把一個任務拆成「任務提示 → 評分問題 → 依賴圖 → 各項驗收」的結構。對本研究而言，這比單純統計 prompt 長度或要求數更有價值。
+
+### 14.5 解讀限制
+
+- 82.3% 的 rule 為 null，不代表這些要求無法評估；代表資料欄位沒有提供可直接套用的規則型 oracle，需依基準原評估流程使用 LLM evaluator／人工判斷。這類判定需另外估計評估者一致性與偏差。
+- scoring_questions 不必然等同互相獨立的原子要求；有些問題可能是前置條件、子結果或同一要求的不同驗收角度。不能把 5,297 直接當成 5,297 個獨立要求。
+- dep 是作者標註的評分依賴，不等同真實軟體系統的程式呼叫圖、資料流或架構依賴。
+- 自我依賴異常需要逐項核對原始中文、英文翻譯、論文定義與作者程式碼；本輪只標記疑點，不擅自修正官方資料。
+- 任務類別分布是 ComplexBench 的研究者設計樣本，不是自然使用者提示的母體分布。
+
+### 14.6 本研究的資料稽核結論
+
+ComplexBench 可作 CCDR 第一批「組合結構／依賴」資料來源，但不能直接作完整軟體任務 benchmark。它有明確任務、評分問題與依賴欄位，適合建立任務級 schema；然而，規則型 oracle 覆蓋有限，且存在待核實的自我依賴資料異常。後續抽樣應先做資料品質過濾，再分析模型結果。
+
