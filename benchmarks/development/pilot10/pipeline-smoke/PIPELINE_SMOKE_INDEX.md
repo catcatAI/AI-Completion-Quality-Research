@@ -1,5 +1,7 @@
 # PILOT-10 Pipeline Smoke — Run Index
 
+**Current research stage:** [ACQJ current status and PILOT-10 gates](../../../../records/RESEARCH_CURRENT_STATUS.md). This run index is only the smoke evidence layer; it does not establish formal experiment completion.
+
 **用途：** 先看每輪結果、有效性與應讀檔案，再決定是否需要打開長篇原始紀錄。  
 **狀態：** 開發／管線診斷；不是正式比較、獨立評分或 PEP 效果證據。
 
