@@ -1117,3 +1117,25 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - 更新 case_studies/R0_INTENT_EVENT_REGISTER.md，將以上逐字措辭與助手新增內容分開登錄；摘要來源仍保留摘要標籤。
 - 更新 research/R0_INTENT_AND_EXECUTION_BASELINE.md，將 R0-01B 狀態改為第一輪事件表已建立、完整逐字回查未完成。
 - 限制：對話檢索未提供所有聊天標題與完整上下文；本輪不推測缺失標題，也不把助手對「token」的後續解釋回填為使用者原意。
+
+
+## 2026-12-10 — R0-01C：第一輪核心文件狀態交叉核對
+
+### 核對範圍
+讀回 README、RESEARCH_QUESTIONS、R0 基準、研究紀錄、CCDR-02、CCSH、CIGH、EOD、GHACT、APP、ACQJ-STD-02、ACQJ-R01、完成定義總登錄表、CCDR 任務樣本、GHACT 事件表、CIGH 事件表及待辦 Demo 要求圖等核心文件。
+
+### 發現
+1. ACQJ-STD-01 狀態欄仍寫「重新蒐集尚未開始」，但 ACQJ-R01 已啟動，完成定義總登錄表亦有多筆來源原文抽取。此為過時狀態，已修正並保留變更說明。
+2. 完成定義總登錄表初始清單仍將 SW-001、PM-001、ART-001、RES-001、SYS-001 標成待蒐集，但同文件已有對應來源條目。已按實際條目更新；UX-001、AI-001、OPS-001、USER-001 仍待蒐集。
+3. 多條研究主線的文件均清楚區分方案與實證：CCDR-02、CCSH、EOD-01 未產生自有模型／參與者實驗結果；CIGH、GHACT、APP 仍有探索性樣本或候選事件限制。此狀態不得被「文件已建立」取代。
+4. CIGH Mainspace 事件有部分 T4→T5 歷史摘要及後續事件資料，但 T0–T3 原始證據仍未完整核驗；不得宣稱已證明早期 AI 漏做。
+5. 待辦 Demo 要求圖仍是任務要求草案，候選程式成果與證據包尚未建立；不可把任務包文件當作產品完成。
+
+### 修正
+- 更新 methodology/STANDARD_AUDIT_AND_RECOLLECTION_PROTOCOL.md 狀態與修訂紀錄。
+- 更新 research/COMPLETION_DEFINITION_REGISTER.md 初始登錄清單狀態。
+- 更新 research/R0_INTENT_AND_EXECUTION_BASELINE.md，記錄核對範圍、狀態、差距及下一子步驟。
+- 更新 README.md 的 R0 階段狀態。
+
+### 限制
+本輪是核心文件抽查，不是完整 repo 逐筆稽核；未重新執行模型實驗、參與者實驗或歷史專案程式碼驗證。文件自述狀態不能替代原始執行證據。
