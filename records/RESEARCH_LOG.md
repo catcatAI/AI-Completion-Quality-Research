@@ -1176,3 +1176,12 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - 以 ComplexBench 官方英文資料快照重新計算任務 ID 0、16、5、688、679、680、615、609 的 category、scoring question 數、dep refs、有 dep 的問題數及 rule=null 數。
 - 八題的結構計數均與 CCDR_TASK_SAMPLE_REGISTER.md §3 一致，未發現計數差異。
 - 此結果只核對結構欄位，不驗證人工語義判斷，不提高八題樣本的代表性。
+
+
+## 2026-12-10 — R0-01C 追加：全庫 Markdown 內部連結與狀態同步
+- 以 main 分支提交 `1af0e3672b51f4ca6d664d5d583dacfa8e2cef0b` 的 repository tree 為基準，讀取 34 個 Markdown 文件，靜態檢查可辨識的 inline Markdown 本地連結。
+- 共檢查 47 個本地連結目標，全部對應現存檔案；未發現失效本地路徑。README 的 35 個本地導覽連結亦全部存在。
+- 核對到 CCDR 方法文件連向任務樣本登錄表 §7 的錨點，其目標標題存在。
+- 發現 README 的 R0 狀態仍寫「五例差距試編碼已完成」，與 R0 基準文件的 7 組案例群及 1 項陰性對照不一致。將此歸入既有 R0-P06「狀態同步差距」根因，不另立重複根因。
+- 已更新 README 為「七組差距案例群（另含一項陰性對照）試編碼已完成」，並讀回確認新 blob SHA `269d88eb8308b40d8346d4af2c72dbcea7c31d1c`，舊文字不存在。
+- 限制：只檢查可辨識的 inline Markdown 本地路徑及一個明確錨點；未驗證 reference-style／HTML links、所有錨點、外部 URL、來源內容正確性或程式行為。此工作不代表 R0 全庫稽核完成。
