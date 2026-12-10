@@ -80,8 +80,8 @@ class ScheduleTests(unittest.TestCase):
     def test_atomic_schedule_file_is_owner_only(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "schedule.json"
-            schedule_module.atomic_write(path, b'{"ok": true}\\n')
-            self.assertEqual(path.read_bytes(), b'{"ok": true}\\n')
+            schedule_module.atomic_write(path, b'{"ok": true}\n')
+            self.assertEqual(path.read_bytes(), b'{"ok": true}\n')
             self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
 
 
