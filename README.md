@@ -53,6 +53,7 @@
 - [證據要求](methodology/EVIDENCE_REQUIREMENTS.md)
 - [實驗規程](methodology/EXPERIMENT_PROTOCOL.md)
 - [EOD-01 三種分布受控試驗設計](methodology/EXPOSURE_LEARNING_OPERATIONAL_DISTRIBUTION_EXPERIMENT.md)
+- [GHACT-01 GitHub 人類／AI 協作紀錄追蹤研究](methodology/GITHUB_HUMAN_AI_COLLABORATION_TRACE_STUDY.md)
 - [研究紀錄](records/RESEARCH_LOG.md)
 - [案例登錄表](case_studies/CASE_REGISTER.md)
 - [完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md)
