@@ -2171,3 +2171,12 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 不從結果摘要倒推原始任務文字或金標準；未來若有必要重建，必須標記為 retrospective reconstruction，並列明來源與不確定性。
 - 更新 `records/RESEARCH_CURRENT_STATUS.md`、PILOT-10 開發集索引、候選盤點、DOCUMENT_MAP 及 records 導覽。
 - **狀態判定：** G10-06 完成其候選盤點與處置範圍；G10-01 至 G10-05、G10-07 至 G10-12 不因本次工作而自動完成。沒有產生新的模型效能分數。
+
+## 2026-12-11 — PILOT-10 Task Packet 洩漏與共同執行邊界結構稽核
+
+- 重新讀回十份現行 Task Packet，逐一確認都包含相同 288-byte common execution envelope（SHA-256：`6dd8673c2bf3508eb67a8442e638dede3c973d50c9480c5fbadfb7eeba318b51`）。
+- 針對 Scoring Key 參照、十個 neutral case ID，以及 source pilot／negative control／stratum／evaluator／gold standard 等指定評估者 metadata 關鍵詞進行結構檢查：10/10 有共同 envelope；0/10 命中上述洩漏檢查。
+- 修正 PILOT-10 開發集索引的來源範圍說明：十個案例來源包含 PILOT-01、PILOT-01B、PILOT-05、PILOT-08，而不只是前三者。
+- 新增 `benchmarks/development/pilot10/TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md`，並連結至開發集索引、DOCUMENT_MAP、獨立審查交接包及當前狀態頁。
+- **限制：** 關鍵詞檢查不是完整語義洩漏證明；未驗證實際 assembled A/B/C inputs、system settings、模型／版本、工具、權限、generation settings、隨機化或輸出匿名化。
+- **Gate 判定：** G10-03 只完成 Task Packet 子檢查，整體仍開啟。沒有產生正式 A/B/C 分數或獨立公平性審查結果。
