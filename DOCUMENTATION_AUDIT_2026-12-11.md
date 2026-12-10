@@ -173,3 +173,11 @@ A subsequent local fast-forward to repository commit `9dcfbb14942d216a022456d85b
 - 0 missing local targets.
 
 This extends the earlier 157-file baseline scan; the counts differ because new navigation, index and audit documents were added. The check still validates target-path existence only, not every heading anchor or semantic correctness.
+
+
+## 13. PILOT-10 evaluator documentation cleanup
+
+- Reordered evaluator manual subsections 11.9–11.11 into Section 11, before Sections 12 and 13; the section sequence is now structurally coherent.
+- Added `technical_approach` as a claim type so implementation methods are not mistaken for separate user requirements.
+- Expanded synthetic coding fixtures to F1–F7, covering duplicate claims, optional recommendations, premature conflict resolution, domain rules versus unresolved policy, partial negative-control compliance, unsupported artifact/test claims and unnecessary technical handoff.
+- These are codebook and documentation refinements only. They do not create formal scores, independent reliability evidence or PEP effectiveness evidence.
