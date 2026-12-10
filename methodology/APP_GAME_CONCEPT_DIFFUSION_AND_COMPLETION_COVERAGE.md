@@ -222,3 +222,58 @@ Wu et al., *FlowEval: Reference-Based Evaluation of Generated User Interfaces*�
 - 現有基準足以代表所有桌面、手機、Web、遊戲與企業系統。
 
 **下一輪優先工作：** 建立一份跨基準任務分類矩陣，逐項抽取任務數、產物層級、UI／互動要求、測試方式及未覆蓋範圍；再以公開真實專案事件鏈對照基準資料，估計「標籤很廣、驗收很窄」是否普遍存在。
+
+
+## 9. 第二輪：跨基準任務與驗收矩陣（2026-12-10）
+
+### 9.1 基準對照矩陣
+
+| Benchmark | Input / task framing | Output target | Main evaluation evidence | UI / interaction coverage | Main blind spots |
+|---|---|---|---|---|---|
+| FrontendBench | Text prompts; frontend tasks across five levels | Frontend code/components | Sandboxed execution and predefined Puppeteer tests | Basic elements through complex interactions | Not full product deployment, long-term operation or real-user outcomes |
+| Vision2Web | UI prototypes; Level 2 adds text requirements; Level 3 adds PRD/assets | Responsive page → interactive multi-page frontend → full-stack website | GUI-agent workflow verification + VLM visual judge; visual and functional scores | Explicit multi-page navigation, functional workflows and backend/state requirements | Does not by itself establish production deployment, long-term reliability or user satisfaction |
+| UI2App (paper v1) | State-coherent screenshot sets only; no text or behavior traces | Runnable multi-route web application | Executability, navigation reachability, visual fidelity, interaction inference | Inferred triggers, state transitions, resulting behavior; cross-route state | Screenshot evidence underdetermines intended behavior; inference is not the same as following a complete user specification |
+| WebCraftBench | Real-world user requirements and acceptance criteria | Generated web application | Coverage-guided simulated user exploration; state-transition graph; visual aesthetics, usability, requirement alignment | Runtime interaction exploration, usability and requirement alignment | Exploration can still be incomplete; arena preference agreement is not universal user satisfaction or production reliability |
+| FlowEval | Reference real websites and generated UI analogues | Generated UI supporting realistic flows | Similarity between navigation traces, e.g. dynamic time warping; small expert evaluation | Realistic navigation and interaction flow | Small-scale expert study; trace similarity does not fully represent diverse users, accessibility or all valid alternative workflows |
+| GameDevBench | Godot game-development tasks derived from web/video tutorials; multimodal assets | Changes to a game project | Task resolution in game codebase/scene context; visual feedback variants | UI, gameplay, 2D/3D graphics and animation are separate task domains | Task-level success is not full game release, playtesting, balance, accessibility, player retention or post-release support |
+
+### 9.2 What this matrix says — and does not say
+
+1. Benchmarks do not share a common completion object. Some score components or frontends; others score runnable multi-route applications, inferred interactions, full-stack websites, or changes inside a game project.
+2. "UI coverage" is not binary. A benchmark may render a screen but not test its controls; test controls but not cross-route state; test workflows but not user satisfaction; or test user-facing flows but not long-term maintenance.
+3. Explicit-spec tasks and screenshot-inference tasks test different capabilities. A failure to infer an unstated interaction from screenshots should not automatically be coded as failure to implement a clearly specified interaction.
+4. Runtime exploration introduces its own measurement risk. If the exploration agent fails to reach a function, that is not conclusive evidence that the generated app lacks the function. WebCraftBench explicitly separates exploration from scoring and uses coverage guidance to mitigate this issue.
+5. Game-development task success is not the same as a finished game. Codebase changes may pass a task while broader player experience, balance, accessibility, content completeness, release readiness and support remain untested.
+
+### 9.3 UI2App version / dataset discrepancy — important provenance correction
+
+The UI2App arXiv paper record (2026-07-07) and its paper text describe **327 screenshots in 45 state-coherent sets**, six frontier VLMs, a visual-fidelity leader IIS score of 7.5, and a 5.2× gap to the IIS leader. The currently accessible project page describes a later/expanded presentation with **600 screenshots in 95 sets**, visual-fidelity leader IIS 8.1 and a 4.5× gap. Its project page also shows updated model demonstrations and corpus selection details.
+
+These figures must not be combined as if they came from one unchanged benchmark snapshot. For this research register:
+- Paper-v1 figures remain the paper-version record: 327 / 45 / 7.5 / 5.2×.
+- Project-page figures are separately recorded as a later project-page snapshot: 600 / 95 / 8.1 / 4.5×.
+- Exact release date, code commit, dataset revision and evaluation configuration for the expanded snapshot remain to be verified before treating it as a formal benchmark version.
+- Do not silently overwrite the original paper statistics with live project-page statistics.
+
+Sources:
+- Paper: https://arxiv.org/abs/2607.06306
+- Project page: https://chenmancm169.github.io/UI2App-ProjectPage/
+- Dataset card: https://huggingface.co/datasets/UI2App/UI2App
+
+### 9.4 Updated provisional findings
+
+- The strongest direct evidence for a visual/interaction gap is not merely that some generated screens have defects; it is that benchmarks explicitly separate visual fidelity from interaction realization and show divergent model rankings / examples.
+- The strongest evidence for a broadening evaluation scope is the progression from static rendering to interaction workflows, cross-route state, full-stack requirements and runtime exploration.
+- The strongest caution is that a benchmark's success label only supports the benchmark's measured completion object. It cannot be silently promoted to "the application is complete" or "the game is ready for users".
+- We still cannot estimate how frequently general-purpose AI coding sessions omit UI. Benchmarks are selected test distributions, not random samples of all AI-assisted development.
+
+## 10. Next empirical task
+
+Create task-level coding rows from publicly downloadable benchmark examples rather than relying only on abstracts:
+- select a stratified sample from FrontendBench, Vision2Web, UI2App, WebCraftBench and GameDevBench;
+- code each task for input specification, intended artifact, explicit/implicit UI, interaction triggers, state scope, integrations, test oracle, deployment/real-use evidence and declared success;
+- keep "not required", "not tested", "not accessible", "failed" and "unknown" distinct;
+- compare benchmark-defined success with the broader artifact implied by the task label;
+- where possible, inspect actual generated artifacts and test workflows, not just paper summaries.
+
+The purpose is to estimate the gap between task label breadth and evaluation coverage, not to claim that every task must implement a complete end-user product.
