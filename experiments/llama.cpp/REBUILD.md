@@ -90,3 +90,12 @@ Do not compare tokens/s across machines without controlling model bytes, backend
 - Model weights and compiled build outputs are excluded from Git; their immutable identities are recorded instead.
 
 The portable build explicitly sets `-DLLAMA_BUILD_UI=OFF` and `-DLLAMA_USE_PREBUILT_UI=OFF`. The `llama-ui-assets` custom target was separately executed with these flags. It completed successfully, embedded zero assets as expected, and did not fetch a mutable remote UI archive. This is appropriate only because the experiment's server wrapper uses `--no-webui`; the built-in chat UI is intentionally not part of this experiment.
+
+
+The smoke-test script uses the build directory selected by `LLAMA_BUILD_DIR`. To test a non-default build (for example the portable clean build), set the same override for both build and smoke-test commands:
+
+```bash
+LLAMA_BUILD_DIR="$PWD/build/vulkan-portable-clean" bash scripts/build-vulkan-portable.sh
+LLAMA_BUILD_DIR="$PWD/build/vulkan-portable-clean" bash scripts/run-smoke-tests.sh
+LLAMA_BUILD_DIR="$PWD/build/vulkan-portable-clean" bash scripts/run-tool-call-test.sh
+```
