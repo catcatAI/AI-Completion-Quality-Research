@@ -54,7 +54,12 @@
 - [實驗規程](methodology/EXPERIMENT_PROTOCOL.md)
 - [研究紀錄](records/RESEARCH_LOG.md)
 - [案例登錄表](case_studies/CASE_REGISTER.md)
+- [完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md)
 - [Benchmark 規劃](benchmarks/README.md)
+
+## 目前研究工作階段
+
+第一個正式調查階段為「完成定義盤點與缺失分析」：蒐集正式、操作性、隱含、情境／個人及 AI 特有的完成定義；分開追蹤定義成熟度與實際任務進度；分析定義缺失；再評估覆蓋度、判定難度、可操作性、可解釋性、易懂性、可驗證性等指標。詳見[完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md)。目前僅建立資料架構，尚未完成外部定義蒐集或評分。
 
 ## 初始限制
 
