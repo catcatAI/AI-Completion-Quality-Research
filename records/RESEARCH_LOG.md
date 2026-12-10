@@ -2218,3 +2218,15 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - N6K2 舊版與修正版 packet、seed 不同，保留為不同 run block，不合併為措辭因果比較。
 - 新增 `benchmarks/development/pilot10/SMOKE_REHEARSAL_COVERAGE_AUDIT_2026-12-11.md`，並連結至開發集索引、DOCUMENT_MAP 與當前狀態頁。
 - **下一步 AI 可執行工作：** 將既有質性觀察轉成結構化 MCU 擷取／CCU 配對演練資料，所有作者側判定標 provisional，保留未知與分歧；不得稱為獨立評分。
+
+## 2026-12-11 — P8C3 Run 5 首份結構化 MCU／CCU 配對演練
+
+- 以 P8C3 Run 5 的 A/B/C 三份完整輸出及 provisional Scoring Key，建立 `pipeline-smoke/P8C3_RUN5_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md`。
+- 逐項擷取主張，區分 task requirement、explicit negative control、technical approach、assumption、unresolved technical specification、recommendation、contradiction 及 unsupported checklist-completed status claim。
+- 發現 A 將 stdin 契約與 command-line argument 輸入混用，形成輸出內部矛盾；正確提及 stdin 不會自動抵消後續相反承諾。
+- 發現 B 大致保留五項 CCU，並將運算文法、錯誤語義及優先級留作未決技術規格；但部分假設與要求澄清可能增加不必要交接。
+- 發現 C 保留任務邊界及 no-GUI／no-interactive 限制，但把 negative controls 標為「類型必要」，並在缺少證據時將多項停止條件勾選為已完成，與後續測試／實作未知狀態矛盾。
+- 修正編碼規則：shell script 是可行實作方式，不等於任務明確要求特定語言或實作形式；不得把技術實現選擇當成必要要求。
+- 本次沒有計算正式 recall、precision、總分或 arm ranking；這是作者側單案例編碼演練，不是獨立評估者編碼。
+- 更新 Pipeline Smoke Index、PILOT-10 開發集 README、DOCUMENT_MAP 及當前狀態頁。
+- **狀態：** 八個完整 smoke blocks 中，1 個已有結構化 MCU／CCU 編碼演練，7 個仍待同樣的作者側擷取；獨立 evaluator coding 仍為 0。
