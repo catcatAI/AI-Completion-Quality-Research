@@ -63,7 +63,7 @@ def main() -> int:
     parser.add_argument("--api-key-file", type=Path, default=None)
     parser.add_argument("--thinking-mode", choices=["off", "on", "server-default"], default="off")
     parser.add_argument("--model", default="Qwen3-4B")
-    parser.add_argument("--max-tokens", type=int, default=1024)
+    parser.add_argument("--max-tokens", type=int, default=3072)
     parser.add_argument("--temperature", type=float, default=0.2)
     parser.add_argument("--top-p", type=float, default=0.8)
     parser.add_argument("--top-k", type=int, default=20)
