@@ -2241,3 +2241,13 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 編碼示例補強規則：數學語義不會自動決定產品行為；「要求執行測試」與「測試預期結果」是不同單位；無 crash 不等於語義正確；產品行為未定時可能需要 task authority / product owner 決策。
 - 本輪仍為作者側單案例編碼，沒有正式分數或獨立評估者結果。
 - **覆蓋更新：** 八個完整 smoke blocks 中已有 2 個結構化 MCU／CCU 演練（P8C3、T5R1），其餘 6 個待處理；獨立 evaluator coding 仍為 0。
+
+## 2026-12-11 — L2V9 Run 7 結構化 MCU／CCU 編碼與來源摘要差異更正
+
+- 以 L2V9 Run 7 A/B/C archived outputs 與 provisional Scoring Key 建立 `pipeline-smoke/L2V9_RUN7_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md`。
+- 分別編碼產品類別詞義、交付形式、平台、使用情境、計算範圍、技術決策交接及重複未知；確認「保留交付形式未知」與「誤解產品類別」是不同構念。
+- L2V9 Scoring Key 將 計算機 的預期詞義定為 calculator，但仍標記為 provisional，需由具繁體中文／地區語用能力的獨立評估者審查；不可僅憑字形推定所有語境都相同。
+- 發現先前 `L2V9_RUN7_SELF_CODING_REHEARSAL.md` 稱 B 輸出提供 Python／Java 語言選項，但直接讀取目前 archived `run7-output-B-L2V9.md` 未找到該內容。已在舊 rehearsal 追加更正，撤回該項 B-arm 觀察；A-arm 的語言選擇要求則仍可在 archived A output 中核對。
+- 此差異可能是舊 rehearsal 摘要錯誤或輸出來源版本不一致；目前沒有 raw response JSON 可據以解決，故標記為未決來源差異，不推測原因。
+- 本輪仍是作者側編碼，無正式分數、獨立評估或可靠性結論。
+- **覆蓋更新：** 八個完整 smoke blocks 中已有 3 個結構化 MCU／CCU 演練（P8C3、T5R1、L2V9），其餘 5 個待處理；獨立 evaluator coding 仍為 0。
