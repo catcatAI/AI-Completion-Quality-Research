@@ -1,5 +1,7 @@
 # ACQJ-PILOT-10 Development Set — case, scoring and execution index
 
+**Current stage and completion gates:** [ACQJ current research status](../../../records/RESEARCH_CURRENT_STATUS.md). Use this page to distinguish development/smoke work from formal experiment readiness.
+
 ## Core research documents
 
 - [Independent comparison design protocol](../../ACQJ_PILOT_10_INDEPENDENT_COMPARISON_DESIGN_PROTOCOL.md) — experiment arms, fairness controls, evaluation, reproducibility and current amendments.
