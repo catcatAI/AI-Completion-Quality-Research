@@ -189,3 +189,43 @@
 2. 建立至少數個完成狀態不同的候選成果證據包，並由獨立人員核對真實狀態。
 3. 由領域評估者審查必要條件清單，先確認規準效度與可理解性。
 4. 完成問卷、盲評表、預註冊數值與資料治理檢查後，才開始招募及執行。
+
+
+## 2026-12-10 — 啟動 GHACT-01：GitHub 人類／AI 協作紀錄追蹤
+
+### 本輪工作
+
+- 開始搜尋公開 GitHub repositories、Issues、Commits，優先尋找 AI coding agent／AI 軟體工程專案及明確 AI 使用披露。
+- 建立 GHACT-01 方法文件：`methodology/GITHUB_HUMAN_AI_COLLABORATION_TRACE_STUDY.md`。
+- README 增加研究入口。
+
+### 初步候選
+
+第一個深度追蹤候選為 `dmprav/merit`（公開 TypeScript grant-management prototype）。初步搜尋定位到：
+- Issue #1004：Claude Code 生成披露；包含 failing-test 重現、預期行為、實作計畫、非目標及驗證命令。
+- Issue #1005：Claude Code 生成披露；包含 surviving-mutation 證據、測試計畫及驗證要求。
+- Issue #219：Claude Code 生成披露；包含多個定期維護 scout 的狀態游標。
+- Commit `76b7b410d7307ba0e6a110ddcf325824f4f61d2e`：文件審查紀錄，含 Claude Code session 生成標記及 Claude co-author。
+- Commit `50b31edff7d95bde72e323410ee7877aa8dde687`：測試審查紀錄，含 Claude Code session 生成標記、權限測試補強與 mutation checks。
+
+### 初步觀察
+
+- GitHub 作者帳號與內容產生者不是同一概念；上述 Issue 由人類帳號發布，但內容明確披露由 Claude Code 生成。
+- Commit co-author 與生成標記是 AI 參與的直接披露，但仍不能完全還原人類修改、批准及實際執行的比例。
+- merit 的部分 Issue 有問題證據、驗收條件、範圍限制、測試計畫及驗證命令，適合研究 AI 是否能建立可驗收的工作規格。
+- Commit 記錄測試未執行項目、mutation testing 與 follow-up，適合研究完成宣告與證據完整性。
+- 全域搜尋曾混入未來時間戳及隨機文字的無關 commit 結果；已在方法文件列為資料污染／排除警示。
+
+### 限制與工具狀態
+
+- 本輪只建立候選，不代表樣本具代表性，也未進行人類／AI 成效統計比較。
+- GitHub API 後續請求觸發 secondary rate limit，因此完整 Issue timeline、PR、reviews、diff 與 CI 尚未核實；不得把摘要搜尋結果當完整事件鏈。
+- 未披露 AI 使用的事件不能直接分類為人類；主要比較採直接披露 E1，間接證據另列，風格推測不作身分判定。
+- 單一專案不能建立因果結論；需同專案可比事件及跨專案重複樣本。
+
+### 下一步
+
+1. 待 GitHub API 限流解除後，核實 merit 的 #1004、#1005、#219、#64、#65 相關 timeline、PR、commits、reviews、CI。
+2. 尋找同一專案中未披露 AI 的工作事件，先標記 U／未披露，不預設 H。
+3. 再找至少兩個不同類型、具有直接 AI 披露與可追蹤驗證結果的專案。
+4. 建立事件級資料表、證據等級、排除理由與資料擷取時間戳，再開始比較。
