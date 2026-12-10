@@ -48,7 +48,7 @@
 | B 組文字 | 已建立草案 | `0927aa65d76709fca3ac8747bab276f7f3626bd4` |
 | C 組抽取邊界 | 已建立 | PEP B 節 |
 | B 組獨立審查 | 未完成 | — |
-| C 組主提示詞抽取檔 | 已建立並讀回 | `benchmarks/frozen/ACQJ_PILOT_10_C_ARM_PEP_0.1.1-draft.md`；Git blob SHA：待下次讀回欄位更新 |
+| C 組主提示詞抽取檔 | 已建立並讀回 | `benchmarks/frozen/ACQJ_PILOT_10_C_ARM_PEP_0.1.1-draft.md`；Git blob SHA：`cfe86eae83fc9807e3f1064b3d1c345fc650d1da` |
 | C 組精確提示詞 SHA-256 | 已計算 | `c342bfb6b4c2f2240c5868d4121dbbde2f5e3c0a9f44e031857eb71f9dc2ff72`（12,886 UTF-8 bytes；只計 BEGIN/END 之間提示詞文字） |
 | C 組正式凍結 | 未完成 | 尚待獨立審查及執行環境一致性測試 |
 | 三組執行環境一致性測試 | 未完成 | — |
