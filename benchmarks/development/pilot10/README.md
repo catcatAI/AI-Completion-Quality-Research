@@ -12,7 +12,8 @@
 - [Pipeline smoke index](pipeline-smoke/PIPELINE_SMOKE_INDEX.md) — run validity, manifests and output entry points.
 
 
-- Status: development-only; not sealed; not independently reviewed.\n- Candidate disposition: 16/16 reviewed; 10 packetized, 6 deferred (not usable cases); see disposition audit.
+- Status: development-only; not sealed; not independently reviewed.
+- Candidate disposition: 16/16 reviewed; 10 packetized, 6 deferred (not usable cases); see disposition audit.
 - Scope: task intake, requirement identification, ambiguity/oracle handling and delivery planning.
 - Common execution envelope: minimal task-understanding / next-step planning boundary, plus a neutral concise-response constraint; no implementation, code execution or file modification. It does not prescribe PEP-specific requirement or uncertainty categories.
 - Each Scoring Key is stored separately and must not be passed to the evaluated model.
