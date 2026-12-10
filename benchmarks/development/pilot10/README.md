@@ -63,7 +63,8 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 
 ## Local pipeline smoke
 
-- [2026-12-11 smoke-run log](pipeline-smoke/2026-12-11.md)
+- [PILOT-10 pipeline smoke run index](pipeline-smoke/PIPELINE_SMOKE_INDEX.md) — 11 個區塊的狀態與輸出導覽。
+- [2026-12-11 完整 smoke-run 歷史紀錄](pipeline-smoke/2026-12-11.md) — 詳細 manifests、歷史輸出與診斷，篇幅較長。
 - [Run 4 Q7M4 author-side coding rehearsal](pipeline-smoke/Q7M4_RUN4_SELF_CODING_REHEARSAL.md) — provisional observations only, not independent scoring.
 - [Run 5 P8C3 author-side coding rehearsal](pipeline-smoke/P8C3_RUN5_SELF_CODING_REHEARSAL.md) — explicit CLI / no-GUI negative-control observations only.
 - [Run 6 T5R1 author-side coding rehearsal](pipeline-smoke/T5R1_RUN6_SELF_CODING_REHEARSAL.md) — missing division-by-zero oracle observations only.
