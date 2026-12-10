@@ -54,7 +54,7 @@ node analysis/complexbench_dep_audit.mjs data/data_final.json \
 | Tasks | 1,150 |
 | Scoring questions | 5,297 |
 | Dep references | 2,915 |
-| Questions with at least one dep | 依程式輸出 |
+| Questions with at least one dep | 2,129 |
 | Rule = null | 4,362 |
 | Invalid references | 0 |
 | Self-loops | 4 |
