@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import importlib.util
+import os
+import stat
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -61,6 +64,25 @@ class ScheduleTests(unittest.TestCase):
     def test_duplicate_block_ids_are_rejected(self):
         with self.assertRaises(ValueError):
             schedule_module.build_schedule(["A::repeat-0001", "A::repeat-0001"], "order", "sampling")
+
+    @unittest.skipUnless(os.name == "posix", "POSIX permission semantics required")
+    def test_seed_file_rejects_group_or_world_access(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "seed.txt"
+            path.write_text("secret", encoding="utf-8")
+            path.chmod(0o644)
+            with self.assertRaises(ValueError):
+                schedule_module.read_seed_file(path)
+            path.chmod(0o600)
+            self.assertEqual(schedule_module.read_seed_file(path), "secret")
+
+    @unittest.skipUnless(os.name == "posix", "POSIX permission semantics required")
+    def test_atomic_schedule_file_is_owner_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "schedule.json"
+            schedule_module.atomic_write(path, b'{"ok": true}\\n')
+            self.assertEqual(path.read_bytes(), b'{"ok": true}\\n')
+            self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
 
 
 if __name__ == "__main__":
