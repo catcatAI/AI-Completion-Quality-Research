@@ -59,7 +59,7 @@ bash scripts/run-tool-call-test.sh
 6. 執行 `bash scripts/run-smoke-tests.sh` 重跑 CLI／HTTP 測試。
 7. 執行 `bash scripts/run-tool-call-test.sh` 重跑工具呼叫往返測試。
 
-建置前應確認沒有其他大型編譯／訓練工作造成記憶體壓力。原機乾淨建置曾因另一個高記憶體工作正在執行而主動中斷；目前已完成同機乾淨 portable build 及 CLI／HTTP／tool-call 驗收；跨機重建仍未完成。
+建置前應確認沒有其他大型編譯／訓練工作造成記憶體壓力。原機乾淨建置曾因另一個高記憶體工作正在執行而主動中斷；目前已完成原機 clean build 與研究庫乾淨 checkout 的同機重建、CLI／HTTP／tool-call 及 Vulkan 推論驗收；另一台電腦／乾淨 OS 重建仍未完成。
 
 ## 研究庫保存項目
 - `experiments/reproducibility-manifest-2026-12-10.md`：來源、模型、參數及可重現層級。
@@ -89,7 +89,7 @@ bash scripts/run-tool-call-test.sh
 - [x] 完成同機乾淨 portable build（352/352，exit code 0，GGML_NATIVE=OFF）
 - [x] 使用乾淨 build 的 CLI／Server 二進位檔重跑 CLI／HTTP health/chat smoke tests
 - [x] 使用乾淨 build 重跑 function tool-call round trip（19+23=42）
-- [ ] 從研究庫乾淨 checkout，在另一個乾淨環境完整重建一次
+- [x] 從研究庫乾淨 checkout，在同機新目錄完成 portable build（558/558，exit code 0）及 CLI／HTTP／tool-call／Vulkan 推論驗收\n- [ ] 在另一台電腦或乾淨 OS 依 REBUILD.md 的系統套件安裝流程完整重建一次
 - [ ] 重複性能基準與 CPU-only 對照
 - [ ] 4K／8K／16K／32K context VRAM/RAM 測量
 - [ ] 長時間 server 穩定性、併發及串流測試
@@ -101,4 +101,4 @@ bash scripts/run-tool-call-test.sh
 - 當前 build 未找到 OpenSSL development files，HTTPS 停用。
 - UI 資產未嵌入；本實驗停用內建 Web UI，且不驗證其可用性。
 - 單次 smoke test 的 tokens/s 不是穩態性能結論。
-- 目前只有原機測試成功，尚未宣稱跨電腦重建已驗證。
+- 目前兩次 clean build 與新 checkout 重建均在同一台主機；尚未宣稱跨電腦／乾淨 OS 重建已驗證。
