@@ -160,3 +160,26 @@ point 1 的文字與原指令直接衝突；依其後續依賴關係，合理懷
 官方論文的 DRFR 是依賴聚合後的評分問題平均通過率，不是任務完整完成率。論文另以 Original Test 測單一指令的全題通過，以 Coherent Test 測同一 Selection task group 的整組通過。不得把 Table 5 的 DRFR 當作全部任務完成率。
 
 另，論文報告 5,306 scoring questions，而目前官方英文資料快照為 5,297；差 9 題，成因待查。此差異不可直接歸因於翻譯遺漏。
+
+
+## 8. 全資料集依賴結構稽核的可重現版本
+
+2026-12-10，助手重新取得並解析 ComplexBench 官方英文資料 `data/data_final.json`，Git blob SHA：
+
+`fc1ffa9a4affcfa67603a003c75ba77e2ac6a404`
+
+重算結果：
+- 1,150 tasks
+- 5,297 scoring questions
+- 2,915 dep references
+- 2,129 scoring questions 至少有一個 dep
+- 4,362 個 rule 為 null
+- 0 個非法 dep references
+- 4 條 self-loop：Task 182 point 3；Task 412 points 4、5；Task 686 point 1
+- 1 個傳遞祖先缺漏：Task 69 point 1 declared dep=[4]，但 point 4 dep=[0]，因此 point 1 的祖先集合包含 0、4，declared dep 未列 0。
+
+本次重算與先前研究紀錄的主要數值一致。可重現程式與操作方式見：
+- [ComplexBench 稽核程式](../analysis/complexbench_dep_audit.mjs)
+- [資料來源、執行方式與限制](../analysis/README.md)
+
+**狀態限制：** 本次資料解析在助手工具執行環境完成；新增 Node.js 程式尚未由使用者本機或第二研究者獨立執行。此節是資料結構稽核，不含模型輸出、模型成功率或語義依賴正確性的完整判定。
