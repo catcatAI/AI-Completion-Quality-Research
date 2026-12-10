@@ -86,8 +86,9 @@ bash scripts/run-tool-call-test.sh
 - [x] 乾淨 build directory 的 CMake/Vulkan configure 成功
 
 ## 尚未完成
-- [ ] 完成同機乾淨 portable build（目前 Ninja 210/559 後因記憶體壓力主動中斷）
-- [ ] 使用乾淨 build 的 CLI／Server 二進位檔重跑 smoke tests
+- [x] 完成同機乾淨 portable build（352/352，exit code 0，GGML_NATIVE=OFF）
+- [x] 使用乾淨 build 的 CLI／Server 二進位檔重跑 CLI／HTTP health/chat smoke tests
+- [x] 使用乾淨 build 重跑 function tool-call round trip（19+23=42）
 - [ ] 從研究庫乾淨 checkout，在另一個乾淨環境完整重建一次
 - [ ] 重複性能基準與 CPU-only 對照
 - [ ] 4K／8K／16K／32K context VRAM/RAM 測量
