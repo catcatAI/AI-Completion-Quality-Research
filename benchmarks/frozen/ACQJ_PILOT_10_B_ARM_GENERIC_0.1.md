@@ -4,7 +4,8 @@
 - Source document Git blob SHA at extraction: `0927aa65d76709fca3ac8747bab276f7f3626bd4`
 - Source version: ACQJ-GENERIC-COMPLETION-BASELINE-0.1
 - Extraction rule: exact text inside the fenced `text` block under `## 1. 可直接複製的提示詞`, including one trailing newline; code fence and heading excluded.
-- Exact prompt UTF-8 byte count and SHA-256: pending local calculation.
+- Exact prompt UTF-8 byte count: 1,143.
+- Exact prompt SHA-256: `ad40da8343bc60c4a41e11db5b7568c5ec2b25280a0619c5e39214fd54c460d7`.
 - Freeze status: extracted candidate; independent review and execution-environment consistency checks remain pending.
 - Exact prompt text begins below; wrapper metadata is not part of the prompt input.
 
