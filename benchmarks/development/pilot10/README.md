@@ -49,7 +49,12 @@
 
 The evaluator manual now contains explicit claim extraction and requirement-unitization rules (canonical requirement units / model claim units), including split/merge rules, matching, evidence-chain fields, deduplication and conflict/handoff coding. It also separates task requirements from task context, decision oracles, governance handoffs, response quality and negative controls; requirement recall must not mix these categories. A reusable coding sheet is linked above. This remains a draft; it has not been pilot-coded by independent evaluators.
 
-The initial shared instruction was found to leak PEP-like structure into the baseline and has been replaced in the first six packets, and the four subsequently added packets were authored with the same minimal envelope by the minimal common envelope. The comparison design protocol records the amendment. A is therefore described as a minimal/task-only baseline under a shared task-phase boundary, not an unprompted model.
+The initial shared instruction was found to leak PEP-like structure into the baseline and was replaced with the same minimal common envelope across all ten packets. A second audit removed evaluator metadata and structured response checklists. The comparison design protocol records these amendments. A is therefore a minimal/task-only baseline under a shared task-phase boundary, not an unprompted model.
+
+## Local pipeline smoke
+
+- [2026-12-11 smoke-run log](pipeline-smoke/2026-12-11.md)
+- [Run 4 author-side coding rehearsal](pipeline-smoke/Q7M4_RUN4_SELF_CODING_REHEARSAL.md) — provisional observations only, not independent scoring.
 
 ## Current status
 
@@ -57,6 +62,6 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 - 10 provisional Scoring Keys drafted, read back and given an internal criterion-type audit. This is not independent review.
 - 0 independent Scoring Key reviews.
 - 0 evaluator pilot-coded cases.
-- 3 local A/B/C pipeline smoke runs, all invalid for comparative scoring (two with incomplete output conditions).
+- 4 local A/B/C pipeline smoke runs: 3 invalid due missing / truncated user-facing output; 1 produced complete output in all arms but remains a smoke test only, not a scored comparison.
 - 0 valid scored A/B/C comparison runs.
 - 0 sealed-test cases.
