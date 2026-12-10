@@ -28,7 +28,7 @@
 ## 導覽入口
 
 - [PILOT-10 開發集索引](development/pilot10/README.md) — 當前主線比較資料；Task Packet、Scoring Key、執行診斷與下一步。
-- [PILOT-10 比較設計規程](ACQJ_PILOT_10_INDEPENDENT_COMPARISON_DESIGN_PROTOCOL.md) — A/B/C 條件、隨機化、盲化限制與證據規則。
+- [PILOT-10 獨立審查交接包](ACQJ_PILOT_10_INDEPENDENT_REVIEW_PACKET.md) — B/C 提示詞、評分手冊及十個開發案例的審查入口。\n- [PILOT-10 比較設計規程](ACQJ_PILOT_10_INDEPENDENT_COMPARISON_DESIGN_PROTOCOL.md) — A/B/C 條件、隨機化、盲化限制與證據規則。
 - [PILOT-10 評估者評分手冊](ACQJ_PILOT_10_EVALUATOR_SCORING_MANUAL.md) — CCU／MCU 單位化與編碼規則。
 - [PILOT-10 開發案例盤點](ACQJ_PILOT_10_DEVELOPMENT_CASE_CANDIDATE_INVENTORY.md) — 案例來源、provenance 與金標準狀態。
 - [PILOT-10 執行工具](tools/pilot10_run_harness.py) — 本機 A/B/C 執行工具。
