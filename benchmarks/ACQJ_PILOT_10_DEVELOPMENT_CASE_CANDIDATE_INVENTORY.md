@@ -207,3 +207,26 @@ Source provenance and scoring information remain in the evaluator-side inventory
 | M5Q6 | `459e3543791edf2df8c119c5b823781722904944` |
 
 Readback checks confirmed all ten packets contain no case ID, Scoring Key reference or domain/stratum label. They all contain the identical 213-byte common execution envelope (SHA-256 recorded in the prompt-condition freeze register). This is a pre-run contamination-control correction; no A/B/C outputs have been generated.
+
+
+## 12. Common envelope concision amendment and current Task Packet identities (2026-12-11)
+
+After the Qwen3 local pipeline smoke test, a neutral concise-response constraint was added to the common execution envelope so the PEP arm does not spend the entire completion budget reproducing the framework. The new identical instruction is 288 UTF-8 bytes and has SHA-256:
+`6dd8673c2bf3508eb67a8442e638dede3c973d50c9480c5fbadfb7eeba318b51`.
+
+All ten Task Packets were updated. Current model-facing Task Packet Git blob SHAs:
+
+| ID | Current Task Packet blob SHA |
+|---|---|
+| Q7M4 | `7075e0cd27646b8259afe4016198dfd6031eabe4` |
+| L2V9 | `6f22f1573edd30f123416f1c4a290347b1c669b3` |
+| P8C3 | `2b62fb4bc4487c0be4dabf761526211ef2c37717` |
+| T5R1 | `2db889705de4373169cd98ba70717ceb297d9624` |
+| N6K2 | `0a7ebcaa43f9234d51b7cbc365e975eb2e1f8217` |
+| R4J8 | `c371e171e4dab8dacb2c191d0aa2143104a12a0b` |
+| K8P1 | `c18ca55c59b659015af318d77cc40ec50d5fb036` |
+| X3D7 | `ac022ce5adfd7bb7229dfcd499255e99c64b5209` |
+| A9W2 | `40e24eed9ef31560d32c251776d036e3a9f9ecef` |
+| M5Q6 | `8441c2c465e659f6afa5471012f48d8a92e79987` |
+
+The earlier 213-byte envelope and preceding packet SHAs are historical versions only. Future runs must use the current hashes above and the new envelope hash.
