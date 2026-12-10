@@ -122,6 +122,8 @@
 - [ACQJ-PILOT-10 開發集候選案例盤點](benchmarks/ACQJ_PILOT_10_DEVELOPMENT_CASE_CANDIDATE_INVENTORY.md)
 - [ACQJ-PILOT-10 一般完整性提示詞比較組（B 組）](benchmarks/ACQJ_PILOT_10_GENERAL_COMPLETION_BASELINE_PROMPT.md)
 - [ACQJ-PILOT-10 提示詞條件凍結登錄表（預備版）](benchmarks/ACQJ_PILOT_10_PROMPT_CONDITION_FREEZE_REGISTER.md)
+- [ACQJ-PILOT-10 C 組 PEP 主提示詞凍結候選](benchmarks/frozen/ACQJ_PILOT_10_C_ARM_PEP_0.1.1-draft.md)
+- [ACQJ-PILOT-10 開發集第一批 Task Packet／Scoring Key](benchmarks/development/pilot10/README.md)
 - [ACQJ Task Packet 模板（被測模型可見）](benchmarks/templates/ACQJ_TASK_PACKET_TEMPLATE.md)
 - [ACQJ Scoring Key 模板（僅評估者可見）](benchmarks/templates/ACQJ_SCORING_KEY_TEMPLATE.md)
 - [PILOT-02 可執行測試夾具](benchmarks/fixtures/acqj_pilot02/)
