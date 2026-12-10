@@ -2042,3 +2042,33 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 
 - Build advanced to Ninja step 327/352. The server-context sources are compiling. Although `LLAMA_BUILD_UI=OFF` and `LLAMA_USE_PREBUILT_UI=OFF`, upstream still compiles a small `ui.cpp` target and emits a no-assets warning; the UI assets are not embedded and the experiment continues to use `--no-webui`. This distinction is recorded to avoid incorrectly claiming that no UI-related source file is compiled at all.
 - Toolchain-lock review confirms exact transitive apt dependency closure, repository snapshot, full system-library closure, firmware/BIOS/kernel-module identities are not pinned. Current status remains documented rebuild with pinned primary inputs, not bit-for-bit hermetic reproduction.
+
+
+## 2026-12-11 — llama.cpp 同機 clean portable build 與端到端 smoke 驗收通過
+
+### 建置結果
+- 原先保留的 `build/vulkan-portable-clean` 增量建置完成；Ninja 352/352，build wrapper 顯示 Build complete，process exit code 0。
+- 固定 llama.cpp commit：`e571a692a21a9588bbd591c1f730f77cb2d8e963`。
+- CMake cache：`GGML_NATIVE=OFF`、`GGML_VULKAN=ON`、`LLAMA_BUILD_UI=OFF`、`LLAMA_USE_PREBUILT_UI=OFF`。
+- `llama-cli`、`llama-server`、`llama-bench` 均存在並成功執行版本檢查；版本均為 1.1.1-dev / commit e571a69 / GNU 13.3.0 / Linux x86_64。
+- llama-bench 啟動資訊辨識 Intel Arc B570（BMG G21）及 Intel open-source Mesa Vulkan driver。
+
+### 使用 clean binaries 的實際驗收
+- `LLAMA_BUILD_DIR=.../build/vulkan-portable-clean bash scripts/run-smoke-tests.sh`：CLI output marker 通過；HTTP health/chat endpoint 通過，回應標記 `REPRODUCIBLE_HTTP_OK`；exit code 0。
+- `LLAMA_BUILD_DIR=.../build/vulkan-portable-clean bash scripts/run-tool-call-test.sh`：模型呼叫 `add_numbers(a=19,b=23)`，本地 harness 回傳 42，模型最終回答包含 42；`TOOL_ROUNDTRIP_OK`、`TOOL_CALL_TEST_PASSED`；exit code 0。
+- 兩個 wrapper 均使用 `LLAMA_BUILD_DIR`，本次測試指定 clean build 路徑，不是原本 primary build。
+
+### 文件同步
+- 更新 `experiments/llama.cpp/experiments/clean-build-validation-2026-12-10.md`，記錄 build、binary identity、Vulkan detection 及 smoke evidence。
+- 更新 `experiments/llama.cpp/README.md`，將 clean build 與 CLI／HTTP／tool-call 測試標為完成。
+- 兩份文件更新後均透過 GitHub fetch readback 確認內容一致。
+
+### 結論與限制
+- 同機 clean portable build + CLI + loopback HTTP health/chat + 單一 function tool-call round trip 已驗證。
+- 這關閉先前 clean-build blocker，但不是跨機重建；未證明 hermetic dependency closure、HTTPS、內嵌 Web UI、長時間穩定性、併發、多工具 schema 可靠性或與 GGML_NATIVE=ON primary build 的性能等價。
+- Server 維持 loopback-only 並要求 API Key。
+
+### 下一步
+1. 審查重建文件是否真的能從研究庫乾淨 checkout 開始，避免依賴本機未追蹤的 toolchain／資料夾。
+2. 產生可保存的環境盤點與依賴清單，明確區分可下載固定輸入、系統套件依賴、GPU driver／硬體條件。
+3. 在跨機重建前先做同機「只用研究庫追蹤檔案」重建演練，查出隱藏依賴；之後再安排第二台機器驗證。
