@@ -39,4 +39,67 @@ class PreflightTests(unittest.TestCase):
             path=Path(td)/"report.json"; runner.atomic_write(path,b'{"ok":true}')
             self.assertEqual(json.loads(path.read_text()),{"ok":True})
 
+
+class PreflightEndToEndTests(unittest.TestCase):
+    def _fixture(self, root):
+        repo = root / "repo"
+        (repo/"benchmarks/frozen").mkdir(parents=True)
+        (repo/"benchmarks/development/pilot10/task-packets").mkdir(parents=True)
+        b = repo/"benchmarks/frozen/ACQJ_PILOT_10_B_ARM_GENERIC_0.1.md"
+        c = repo/"benchmarks/frozen/ACQJ_PILOT_10_C_ARM_PEP_0.1.1-draft.md"
+        b.write_text("header\\n---BEGIN B-ARM PROMPT---\\nB prompt\\n---END B-ARM PROMPT---\\n", encoding="utf-8")
+        c.write_text("header\\n---BEGIN C-ARM PROMPT---\\nC prompt\\n---END C-ARM PROMPT---\\n", encoding="utf-8")
+        packet = repo/"benchmarks/development/pilot10/task-packets/CASE.md"
+        packet.write_text("Build a small CLI utility.\\n", encoding="utf-8")
+        schedule = runner.schedule_module().build_schedule(["CASE::repeat-0001"], "order", "sampling")
+        schedule_path = root/"schedule.json"
+        schedule_path.write_text(json.dumps(schedule), encoding="utf-8")
+        b_body = runner.prompt_body(b, *runner.B_MARKERS)
+        c_body = runner.prompt_body(c, *runner.C_MARKERS)
+        cfg = {
+            "model_id": "fixture-model",
+            "model_artifact_sha256": "a"*64,
+            "runtime_build_id": "fixture-runtime",
+            "tokenizer_template_id": "fixture-template",
+            "thinking_mode": "off",
+            "request_settings": {"temperature": 0.2, "top_p": 0.8, "top_k": 20, "max_tokens": 128},
+            "common_suffix": "",
+            "prompt_sha256": {"A": None, "B": runner.sha256(b_body), "C": runner.sha256(c_body)},
+            "task_packet_sha256": {"CASE": runner.sha256(packet.read_bytes())},
+        }
+        config_path = root/"frozen.json"
+        config_path.write_text(json.dumps(cfg), encoding="utf-8")
+        return repo, schedule_path, config_path, packet
+
+    def test_complete_preflight_passes_without_execution(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            repo, schedule, config, packet = self._fixture(root)
+            report = runner.preflight(repo, ["CASE"], 1, schedule, config, root/"new-output")
+            self.assertEqual(report["status"], "pass", report["errors"])
+            self.assertFalse(report["execution_performed"])
+            self.assertEqual(set(report["assembled_input_sha256_by_case_and_arm"]["CASE"]), {"A","B","C"})
+
+    def test_packet_drift_fails_preflight(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            repo, schedule, config, packet = self._fixture(root)
+            packet.write_text("Changed after freeze.\\n", encoding="utf-8")
+            report = runner.preflight(repo, ["CASE"], 1, schedule, config, root/"new-output")
+            self.assertEqual(report["status"], "fail")
+            self.assertTrue(any("Task Packet hash mismatch" in e for e in report["errors"]))
+
+    def test_nonempty_output_directory_fails_preflight(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            repo, schedule, config, packet = self._fixture(root)
+            output = root/"existing-output"
+            output.mkdir()
+            (output/"unexpected.txt").write_text("keep", encoding="utf-8")
+            report = runner.preflight(repo, ["CASE"], 1, schedule, config, output)
+            self.assertEqual(report["status"], "fail")
+            self.assertTrue(any("output directory must be absent or empty" in e for e in report["errors"]))
+
+
+
 if __name__ == "__main__": unittest.main()
