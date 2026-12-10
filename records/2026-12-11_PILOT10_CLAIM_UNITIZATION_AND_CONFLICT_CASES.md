@@ -156,3 +156,19 @@ All ten provisional Scoring Keys received an internal criterion-type audit. This
 - 0 sealed-test cases.
 
 No A/B/C output has been generated yet. The amendments above were made before any PILOT-10 scored run.
+
+
+## 13. Internal consistency review of all ten Scoring Keys
+
+Created `benchmarks/development/pilot10/SCORING_KEY_INTERNAL_REVIEW_NOTES.md` and read it back. The review records the main assumption checks for all ten keys, including:
+- desktop UI inference versus unspecified toolkit;
+- unspecified calculator type and platform;
+- explicit CLI / no-GUI negative control;
+- missing division-by-zero oracle;
+- target/specification conflict and policy conflict;
+- RFC 3339 offset-aware ordering versus unnecessary IANA/DST;
+- UTC epoch milliseconds negative control;
+- New York/London recurring-time ambiguity and DST policy;
+- trusted internal archive versus untrusted public-upload threat model.
+
+The review identified and corrected the A9W2 recurrence-model ambiguity. It also reinforces the criterion-type separation. This review was performed by the same author-side process and is not independent review, expert validation or adjudication.
