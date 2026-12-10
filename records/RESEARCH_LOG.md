@@ -2180,3 +2180,12 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 新增 `benchmarks/development/pilot10/TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md`，並連結至開發集索引、DOCUMENT_MAP、獨立審查交接包及當前狀態頁。
 - **限制：** 關鍵詞檢查不是完整語義洩漏證明；未驗證實際 assembled A/B/C inputs、system settings、模型／版本、工具、權限、generation settings、隨機化或輸出匿名化。
 - **Gate 判定：** G10-03 只完成 Task Packet 子檢查，整體仍開啟。沒有產生正式 A/B/C 分數或獨立公平性審查結果。
+
+## 2026-12-11 — PILOT-10 獨立審查交接包建立與主線狀態校正
+
+- 新增 `benchmarks/ACQJ_PILOT_10_INDEPENDENT_REVIEW_PACKET.md`，集中提供 A/B/C 設計界限、B/C 提示詞精確內容雜湊、比較規程、評分手冊、十組 Task Packet／Scoring Key 直接連結及逐項審查問題。
+- 審查流程明確拆分方法／提示詞審查、領域／必要性金標準審查、評分手冊審查及匿名輸出盲評；同一作者的自我審查不得代替獨立性，第二個 LLM 也不能取代領域專家。
+- 將十組現行 Task Packet 與 Scoring Key 的 Git blob SHA 寫入交接包，供審查者確認版本；Scoring Keys 仍是 provisional。
+- 修正當前狀態摘要：G10-06 已完成候選處置（10 packetized、6 deferred）；G10-03 只有 Task Packet 共通邊界與指定 metadata 結構檢查完成，整體 assembled input／環境一致性仍未完成。
+- 更新 DOCUMENT_MAP、benchmarks README、PILOT-10 開發集索引及 current status，將「審查包已備妥」與「獨立審查已完成」清楚分開。
+- **狀態判定：** 審查材料包已完成並讀回；沒有獨立審查、評估者試編碼、正式比較或新效能分數。PILOT-10 仍未達正式啟動門檻。
