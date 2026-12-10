@@ -1041,3 +1041,12 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - 找到 4 條 self-loop：Task 182 point 3；Task 412 point 4、point 5；Task 686 point 1。這些 self-loop 可能取代應有的前置邊，語義上可能造成下游 gating 缺漏；仍需人工／作者確認。
 - 自我依賴不會令目前函式遞迴，也不會改變自身原始判定；異常在於沒有連接真正的 prerequisite。
 - 更正 14.8 深度分布的解讀：原分布只是刪除 self-loop 後的已標註圖描述，因漏失真實前置邊可能低估 3 個異常任務的深度，不可當作修復後真實難度分布。
+
+
+### 第八輪：ComplexBench DRFR 解讀與論文／英文資料數量差異
+
+- 官方論文 §4.2 的 DRFR 分母是所有 scoring questions 數量，不是 instruction 數量；GPT-4-1106 overall 0.800 不能解讀為 80% 任務完整完成。
+- 論文 §5.2.3 另定義 Original Test（單一 instruction 所有評分點通過）及 Coherent Test（同一 Selection task group 的所有指令皆通過）；多層 Selection 下 GPT-4 Coherent Test 報告 14.9%。這與 DRFR 的單點平均是不同測量對象。
+- 論文 §4.3 報告 1,150 instructions、5,306 scoring questions；官方 README 說 2025-01-29 釋出英文版 data/data_final.json；直接解析目前英文檔案為 1,150 tasks、5,297 questions，差 9 題。
+- 類別平均題數大致吻合 Table 2，但尚無證據確定差異成因。列為版本／統計差異待釐清，不推斷是翻譯遺失。
+- 本輪來源依據：NeurIPS 2024 論文 §4.2、§4.3、§5.2.3；官方 GitHub README 與英文資料快照。
