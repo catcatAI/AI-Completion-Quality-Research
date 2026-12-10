@@ -29,6 +29,7 @@
 ## 跨領域綜合分析
 
 - [完成主張分類架構第一輪試編碼](COMPLETION_CLAIM_SCHEMA_PILOT_2026-12-11.md) — 對 16 筆定義來源試編碼，發現來源層與完成主張層需分離；作者側探索性結果，非一致性證據。
+- [多主張來源拆分試點](MULTI_CLAIM_SOURCE_DECOMPOSITION_PILOT_2026-12-11.md) — 將 NASA V&V、PM²、ART-001、MED-002 拆成 10 個 claim units；顯示流程結束、結果達成、接受及後續責任不可混為一談。
 
 - [跨領域完成定義第二輪蒐集與主線綜合分析](CROSS_DOMAIN_COMPLETION_DEFINITION_SYNTHESIS_2026-12-11.md) — 新增建築、教育、醫療與 AI lifecycle 邊界來源；提出完成主張的候選描述欄位及下一輪主線研究。探索性，非通用標準。
 
