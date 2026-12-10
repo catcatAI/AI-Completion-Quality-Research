@@ -143,5 +143,5 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 - [PILOT-10 tools README](../../tools/README.md)
 - [Balanced arm-order scheduler](../../tools/pilot10_schedule.py)
 - [Scheduler unit tests](../../tools/tests/test_pilot10_schedule.py)
-- The scheduler creates all six A/B/C permutations with counts differing by at most one, assigns them to stable case/repeat block IDs, derives per-block sampling seeds separately, and emits a canonical schedule hash.
+- The scheduler creates all six A/B/C permutations with counts differing by at most one, assigns them to stable case/repeat block IDs, derives per-block sampling seeds separately, and emits a canonical schedule hash. Seed inputs are read from owner-only files; on POSIX, group/other-readable seed files are rejected, and the schedule output is written with owner-only permissions.
 - It is not yet integrated into runner 0.3-draft or a new runner. The source and tests have been added, but tests have not yet been executed in a clean checkout; no pass claim is made.
