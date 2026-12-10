@@ -40,6 +40,8 @@ class ScheduleTests(unittest.TestCase):
         a = schedule_module.derive_sampling_seed("master", "CASE-A::repeat-0001")
         self.assertEqual(a, schedule_module.derive_sampling_seed("master", "CASE-A::repeat-0001"))
         self.assertNotEqual(a, schedule_module.derive_sampling_seed("master", "CASE-B::repeat-0001"))
+        self.assertGreaterEqual(a, 0)
+        self.assertLess(a, 2**63)
         self.assertNotEqual(a, schedule_module.derive_sampling_seed("other", "CASE-A::repeat-0001"))
 
     def test_order_seed_changes_assignment_for_fixture(self):
