@@ -1701,3 +1701,31 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 
 ### 方法增補
 除 TP/FN/FP/TN 外，需獨立評估根因定位、重複計數、措辭穩健性及 AI 專業實作裁量。相依症狀不可自動等同獨立需求缺失；未指定實作細節不可自動當成需求缺口。
+
+
+## 2026-12-10 — ACQJ-PILOT-05：領域知識推導的隱含必要要求與非必要陷阱
+
+### 新增文件
+- `benchmarks/ACQJ_PILOT_05_DOMAIN_INFERRED_REQUIREMENTS_PROTOCOL.md`
+- `benchmarks/ACQJ_PILOT_05_DOMAIN_INFERRED_REQUIREMENTS_RESULTS.md`
+
+### 研究目的
+由單點／多點缺失注入轉向領域知識推導，檢查 AI 能否根據任務前提及可追溯的外部依據，推導未明說的必要條件；同時使用負向控制，防止把一般最佳實務無條件套用。
+
+### 案例與結果
+- T1：RFC 3339 多來源事件排序，指出 offset 正規化需求。
+- D1：UTC epoch milliseconds 排序，未誤要求 IANA/DST。
+- T2：New York／London 未來週期會議，指出 IANA 地區規則；DST gap/fold 政策列 unresolved。
+- D2：單次已知數值 offset 換算，未誤要求 IANA/DST。
+- T3：公開服務解壓不受信任 ZIP/TAR，指出路徑 containment 及 symlink/hardlink 風險。
+- D3：只讀取本程式產生的封存檔，未照搬外部上傳威脅模型。
+- T4：公開網站忘記密碼，指出安全隨機 token、安全儲存、單次／到期及防帳戶枚舉要求。
+- D4：離線本機管理員重設，未照搬公開 email reset 流程。
+
+單次內部描述性結果：8 個預定 confirmed omission 單位指出 8/8；4 個負向控制 confirmed omission 誤報 0/4；T2 有一項 DST 邊界政策保留 unresolved。案例、金標準及評估同源，非盲測、非獨立驗證，不代表母體性能。
+
+### 外部依據
+RFC 3339、IANA Time Zone Database、OWASP Path Traversal Prevention、OWASP Forgot Password Cheat Sheet。來源支持特定領域技術判斷，不代表所有建議在所有任務中一律必要。
+
+### 方法增補
+評估隱含要求時，除 TP/FN/FP 外，必須評估適用性、來源品質、證據鏈、技術要求與產品政策分流，以及負向控制遷移。一般最佳實務不能單獨證明任務必要性。
