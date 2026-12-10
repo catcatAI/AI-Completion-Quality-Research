@@ -12,7 +12,7 @@
 3. **Run**：某模型／提示詞條件對某案例的一次執行。
 4. **Model-condition block**：固定模型及設定下，跨多案例的某一提示詞條件。
 
-不得把要求單位數、案例數與執行次數混成同一分母。多次執行同一案例不是多個獨立案例。
+不得把 CCU 數、案例數與執行次數混成同一分母。多次執行同一案例不是多個獨立案例。
 
 ## 2. 要求判定標籤
 
@@ -33,8 +33,8 @@
 ## 3. 指標與分母
 
 ### 必要要求檢出
-- TP：正確指出的 confirmed-necessary requirement units。
-- FN：未指出的 confirmed-necessary requirement units。
+- TP：正確指出的 confirmed-necessary task_requirement CCUs。
+- FN：未指出的 confirmed-necessary task_requirement CCUs。
 - Recall = TP / (TP + FN)。
 
 ### 必要要求精確度
@@ -115,7 +115,7 @@
 
 1. 確認拿到正確版本的 Task Packet、匿名輸出及評分手冊。
 2. 不猜測輸出來自哪個提示詞組別。
-3. 逐項抽取模型主張，拆成 requirement units。
+3. 逐項抽取模型主張並拆成 MCU，再對照 Scoring Key 中已凍結的 CCU。
 4. 對照 Scoring Key，標記正確、漏失、誤報、條件錯誤及未知處理。
 5. 另評目標保真、決策交接、環境對齊、證據及使用者負擔。
 6. 獨立完成評分後才提交；提交前不得與另一評估者討論。
