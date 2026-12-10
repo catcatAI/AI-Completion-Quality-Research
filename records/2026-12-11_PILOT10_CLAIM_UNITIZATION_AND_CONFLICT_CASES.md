@@ -243,3 +243,15 @@ The two Q7M4 pipeline smoke runs (initial no-think-control run and the later com
 `benchmarks/development/pilot10/pipeline-smoke/2026-12-11.md`
 
 The archive contains both custodian manifests and the user-facing arm-anonymized outputs. It explicitly marks both runs invalid for comparative scoring. The hidden reasoning fields were not extracted or preserved. The development-set README links the artifact.
+
+
+## 18. Third local smoke run: concise envelope still did not complete C
+
+After adding the neutral concise-response sentence to the common envelope, a third Q7M4 A/B/C smoke run was performed with Qwen3 /no_think and a 2,048-token output cap:
+- B: 733 completion tokens, finish_reason stop.
+- A: 219 completion tokens, finish_reason stop.
+- C: 2,048 completion tokens, finish_reason length; runner marked incomplete.
+
+The concise constraint did not prevent C from reproducing much of the PEP framework. The result is archived, including the manifest and user-facing outputs, in `benchmarks/development/pilot10/pipeline-smoke/2026-12-11.md`.
+
+Interpretation is limited to an operational compatibility observation: the full PEP 0.1.1-draft prompt causes this Qwen3-4B local configuration to produce an overlong planning response under a 2,048-token cap. It does not show PEP is ineffective, and it is not a valid A/B/C comparison because C is incomplete. A larger output budget or a separately scoped PEP intake adapter may be tested later, but changing the C prompt would create a new arm version and must be registered separately.
