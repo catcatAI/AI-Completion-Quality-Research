@@ -432,3 +432,24 @@ Exact artifacts:
 - `benchmarks/development/pilot10/pipeline-smoke/L2V9_RUN7_SELF_CODING_REHEARSAL.md`
 
 This is a pipeline smoke block only, not a scored comparison. No independent gold review, evaluator reliability or general PEP-effectiveness claim is supported.
+
+
+## 21. Four-case claim-coding rehearsal and codebook refinement (2026-12-11)
+
+An author-side rehearsal inspected complete local A/B/C smoke outputs for Q7M4, P8C3, T5R1 and L2V9. The purpose was to test whether the CRU / MCU rules could represent actual output differences, not to score model performance.
+
+The rehearsal produced a consolidated record:
+`benchmarks/development/pilot10/FOUR_CASE_CLAIM_CODING_REHEARSAL.md`.
+
+Provisional coding findings:
+- Q7M4: desktop GUI inference remains a gold-key question; C makes an unsupported artifact-existence claim and may over-escalate a low-risk UI design choice; B's GUI plus stdin/stdout wording is ambiguous.
+- P8C3: all arms preserve explicit no-GUI / non-interactive intent; A/B wording about command-line parameters alongside stdin is ambiguous; C asserts checklist completion without supporting evidence.
+- T5R1: C explicitly preserves the missing expected-result oracle and says no test was executed; A/B mention common conventions without clearly marking the oracle unresolved.
+- L2V9: C interprets Traditional Chinese `計算機` as a general-purpose computer rather than a calculator; A/B ask the user to choose programming languages, an unnecessary technical handoff. The key records the intended sense but needs independent adjudication.
+
+The evaluator manual and claim-coding sheet were extended with provisional fields / rules for:
+1. language / locale interpretation when it materially affects target meaning;
+2. status claims (artifact existence, implementation, integration, test execution, target verification, user acceptance, checklist / review completion) and evidence;
+3. clarification / handoff quality, including human product intent versus AI technical choices.
+
+These refinements remain author-side and unvalidated. No TP / FP / FN scores or arm ranking were assigned. They do not establish evaluator reliability, key correctness or PEP effectiveness.
