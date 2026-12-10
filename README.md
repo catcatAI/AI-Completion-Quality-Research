@@ -27,6 +27,7 @@
 | **直接使用提示詞執行包** | **[AI Completion Execution Pack（PEP）0.1.1-draft](prompts/AI_COMPLETION_EXECUTION_PACK.md)** | 🟪 提示詞執行包 |
 | 了解 PEP 比較實驗 | [PILOT-10 開發集索引](benchmarks/development/pilot10/README.md) | 🟧 實驗資料入口 |
 | 定位歷史研究紀錄 | [研究紀錄索引](records/RESEARCH_LOG_INDEX.md) | ⬜ 歷史日誌索引 |
+| 查看 PILOT-10 本機 smoke 執行狀態 | [Pipeline Smoke 索引](benchmarks/development/pilot10/pipeline-smoke/PIPELINE_SMOKE_INDEX.md) | 🟧 開發管線紀錄 |
 
 ## 文件品質與維護
 
