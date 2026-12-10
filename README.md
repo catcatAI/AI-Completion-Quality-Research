@@ -26,7 +26,7 @@
 | 查看評估與證據規則 | [評估方法](methodology/EVALUATION_METHODS.md) · [證據要求](methodology/EVIDENCE_REQUIREMENTS.md) | 🟩 方法 |
 | **直接使用提示詞執行包** | **[AI Completion Execution Pack（PEP）0.1.1-draft](prompts/AI_COMPLETION_EXECUTION_PACK.md)** | 🟪 提示詞執行包 |
 | 了解 PEP 比較實驗 | [PILOT-10 開發集索引](benchmarks/development/pilot10/README.md) | 🟧 實驗資料入口 |
-| 查看最新歷史紀錄 | [研究紀錄](records/RESEARCH_LOG.md) | ⬜ 歷史日誌 |
+| 定位歷史研究紀錄 | [研究紀錄索引](records/RESEARCH_LOG_INDEX.md) | ⬜ 歷史日誌索引 |
 
 ## 文件品質與維護
 
