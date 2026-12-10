@@ -54,6 +54,7 @@
 - [實驗規程](methodology/EXPERIMENT_PROTOCOL.md)
 - [EOD-01 三種分布受控試驗設計](methodology/EXPOSURE_LEARNING_OPERATIONAL_DISTRIBUTION_EXPERIMENT.md)
 - [GHACT-01 GitHub 人類／AI 協作紀錄追蹤研究](methodology/GITHUB_HUMAN_AI_COLLABORATION_TRACE_STUDY.md)
+- [GHACT 事件級資料登錄表](case_studies/GHACT_EVENT_REGISTER.md)
 - [研究紀錄](records/RESEARCH_LOG.md)
 - [案例登錄表](case_studies/CASE_REGISTER.md)
 - [完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md)
@@ -72,7 +73,7 @@
 | 問題提出與定位 | 初稿已建立 |
 | 核心概念與邊界 | 待反例檢查 |
 | 領域評估方法 | 待研究 |
-| 案例蒐集 | 待執行 |
+| 案例蒐集 | 探索性候選已登錄，尚未形成代表性樣本 |
 | 實驗與基準測試 | 未開始 |
 | 跨模型、跨領域驗證 | 未開始 |
 | 研究結論 | 尚無 |
