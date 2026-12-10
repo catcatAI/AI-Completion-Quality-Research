@@ -55,3 +55,10 @@ The pinned llama.cpp source defaults `LLAMA_USE_PREBUILT_UI=ON`. Its UI provisio
 The portable build now sets `LLAMA_BUILD_UI=OFF` and `LLAMA_USE_PREBUILT_UI=OFF`. The pinned llama.cpp source defaults the latter to ON and, with a shallow checkout, can otherwise resolve a mutable Hugging Face UI asset version named `latest`. This experiment uses CLI and HTTP API only; its server wrapper passes `--no-webui`, so the embedded chat UI is outside the test scope.
 
 The clean build's `llama-ui-assets` target was run after changing these flags. It completed successfully and reported `UI: embedded 0 assets`; the CMake cache confirmed both options OFF. The warning that no embedded UI assets are available is expected for this explicitly headless/API-only experiment. It does not affect CLI or HTTP API functionality, but the resulting server must not be used with the built-in UI enabled.
+
+
+## Follow-up: smoke-test build-directory selection corrected
+A static script audit found that `scripts/run-smoke-tests.sh` still hard-coded `build/vulkan`, unlike the build and launcher scripts that honor `LLAMA_BUILD_DIR`. This would cause the post-build smoke tests to exercise the primary build instead of the portable clean build when the documented override is used. The script now sources `scripts/env.sh` and resolves CLI/server binaries through `$LLAMA_BUILD_DIR`. Local `bash -n` passed. The corrected script was committed to the research repository and read back; its blob SHA is `a160cb7fe12794bb3fe17a3596b8047bcf633b87`. Runtime smoke tests remain pending because the clean binaries do not yet exist.
+
+## Resource gate at 2026-12-10 18:31 +0800
+The build was not resumed: available memory was approximately 1.6 GiB while a separate Python process held approximately 9.8 GiB RSS and used about 391% CPU. The existing `build/vulkan-portable-clean` directory and Ninja state were preserved. This is a deliberate resource-safety pause, not a build failure.
