@@ -64,6 +64,7 @@
 - [GHACT-01 GitHub 人類／AI 協作紀錄追蹤研究](methodology/GITHUB_HUMAN_AI_COLLABORATION_TRACE_STUDY.md)
 - [GHACT 事件級資料登錄表](case_studies/GHACT_EVENT_REGISTER.md)
 - [ACQJ-APP-01 應用／遊戲概念擴散與完成覆蓋研究](methodology/APP_GAME_CONCEPT_DIFFUSION_AND_COMPLETION_COVERAGE.md)
+- [ACQJ-CCDR-01 完成覆蓋、任務難度與 AI 命中關係研究](methodology/COMPLETION_COVERAGE_DIFFICULTY_RELATIONSHIP.md)
 - [研究紀錄](records/RESEARCH_LOG.md)
 - [案例登錄表](case_studies/CASE_REGISTER.md)
 - [ACQJ-STD-01 研究標準審核與重新蒐集規程](methodology/STANDARD_AUDIT_AND_RECOLLECTION_PROTOCOL.md)
