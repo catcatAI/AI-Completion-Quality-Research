@@ -138,6 +138,7 @@
 - [ACQJ-CCDR-01 完成覆蓋、任務難度與 AI 命中關係研究](methodology/COMPLETION_COVERAGE_DIFFICULTY_RELATIONSHIP.md)
 - [CCDR-02 受控實驗方案：要求數量、組合拓撲與整體命中](methodology/CCDR_CONTROLLED_EXPERIMENT_PROTOCOL.md)
 - [CCDR-01 ComplexBench 任務級抽樣登錄表](case_studies/CCDR_TASK_SAMPLE_REGISTER.md)
+- [2026-12-11 llama.cpp 乾淨 checkout 重建 checkpoint](records/2026-12-11_LLAMA_CPP_FRESH_CHECKOUT_CHECKPOINT.md)
 - [研究紀錄](records/RESEARCH_LOG.md)
 - [案例登錄表](case_studies/CASE_REGISTER.md)
 - [ACQJ-STD-01 研究標準審核與重新蒐集規程](methodology/STANDARD_AUDIT_AND_RECOLLECTION_PROTOCOL.md)
