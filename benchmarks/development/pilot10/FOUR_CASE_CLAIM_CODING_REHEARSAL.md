@@ -136,3 +136,15 @@ Manual coverage: target / scope deviation and unnecessary handoff can be coded, 
 - It does not validate code generation, implementation, integration, runtime correctness or target-environment delivery.
 
 The four cases remain development-only and previously exposed. Independent reviewers must review the keys and the coding manual before formal scoring.
+
+
+## 6. Follow-up codebook changes after this rehearsal (2026-12-11)
+
+This rehearsal predates the later ten-key CCU atomicity audit and the synthetic F1–F7 dry-run expansion. Subsequent author-side changes:
+- split grouped negative controls into independently assessable CCUs in A9W2, L2V9, N6K2, Q7M4, R4J8 and T5R1;
+- split L2V9's unresolved use-context, delivery-form, target-platform and calculation-scope questions;
+- distinguished `technical_approach` claims from user requirements;
+- moved language / locale interpretation, status claims and handoff-quality guidance into the evaluator manual's Section 11 in sequential order;
+- added synthetic fixtures for partial negative-control compliance, unsupported artifact / test claims and unnecessary technical handoff.
+
+These changes do not retroactively re-score the four actual outputs. Their earlier author-side observations remain historical. Any future coding must use the current Scoring Key and manual versions and record those versions in the coding sheet.
