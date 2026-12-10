@@ -10,8 +10,11 @@ import argparse
 import hashlib
 import itertools
 import json
+import os
 import random
+import stat
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -124,15 +127,38 @@ def validate_schedule(schedule: dict[str, Any], expected_block_ids: list[str] | 
     return errors
 
 
+def read_seed_file(path: Path) -> str:
+    if not path.is_file():
+        raise ValueError(f"seed file does not exist: {path}")
+    if os.name == "posix":
+        mode = stat.S_IMODE(path.stat().st_mode)
+        if mode & 0o077:
+            raise ValueError(f"seed file permissions must be owner-only (0600 or stricter): {path}")
+    value = path.read_text(encoding="utf-8").strip()
+    if not value:
+        raise ValueError(f"seed file is empty: {path}")
+    return value
+
+
 def atomic_write(path: Path, data: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_name(path.name + ".tmp")
-    with temp.open("wb") as handle:
-        handle.write(data)
-        handle.flush()
-        import os
-        os.fsync(handle.fileno())
-    temp.replace(path)
+    fd, temp_name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
+    temp = Path(temp_name)
+    try:
+        if os.name == "posix":
+            os.fchmod(fd, 0o600)
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp, path)
+        if os.name == "posix":
+            os.chmod(path, 0o600)
+    except Exception:
+        try:
+            temp.unlink(missing_ok=True)
+        finally:
+            raise
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -142,8 +168,8 @@ def main(argv: list[str] | None = None) -> int:
     generate = sub.add_parser("generate", help="generate a balanced schedule")
     generate.add_argument("--case", nargs="+", required=True)
     generate.add_argument("--repeat", type=int, default=1)
-    generate.add_argument("--order-seed", required=True)
-    generate.add_argument("--sampling-seed", required=True)
+    generate.add_argument("--order-seed-file", type=Path, required=True)
+    generate.add_argument("--sampling-seed-file", type=Path, required=True)
     generate.add_argument("--output", type=Path, required=True)
 
     verify = sub.add_parser("verify", help="verify schedule integrity and optional expected blocks")
@@ -162,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
             for repeat_index in range(1, args.repeat + 1)
         ]
         try:
-            schedule = build_schedule(block_ids, args.order_seed, args.sampling_seed)
+            schedule = build_schedule(block_ids, read_seed_file(args.order_seed_file), read_seed_file(args.sampling_seed_file))
         except ValueError as exc:
             parser.error(str(exc))
         errors = validate_schedule(schedule, block_ids)
