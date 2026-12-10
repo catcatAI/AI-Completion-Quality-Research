@@ -1154,7 +1154,14 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 
 
 ### R0-01C 追加：研究產物可重現性盤點
-- 預設分支 repository tree 目前有 33 個檔案，均為 Markdown；未見原始資料檔、分析程式、機器可讀結果表、測試程式或環境鎖定檔。
+- 首次核對時，預設分支 repository tree 有 33 個檔案，均為 Markdown；當時未見原始資料檔、分析程式、機器可讀結果表、測試程式或環境鎖定檔。
 - 因此 ComplexBench 全資料集 dep closure 稽核目前可核對文字報告及來源 blob SHA，但不能只靠公開 repo 直接重跑。這是 repo 可見證據的可重現性缺口，不代表 repo 外不存在分析程式或原始資料。
 - 8 題人工覆核目前有文字摘要，仍需原始標註表、第二編碼者紀錄及分歧裁決材料。
 - 新增 R0-P07，將此問題記為證據可重現性缺口；後續需建立可公開的資料取得、程式、依賴、執行命令、機器可讀輸出及 checksum，或明確說明不能公開的原因與替代重現路徑。
+
+
+### R0-P07 部分修復：ComplexBench 重現程式與獨立重算
+- 新增 analysis/complexbench_dep_audit.mjs 與 analysis/README.md，提供無第三方依賴的 Node.js 18+ 重現程序、固定來源 Git blob SHA、執行指令與指標定義。
+- 助手在工具執行環境重新解析官方資料，重算結果：1,150 tasks、5,297 scoring questions、2,915 dep refs、2,129 questions with deps、4,362 null rules、4 self-loops、0 invalid refs、1 missing transitive ancestor reference、1 closure anomaly node。
+- self-loop 位於 Task 182 point 3、Task 412 points 4/5、Task 686 point 1；唯一傳遞祖先缺漏位於 Task 69 point 1（declared dep [4]，而 point 4 dep [0]，故缺少祖先 0）。
+- 這次是對官方資料的獨立重新解析，與既有主要計數一致；新增 Node.js 腳本尚未由使用者本機或第二研究者執行。8 題人工覆核仍缺原始標註表與雙人覆核紀錄。
