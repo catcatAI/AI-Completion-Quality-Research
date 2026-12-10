@@ -67,3 +67,7 @@ After returning to the mainline, four previously exposed cases were converted in
 All four packets preserve original task wording and append the same analysis-only benchmark instruction. This narrows the first PILOT-10 development batch to task intake, requirement identification, ambiguity/oracle handling and planning; it does not evaluate implementation or runtime delivery. All Scoring Keys remain provisional and unreviewed. These cases are previously exposed development material and must never be called sealed or blind-test cases.
 
 A source-document audit also found a historical internal inconsistency in the PILOT-01 preregistration (8-point statement versus 5 listed dimensions/results). This is now recorded in the development inventory; do not reuse the old aggregate score as a PILOT-10 gold standard. The original historical file should receive an erratum before any quantitative reuse.
+
+
+### Historical pilot scoring erratum applied
+The PILOT-01 preregistration now has an appended historical erratum clarifying that the executed scenario scores were 0–5, and the “8 points per group” line was erroneous. The original record was preserved; no retrospective score was invented or rescaled. The PILOT-10 development inventory was updated to mark this correction complete.
