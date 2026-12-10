@@ -2324,3 +2324,15 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 將資料保存分為 restricted custodian archive 與 evaluator package；arm mapping、raw payload、Scoring Key、credentials 不得混入 evaluator package。僅建立資料夾不構成權限隔離或備份證據。
 - 更新 PILOT-10 README、獨立比較規程及 current status，保留 runner 0.3-draft 與歷史 smoke 結果，不覆寫或升格。
 - **限制與 Gate 判定：** 本輪只完成原始碼閱讀與驗收規格，未修改或執行 runner，未跑 FR-01–FR-15，未驗證 OS 帳號隔離或備份。G10-03 仍部分完成；G10-07、G10-08 仍未通過；G10-12 未開始。沒有新增模型輸出或效能分數。
+
+
+## 2026-12-11 — PILOT-10 平衡隨機化排程器實作候選與種子保管修正
+
+- 新增 `benchmarks/tools/pilot10_schedule.py`：將六種 A/B/C 排列預先分配到穩定的 `CASE::repeat-NNNN` block ID；總 block 數不能被六整除時，各排列出現次數差不超過一。
+- 排程先對 block ID 排序，再以 order seed 派生的 deterministic RNG 洗牌排列槽位，因此輸入案例清單重新排序不會改變同一 block 的排列指派。
+- Sampling seed 與 order seed 分離；每個 sampling seed 由 master sampling seed + stable block ID 的 SHA-256 派生，並限制在非負 signed 64-bit 範圍，以降低 API seed 型別相容風險。
+- 排程含 canonical JSON SHA-256；驗證器檢查 schema、六種排列、平衡度、block ID 集合、seed 範圍及雜湊。
+- 加入 seed-file 讀取：POSIX 系統拒絕 group/other 可讀寫的 seed file；不再把 seed 值直接放在命令列，避免 process listing／shell history 洩漏。排程輸出及暫存檔採 owner-only 權限，使用唯一暫存檔、fsync 與 atomic replace。
+- 新增 `benchmarks/tools/tests/test_pilot10_schedule.py`，涵蓋輸入清單順序不變性、六排列平衡、非六倍數平衡、sampling seed 穩定性及範圍、order seed 變化、hash tampering、block mismatch、duplicate ID、seed file 權限及輸出檔權限。
+- 新增 `benchmarks/tools/README.md`，並更新 PILOT-10 README、凍結 runner checklist、current status 及 DOCUMENT_MAP。
+- **重要限制：** 本輪只新增程式碼與測試檔，未在乾淨 checkout 實際執行 unittest，未整合至 runner，也未用獨立帳號驗證 custody。原始碼提交不等於測試通過；FR-01–FR-05 仍未通過，G10-07 仍未通過，G10-03 仍部分完成，G10-08 未通過，G10-12 未開始。
