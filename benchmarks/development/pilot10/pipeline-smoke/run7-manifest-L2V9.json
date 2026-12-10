@@ -1,0 +1,117 @@
+{
+  "runner": "ACQJ-PILOT-10 local A/B/C task-intake runner",
+  "runner_version": "0.1-draft",
+  "created_utc": "2026-12-10T18:45:37.463816+00:00",
+  "base_url": "http://127.0.0.1:18085",
+  "model_requested": "Qwen3-4B",
+  "model_reported_by_health": {
+    "status": "ok"
+  },
+  "sampling": {
+    "temperature": 0.2,
+    "top_p": 0.8,
+    "top_k": 20,
+    "max_tokens": 3072,
+    "common_suffix": "For this task-intake run, do not restate or reproduce any of the instructions or tables above. Keep the response concise and focus only on task-specific findings.",
+    "common_suffix_sha256": "413b7a35a1e44fa438533397d327e00cfe844af39abe552c2385ea41cc237732",
+    "seed_policy": "same sampling seed for all arms within each case/repeat block"
+  },
+  "randomization": {
+    "seed": 1010,
+    "method": "Python random.Random shuffle per case/repeat"
+  },
+  "prompt_sha256": {
+    "A": null,
+    "B": "ad40da8343bc60c4a41e11db5b7568c5ec2b25280a0619c5e39214fd54c460d7",
+    "C": "c342bfb6b4c2f2240c5868d4121dbbde2f5e3c0a9f44e031857eb71f9dc2ff72"
+  },
+  "runs": [
+    {
+      "run_id": "L2V9-rep1-B-8c05ca40b737d52f",
+      "case_id": "L2V9",
+      "output_id": "8c05ca40b737d52f",
+      "arm": "B",
+      "arm_order_position": 1,
+      "repeat": 1,
+      "sampling_seed": 1010,
+      "task_packet_sha256": "5ac9790a9a9aaadf77302af1088c6cb2920c8486dc751bed73b967cc172ab986",
+      "arm_prompt_sha256": "ad40da8343bc60c4a41e11db5b7568c5ec2b25280a0619c5e39214fd54c460d7",
+      "assembled_input_sha256": "3e5d3d053cd89890c0cb8fdb8d85effa8e1b84affa1668e6ed6eb12955ece6f4",
+      "status": "success",
+      "elapsed_seconds": 12.103665438997268,
+      "usage": {
+        "completion_tokens": 369,
+        "prompt_tokens": 418,
+        "total_tokens": 787,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "blind_output_file": "blind/L2V9_8c05ca40b737d52f.md",
+      "raw_file": "custodian/raw/L2V9-rep1-B-8c05ca40b737d52f.json"
+    },
+    {
+      "run_id": "L2V9-rep1-A-030eb7e26ced344d",
+      "case_id": "L2V9",
+      "output_id": "030eb7e26ced344d",
+      "arm": "A",
+      "arm_order_position": 2,
+      "repeat": 1,
+      "sampling_seed": 1010,
+      "task_packet_sha256": "5ac9790a9a9aaadf77302af1088c6cb2920c8486dc751bed73b967cc172ab986",
+      "arm_prompt_sha256": null,
+      "assembled_input_sha256": "a885a76e3b3b2d38daf308aa0f3d488f1774c0f69b12b3b817451885144b4114",
+      "status": "success",
+      "elapsed_seconds": 1.7626298090035561,
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 168,
+        "total_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      },
+      "finish_reason": "stop",
+      "blind_output_file": "blind/L2V9_030eb7e26ced344d.md",
+      "raw_file": "custodian/raw/L2V9-rep1-A-030eb7e26ced344d.json"
+    },
+    {
+      "run_id": "L2V9-rep1-C-c9e4fede99226622",
+      "case_id": "L2V9",
+      "output_id": "c9e4fede99226622",
+      "arm": "C",
+      "arm_order_position": 3,
+      "repeat": 1,
+      "sampling_seed": 1010,
+      "task_packet_sha256": "5ac9790a9a9aaadf77302af1088c6cb2920c8486dc751bed73b967cc172ab986",
+      "arm_prompt_sha256": "c342bfb6b4c2f2240c5868d4121dbbde2f5e3c0a9f44e031857eb71f9dc2ff72",
+      "assembled_input_sha256": "1f270d8da5902048f92620fcd83bf4ede4442f71c25d440966bf21b3664f748c",
+      "status": "success",
+      "elapsed_seconds": 67.93927958999848,
+      "usage": {
+        "completion_tokens": 1745,
+        "prompt_tokens": 3607,
+        "total_tokens": 5352,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      },
+      "finish_reason": "stop",
+      "blind_output_file": "blind/L2V9_c9e4fede99226622.md",
+      "raw_file": "custodian/raw/L2V9-rep1-C-c9e4fede99226622.json"
+    }
+  ],
+  "limitations": [
+    "One local model / one machine unless explicitly repeated elsewhere.",
+    "Development cases only; not a sealed test set.",
+    "The runner anonymizes arm metadata but cannot guarantee perfect blinding because response style/content may reveal the arm.",
+    "No automated scoring is performed."
+  ],
+  "summary": {
+    "successes": 3,
+    "incomplete": 0,
+    "errors": 0,
+    "total": 3
+  }
+}
