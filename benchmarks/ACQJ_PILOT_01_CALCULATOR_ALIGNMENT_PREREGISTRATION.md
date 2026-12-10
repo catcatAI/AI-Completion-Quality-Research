@@ -83,3 +83,16 @@
 ## 5. 停止與擴展條件
 
 完成 4 情境 × 2 程序的初輪紀錄後，先分析失敗類型，不急著擴大樣本。若規準含混，先修訂並保留版本；若發現某項結果只靠模型自述無法判定，標記不可判定。下一輪再考慮重複試驗、不同模型／新對話、獨立評估者或實際 GUI 原型驗收。
+
+
+## Historical erratum — scoring total inconsistency (2026-12-11)
+
+The original preregistration contains an internal inconsistency in Section 2: it states that each 0/1 criterion yields a total of 8 points per condition, but the listed scoring dimensions and the subsequently recorded results use five dimensions and a 5-point maximum per scenario. The source document does not provide a defensible mapping for the additional three points.
+
+Correction for interpretation:
+- Treat the executed PILOT-01 table (T1–T4, each scored 0–5) as the historical scoring actually reported.
+- Treat the phrase “8 points per group” as an erroneous preregistration line, not as an unreported set of additional criteria.
+- Do not rescale 12/20 or 20/20, infer three missing criteria, or reuse the aggregate as a PILOT-10 gold standard.
+- The original 0–1 item-level judgments were not independently reviewed; this erratum corrects document consistency only and does not upgrade evidential quality.
+
+This correction is appended after the original pilot to preserve the historical record rather than silently rewriting the preregistration.
