@@ -252,3 +252,41 @@ Current counts:
 - 0 sealed-test cases.
 
 For this local Qwen3-4B configuration, explicit thinking disable plus a 3,072-token cap allowed the full C-arm output to complete in the smoke run. The PEP prompt still produced substantially more input and output tokens than A/B in this single case. Do not infer general model performance. Formal runs must freeze the model, server, thinking mode, generation budget, common suffix, and exact Task Packet hashes before execution; any scoped adapter or changed generation envelope is a new registered condition.
+
+
+## 14. Correction: Run 4 completed the local pipeline smoke (2026-12-11)
+
+The earlier Section 13 describes Runs 1–3 and remains a historical snapshot. A fourth Q7M4 smoke block was subsequently completed:
+- Qwen3-4B Q4_K_M, local Vulkan llama.cpp server.
+- Explicit `chat_template_kwargs: {"enable_thinking": false}`.
+- Completion cap 3,072 tokens.
+- Additional identical concise-response suffix after each Task Packet.
+- Randomized order B → A → C; seed 1010; one run per arm.
+- All three outputs ended with `finish_reason=stop`.
+
+Observed usage:
+| Arm | Prompt tokens | Completion tokens | Elapsed seconds |
+|---|---:|---:|---:|
+| B | 468 | 745 | 24.86 |
+| A | 218 | 213 | 6.98 |
+| C | 3,657 | 2,173 | 81.54 |
+
+Run 4 is a complete pipeline smoke test, **not a valid scored comparison**. It is one previously exposed development case, one model, one run per arm, without independent scoring. A second llama-server process was concurrently observed on another local port, so elapsed-time comparisons are descriptive only.
+
+Run 4 artifacts:
+- `benchmarks/development/pilot10/pipeline-smoke/run4-manifest.json`
+- `benchmarks/development/pilot10/pipeline-smoke/run4-output-B-Q7M4.md`
+- `benchmarks/development/pilot10/pipeline-smoke/run4-output-A-Q7M4.md`
+- `benchmarks/development/pilot10/pipeline-smoke/run4-output-C-Q7M4.md`
+- `benchmarks/development/pilot10/pipeline-smoke/Q7M4_RUN4_SELF_CODING_REHEARSAL.md`
+
+Current counts remain:
+- 10/16 candidate cases packetized.
+- 10 provisional Scoring Keys drafted and internally type-audited.
+- 0 independent Scoring Key reviews.
+- 0 formal evaluator pilot-coded cases.
+- 4 local pipeline smoke blocks; one complete all-arm smoke, none scored.
+- 0 valid scored A/B/C comparison blocks.
+- 0 sealed-test cases.
+
+The 3,072-token cap and explicit no-thinking setting are smoke-tested only. They must be frozen with model, server, common suffix and exact Task Packet hashes before formal runs. The extra concise suffix in Run 4 is not silently part of the frozen benchmark condition.
