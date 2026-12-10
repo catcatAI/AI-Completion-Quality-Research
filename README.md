@@ -92,7 +92,7 @@
 - [CCET-01 計算機完成範圍擴張與未知缺失發現試驗](methodology/CCET_CALCULATOR_UNKNOWN_OMISSION_PROTOCOL.md)
 - [CCET-01 要求級事件登錄表模板](case_studies/CCET_REQUIREMENT_EVENT_REGISTER_TEMPLATE.md)
 - [TEIA／HADH 目標環境意圖對齊與人機決策交接](methodology/TEIA_HADH_DECISION_HANDOFF.md)
-- [AI Completion Execution Pack（提示詞執行包，0.1.0-draft）](prompts/AI_COMPLETION_EXECUTION_PACK.md)
+- [AI Completion Execution Pack（提示詞執行包，0.1.1-draft）](prompts/AI_COMPLETION_EXECUTION_PACK.md)
 - [AI 提示詞、Agent 工作流與完成性判定方案比較（探索性）](research/PROMPT_AGENT_WORKFLOW_AND_COMPLETION_PACK_LANDSCAPE_2026-12-10.md)
 - [完成性治理與 Outcome Alignment 深入比較（第二輪）](research/COMPLETION_GOVERNANCE_AND_OUTCOME_ALIGNMENT_DEEP_COMPARISON_2026-12-10.md)
 - [未表達要求的四種來源與處理方式](research/UNEXPRESSED_REQUIREMENTS_FOUR_SOURCE_TYPES_2026-12-10.md)
