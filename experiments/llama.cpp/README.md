@@ -62,13 +62,13 @@ bash scripts/run-tool-call-test.sh
 建置前應確認沒有其他大型編譯／訓練工作造成記憶體壓力。原機乾淨建置曾因另一個高記憶體工作正在執行而主動中斷；目前已完成原機 clean build 與研究庫乾淨 checkout 的同機重建、CLI／HTTP／tool-call 及 Vulkan 推論驗收；另一台電腦／乾淨 OS 重建仍未完成。
 
 ## 研究庫保存項目
-- `experiments/reproducibility-manifest-2026-12-10.md`：來源、模型、參數及可重現層級。
-- `experiments/toolchain-lock-2026-12-10.md`：實際工具鏈版本及本機套件雜湊。
-- `experiments/build-and-device-check-2026-12-10.md`：原機建置及 GPU 辨識證據。
-- `experiments/model-baseline.md`：模型來源、固定 revision、大小與 SHA-256。
-- `experiments/first-inference-and-server-smoke-2026-12-10.md`：CLI、Server、wrapper 測試結果。
-- `experiments/tool-call-roundtrip-evidence-2026-12-10.md`：工具呼叫往返證據。
-- `experiments/clean-build-validation-2026-12-10.md`：乾淨建置測試與中斷原因。
+- [可重現性 manifest](experiments/reproducibility-manifest-2026-12-10.md)：來源、模型、參數及可重現層級。
+- [工具鏈版本與雜湊鎖定](experiments/toolchain-lock-2026-12-10.md)：實際工具鏈版本及本機套件雜湊。
+- [建置與裝置檢查](experiments/build-and-device-check-2026-12-10.md)：原機建置及 GPU 辨識證據。
+- [模型基線](experiments/model-baseline.md)：模型來源、固定 revision、大小與 SHA-256。
+- [首次推論與 Server smoke](experiments/first-inference-and-server-smoke-2026-12-10.md)：CLI、Server、wrapper 測試結果。
+- [工具呼叫往返證據](experiments/tool-call-roundtrip-evidence-2026-12-10.md)：工具呼叫往返證據。
+- [乾淨建置驗證](experiments/clean-build-validation-2026-12-10.md)：乾淨建置測試與中斷原因。
 - `scripts/`：重建及重測腳本。
 
 ## 已完成
