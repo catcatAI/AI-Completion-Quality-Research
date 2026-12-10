@@ -221,7 +221,6 @@ def main() -> int:
                         "message_role": message.get("role"),
                         "assistant_content": answer,
                         "finish_reason": choice.get("finish_reason"),
-                        "model_reported_by_response": response.get("model"),
                         "usage": usage,
                     }
                     raw_record = {
