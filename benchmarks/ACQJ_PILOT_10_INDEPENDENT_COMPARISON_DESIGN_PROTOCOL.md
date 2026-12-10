@@ -617,3 +617,12 @@ The meaning is interpreted by criterion_type. For task_requirement, confirmed me
 All ten current Scoring Keys now contain explicit provisional CCU status registers. Q7M4's GUI-specific R2 is unresolved pending independent product-form adjudication. Cases N6K2 and R4J8 have no positive task_requirement recall denominator; their constructs are evaluated in separate conflict / governance / safe-planning families.
 
 This improves codebook reproducibility but remains author-side. No independent gold validation, adjudication or evaluator reliability is established.
+
+
+## 30. Frozen-runner acceptance requirements (2026-12-11)
+
+A source-level review of runner 0.3-draft was translated into the [PILOT-10 frozen-runner acceptance checklist](development/pilot10/FROZEN_RUNNER_ACCEPTANCE_CHECKLIST_2026-12-11.md).
+
+The checklist requires a pre-generated balanced six-permutation schedule keyed by stable block IDs; independent order and sampling seed policies; exact request and raw response/error byte retention; immutable attempt/retry records; atomic writes and crash recovery; artifact inventory and hash verification; tested custodian/evaluator access separation; and FR-01–FR-15 failure-injection tests.
+
+This is a requirements specification, not a runner implementation or passed test report. The existing 0.3-draft source and smoke outputs remain unchanged. G10-03 remains partial; G10-07 and G10-08 remain open; G10-12 remains not started. Formal execution is still blocked.
