@@ -2292,3 +2292,12 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 舊版與修正版同時改變 Task Packet wording 與 seed；差異只能作觀察，不能宣稱措辭修正造成 A-arm 改變。
 - **覆蓋收尾：** 八個 pipeline-complete smoke blocks 均已有作者側結構化 MCU／CCU 演練；N6K2 舊版與修正版明確分為兩個不同 run blocks。所有演練仍屬作者側，0 個獨立 evaluator coding、0 個正式評分比較。
 - 更新 Pipeline Smoke Index、PILOT-10 README、DOCUMENT_MAP 及 current status。作者側結構化演練覆蓋子任務已完成；不代表 G10-05 的獨立 evaluator pilot coding 完成。
+
+## 2026-12-11 — 八個 PILOT-10 smoke blocks 作者側結構化編碼覆蓋完成與跨案例稽核
+
+- 完成八個 pipeline-complete blocks 的結構化 MCU／CCU 作者側編碼：Q7M4、P8C3、T5R1、L2V9、N6K2 舊版、R4J8、K8P1、N6K2 修正版；合計 24 份 A/B/C archived outputs。
+- 新增 `benchmarks/development/pilot10/SMOKE_STRUCTURED_CODING_CROSS_CASE_AUDIT_2026-12-11.md`，彙整三臂在目標保真、技術交接、未決 Oracle、政策衝突、negative controls、status claim 與回應成本上的候選模式。
+- 跨案例稽核確認：A 有時簡潔且技術判斷正確，但可能跟隨顯眼規格而替換原目標；B 常辨識未知但可能錯誤折衷或把技術問題交給人類；C 有較完整結構但不保證語義正確，可能重複未知、錯置決策權、錯誤標記狀態或過度延伸檢查。
+- 以上只屬單一 local Qwen3-4B Q4_K_M、每臂每案例單次執行的作者側描述；runner／seed／packet 版本並非全部相同，不能彙總為正式效果估計或 A/B/C 排名。
+- 八個 blocks 的 structured coding author-side coverage 已完成；但獨立 evaluator coding 仍為 0，正式 scored comparisons 仍為 0，sealed test cases 仍為 0。
+- **階段判定：** 作者側結構化編碼與跨案例稽核子任務完成；G10-05 獨立 evaluator pilot coding、G10-01／02／04 獨立審查及 G10-07／08／09／10／11／12 仍未完成。
