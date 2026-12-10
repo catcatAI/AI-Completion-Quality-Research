@@ -431,3 +431,10 @@ DRFR = \frac{\sum_{i,j} r'_{ij}}{\sum_i m_i}
 ## 17. 下一階段：受控實驗方案
 
 已建立 [CCDR-02 受控實驗方案](CCDR_CONTROLLED_EXPERIMENT_PROTOCOL.md)，把要求數量、組合拓撲、依賴深度、Selection 分支、邊際命中、聯合命中及完成宣告分開操作化。這是尚未執行的研究設計，不能引用為實驗結果。
+
+
+## 17. ComplexBench 全資料集依賴稽核的重現入口
+
+全資料集結構稽核已加入可重跑程式，固定官方英文資料檔 Git blob SHA，並記錄 1,150 tasks、5,297 scoring questions、2,915 dep references、4 self-loops 及 1 個傳遞祖先缺漏。詳見 [CCDR 任務級登錄表 §8](../case_studies/CCDR_TASK_SAMPLE_REGISTER.md) 與 [ComplexBench 稽核重現程序](../analysis/README.md)。
+
+此重現程序只驗證資料結構與依賴閉包，不替代對依賴語義的人工判斷，也不包含模型輸出或任務完成率。
