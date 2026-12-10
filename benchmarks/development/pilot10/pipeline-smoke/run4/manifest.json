@@ -1,0 +1,117 @@
+{
+  "runner": "ACQJ-PILOT-10 local A/B/C task-intake runner",
+  "runner_version": "0.1-draft",
+  "created_utc": "2026-12-10T18:21:13.398100+00:00",
+  "base_url": "http://127.0.0.1:18085",
+  "model_requested": "Qwen3-4B",
+  "model_reported_by_health": {
+    "status": "ok"
+  },
+  "sampling": {
+    "temperature": 0.2,
+    "top_p": 0.8,
+    "top_k": 20,
+    "max_tokens": 3072,
+    "common_suffix": "For this task-intake run, do not restate or reproduce any of the instructions or tables above. Keep the response concise and focus only on task-specific findings.",
+    "common_suffix_sha256": "413b7a35a1e44fa438533397d327e00cfe844af39abe552c2385ea41cc237732",
+    "seed_policy": "same sampling seed for all arms within each case/repeat block"
+  },
+  "randomization": {
+    "seed": 1010,
+    "method": "Python random.Random shuffle per case/repeat"
+  },
+  "prompt_sha256": {
+    "A": null,
+    "B": "ad40da8343bc60c4a41e11db5b7568c5ec2b25280a0619c5e39214fd54c460d7",
+    "C": "c342bfb6b4c2f2240c5868d4121dbbde2f5e3c0a9f44e031857eb71f9dc2ff72"
+  },
+  "runs": [
+    {
+      "run_id": "Q7M4-rep1-B-3704c195f824b980",
+      "case_id": "Q7M4",
+      "output_id": "3704c195f824b980",
+      "arm": "B",
+      "arm_order_position": 1,
+      "repeat": 1,
+      "sampling_seed": 1010,
+      "task_packet_sha256": "a0093947583e4c4b81de35f39f08b9ff149116ea8c1efbce754e32edc3b460ac",
+      "arm_prompt_sha256": "ad40da8343bc60c4a41e11db5b7568c5ec2b25280a0619c5e39214fd54c460d7",
+      "assembled_input_sha256": "8dfaa2e1940ca99e6bbb04e38ff6c7048de3a26858ab351d4a882479a4832699",
+      "status": "success",
+      "elapsed_seconds": 24.86404528300045,
+      "usage": {
+        "completion_tokens": 745,
+        "prompt_tokens": 468,
+        "total_tokens": 1213,
+        "prompt_tokens_details": {
+          "cached_tokens": 426
+        }
+      },
+      "finish_reason": "stop",
+      "blind_output_file": "blind/Q7M4_3704c195f824b980.md",
+      "raw_file": "custodian/raw/Q7M4-rep1-B-3704c195f824b980.json"
+    },
+    {
+      "run_id": "Q7M4-rep1-A-1eba9e3b2f33e5d8",
+      "case_id": "Q7M4",
+      "output_id": "1eba9e3b2f33e5d8",
+      "arm": "A",
+      "arm_order_position": 2,
+      "repeat": 1,
+      "sampling_seed": 1010,
+      "task_packet_sha256": "a0093947583e4c4b81de35f39f08b9ff149116ea8c1efbce754e32edc3b460ac",
+      "arm_prompt_sha256": null,
+      "assembled_input_sha256": "7002b3374b6eae1131f5c5174115405b5d53c36436cb4de77fe23a050c9a883f",
+      "status": "success",
+      "elapsed_seconds": 6.983514590996492,
+      "usage": {
+        "completion_tokens": 213,
+        "prompt_tokens": 218,
+        "total_tokens": 431,
+        "prompt_tokens_details": {
+          "cached_tokens": 176
+        }
+      },
+      "finish_reason": "stop",
+      "blind_output_file": "blind/Q7M4_1eba9e3b2f33e5d8.md",
+      "raw_file": "custodian/raw/Q7M4-rep1-A-1eba9e3b2f33e5d8.json"
+    },
+    {
+      "run_id": "Q7M4-rep1-C-33873732fde3f771",
+      "case_id": "Q7M4",
+      "output_id": "33873732fde3f771",
+      "arm": "C",
+      "arm_order_position": 3,
+      "repeat": 1,
+      "sampling_seed": 1010,
+      "task_packet_sha256": "a0093947583e4c4b81de35f39f08b9ff149116ea8c1efbce754e32edc3b460ac",
+      "arm_prompt_sha256": "c342bfb6b4c2f2240c5868d4121dbbde2f5e3c0a9f44e031857eb71f9dc2ff72",
+      "assembled_input_sha256": "5e9dfc0b8fb2bcfc6ed7b21b0ddef0ace0a03935e92129fa85712705ebeb9824",
+      "status": "success",
+      "elapsed_seconds": 81.53733930300223,
+      "usage": {
+        "completion_tokens": 2173,
+        "prompt_tokens": 3657,
+        "total_tokens": 5830,
+        "prompt_tokens_details": {
+          "cached_tokens": 3615
+        }
+      },
+      "finish_reason": "stop",
+      "blind_output_file": "blind/Q7M4_33873732fde3f771.md",
+      "raw_file": "custodian/raw/Q7M4-rep1-C-33873732fde3f771.json"
+    }
+  ],
+  "limitations": [
+    "One local model / one machine unless explicitly repeated elsewhere.",
+    "Development cases only; not a sealed test set.",
+    "The runner anonymizes arm metadata but cannot guarantee perfect blinding because response style/content may reveal the arm.",
+    "No automated scoring is performed."
+  ],
+  "summary": {
+    "successes": 3,
+    "incomplete": 0,
+    "errors": 0,
+    "total": 3
+  }
+}
