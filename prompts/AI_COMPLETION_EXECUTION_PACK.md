@@ -334,3 +334,38 @@
 - 整合完成性多維分類、未知缺失檢查、目標環境區分、人機決策交接、要求級追溯及證據導向驗收。
 - 同時提供完整主提示詞與精簡啟動版。
 - 明確標示未經受控試驗；尚無提示詞有效性結果。
+
+
+---
+
+## H. 相關既有方案與定位修正（2026-12-10）
+
+本提示詞不是已證明的新型通用 Agent 治理框架。後續搜尋已找到多個高度相關方案：
+- `odai`：通用 Agent 任務治理，涵蓋目標、事實、假設、授權、風險、驗收、證據及完成。
+- `agent-prompt-builder`：跨 Agent 的通用提示詞產生、lint 及行為評測。
+- `agent.task`：機器可讀的目標、驗收、限制、預算及回復契約。
+- `agent-spec`：人類意圖轉成需求 IR、Task Contract、確定性驗證與追溯。
+- `agent-core`：coding Agent 執行紀律及主動驗證。
+- TiGanEval：研究 Agent 能否將使用者指令視為不完整證據，並從環境中推導未明說但必要的要求。
+
+參考：
+- https://github.com/orziz/odai
+- https://github.com/marmixes/agent-prompt-builder
+- https://github.com/shailvshah/agent-task
+- https://github.com/ZhangHanDong/agent-spec
+- https://github.com/nguyenxp3n/agent-core
+- https://arxiv.org/abs/2610.17757
+
+TiGanEval 將 stated requirements、inferred requirements 與 true requirements 分開，並在 64 個軟體工程及研究任務中測量 outcome alignment。其結果顯示，將指令視為 evidence 的 prompting 能改善相對字面執行的表現，但未達完整資訊條件；plan mode 也未單獨消除差距。此結果僅適用於該 benchmark 設計與評估條件。
+
+**定位修正：**
+PEP 0.1.0 應視為研究型原型，而非宣稱新穎的通用完成框架。它目前較值得檢驗的增量是：
+1. 要求來源、必要性、適用條件與時間狀態的結構化紀錄；
+2. 區分環境可發現的隱含要求與只能由領域／產品判斷提出的必要要求；
+3. 區分初始可知、任務期間發現、交付後使用才形成的新需求；
+4. 跨領域測試必要性判定與未知缺失歸因；
+5. 與既有通用治理框架及 outcome-alignment prompting 進行同條件比較。
+
+後續研究應把 odai、agent-prompt-builder 作為通用治理／提示詞對照；軟體任務可加入 agent-spec、agent-core；agent.task 作為機器可讀任務契約對照；TiGanEval 作為能力構念與評測設計參照。
+
+在完成實際安裝、測試案例審查及同條件比較之前，不得宣稱 PEP 優於上述方案或具有已證明的新穎性。
