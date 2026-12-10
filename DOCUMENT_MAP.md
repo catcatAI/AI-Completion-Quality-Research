@@ -54,7 +54,10 @@
 | [品質判斷框架](research/QUALITY_JUDGMENT.md) | 概念框架 | Draft | 品質判斷面向 |
 | [領域差異](research/DOMAIN_DIFFERENCES.md) | 領域比較 | Draft | 不同領域不可直接共用同一品質尺度 |
 | [研究問題與假設](research/RESEARCH_QUESTIONS.md) | 研究問題 | Draft | 研究問題、假設與待驗證方向 |
+| [完成定義總登錄表索引](research/COMPLETION_DEFINITION_REGISTER_INDEX.md) | 定義索引 | Active | 12 個定義項目的行號定位 |
 | [完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md) | 定義資料庫 | Exploratory | 已蒐集定義與來源；非完整普查 |
+| [ACQJ-R01 第一輪重新蒐集索引](research/ACQJ_RECOLLECTION_ROUND_01_REGISTER_INDEX.md) | 來源索引 | Active | 20 個來源項目的行號定位 |
+| [ACQJ-R01 第一輪重新蒐集登錄表](research/ACQJ_RECOLLECTION_ROUND_01_REGISTER.md) | 來源登錄 | Exploratory | 第一輪探索性來源蒐集；非代表性普查 |
 | [R0 研究原始意圖與執行基準](research/R0_INTENT_AND_EXECUTION_BASELINE.md) | 研究治理／主線盤點 | Active | 防止助手整理取代研究者原意 |
 | [CIGH 相關研究登錄表](research/CIGH_RELATED_WORK_REGISTER.md) | 文獻登錄 | Exploratory | 完成意圖落差相關研究 |
 | [R0-01C 主張－來源－證據抽查矩陣](research/CLAIM_EVIDENCE_AUDIT_R0_01C.md) | 證據稽核 | Exploratory | 抽查研究主張是否有來源與證據 |
