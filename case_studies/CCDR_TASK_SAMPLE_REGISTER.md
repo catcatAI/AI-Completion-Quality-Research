@@ -153,3 +153,10 @@ point 1 的文字與原指令直接衝突；依其後續依賴關係，合理懷
 - Task 69 point 1 dep=[4]、point 4 dep=[0]，point 1 缺少傳遞祖先 point 0。
 - Self-loop：Task 182 point 3；Task 412 point 4、5；Task 686 point 1。按任務語義，這些節點可能缺少真正的前置依賴；不自行修正官方資料。
 - 這些是 dep 標註完整性問題的候選，不是 evaluator 遞迴缺陷。原始資料、人工修訂副本與待作者確認狀態必須分開保存。
+
+
+### 7.7 DRFR 與完整任務成功的區別
+
+官方論文的 DRFR 是依賴聚合後的評分問題平均通過率，不是任務完整完成率。論文另以 Original Test 測單一指令的全題通過，以 Coherent Test 測同一 Selection task group 的整組通過。不得把 Table 5 的 DRFR 當作全部任務完成率。
+
+另，論文報告 5,306 scoring questions，而目前官方英文資料快照為 5,297；差 9 題，成因待查。此差異不可直接歸因於翻譯遺漏。
