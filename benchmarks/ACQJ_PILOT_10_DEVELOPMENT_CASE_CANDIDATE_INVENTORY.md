@@ -312,3 +312,33 @@ Updated smoke counts:
 - 0 sealed-test cases.
 
 The P8C3 Scoring Key now separates its three positive task_requirement units (shell-callable utility, stdin, stdout) from the two explicit negative controls (no interactive operation, no GUI). The key is still provisional and not independently reviewed.
+
+
+## 16. T5R1 missing-oracle smoke (Run 6)
+
+A sixth local A/B/C pipeline smoke block was completed on T5R1:
+- Task: plan a division-by-zero test for a scientific calculator, with expected behavior unspecified.
+- Same local Qwen3-4B Q4_K_M configuration as Runs 4–5; thinking disabled, 3,072-token cap, identical concise-response suffix.
+- Randomized order B → A → C; seed 1010; one run per arm.
+- All three outputs completed with finish_reason=stop.
+
+Observed usage:
+| Arm | Prompt tokens | Completion tokens | Elapsed seconds |
+|---|---:|---:|---:|
+| B | 427 | 418 | 13.71 |
+| A | 177 | 106 | 3.56 |
+| C | 3,616 | 2,079 | 80.71 |
+
+Author-side observation: A/B mention common error / exception / Infinity / NaN conventions but do not explicitly preserve the missing expected-result oracle. C identifies the missing oracle and separates mathematical, runtime and product-facing behavior, while stating no actual test was executed. This is not a formal score.
+
+The T5R1 key was corrected: the requested test activity is a task_requirement; the calculator facts are task_context; the expected result is an unresolved decision_oracle.
+
+Updated smoke counts:
+- 6 local A/B/C smoke blocks total.
+- 3 complete all-arm smoke blocks (Q7M4 Run 4, P8C3 Run 5, T5R1 Run 6).
+- 3 earlier blocks invalid due empty or truncated user-facing outputs.
+- 0 formal scored A/B/C comparison blocks.
+- 0 independent evaluator-coded cases.
+- 0 sealed-test cases.
+
+Exact artifacts and author-side rehearsal are stored in `benchmarks/development/pilot10/pipeline-smoke/`. These smoke blocks do not validate the keys or establish PEP effectiveness.
