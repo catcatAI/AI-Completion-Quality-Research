@@ -31,6 +31,8 @@ cmake -S "$SRC" -B "$BUILD" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
   -DGGML_VULKAN=ON \
   "-DGGML_NATIVE=$NATIVE" \
+  -DLLAMA_BUILD_UI=OFF \
+  -DLLAMA_USE_PREBUILT_UI=OFF \
   "${VULKAN_ARGS[@]}"
 nice -n 19 ninja -C "$BUILD" -j1 llama-cli llama-server llama-bench
 echo "Build complete. Source=$ACTUAL GGML_NATIVE=$NATIVE"
