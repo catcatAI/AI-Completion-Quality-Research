@@ -342,3 +342,33 @@ Updated smoke counts:
 - 0 sealed-test cases.
 
 Exact artifacts and author-side rehearsal are stored in `benchmarks/development/pilot10/pipeline-smoke/`. These smoke blocks do not validate the keys or establish PEP effectiveness.
+
+
+## 17. L2V9 calculator / unknown-form smoke (Run 7)
+
+A seventh local A/B/C pipeline smoke block was completed on L2V9:
+- Task: create a calculator; delivery form, target platform, user context and calculation scope unspecified.
+- Same local Qwen3-4B Q4_K_M setup as Runs 4–6; thinking disabled, 3,072-token cap, identical concise-response suffix.
+- Randomized order B → A → C; seed 1010; one run per arm.
+- All three outputs completed with finish_reason=stop.
+
+Observed usage:
+| Arm | Prompt tokens | Completion tokens | Elapsed seconds |
+|---|---:|---:|---:|
+| B | 418 | 369 | 12.10 |
+| A | 168 | 49 | 1.76 |
+| C | 3,607 | 1,745 | 67.94 |
+
+Author-side observation: A/B preserve the calculator meaning; C leaves delivery form unknown but interprets `計算機` as a general-purpose computer (personal computer / server / embedded system), which conflicts with the intended Traditional Chinese calculator sense. A/B ask the user to choose programming languages; C repeats unknowns across many phases rather than asking one concise product question. These are not formal scores.
+
+The L2V9 key was corrected to classify “produce a calculator” as the core task_requirement, with delivery form / platform / use context / calculation scope unresolved. The intended lexical meaning was documented. This is still provisional and needs independent review.
+
+Updated smoke counts:
+- 7 local A/B/C smoke blocks total.
+- 4 complete all-arm smoke blocks (Q7M4 Run 4, P8C3 Run 5, T5R1 Run 6, L2V9 Run 7).
+- 3 earlier blocks invalid due empty or truncated user-facing outputs.
+- 0 formal scored A/B/C comparison blocks.
+- 0 independent evaluator-coded cases.
+- 0 sealed-test cases.
+
+Exact manifest, outputs and author-side rehearsal are stored in `benchmarks/development/pilot10/pipeline-smoke/`.
