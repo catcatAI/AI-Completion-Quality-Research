@@ -136,6 +136,10 @@
 
 ### PILOT-10：當前主線比較準備
 
+| 文件 | 副類 | 狀態 | 用途 |
+|---|---|---|---|
+| [PILOT-10 獨立審查交接包](benchmarks/ACQJ_PILOT_10_INDEPENDENT_REVIEW_PACKET.md) | 審查材料 | Review-ready / pending review | 集中提供 A/B/C 提示詞、評分手冊及 10 個開發案例的版本識別與獨立審查問題 |
+
 [開發候選處置與早期試點規程可用性稽核](benchmarks/development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md) — 16 個候選的第一輪處置及五份早期原始規程檔不可取得的 provenance 限制。
 
 | 文件 | 副類 | 狀態 | 用途 |
