@@ -26,7 +26,7 @@
 
 ```bash
 source scripts/env.sh
-scripts/run-cli.sh "$LLAMA_MODELS_DIR/Qwen3-4B-Q4_K_M.gguf" \
+bash scripts/run-cli.sh "$LLAMA_MODELS_DIR/Qwen3-4B-Q4_K_M.gguf" \
   --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0 \
   --presence-penalty 1.5 -n 256 -p "你的提示詞 /no_think"
 ```
@@ -36,7 +36,7 @@ scripts/run-cli.sh "$LLAMA_MODELS_DIR/Qwen3-4B-Q4_K_M.gguf" \
 ```bash
 source scripts/env.sh
 export LLAMA_API_KEY="$(openssl rand -hex 32)"
-scripts/run-server-local.sh "$LLAMA_MODELS_DIR/Qwen3-4B-Q4_K_M.gguf"
+bash scripts/run-server-local.sh "$LLAMA_MODELS_DIR/Qwen3-4B-Q4_K_M.gguf"
 ```
 
 預設只綁定 127.0.0.1、要求 API Key、停用內建 Web UI。HTTPS 尚未啟用，不要公開到區域網路或網際網路。
