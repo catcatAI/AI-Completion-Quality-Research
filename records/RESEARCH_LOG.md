@@ -2007,3 +2007,12 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 補充：最後一輪將 API key 從 server 子程序環境移除，並重新執行工具呼叫往返測試；`add_numbers(19,23)` 與最終答案 42 再次通過。重建指南亦補上 Intel/AMD Mesa Vulkan driver 套件，並改成同一 shell 啟動 server 與測試，避免跨終端傳遞 API key。跨機乾淨重建仍未執行，維持待驗證狀態。
 
 補充：新增 `scripts/run-tool-call-test.sh`，將暫時 API key、loopback server、health check、工具呼叫 round trip 及 server 清理整合為單一命令；原機執行通過，退出碼 0。結束後沒有殘留測試 server 或監聽埠。
+
+## 2026-12-10 — llama.cpp portable clean-build validation
+
+- 乾淨建置檢查發現原機 `scripts/env.sh` 的 PATH 順序錯誤：Python wheel 的 `cmake` wrapper 遮蔽實際 CMake binary，導致 `ModuleNotFoundError`。已修正，並將 `glslc`、Vulkan SDK headers/library/pkg-config metadata、SPIR-V CMake path 加入原機本地環境設定。
+- `build-vulkan-portable.sh` 現在會載入環境 helper、核對固定 llama.cpp commit、可使用獨立 `LLAMA_BUILD_DIR`，並在原機本地 SDK 存在時明確使用 Vulkan include/library/glslc 路徑；乾淨機器可改用 REBUILD.md 安裝的系統套件。
+- 同機新建 `build/vulkan-portable-clean`，以 `GGML_NATIVE=OFF` 進行乾淨 CMake configure。GCC 13.3、Vulkan 1.3.275、glslc 2023.8 均成功辨識，Vulkan backend configure 成功。
+- Ninja 建置進行至 210/559；因同機另一個高記憶體訓練工作正在運行、可用記憶體偏低，主動 SIGINT 中斷以避免資源競爭／OOM。退出碼 130 是人為中斷，不是編譯錯誤；乾淨建置尚未通過，部分 build 目錄保留供稍後續跑。
+- CMake 同時揭露 OpenSSL 開發檔缺失（HTTPS disabled）、ccache 缺失（僅效能警告）、上游 UI prebuilt asset 使用 `latest`（尚非不可變輸入）。這些限制已記錄於 `experiments/llama.cpp/experiments/clean-build-validation-2026-12-10.md`。
+- 結論：已修正環境腳本與建置配置問題，證明乾淨 configure 成功；尚未證明完整乾淨建置、乾淨二進位 smoke tests 或跨機重建。不得提前標記完成。
