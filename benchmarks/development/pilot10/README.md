@@ -37,7 +37,7 @@
 
 The evaluator manual now contains explicit claim extraction and requirement-unitization rules (canonical requirement units / model claim units), including split/merge rules, matching, evidence-chain fields, deduplication and conflict/handoff coding. A reusable coding sheet is linked above. This remains a draft; it has not been pilot-coded by independent evaluators.
 
-The initial shared instruction was found to leak PEP-like structure into the baseline and has been replaced in all six packets by the minimal common envelope. The comparison design protocol records the amendment. A is therefore described as a minimal/task-only baseline under a shared task-phase boundary, not an unprompted model.
+The initial shared instruction was found to leak PEP-like structure into the baseline and has been replaced in the first six packets, and the four subsequently added packets were authored with the same minimal envelope by the minimal common envelope. The comparison design protocol records the amendment. A is therefore described as a minimal/task-only baseline under a shared task-phase boundary, not an unprompted model.
 
 ## Current status
 
