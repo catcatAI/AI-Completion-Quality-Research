@@ -51,6 +51,10 @@ The evaluator manual now contains explicit claim extraction and requirement-unit
 
 The initial shared instruction was found to leak PEP-like structure into the baseline and was replaced with the same minimal common envelope across all ten packets. A second audit removed evaluator metadata and structured response checklists. The comparison design protocol records these amendments. A is therefore a minimal/task-only baseline under a shared task-phase boundary, not an unprompted model.
 
+## A/B/C condition audit
+
+- [Arm fairness and instruction-interaction audit](ARM_FAIRNESS_AUDIT_2026-12-11.md) — shared task packet, prompt-size asymmetry, task-intake boundary, and manifest limitations.
+
 ## Claim-coding rehearsal
 
 - [Four-case author-side claim-coding rehearsal](FOUR_CASE_CLAIM_CODING_REHEARSAL.md) — Q7M4, P8C3, T5R1 and L2V9; exploratory only, no formal scores.
