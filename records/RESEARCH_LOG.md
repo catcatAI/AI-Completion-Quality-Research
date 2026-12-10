@@ -2209,3 +2209,12 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 作者側檢查未發現需立即修改的 CCU 分組錯誤，但列出 C4N7 R2／R5 與 V6T2 R2／R5 的獨立審查注意點。
 - 更新 PILOT-10 開發集索引、獨立審查交接包、DOCUMENT_MAP 及當前狀態頁。
 - **限制：** 這是作者側自我檢查，不是獨立金標準審查、領域專家驗證或評估者一致性研究。十二份 Scoring Keys 全部仍為 provisional。
+
+## 2026-12-11 — PILOT-10 八個完整 smoke blocks 的作者側演練覆蓋稽核
+
+- 核對四個單案例 rehearsal（Q7M4、P8C3、T5R1、L2V9）、Batch 8 rehearsal（舊版 N6K2、R4J8、K8P1）及 corrected N6K2 follow-up rehearsal。
+- 八個 pipeline-complete case blocks 均有作者側質性演練紀錄；A/B/C 輸出合計 24/24 可取得。
+- 明確區分質性演練與正式 evaluator coding：目前仍是 0 個獨立評估者編碼案例、0 個正式評分比較。這些報告沒有建立評估者一致性或金標準效度。
+- N6K2 舊版與修正版 packet、seed 不同，保留為不同 run block，不合併為措辭因果比較。
+- 新增 `benchmarks/development/pilot10/SMOKE_REHEARSAL_COVERAGE_AUDIT_2026-12-11.md`，並連結至開發集索引、DOCUMENT_MAP 與當前狀態頁。
+- **下一步 AI 可執行工作：** 將既有質性觀察轉成結構化 MCU 擷取／CCU 配對演練資料，所有作者側判定標 provisional，保留未知與分歧；不得稱為獨立評分。
