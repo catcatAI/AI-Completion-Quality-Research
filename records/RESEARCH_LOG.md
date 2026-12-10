@@ -1165,3 +1165,8 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - 助手在工具執行環境重新解析官方資料，重算結果：1,150 tasks、5,297 scoring questions、2,915 dep refs、2,129 questions with deps、4,362 null rules、4 self-loops、0 invalid refs、1 missing transitive ancestor reference、1 closure anomaly node。
 - self-loop 位於 Task 182 point 3、Task 412 points 4/5、Task 686 point 1；唯一傳遞祖先缺漏位於 Task 69 point 1（declared dep [4]，而 point 4 dep [0]，故缺少祖先 0）。
 - 這次是對官方資料的獨立重新解析，與既有主要計數一致；新增 Node.js 腳本尚未由使用者本機或第二研究者執行。8 題人工覆核仍缺原始標註表與雙人覆核紀錄。
+
+
+### R0-01C 追加：新增分析程式後的 README 再驗證
+- 加入分析程式與說明後，repository tree 為 35 個檔案（34 個 Markdown、1 個 .mjs）。
+- README 35 個本地檔案連結全部有效，沒有缺失路徑；所有 35 個檔案均有導覽入口。
