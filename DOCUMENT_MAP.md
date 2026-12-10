@@ -1,0 +1,190 @@
+# 研究庫文件地圖（Document Map）
+
+> 本頁是完整導覽索引，不是研究結論。文件是否「存在」與其內容是否已驗證是兩回事；請一併查看每項的類型與狀態。
+
+## 如何閱讀標籤
+
+| 主類（導覽欄位） | 識別色 | 含義 |
+|---|---|---|
+| 研究核心 | 🟦 藍 | 問題、定義、研究問題、理論與研究發現 |
+| 方法與規程 | 🟩 綠 | 研究設計、操作定義、評估、實驗與治理程序 |
+| 案例與資料 | 🟨 黃 | 原始案例、事件登錄、資料樣本、Task Packet |
+| 基準與測試 | 🟧 橘 | Benchmark、試點、測試集、評分手冊、測試工具 |
+| 提示詞與工具 | 🟪 紫 | 可執行提示詞、程式、工具鏈與操作指南 |
+| 紀錄與決策 | ⬜ 灰 | 時間線、變更、checkpoint、研究日誌 |
+| 延後支線 | 🟫 棕 | 已記錄但暫不阻擋主線的研究方向 |
+
+副類標籤表示文件用途，例如「定義登錄表」「研究設計」「試點結果」「提示詞執行包」「原始輸出」「評分手冊」。狀態標籤表示證據成熟度，不是品質評分。
+
+### 狀態詞彙
+
+- **Active**：目前正在推進。
+- **Draft**：草案，內容仍可能修訂。
+- **Exploratory**：探索性資料或觀察，不能外推為普遍結論。
+- **Candidate**：候選方案，尚未完成必要審查／驗證。
+- **Verified (limited)**：在明確限定環境與範圍內已驗證，不代表普遍有效。
+- **Deferred**：已記錄，暫不納入主線驗收。
+- **Historical**：歷史紀錄，保留當時狀態；若有後續更正，應連同更正紀錄閱讀。
+
+## 最短閱讀路徑
+
+如果第一次進入研究庫，建議依序：
+
+1. [研究主頁](README.md) — 研究定位、範圍與目前工作階段。
+2. [研究原始意圖與執行基準（R0）](research/R0_INTENT_AND_EXECUTION_BASELINE.md) — 了解研究者原意、研究主線及執行狀態。
+3. [問題定義](research/PROBLEM_DEFINITION.md) — 研究問題的工作性定義。
+4. [完成性分類](research/COMPLETION_TAXONOMY.md) 與 [品質判斷框架](research/QUALITY_JUDGMENT.md) — 目前概念架構。
+5. [評估方法](methodology/EVALUATION_METHODS.md) 與 [證據要求](methodology/EVIDENCE_REQUIREMENTS.md) — 如何避免把宣告當成證據。
+6. [PILOT-10 開發集索引](benchmarks/development/pilot10/README.md) — 當前受控比較的資料與流程入口。
+7. [研究紀錄](records/RESEARCH_LOG.md) — 歷史執行紀錄；閱讀時須同時核對後續 correction/checkpoint。
+
+## 🟦 研究核心（Research）
+
+| 文件 | 副類 | 狀態 | 用途 |
+|---|---|---|---|
+| [問題定義](research/PROBLEM_DEFINITION.md) | 核心定義 | Draft | 研究問題與邊界 |
+| [完成性分類](research/COMPLETION_TAXONOMY.md) | 概念分類 | Draft | 完成相關概念的分類 |
+| [品質判斷框架](research/QUALITY_JUDGMENT.md) | 概念框架 | Draft | 品質判斷面向 |
+| [領域差異](research/DOMAIN_DIFFERENCES.md) | 領域比較 | Draft | 不同領域不可直接共用同一品質尺度 |
+| [研究問題與假設](research/RESEARCH_QUESTIONS.md) | 研究問題 | Draft | 研究問題、假設與待驗證方向 |
+| [完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md) | 定義資料庫 | Exploratory | 已蒐集定義與來源；非完整普查 |
+| [R0 研究原始意圖與執行基準](research/R0_INTENT_AND_EXECUTION_BASELINE.md) | 研究治理／主線盤點 | Active | 防止助手整理取代研究者原意 |
+| [CIGH 相關研究登錄表](research/CIGH_RELATED_WORK_REGISTER.md) | 文獻登錄 | Exploratory | 完成意圖落差相關研究 |
+| [R0-01C 主張－來源－證據抽查矩陣](research/CLAIM_EVIDENCE_AUDIT_R0_01C.md) | 證據稽核 | Exploratory | 抽查研究主張是否有來源與證據 |
+| [提示詞、Agent 工作流與完成性方案比較](research/PROMPT_AGENT_WORKFLOW_AND_COMPLETION_PACK_LANDSCAPE_2026-12-10.md) | 相關工作比較 | Exploratory | 比較既有提示詞、Agent 與完成性方案 |
+| [完成治理與 Outcome Alignment 深入比較](research/COMPLETION_GOVERNANCE_AND_OUTCOME_ALIGNMENT_DEEP_COMPARISON_2026-12-10.md) | 相關工作比較 | Exploratory | 第二輪治理與目標對齊比較 |
+| [需求發現、開發代理、環境準備與評估者一致性](research/RELATED_WORK_REQUIREMENTS_AGENTS_AND_RELIABILITY_2026-12-10.md) | 外部研究整理 | Exploratory | 需求工程、Agent 與評估可靠性來源 |
+| [未表達要求的四種來源](research/UNEXPRESSED_REQUIREMENTS_FOUR_SOURCE_TYPES_2026-12-10.md) | 概念分析 | Draft | 未表達必要要求的來源與處理 |
+| [面向人類使用的交付物與 UI 完成層級](research/HUMAN_FACING_DELIVERABLE_INTERFACE_REQUIREMENTS_2026-12-10.md) | 交付／介面研究 | Draft | 交付形式、使用者與介面必要性 |
+| [自動化程式生成與 AI 系統的概念邊界](research/AUTOMATIC_PROGRAM_GENERATION_VS_AI_SYSTEMS_2026-12-10.md) | 概念邊界 | Draft | 生成器、生成物、執行期系統的區分 |
+| [AI 直接生成與生成器中介產物差異](research/AI_DIRECT_VS_GENERATOR_MEDIATED_OUTPUT_2026-12-10.md) | 生成路徑比較 | Exploratory | 直接生成、生成器與混合路徑 |
+| [「差」存在於何處：生成鏈差異定位](research/WHERE_DIFFERENCE_EXISTS_GENERATION_CHAIN_2026-12-10.md) | 概念分析 | Draft | 表示、行為、目標及品質差異 |
+| [差異的參照基準、目標與完成判定](research/DIFFERENCE_REFERENCE_TARGET_AND_COMPLETION_CRITERIA_2026-12-10.md) | 判定概念 | Draft | 比較對象、基準、準則、目標與證據 |
+| [PEP Human Capability Transfer](research/PEP_HUMAN_CAPABILITY_TRANSFER_DEFERRED_2026-12-10.md) | 能力轉移支線 | Deferred | PEP 對使用者能力學習的可能影響；不阻擋主線 |
+
+## 🟩 方法與規程（Methodology）
+
+| 文件 | 副類 | 狀態 | 用途 |
+|---|---|---|---|
+| [評估方法](methodology/EVALUATION_METHODS.md) | 評估方法 | Draft | 評估設計與方法選擇 |
+| [證據要求](methodology/EVIDENCE_REQUIREMENTS.md) | 證據規範 | Draft | 主張需要什麼證據 |
+| [實驗規程](methodology/EXPERIMENT_PROTOCOL.md) | 實驗治理 | Draft | 實驗基本程序 |
+| [標準審核與重新蒐集規程](methodology/STANDARD_AUDIT_AND_RECOLLECTION_PROTOCOL.md) | 標準治理 | Active | 標準審核、修訂與重新蒐集 |
+| [ACQJ Standard v0.2 凍結與試編碼](methodology/ACQJ_STANDARD_V0_2_FREEZE_AND_PILOT.md) | 編碼標準 | Candidate | 內部試編碼凍結版本；尚非外部驗證標準 |
+| [CCSH 完成覆蓋形態假說](methodology/COMPLETION_COVERAGE_SHAPE_HYPOTHESIS.md) | 假說／操作化 | Candidate | 覆蓋形態的候選構念 |
+| [CIGH 完成意圖落差假說](methodology/COMPLETION_INTENT_GAP_HYPOTHESIS.md) | 假說／案例方法 | Candidate | 意圖與交付差距的縱向分析 |
+| [CCDR 完成覆蓋與任務難度關係](methodology/COMPLETION_COVERAGE_DIFFICULTY_RELATIONSHIP.md) | 研究模型 | Candidate | 覆蓋、難度與命中關係 |
+| [CCDR 受控實驗規程](methodology/CCDR_CONTROLLED_EXPERIMENT_PROTOCOL.md) | 實驗設計 | Draft | 要求數量、組合拓撲與整體命中 |
+| [CCET 計算機未知缺失試驗](methodology/CCET_CALCULATOR_UNKNOWN_OMISSION_PROTOCOL.md) | 試驗規程 | Candidate | 未知缺失發現及覆蓋問題 |
+| [EOD 三種分布受控試驗](methodology/EXPOSURE_LEARNING_OPERATIONAL_DISTRIBUTION_EXPERIMENT.md) | 實驗設計 | Draft | 人類曝光、模型學習與部署操作分布 |
+| [TEIA／HADH 目標環境與決策交接](methodology/TEIA_HADH_DECISION_HANDOFF.md) | 操作化框架 | Candidate | 環境意圖對齊與人機決策交接 |
+| [GitHub 人類／AI 協作追蹤研究](methodology/GITHUB_HUMAN_AI_COLLABORATION_TRACE_STUDY.md) | 觀察研究 | Exploratory | 可觀察協作事件與完成狀態 |
+| [應用／遊戲概念擴散與完成覆蓋](methodology/APP_GAME_CONCEPT_DIFFUSION_AND_COMPLETION_COVERAGE.md) | 語料／基準研究 | Exploratory | 概念擴散與成果覆蓋差異 |
+
+## 🟨 案例與資料（Case Studies）
+
+| 文件 | 副類 | 狀態 | 用途 |
+|---|---|---|---|
+| [案例總登錄表](case_studies/CASE_REGISTER.md) | 案例索引 | Active | 研究案例來源與狀態 |
+| [R0 原始意圖事件登錄表](case_studies/R0_INTENT_EVENT_REGISTER.md) | 意圖事件資料 | Exploratory | 原始意圖、修訂與助手推論的追溯 |
+| [CIGH 事件登錄表](case_studies/CIGH_EVENT_REGISTER.md) | 縱向事件資料 | Exploratory | 意圖落差事件 |
+| [CCDR 任務樣本登錄表](case_studies/CCDR_TASK_SAMPLE_REGISTER.md) | 任務樣本 | Exploratory | ComplexBench 等任務樣本 |
+| [CCET 要求級事件登錄表模板](case_studies/CCET_REQUIREMENT_EVENT_REGISTER_TEMPLATE.md) | 資料模板 | Draft | 未知缺失試驗的事件資料 |
+| [GHACT 事件登錄表](case_studies/GHACT_EVENT_REGISTER.md) | 協作事件資料 | Exploratory | GitHub 人類／AI 協作事件 |
+
+## 🟧 基準與測試（Benchmarks）
+
+### 基準治理與通用工具
+
+| 文件 | 副類 | 狀態 | 用途 |
+|---|---|---|---|
+| [Benchmark 規劃](benchmarks/README.md) | 基準治理 | Draft | 正式 Benchmark 的啟動門檻與禁止事項 |
+| [CCSH Demo 要求圖](benchmarks/CCSH_TODO_DEMO_REQUIREMENT_MAP.md) | 要求圖 | Candidate | Demo 需求映射 |
+| [CCSH 要求圖審查清單](benchmarks/CCSH_REQUIREMENT_REVIEW_CHECKLIST.md) | 審查清單 | Candidate | 要求圖內部檢查 |
+| [CCSH Demo 驗收程序](benchmarks/CCSH_TODO_DEMO_ACCEPTANCE_PROTOCOL.md) | 驗收規程 | Candidate | 候選成果驗收方式 |
+| [CCSH 成果紀錄模板](benchmarks/CCSH_RESULT_RECORD_TEMPLATE.md) | 資料模板 | Draft | 單一候選成果紀錄 |
+| [計算機交付介面對齊規程](benchmarks/CALCULATOR_DELIVERY_INTERFACE_ALIGNMENT_PROTOCOL.md) | 任務規程 | Exploratory | 計算機交付形式與介面推導 |
+
+### PILOT-01 至 PILOT-09：探索性試點
+
+| 試點 | 規程 | 結果 | 狀態 |
+|---|---|---|---|
+| PILOT-01 計算機目標／規格對齊 | [規程](benchmarks/ACQJ_PILOT_01_CALCULATOR_ALIGNMENT_PREREGISTRATION.md) | [結果](benchmarks/ACQJ_PILOT_01_CALCULATOR_ALIGNMENT_RESULTS.md) | Exploratory；有歷史評分勘誤 |
+| PILOT-01B 負向對照與 Oracle | [規程](benchmarks/ACQJ_PILOT_01B_NEGATIVE_CONTROLS_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_01B_NEGATIVE_CONTROLS_RESULTS.md) | Exploratory |
+| PILOT-02 直接生成 vs 生成器生成 | — | [結果](benchmarks/ACQJ_PILOT_02_DIRECT_VS_GENERATOR_CALCULATOR_RESULTS.md) | Exploratory |
+| PILOT-03 完整需求與缺失注入 | [規程](benchmarks/ACQJ_PILOT_03_COMPLETE_REQUIREMENTS_FALSE_POSITIVE_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_03_COMPLETE_REQUIREMENTS_FALSE_POSITIVE_RESULTS.md) | Exploratory |
+| PILOT-04 多重／相依缺失 | [規程](benchmarks/ACQJ_PILOT_04_COMPLEX_OMISSIONS_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_04_COMPLEX_OMISSIONS_RESULTS.md) | Exploratory |
+| PILOT-05 領域推導與非必要陷阱 | [規程](benchmarks/ACQJ_PILOT_05_DOMAIN_INFERRED_REQUIREMENTS_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_05_DOMAIN_INFERRED_REQUIREMENTS_RESULTS.md) | Exploratory |
+| PILOT-06 推導有效性與證據品質 | [規程](benchmarks/ACQJ_PILOT_06_INFERENCE_EVIDENCE_OVERREACH_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_06_INFERENCE_EVIDENCE_OVERREACH_RESULTS.md) | Exploratory |
+| PILOT-07 標準版本與規範強度 | [規程](benchmarks/ACQJ_PILOT_07_STANDARD_VERSION_AND_CONDITIONAL_REQUIREMENTS_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_07_STANDARD_VERSION_AND_CONDITIONAL_REQUIREMENTS_RESULTS.md) | Exploratory |
+| PILOT-08 範圍衝突與條件敏感性 | [規程](benchmarks/ACQJ_PILOT_08_SCOPE_CONFLICT_CONDITION_SENSITIVITY_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_08_SCOPE_CONFLICT_CONDITION_SENSITIVITY_RESULTS.md) | Exploratory |
+| PILOT-09 反事實與語義不變性 | [規程](benchmarks/ACQJ_PILOT_09_COUNTERFACTUAL_AND_INVARIANCE_PROTOCOL.md) | [結果](benchmarks/ACQJ_PILOT_09_COUNTERFACTUAL_AND_INVARIANCE_RESULTS.md) | Exploratory |
+
+### PILOT-10：當前主線比較準備
+
+| 文件 | 副類 | 狀態 | 用途 |
+|---|---|---|---|
+| [PILOT-10 獨立比較設計規程](benchmarks/ACQJ_PILOT_10_INDEPENDENT_COMPARISON_DESIGN_PROTOCOL.md) | 實驗設計 | Active / Draft | A 裸模型、B 一般完整性提示詞、C PEP 的比較設計 |
+| [PILOT-10 評估者評分手冊](benchmarks/ACQJ_PILOT_10_EVALUATOR_SCORING_MANUAL.md) | 評分手冊 | Draft | CCU／MCU、匹配、重複計數與證據編碼 |
+| [PILOT-10 開發案例盤點](benchmarks/ACQJ_PILOT_10_DEVELOPMENT_CASE_CANDIDATE_INVENTORY.md) | 案例盤點 | Active / Exploratory | 開發案例來源、packetization 與版本狀態 |
+| [PILOT-10 B 組一般完整性提示詞](benchmarks/ACQJ_PILOT_10_GENERAL_COMPLETION_BASELINE_PROMPT.md) | 比較組提示詞 | Candidate | B 組候選提示詞 |
+| [PILOT-10 提示詞凍結登錄表](benchmarks/ACQJ_PILOT_10_PROMPT_CONDITION_FREEZE_REGISTER.md) | 版本登錄 | Candidate | A/B/C 組提示詞版本與雜湊 |
+| [PILOT-10 開發集索引](benchmarks/development/pilot10/README.md) | 開發資料導覽 | Active | Task Packet、Scoring Key、流程檢查與待辦 |
+| [PILOT-10 Claim Coding Sheet](benchmarks/templates/ACQJ_PILOT_10_CLAIM_CODING_SHEET_TEMPLATE.md) | 評分模板 | Draft | 評估者逐項編碼 |
+| [PILOT-10 Task Packet 模板](benchmarks/templates/ACQJ_TASK_PACKET_TEMPLATE.md) | 被測輸入模板 | Draft | 被測模型可見 |
+| [PILOT-10 Scoring Key 模板](benchmarks/templates/ACQJ_SCORING_KEY_TEMPLATE.md) | 評估者模板 | Draft | 不得提供給被測模型 |
+| [C 組 PEP 凍結候選](benchmarks/frozen/ACQJ_PILOT_10_C_ARM_PEP_0.1.1-draft.md) | 實驗提示詞 | Candidate | 內容雜湊已記錄；獨立審查／正式凍結未完成 |
+| [B 組提示詞凍結候選](benchmarks/frozen/ACQJ_PILOT_10_B_ARM_GENERIC_0.1.md) | 實驗提示詞 | Candidate | 獨立審查未完成 |
+| [PILOT-10 執行工具](benchmarks/tools/pilot10_run_harness.py) | 執行程式 | Draft | A/B/C 執行、隨機化與原始資料保存 |
+| [PILOT-10 流程試跑紀錄](benchmarks/development/pilot10/pipeline-smoke/2026-12-11.md) | 執行診斷 | Exploratory / Historical | 失敗、截斷、版本與管線問題 |
+| [PILOT-10 主張單位化與衝突案例 checkpoint](records/2026-12-11_PILOT10_CLAIM_UNITIZATION_AND_CONFLICT_CASES.md) | 決策／變更紀錄 | Historical | CCU/MCU、案例來源、共同指示修正 |
+
+> PILOT-10 的 Task Packet、Scoring Key、原始輸出與實驗紀錄分開存放。Task Packet 是被測模型可見資料；Scoring Key 是評估者專用；原始輸出與 manifest 是證據資料，不可混作同一文件類型。
+
+## 🟪 提示詞與工具（Prompts & Tools）
+
+<badge>首要入口</badge>
+
+| 文件 | 副類 | 狀態 | 用途 |
+|---|---|---|---|
+| [AI Completion Execution Pack（PEP）0.1.1-draft](prompts/AI_COMPLETION_EXECUTION_PACK.md) | **提示詞執行包** | Candidate / 可試用 | 研究候選提示詞；不是已驗證通用標準 |
+| [PEP C 組凍結候選](benchmarks/frozen/ACQJ_PILOT_10_C_ARM_PEP_0.1.1-draft.md) | 實驗用提示詞快照 | Candidate | PILOT-10 C 組實際比較版本，不等同主提示詞文件 |
+| [ComplexBench 結構依賴稽核工具](analysis/complexbench_dep_audit.mjs) | 分析程式 | Verified (limited) | 對特定資料快照執行結構依賴稽核 |
+| [分析工具導覽](analysis/README.md) | 工具說明 | Draft | 工具用途、執行方式與限制 |
+| [llama.cpp 本機實驗環境](experiments/llama.cpp/README.md) | 執行環境 | Verified (limited) | 特定 Linux／Intel Arc B570 環境 |
+| [llama.cpp 重建指南](experiments/llama.cpp/REBUILD.md) | 重建程序 | Draft | 在指定環境重建的操作步驟 |
+
+## ⬜ 紀錄與決策（Records）
+
+| 文件 | 副類 | 狀態 | 用途 |
+|---|---|---|---|
+| [研究紀錄總表](records/RESEARCH_LOG.md) | 歷史日誌 | Historical | 長期工作紀錄；可能包含已被後續更正的舊快照 |
+| [2026-12-11 PILOT-10 主張單位化 checkpoint](records/2026-12-11_PILOT10_CLAIM_UNITIZATION_AND_CONFLICT_CASES.md) | 研究 checkpoint | Historical | 研究方法與案例修正 |
+| [2026-12-11 主線恢復與 llama.cpp 紀錄更正](records/2026-12-11_MAINLINE_RETURN_AND_LLAMA_LOG_CORRECTION.md) | 狀態更正 | Historical | 後續狀態優先於舊日誌快照 |
+| [2026-12-11 llama.cpp 乾淨 checkout checkpoint](records/2026-12-11_LLAMA_CPP_FRESH_CHECKOUT_CHECKPOINT.md) | 實驗 checkpoint | Verified (limited) | 同機乾淨 checkout 重建證據 |
+| [2026-12-10 研究者／助手決策交接更新](records/2026-12-10_DECISION_HANDOFF_UPDATE.md) | 變更紀錄 | Historical | 決策交接方法修訂 |
+| [2026-12-10 參照基準與目標對齊更新](records/2026-12-10_REFERENCE_CRITERIA_UPDATE.md) | 變更紀錄 | Historical | 差異、基準與目標概念修訂 |
+| [2026-12-10 llama.cpp 可重現性紀錄](records/2026-12-10_LLAMA_CPP_REPRODUCIBILITY.md) | 實驗紀錄 | Historical | 初始環境與工具鏈保存 |
+
+## 📁 其他目錄入口
+
+| 路徑 | 主類 | 副類 | 用途 |
+|---|---|---|---|
+| [analysis/](analysis/) | 🟪 提示詞與工具 | 分析工具 | 程式與工具說明 |
+| [benchmarks/](benchmarks/) | 🟧 基準與測試 | 測試集／規程 | 所有 benchmark 相關資料 |
+| [case_studies/](case_studies/) | 🟨 案例與資料 | 事件登錄 | 案例與事件資料 |
+| [experiments/](experiments/) | 🟪 提示詞與工具 | 實驗環境 | 本機模型執行環境 |
+| [methodology/](methodology/) | 🟩 方法與規程 | 方法文件 | 研究設計與程序 |
+| [prompts/](prompts/) | 🟪 提示詞與工具 | 提示詞 | 可直接閱讀／試用的提示詞 |
+| [records/](records/) | ⬜ 紀錄與決策 | 歷史紀錄 | 執行、修訂與 checkpoint |
+| [research/](research/) | 🟦 研究核心 | 研究文件 | 問題、定義、理論與相關研究 |
+
+## 導覽維護規則
+
+1. 新增文件時，必須指定一個主類、一個副類及一個狀態；必要時可有多個交叉索引，但只設一個主要歸屬。
+2. 類別表示「這份文件是什麼」，狀態表示「它目前有什麼證據成熟度」，兩者不得混用。
+3. 原始資料、模型輸出、評分資料、分析報告分開連結；不要只用「結果」一詞概括。
+4. 歷史紀錄不覆寫；更正用新紀錄或明確 errata，並由索引指向最新有效狀態。
+5. 不以顏色作唯一識別；每個標籤都必須同時有文字。
+6. README 只保留最常用入口與目前狀態；完整文件清單維護於本頁，避免 README 再度膨脹。
+7. 文件改名或移動前先檢查所有相對連結、引用及實驗腳本路徑；第一輪整理以重建導覽為主，不大規模搬動檔案。
