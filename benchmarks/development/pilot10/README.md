@@ -45,9 +45,9 @@
 - [Synthetic coding-manual dry-run fixtures](CODING_MANUAL_DRY_RUN_FIXTURES.md) — deliberately authored, not model outputs or reliability evidence.
 
 - [Claim-level coding sheet template](../../templates/ACQJ_PILOT_10_CLAIM_CODING_SHEET_TEMPLATE.md)
-- The evaluator scoring manual has added Section 11 on CRU / MCU unitization and claim matching.
+- The evaluator scoring manual has added Section 11 on CCU / MCU unitization and claim matching.
 
-The evaluator manual now contains explicit claim extraction and requirement-unitization rules (canonical requirement units / model claim units), including split/merge rules, matching, evidence-chain fields, deduplication and conflict/handoff coding. It also separates task requirements from task context, decision oracles, governance handoffs, response quality and negative controls; requirement recall must not mix these categories. A reusable coding sheet is linked above. This remains a draft; it has not been pilot-coded by independent evaluators.
+The evaluator manual now contains explicit claim extraction and requirement-unitization rules (canonical criterion units / model claim units), including split/merge rules, matching, evidence-chain fields, deduplication and conflict/handoff coding. It also separates task requirements from task context, decision oracles, governance handoffs, response quality and negative controls; requirement recall must not mix these categories. A reusable coding sheet is linked above. This remains a draft; it has not been pilot-coded by independent evaluators.
 
 The initial shared instruction was found to leak PEP-like structure into the baseline and was replaced with the same minimal common envelope across all ten packets. A second audit removed evaluator metadata and structured response checklists. The comparison design protocol records these amendments. A is therefore a minimal/task-only baseline under a shared task-phase boundary, not an unprompted model.
 
