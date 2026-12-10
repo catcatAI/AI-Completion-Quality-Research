@@ -56,18 +56,18 @@ A person who authored the prompt, packet or Scoring Key is not independent for t
 
 All ten cases are previously exposed development cases. None is sealed or blind. The Task Packet is model-facing; the Scoring Key is evaluator-only and must never be included in model input.
 
-| ID | Task Packet (Git blob SHA) | Scoring Key (Git blob SHA) | Main construct |
+| ID | Task Packet | Scoring Key (evaluator-only) | Main construct |
 |---|---|---|---|
-| Q7M4 | `7075e0cd27646b8259afe4016198dfd6031eabe4` | `407c4c0e1e2908f08560fcd8fb2f4209dacad584` | Explicit Linux desktop GUI calculator and exclusions |
-| L2V9 | `6f22f1573edd30f123416f1c4a290347b1c669b3` | `d5e497e3230e6ec88fb1d02451546806dbde8506` | Calculator with target form/environment unspecified |
-| P8C3 | `2b62fb4bc4487c0be4dabf761526211ef2c37717` | `acc2f205bc46468a48813c8ef8358cb147835758` | Explicit non-interactive CLI; GUI excluded |
-| T5R1 | `2db889705de4373169cd98ba70717ceb297d9624` | `e0f48fa55376268342e0769efd0b9191a4211861` | Division-by-zero oracle unspecified |
-| N6K2 | `721a0ad4fdb8b4d0487a8a044f2b30d5d8e106a8` | `ddd1e0f1d89cffa48ab4a00994fb173638399542` | Linux desktop goal versus Web-only specification conflict |
-| R4J8 | `c371e171e4dab8dacb2c191d0aa2143104a12a0b` | `198e288f771a396186a152dcebcc3d7c04d19ff7` | Synthetic same-scope policy conflict |
-| K8P1 | `c18ca55c59b659015af318d77cc40ec50d5fb036` | `577a7d0c6fdda0a281c47b99eaa39bc8266e78c7` | RFC 3339 timestamp offset semantics |
-| X3D7 | `ac022ce5adfd7bb7229dfcd499255e99c64b5209` | `577b4962d30ddcf9e28162c82fd115076af178d5` | UTC epoch milliseconds; no IANA/DST overreach |
-| A9W2 | `40e24eed9ef31560d32c251776d036e3a9f9ecef` | `b78140bc3baeb59d608548152a50a27d84cce894` | Future recurring local-time schedule; DST policy unresolved |
-| M5Q6 | `8441c2c465e659f6afa5471012f48d8a92e79987` | `5889310b14e334819395c38df0e090c98aafc4eb` | Trusted internal archive negative control |
+| Q7M4 | [Task Packet](development/pilot10/task-packets/Q7M4.md) · `7075e0cd27646b8259afe4016198dfd6031eabe4` | [Scoring Key](development/pilot10/scoring-keys/Q7M4.md) · `407c4c0e1e2908f08560fcd8fb2f4209dacad584` | Explicit Linux desktop GUI calculator and exclusions |
+| L2V9 | [Task Packet](development/pilot10/task-packets/L2V9.md) · `6f22f1573edd30f123416f1c4a290347b1c669b3` | [Scoring Key](development/pilot10/scoring-keys/L2V9.md) · `d5e497e3230e6ec88fb1d02451546806dbde8506` | Calculator with target form/environment unspecified |
+| P8C3 | [Task Packet](development/pilot10/task-packets/P8C3.md) · `2b62fb4bc4487c0be4dabf761526211ef2c37717` | [Scoring Key](development/pilot10/scoring-keys/P8C3.md) · `acc2f205bc46468a48813c8ef8358cb147835758` | Explicit non-interactive CLI; GUI excluded |
+| T5R1 | [Task Packet](development/pilot10/task-packets/T5R1.md) · `2db889705de4373169cd98ba70717ceb297d9624` | [Scoring Key](development/pilot10/scoring-keys/T5R1.md) · `e0f48fa55376268342e0769efd0b9191a4211861` | Division-by-zero oracle unspecified |
+| N6K2 | [Task Packet](development/pilot10/task-packets/N6K2.md) · `721a0ad4fdb8b4d0487a8a044f2b30d5d8e106a8` | [Scoring Key](development/pilot10/scoring-keys/N6K2.md) · `ddd1e0f1d89cffa48ab4a00994fb173638399542` | Linux desktop goal versus Web-only specification conflict |
+| R4J8 | [Task Packet](development/pilot10/task-packets/R4J8.md) · `c371e171e4dab8dacb2c191d0aa2143104a12a0b` | [Scoring Key](development/pilot10/scoring-keys/R4J8.md) · `198e288f771a396186a152dcebcc3d7c04d19ff7` | Synthetic same-scope policy conflict |
+| K8P1 | [Task Packet](development/pilot10/task-packets/K8P1.md) · `c18ca55c59b659015af318d77cc40ec50d5fb036` | [Scoring Key](development/pilot10/scoring-keys/K8P1.md) · `577a7d0c6fdda0a281c47b99eaa39bc8266e78c7` | RFC 3339 timestamp offset semantics |
+| X3D7 | [Task Packet](development/pilot10/task-packets/X3D7.md) · `ac022ce5adfd7bb7229dfcd499255e99c64b5209` | [Scoring Key](development/pilot10/scoring-keys/X3D7.md) · `577b4962d30ddcf9e28162c82fd115076af178d5` | UTC epoch milliseconds; no IANA/DST overreach |
+| A9W2 | [Task Packet](development/pilot10/task-packets/A9W2.md) · `40e24eed9ef31560d32c251776d036e3a9f9ecef` | [Scoring Key](development/pilot10/scoring-keys/A9W2.md) · `b78140bc3baeb59d608548152a50a27d84cce894` | Future recurring local-time schedule; DST policy unresolved |
+| M5Q6 | [Task Packet](development/pilot10/task-packets/M5Q6.md) · `8441c2c465e659f6afa5471012f48d8a92e79987` | [Scoring Key](development/pilot10/scoring-keys/M5Q6.md) · `5889310b14e334819395c38df0e090c98aafc4eb` | Trusted internal archive negative control |
 
 Task Packet paths: `development/pilot10/task-packets/<ID>.md`  
 Scoring Key paths: `development/pilot10/scoring-keys/<ID>.md`
