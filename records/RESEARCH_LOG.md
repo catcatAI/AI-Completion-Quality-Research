@@ -300,3 +300,31 @@
 3. 取得 Goose PR 的 CI/check runs 與測試 job。
 4. 在 merit 與 Goose 內尋找直接證據確認的人類主導事件。
 5. 擴展第三個專案，並建立跨專案事件資料表。
+
+
+## 2026-12-10 — GHACT-01 第四輪：Qwen Code 的 PR 完成／原始問題未完成候選
+
+### 核驗材料
+- Repository：QwenLM/qwen-code。
+- Issue #11929、PR #16669、PR comments/reviews、11 筆 PR commits、merge commit 5ce6007154e76d0c61de29c003d473843ae75661。
+- PR #16669 merged 於 2026-12-02；最終 diff 是單一 troubleshooting 文件（+6/-0），commit 含 Claude Sonnet 5 co-author；v0.29.3 release bot 記錄該文件已發布。
+
+### 關鍵觀察
+- PR 早期曾嘗試 runtime code 偵測與測試；Qwen Code review bot 多輪指出 OS build 與 Terminal version 不等價、WSL 判斷不可達、WSL1/WSL2 格式混淆、變數優先順序錯誤，以及與 Ink 已有 DECSET 2026 標記重複等重大問題。
+- review bot 亦記錄部分測試 fixture 注入非真實環境變數、Windows test skip、完整專案測試未執行、review timeout／log write failure、CI failure 無法分類等狀態。
+- 後續 PR 作者將 runtime code 移出最終 diff，最終只提交 troubleshooting 文件，並明確承認未在 Windows 實際重現 flicker。
+- 原始 Issue #11929 在本次擷取仍 Open；使用者升級 Windows Terminal 後的重測欄位仍是未選擇的 placeholder。
+- 2026-12-02 maintainer 對最終 docs-only head 做人工核對，補足 Risk & Scope、修正 tmux 版本資料並等待檢查；PR 最終合併。2026-12-03 release bot 記錄文件已發布 v0.29.3。
+
+### 研究意義
+- 文件 PR 完成與原始使用者故障解決是兩個不同驗收對象。
+- runtime fix 被移除，代表最終 PR 的範圍收斂，而非原始 bug 已被修復。
+- 早期 review findings 被 dismiss，是因最終 PR 不再包含該 runtime code；不能解讀成 finding 已修正。
+- 此案例提供高價值觀察：AI 生成／協作程式修改經多輪 AI review 後撤回，最後只完成較小文件交付；原始目的仍未知。
+- Review bot 的多輪 findings 及 CI 狀態本身也要接受證據審核；review pipeline failure 不等於通過或未通過程式品質。
+
+### 限制與下一步
+- 需追蹤 #11929 後續使用者重測、Issue 關閉狀態及 v0.29.3 後續回報。
+- 需確認最終 head 的 Windows CI/job 執行情況及完整測試結果。
+- 需還原早期 runtime code 變更被移除的決策鏈與人類／AI 貢獻比例。
+- 不把 Qwen Code review bot 的 finding 數直接當成真實缺陷數；需逐條核對及追蹤處置。
