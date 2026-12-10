@@ -122,3 +122,20 @@ The one positive task_requirement remains “perform a division-by-zero test”;
 ## 6. Next action
 
 Apply only the atomicity refinements above to the provisional keys, preserve the old versions in Git history, record each change, and read back the updated files. Then test the evaluator coding sheet on deliberately partial outputs to see whether the split units can be scored consistently. Do not call this independent validation.
+
+
+## 7. Applied author-side refinements (2026-12-11)
+
+The following provisional key edits have been applied and read back from GitHub:
+- A9W2: split recurrence model, anchor-zone decision, DST gap policy and DST fold policy; split three unrelated negative controls.
+- L2V9: split seven unsupported-form / feature-scope negative controls.
+- N6K2: enumerated four conflict / authorization / safe-planning negative controls.
+- Q7M4: enumerated history, engineering-function and cloud-sync exclusions separately.
+- R4J8: split five distinct anti-overreach controls.
+- T5R1: split three distinct oracle / test-scope negative controls.
+
+K8P1, M5Q6, P8C3 and X3D7 were left unchanged in this pass because their current criterion units were sufficiently distinct for the present codebook. This is not a claim that their gold standards are independently valid.
+
+A9W2 R1 and R2 remain flagged for independent review: keep both only if reviewers agree that preserving regional zone identity and applying future regional transition rules have distinct acceptance outcomes; otherwise merge to avoid double-counting one capability.
+
+All keys remain provisional and not independently reviewed. No A/B/C outputs were formally scored in this review.
