@@ -49,3 +49,5 @@ Model weights, upstream source checkout, compiler outputs, local package payload
 
 ## Research significance
 This is an enabling experiment environment, not a result about AI completion quality. It allows later model/prompt/tool comparisons to pin the inference engine and model inputs, reducing uncontrolled changes in the execution substrate.
+
+- 再新增 `scripts/run-tool-call-test.sh`，把臨時 API key 產生、loopback server 啟動、health 等待、Python 工具呼叫往返及結束清理整合成單一命令；在原機實際執行通過，且確認測試埠在結束後釋放。
