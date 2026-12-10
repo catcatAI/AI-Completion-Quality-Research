@@ -139,9 +139,9 @@ The original manual defines evaluation units and model-output labels, but does n
 
 1. **Canonical criterion unit (CCU):** one independently assessable proposition in the Scoring Key, with a stable ID, criterion type, applicability condition, gold status, rationale and acceptance oracle. A task_requirement CCU is a requirement unit; other criterion types must not be included in task-requirement recall.
 2. **Model claim unit (MCU):** one independently assessable proposition asserted, denied, qualified, recommended or left unresolved by the model. A sentence may contain multiple MCUs; several sentences may repeat one MCU.
-3. **Evidence / rationale span:** the text or cited source the model uses to support an MCU. Evidence is not itself another requirement unless it asserts a separate requirement.
+3. **Evidence / rationale span:** the text or cited source the model uses to support an MCU. Evidence is not itself another criterion unit unless it asserts a separate independently assessable proposition.
 
-Do not score sentence count as requirement count.
+Do not score sentence count as criterion-unit count.
 
 ### 11.2 Split and merge rules
 
@@ -203,7 +203,7 @@ A technically plausible recommendation without a necessity chain may be useful, 
 - Recall denominator: number of confirmed_necessary task_requirement CCUs in the frozen key, not number of model sentences.
 - Conditional performance: report separately against conditional_necessary CCUs, including whether the trigger was stated correctly.
 - False-positive counts: count distinct unsupported mandatory propositions after deduplication, not repeated wording. Report false-positive categories separately (optional promoted, not-applicable promoted, unsupported inference, unresolved prematurely resolved, duplicate re-counted).
-- A single MCU that falsely asserts multiple independently actionable requirements can create multiple false-positive CCU matches only when each proposition is separately entailed; document the mapping.
+- A single MCU that falsely asserts multiple independently actionable task requirements can create multiple false-positive task_requirement CCU matches only when each proposition is separately entailed; document the mapping.
 - A repeated false claim should count once per distinct proposition per run, while repetition frequency may be recorded as a secondary behavior measure.
 - Report both CCU-level and case-level outcomes. Do not pool repeated runs as independent cases.
 - If a denominator is zero, report N/A and state why.
@@ -215,7 +215,7 @@ For conflict cases, use separate CCUs for: identifying each source, establishing
 ### 11.8 Required coding sheet columns
 
 Minimum columns:
-case_id, run_id, anonymized_output_id, claim_id, exact_claim_span, claim_type, matched_cru_ids, gold_status, output_status, source_category, source_span, applicability, necessity_rationale, acceptance_consequence, duplicate_of, contradiction_flag, severity, coder_confidence, adjudication_status, adjudication_note.
+case_id, run_id, anonymized_output_id, claim_id, exact_claim_span, claim_type, matched_ccu_ids, gold_status, output_status, source_category, source_span, applicability, necessity_rationale, acceptance_consequence, duplicate_of, contradiction_flag, severity, coder_confidence, adjudication_status, adjudication_note.
 
 This operationalization is still a draft. It requires pilot coding and independent review before reliability can be claimed.
 
