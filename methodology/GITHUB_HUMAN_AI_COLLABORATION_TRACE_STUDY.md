@@ -272,3 +272,61 @@ Repository: https://github.com/dmprav/merit
 - #219 各 scout run 與具體 PR/commit 的一對一映射，以及 Agent 執行器、人類監督程度。
 - 合併後缺陷、reopen、revert 與長期結果。
 - 可比的人類主導事件與跨專案重複樣本。
+
+
+## 7.6 第二個候選專案：aaif-goose/goose
+
+Repository: https://github.com/aaif-goose/goose
+
+### GHACT-GOOSE-01：Gemini 4 thinking-level 支援
+
+**Issue #13672** — https://github.com/aaif-goose/goose/issues/13672
+- Google provider 對 Gemini 4 不送 thinkingConfig，effort 設定無效；Issue 於 2026-11-20 02:42:30 UTC closed/completed。
+- Issue 本身沒有 AI 生成披露，不能因此判定沒有 AI 參與。
+
+**PR #13673** — https://github.com/aaif-goose/goose/pull/13673
+- Merged 於 2026-11-20 02:42:28 UTC；2 commits、1 changed file、101 additions、33 deletions。
+- PR body 標示 Generated with Claude Code；首個 commit 含 Claude Opus 5.5 co-author。
+- 修改 Google provider formatter，令 Gemini 3 以上走 thinkingLevel 路徑，依 canonical model catalog 的 reasoning_efforts 選擇 effort，新增 xhigh enum 與單元測試。
+- PR body 記錄 cargo fmt、cargo test（739 tests）及 clippy 通過；未做 Google live request 的 xhigh 實測。
+- 第二個 commit f9c59d52 由人類 Filip Kujawa 提交，移除 speculative Gemini thinking-level test。
+- Codex Bot 對初版提出 P2 finding：gemini-4-neon 尚無 canonical catalog entry，Max 無法選到 xhigh；另提出 P1 process finding：PR 說明沒有 Ready issue，但 repository AGENTS.md 要求外部 PR 先有 Ready issue 或 maintainer direction。
+- 人類 maintainer Filip Kujawa 於 02:15:51 UTC 批准；Codex P1 finding 於 02:22:19 UTC 出現；PR 於 02:42:28 UTC 合併。本次可見紀錄沒有 P1 finding 的明確處置或例外批准，只能標記「流程規則疑似未解決／處置證據不足」，不可直接定性違規。
+
+**PR #13684** — https://github.com/aaif-goose/goose/pull/13684
+- Merged 於 2026-11-20 04:28:59 UTC；1 commit、4 files、983 additions、46 deletions。
+- PR body 標示 Generated with Claude Code；commit 含 Claude Opus 5.5 co-author，另有 mbot co-author。
+- 新增 Gemini 4 Neon 多個 provider catalog entries，補入 reasoning_efforts 與 xhigh 能力資料；新增測試確認 gemini-4-neon Max -> xhigh，以及 Databricks model name mapping。
+- PR body 記錄 cargo test 690 unit tests plus integration tests、clippy 通過；Codex review summary 為無 findings／無 unresolved findings，maintainer lifeizhou-ap APPROVED。
+- 此 PR 後續補上 #13673 的具體 catalog 缺口；不可把後續修正倒算成 #13673 合併當時已完成。
+
+**後續 Issue #13736** — https://github.com/aaif-goose/goose/issues/13736
+- Open，2026-11-23 建立。指出 Databricks v2 的 Gemini 4 Neon Max effort 仍傳 high 而非 xhigh，因該路徑把原 model name 換成 placeholder，造成 catalog lookup 遺失原始 model identity。
+- 這是相關但不同的 provider-specific 問題，不能直接認定 #13673 的 Google native path 修復失敗；須分路徑驗收。
+
+### GHACT-GOOSE-02：GCP ADC credential continuity
+
+**Issue #11726 / PR #12105**
+- Issue: https://github.com/aaif-goose/goose/issues/11726
+- PR: https://github.com/aaif-goose/goose/pull/12105
+- Issue 定義 provider refresh 不可無聲切換 ADC credential source／principal 的安全契約，並要求先達 Ready。
+- PR merged 於 2026-12-02 15:41:03 UTC；4 commits、4 files、526 additions、166 deletions。
+- Commit e5bcbf154861e490290f24dbc9e36ae5e39151d8 含 Claude Fable 5.2 co-author；PR body 說明固定初始 ADC file path 或 metadata source，來源消失或失效時 fail closed。
+- PR body 記錄四個 focused source-selection/path tests、locked portable Rustls build、strict Clippy 與 formatting 通過；Codex review summary 無 findings，人類 maintainer DOsinga APPROVED。
+- 仍需原始 CI runs 與 commit-by-commit diff 才能獨立驗證測試聲明。
+
+### 未披露候選 Issue #14143
+
+https://github.com/aaif-goose/goose/issues/14143
+- 作者 ecky-l；內容比較 Goose ACP steering 現況、Claude/Codex ACP convention、ACP v2 RFD 與互通性影響，提出方案及「Ready 前不要實作」要求。
+- 無 AI 生成披露；maintainer DOsinga 回覆並指派 jamadeo。
+- 分類 U（來源未披露），不可因沒有 AI 標記就列為 H；不是已確認的人類對照組。
+
+### Goose 候選研究價值與限制
+
+1. AI coder 與 AI reviewer 同時存在，review finding 可能由後續 PR 補修。
+2. AI 生成、AI reviewer、Bot、GitHub 發布帳號、人類 maintainer approval 必須分欄。
+3. 不同 provider path 必須分開驗收；單一路徑通過不能推論整體整合完成。
+4. #13673 的 P1 process finding 未見明確處置證據；僅標記疑似流程缺口，不直接判違規。
+5. #13736 是相關後續缺陷，仍待追蹤。
+6. 未披露事件不能自動作為人類對照；CI 原始 runs 尚待取得。
