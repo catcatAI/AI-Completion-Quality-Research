@@ -55,7 +55,8 @@ def config_errors(cfg: dict, cases: list[str]) -> list[str]:
                 "tokenizer_template_id", "thinking_mode", "request_settings",
                 "common_suffix", "prompt_sha256", "task_packet_sha256")
     for key in required:
-        if key not in cfg or cfg[key] in (None, ""):
+        # An empty common suffix is a valid frozen choice; identity fields are not.
+        if key not in cfg or cfg[key] is None or (key != "common_suffix" and cfg[key] == ""):
             errors.append(f"frozen config missing required field: {key}")
     if cfg.get("thinking_mode") not in ("off", "on", "server-default"):
         errors.append("thinking_mode must be off, on, or server-default")
