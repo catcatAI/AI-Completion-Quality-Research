@@ -114,6 +114,7 @@
 | [2026-12-11 — PILOT-10 runner 0.4 preflight integration 與端到端測試](RESEARCH_LOG.md#L2367) | 2367 |
 | [2026-12-11 — 研究主線恢復：跨領域完成定義第二輪蒐集與綜合分析](RESEARCH_LOG.md#L2381) | 2381 |
 | [2026-12-11 — 完成主張分類架構第一輪試編碼（16 筆來源）](RESEARCH_LOG.md#L2394) | 2394 |
+| [2026-12-11 — 多主張來源拆分試點：四個來源、十個 claim units](RESEARCH_LOG.md#L2405) | 2405 |
 
 ## 使用規則
 
