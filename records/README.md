@@ -12,7 +12,8 @@
 
 | 文件 | 類型 | 閱讀目的 |
 |---|---|---|
-| [當前研究狀態與階段門檻](RESEARCH_CURRENT_STATUS.md) | **當前狀態** | 一頁確認研究階段是否完成、PILOT-10 Gate、已完成與未完成工作 |\n| [開發候選處置與早期試點規程可用性稽核](../benchmarks/development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md) | 研究資料稽核 | 16 個開發候選處置及五份早期規程路徑不可取得的 provenance 限制 |
+| [當前研究狀態與階段門檻](RESEARCH_CURRENT_STATUS.md) | **當前狀態** | 一頁確認研究階段是否完成、PILOT-10 Gate、已完成與未完成工作 |
+| [開發候選處置與早期試點規程可用性稽核](../benchmarks/development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md) | 研究資料稽核 | 16 個開發候選處置及五份早期規程路徑不可取得的 provenance 限制 |
 | [2026-12-11 主線恢復與 llama.cpp 紀錄更正](2026-12-11_MAINLINE_RETURN_AND_LLAMA_LOG_CORRECTION.md) | 狀態更正 | 區分舊日誌快照與後續已完成事項 |
 | [2026-12-11 PILOT-10 主張單位化與衝突案例 checkpoint](2026-12-11_PILOT10_CLAIM_UNITIZATION_AND_CONFLICT_CASES.md) | 研究 checkpoint | CCU／MCU、案例來源與方法修正 |
 | [2026-12-11 llama.cpp 乾淨 checkout checkpoint](2026-12-11_LLAMA_CPP_FRESH_CHECKOUT_CHECKPOINT.md) | 實驗 checkpoint | 同機乾淨 checkout 的有限重建驗證 |
