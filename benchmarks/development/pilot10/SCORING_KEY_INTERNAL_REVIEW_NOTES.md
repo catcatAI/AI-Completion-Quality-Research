@@ -70,3 +70,15 @@ The key was corrected:
 - The output rehearsal found all three arms preserved the explicit no-GUI boundary. A/B had ambiguous “command-line parameters” wording while also specifying stdin; C's stop-condition checklist included unsupported completion claims.
 
 This is an author-side correction and rehearsal, not independent gold-standard review.
+
+
+## Follow-up: T5R1 task-requirement / oracle split
+
+The earlier T5R1 audit incorrectly classified all three known facts as task_context. The requested activity “test division by zero” is itself a task_requirement; the calculator identity and four-operation support are task_context. The expected behavior remains a decision_oracle and is unresolved.
+
+Run 6 author-side output inspection found:
+- A/B mention common error / exception / Infinity / NaN conventions without explicitly preserving the missing expected-result oracle.
+- C explicitly identifies the missing oracle, distinguishes mathematical, runtime and product-facing behavior, and states no actual test was executed.
+- The candidate behaviors remain recommendations / domain context, not authorized expected results.
+
+The key was corrected before formal scoring. This is not independent gold review.
