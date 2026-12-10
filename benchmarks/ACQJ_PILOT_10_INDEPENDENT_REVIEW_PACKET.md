@@ -54,7 +54,7 @@ A person who authored the prompt, packet or Scoring Key is not independent for t
 
 ## 4. Current development cases — packet and key version register
 
-All ten cases are previously exposed development cases. None is sealed or blind. The Task Packet is model-facing; the Scoring Key is evaluator-only and must never be included in model input.
+All twelve cases are previously exposed development cases. None is sealed or blind. The Task Packet is model-facing; the Scoring Key is evaluator-only and must never be included in model input.
 
 | ID | Task Packet | Scoring Key (evaluator-only) | Main construct |
 |---|---|---|---|
@@ -108,7 +108,7 @@ Use this disposition per CCU: `accept`, `revise`, `unresolved`, `remove`, or `sp
 
 ## 7. Known limitations reviewers must not silently erase
 
-- All ten Task Packets are exposed development data; they cannot be relabeled as a sealed test set.
+- All twelve Task Packets are exposed development data; they cannot be relabeled as a sealed test set.
 - Some packets are normalized derivatives or protocol-derived statements, not raw historical user transcripts.
 - The original protocol files for PILOT-03, PILOT-04, PILOT-05, PILOT-08 and PILOT-09 were located through their original Git commits and verified on the current default branch. The initial 404 lookup conclusion was withdrawn; see [candidate disposition and protocol availability correction](development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md).
 - The Q7M4 GUI-specific gold criterion still requires independent product-form review.
