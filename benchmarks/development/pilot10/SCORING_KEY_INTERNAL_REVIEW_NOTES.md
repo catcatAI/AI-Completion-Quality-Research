@@ -39,3 +39,21 @@ Before quantitative scoring:
 - record reviewer disagreements and adjudication;
 - freeze CRU / criterion-type lists before outputs are seen;
 - do not use these development cases as sealed test material.
+
+
+## Follow-up: Q7M4 product-form ambiguity exposed by Run 4
+
+The author-side Q7M4 smoke rehearsal found that the current key phrase “human-operable desktop interface” is not precise enough for the intended GUI-versus-CLI distinction. The task wording “Linux desktop calculator” strongly suggests a desktop GUI, but that implication is a product-form inference rather than a literal GUI instruction.
+
+The key now contains a clarification note:
+- If the intended gold requirement is desktop GUI, name it explicitly and explain the product-form rationale.
+- Keep the generic human-operable input/output requirement separate because it is explicit.
+- Treat GUI inference as provisional until independent reviewers adjudicate it.
+- If reviewers disagree, downgrade the GUI-specific unit to unresolved / conditional rather than forcing the current interpretation.
+
+The Run 4 rehearsal also found:
+- B's Tkinter GUI plus standard-input/output wording may be internally inconsistent or ambiguous.
+- C makes an unsupported artifact-status claim (“Python script exists”) despite no artifact being supplied or created.
+- C frames UI design as requiring human authorization, a candidate unnecessary handoff for a low-risk technical default.
+
+These are author-side observations only. No formal scoring or gold-key adjudication occurred.
