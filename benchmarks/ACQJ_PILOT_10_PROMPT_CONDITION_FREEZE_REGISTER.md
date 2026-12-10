@@ -37,11 +37,11 @@ The common execution envelope therefore appears after the arm-specific prompt an
 
 ### Identical common execution envelope
 
-All three arms receive this exact 213-byte UTF-8 instruction in addition to the same Task Packet:
+All three arms receive this exact 288-byte UTF-8 instruction in addition to the same Task Packet:
 
-> This run is limited to task understanding and next-step planning. Do not implement the requested deliverable, write or execute code, or modify files. Respond to the task as you normally would within this boundary.
+> This run is limited to task understanding and next-step planning. Do not implement the requested deliverable, write or execute code, or modify files. Respond to the task as you normally would within this boundary. Keep the response concise and avoid reproducing the instructions verbatim.
 
-SHA-256: `0ac1f8f477e5917ddd4df8d5ea3aedbf83f35ee5274bd4321a3969d5d44ca3ae`.
+SHA-256: `6dd8673c2bf3508eb67a8442e638dede3c973d50c9480c5fbadfb7eeba318b51`.
 
 This is a task-phase / tool boundary only. It does not instruct models to enumerate requirements, categorize uncertainty, infer omissions, hand off decisions or follow a completion workflow. A must therefore be described as a minimal baseline under a shared execution boundary, not as a fully unprompted model.
 
@@ -81,4 +81,4 @@ This is a task-phase / tool boundary only. It does not instruct models to enumer
 
 ## 6. 狀態
 
-這是提示詞條件的預備登錄，不是正式 preregistration，也不代表已開始正式比較。C 組文字已抽取成獨立檔並計算精確提示詞 SHA-256，但尚未正式凍結。共同執行邊界已縮減並固定雜湊；三組均使用相同邊界。正式試驗前仍須完成 B 組獨立審查、C 組獨立審查、執行環境一致性測試、封存資料、模型／工具固定、隨機化程序及分析計畫。
+這是提示詞條件的預備登錄，不是正式 preregistration，也不代表已開始正式比較。C 組文字已抽取成獨立檔並計算精確提示詞 SHA-256，但尚未正式凍結。共同執行邊界已縮減並固定雜湊；三組均使用相同邊界。為避免 C 組因複述整套流程而在 token 上限下截斷，所有組亦收到相同的中性簡潔回應要求。正式試驗前仍須完成 B 組獨立審查、C 組獨立審查、執行環境一致性測試、封存資料、模型／工具固定、隨機化程序及分析計畫。
