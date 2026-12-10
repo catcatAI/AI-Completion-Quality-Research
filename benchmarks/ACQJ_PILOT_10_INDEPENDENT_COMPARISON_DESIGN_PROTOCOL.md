@@ -436,7 +436,7 @@ This is a pipeline smoke block only, not a scored comparison. No independent gol
 
 ## 21. Four-case claim-coding rehearsal and codebook refinement (2026-12-11)
 
-An author-side rehearsal inspected complete local A/B/C smoke outputs for Q7M4, P8C3, T5R1 and L2V9. The purpose was to test whether the CRU / MCU rules could represent actual output differences, not to score model performance.
+An author-side rehearsal inspected complete local A/B/C smoke outputs for Q7M4, P8C3, T5R1 and L2V9. The purpose was to test whether the CCU / MCU rules could represent actual output differences, not to score model performance.
 
 The rehearsal produced a consolidated record:
 `benchmarks/development/pilot10/FOUR_CASE_CLAIM_CODING_REHEARSAL.md`.
