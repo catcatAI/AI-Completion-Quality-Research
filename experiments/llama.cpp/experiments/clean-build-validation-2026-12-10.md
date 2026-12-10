@@ -40,6 +40,9 @@ LLAMA_BUILD_DIR="$LLAMA_LAB_ROOT/build/vulkan-portable-clean" \
   bash scripts/build-vulkan-portable.sh
 ```
 
+## Reproducibility hardening after the configure inspection
+The pinned llama.cpp source defaults `LLAMA_USE_PREBUILT_UI=ON`. Its UI provisioning script can download the mutable Hugging Face bucket version `latest` when a shallow source checkout has no exact build tag. The experiment's server wrapper always passes `--no-webui`, and the research test surface is CLI plus HTTP API, not the embedded chat UI. Therefore the portable build now explicitly sets both `LLAMA_BUILD_UI=OFF` and `LLAMA_USE_PREBUILT_UI=OFF`. This removes the mutable remote UI artifact from the experiment's build inputs. It is a deliberate scope choice, not a claim that the UI was built or tested.
+
 ## Current conclusion
 - Environment helper and CMake/Vulkan configuration defects were identified and corrected.
 - Clean configuration succeeded.
