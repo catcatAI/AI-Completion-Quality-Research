@@ -1634,3 +1634,9 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - 單一任務、單次生成、有限測試，沒有統計比較。
 - 本輪只在容器 Python 環境測試，沒有目標 Linux Mint 桌面安裝／GUI 驗收。
 - 沒有獨立評估者、跨模型或真實使用者測試。
+
+
+### ACQJ-PILOT-02 補充：生成器錯誤規格健壯性
+- 將未支援的 `%` 加入生成器規格，生成器以 exit code 1 終止並產生未處理的 `KeyError` traceback。
+- 觀察到生成器輸入驗證不足；應先檢查運算子白名單、回報可理解錯誤，並避免失敗時覆寫既有產物。
+- 此發現已追加至 `benchmarks/ACQJ_PILOT_02_DIRECT_VS_GENERATOR_CALCULATOR_RESULTS.md`。
