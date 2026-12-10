@@ -2189,3 +2189,14 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 修正當前狀態摘要：G10-06 已完成候選處置（10 packetized、6 deferred）；G10-03 只有 Task Packet 共通邊界與指定 metadata 結構檢查完成，整體 assembled input／環境一致性仍未完成。
 - 更新 DOCUMENT_MAP、benchmarks README、PILOT-10 開發集索引及 current status，將「審查包已備妥」與「獨立審查已完成」清楚分開。
 - **狀態判定：** 審查材料包已完成並讀回；沒有獨立審查、評估者試編碼、正式比較或新效能分數。PILOT-10 仍未達正式啟動門檻。
+
+## 2026-12-11 — 早期試點規程歷史核驗更正與 PILOT-10 開發集擴充至 12 案
+
+- 更正先前對 PILOT-03／04／05／08／09 原始規程檔案不可取得的判斷。初次 file-fetch 曾回傳 404；後續透過 Git commit search 找到原始加入提交，並從歷史 commit 與目前 default branch 讀取，五份文件 blob SHA 均一致。初次 404 結論撤回，不能再描述為文件遺失。
+- 原始加入提交：PILOT-03 `4337130bd47b0860f91158847a6493eaac34d438`；PILOT-04 `dd22783f866fba98661ce20b03fb1da0edaec15e`；PILOT-05 `590aeb397d1ef90ebd448c7f86fb288972b79dc9`；PILOT-08 `230005ae0923fecb95633630564663971880f290`；PILOT-09 `3e8d5bcad2b4fbbb4695beb70b6d91dfb70cb98f`。
+- 讀取完整規程後，將 DEV-13（PILOT-05 T4 公開網站密碼重設）建立為 C4N7；將 DEV-15（PILOT-08 G7 一次性 CSV 腳本）建立為 V6T2。C4N7 將單次使用與期限拆成兩個 CCU；V6T2 明確標記為 normalized synthetic derivative，加入具體欄位及覆寫／錯誤行為，沒有冒充原始逐字任務。
+- DEV-06／07／08 仍因缺少具體完整契約值或可重現映射資料而 deferred；DEV-16 是成對條件研究，另行處理。
+- PILOT-10 候選總數 16；目前 12 個 packetized、4 個 deferred、0 個未分類。新增兩案仍為開發資料及 provisional keys，不能當成 sealed test 或獨立審查結果。
+- 對十二份 Task Packet 重新執行結構檢查：12/12 含相同 288-byte common envelope；0/12 命中 Scoring Key 參照、neutral case ID 或指定 evaluator metadata 關鍵詞。這只完成 G10-03 的 Task Packet 子檢查，完整 assembled inputs／runtime settings 仍未驗證。
+- 更新候選處置稽核、開發集索引、獨立審查交接包、當前狀態、DOCUMENT_MAP 及 records 導覽。
+- **狀態判定：** G10-06 完成候選盤點與處置；G10-03 的 Task Packet 結構子檢查擴展至 12 案，但整體 Gate 仍開啟。沒有獨立審查或新模型效能分數。
