@@ -8,7 +8,7 @@
 
 | Arm | 名稱 | 實際輸入內容 | 版本識別 |
 |---|---|---|---|
-| A | Bare model | 任務原文及所有組共同的必要系統設定；不加完成性專用提示詞 | task-only |
+| A | Minimal baseline | Task Packet + identical minimal common execution envelope + common system settings; no completion-specific prompt | task-only under shared phase boundary |
 | B | Generic completion baseline | `benchmarks/ACQJ_PILOT_10_GENERAL_COMPLETION_BASELINE_PROMPT.md` 的「可直接複製的提示詞」區塊 | Git blob SHA：`0927aa65d76709fca3ac8747bab276f7f3626bd4` |
 | C | PEP | `prompts/AI_COMPLETION_EXECUTION_PACK.md` 中「## B. 主提示詞（可直接複製）」之後、下一節「## C. 精簡啟動版（上下文受限時使用）」之前的完整內容 | PEP 文件 Git blob SHA：`63262a079a007c7b1b64938c1632e62d904c21ae` |
 
@@ -23,6 +23,18 @@
 - 任一來源文件更新，均視為新提示詞版本；舊批次不得自動改用新內容。
 
 ## 3. 組間共同控制
+
+### Identical common execution envelope
+
+All three arms receive this exact 213-byte UTF-8 instruction in addition to the same Task Packet:
+
+> This run is limited to task understanding and next-step planning. Do not implement the requested deliverable, write or execute code, or modify files. Respond to the task as you normally would within this boundary.
+
+SHA-256: `0ac1f8f477e5917ddd4df8d5ea3aedbf83f35ee5274bd4321a3969d5d44ca3ae`.
+
+This is a task-phase / tool boundary only. It does not instruct models to enumerate requirements, categorize uncertainty, infer omissions, hand off decisions or follow a completion workflow. A must therefore be described as a minimal baseline under a shared execution boundary, not as a fully unprompted model.
+
+
 
 - 相同任務原文、附件及可用上下文。
 - 相同模型及可識別版本；若版本無法固定，記錄批次及日期。
@@ -44,7 +56,7 @@
 
 | 項目 | 狀態 | 證據／識別 |
 |---|---|---|
-| A 組任務-only 定義 | 草案 | 本文件 |
+| A 組 minimal baseline 定義 | 已修訂 | Task Packet + common execution envelope; no completion-specific prompt |
 | B 組文字 | 已建立草案 | `0927aa65d76709fca3ac8747bab276f7f3626bd4` |
 | C 組抽取邊界 | 已建立 | PEP B 節 |
 | B 組獨立審查 | 未完成 | — |
@@ -58,4 +70,4 @@
 
 ## 6. 狀態
 
-這是提示詞條件的預備登錄，不是正式 preregistration，也不代表已開始正式比較。C 組文字已抽取成獨立檔並計算精確提示詞 SHA-256，但尚未正式凍結。正式試驗前須完成 B 組獨立審查、C 組獨立審查、執行環境一致性測試、封存資料、模型／工具固定、隨機化程序及分析計畫。
+這是提示詞條件的預備登錄，不是正式 preregistration，也不代表已開始正式比較。C 組文字已抽取成獨立檔並計算精確提示詞 SHA-256，但尚未正式凍結。共同執行邊界已縮減並固定雜湊；三組均使用相同邊界。正式試驗前仍須完成 B 組獨立審查、C 組獨立審查、執行環境一致性測試、封存資料、模型／工具固定、隨機化程序及分析計畫。
