@@ -513,3 +513,11 @@ Updated:
 - `benchmarks/development/pilot10/FOUR_CASE_CLAIM_CODING_REHEARSAL.md`
 
 This is a conceptual consistency correction before formal scoring. It is not evidence of evaluator reliability; the revised codebook still requires independent review and pilot coding.
+
+
+## 25. N6K2 Task Packet wording correction after smoke execution (2026-12-11)
+
+The N6K2 packet originally referred to an “attached delivery specification” while also stating that no attachments were supplied. The specification text is actually embedded in the task statement. The wording was corrected to “the additionally provided delivery-specification text”; current packet blob SHA:
+`721a0ad4fdb8b4d0487a8a044f2b30d5d8e106a8`.
+
+The N6K2 Run 8 smoke block was executed before this correction and used the previous packet SHA `5ff1142df7d39bc430b287f3f54def571354b9bdb01f6b2fec2366faa0b2797a`. It remains a valid record of what was actually run, but must not be described as using the corrected packet. Future runs use the corrected packet and a new run ID.
