@@ -43,12 +43,8 @@ LLAMA_BUILD_DIR="$LLAMA_LAB_ROOT/build/vulkan-portable-clean" \
 ## Reproducibility hardening after the configure inspection
 The pinned llama.cpp source defaults `LLAMA_USE_PREBUILT_UI=ON`. Its UI provisioning script can download the mutable Hugging Face bucket version `latest` when a shallow source checkout has no exact build tag. The experiment's server wrapper always passes `--no-webui`, and the research test surface is CLI plus HTTP API, not the embedded chat UI. Therefore the portable build now explicitly sets both `LLAMA_BUILD_UI=OFF` and `LLAMA_USE_PREBUILT_UI=OFF`. This removes the mutable remote UI artifact from the experiment's build inputs. It is a deliberate scope choice, not a claim that the UI was built or tested.
 
-## Current conclusion
-- Environment helper and CMake/Vulkan configuration defects were identified and corrected.
-- Clean configuration succeeded.
-- Full clean build is **incomplete / not yet passed**.
-- No second-computer or fresh-OS replication has been performed.
-- Do not claim portable build success until the resumed build finishes, executable versions are checked, and CLI/server/tool-call smoke tests run using the clean-build binaries.
+## Initial checkpoint conclusion (superseded by the 2026-12-11 validation below)
+At the time this section was first written, the clean configuration had succeeded but the full build had not yet completed. The build was subsequently resumed and completed successfully; executable version checks, clean-build CLI/HTTP smoke tests, function-tool round trip, and explicit Vulkan inference checks are recorded in the later sections below. Cross-machine and fresh-OS replication remain unperformed.
 
 
 ## Follow-up: remote UI input removed from the build
@@ -58,7 +54,7 @@ The clean build's `llama-ui-assets` target was run after changing these flags. I
 
 
 ## Follow-up: smoke-test build-directory selection corrected
-A static script audit found that `scripts/run-smoke-tests.sh` still hard-coded `build/vulkan`, unlike the build and launcher scripts that honor `LLAMA_BUILD_DIR`. This would cause the post-build smoke tests to exercise the primary build instead of the portable clean build when the documented override is used. The script now sources `scripts/env.sh` and resolves CLI/server binaries through `$LLAMA_BUILD_DIR`. Local `bash -n` passed. The corrected script was committed to the research repository and read back; its blob SHA is `a160cb7fe12794bb3fe17a3596b8047bcf633b87`. Runtime smoke tests remain pending because the clean binaries do not yet exist.
+A static script audit found that `scripts/run-smoke-tests.sh` still hard-coded `build/vulkan`, unlike the build and launcher scripts that honor `LLAMA_BUILD_DIR`. This would cause the post-build smoke tests to exercise the primary build instead of the portable clean build when the documented override is used. The script now sources `scripts/env.sh` and resolves CLI/server binaries through `$LLAMA_BUILD_DIR`. Local `bash -n` passed. The corrected script was committed to the research repository and read back; its blob SHA is `a160cb7fe12794bb3fe17a3596b8047bcf633b87`. At that historical checkpoint runtime smoke tests were pending; they subsequently passed using the clean binaries, as recorded in the final validation section.
 
 ## Resource gate at 2026-12-10 18:31 +0800
 The build was not resumed: available memory was approximately 1.6 GiB while a separate Python process held approximately 9.8 GiB RSS and used about 391% CPU. The existing `build/vulkan-portable-clean` directory and Ninja state were preserved. This is a deliberate resource-safety pause, not a build failure.
