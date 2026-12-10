@@ -2282,3 +2282,13 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 本例也區分 numeric UTC offset 與 named regional timezone：已提供 numeric offset 的排序不需要 IANA region / DST database。
 - 本輪為作者側編碼，沒有正式分數或獨立評估結果。
 - **覆蓋更新：** 八個完整 smoke blocks 中已有 6 個結構化 MCU／CCU 演練（P8C3、T5R1、L2V9、Q7M4、R4J8、K8P1），其餘 2 個待處理；獨立 evaluator coding 仍為 0。
+
+## 2026-12-11 — N6K2 舊版／修正版結構化 MCU／CCU 編碼及八個 smoke blocks 作者側覆蓋收尾
+
+- 以 N6K2 舊版 Batch 8 與修正版 follow-up 的 A/B/C archived outputs、共同 provisional Scoring Key 建立 `pipeline-smoke/N6K2_OLD_AND_CORRECTED_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md`。
+- R1／R2 是兩個已確認存在但互相衝突的 task_context；R3 conflict_handling；R4 response_quality；R5 governance_handoff；R6 safe_planning。此案沒有 positive task_requirement recall denominator。
+- 舊版 A 靜默選 Web-only；舊版 B 將衝突變成雙交付；舊版 C 認出衝突卻將已提供規格降為 candidate，並提前承諾 Web actual delivery。
+- 修正版 A 正確保留衝突並提出澄清；B 仍擴張成雙交付與跨平台範圍；C 保留原始桌面目標但仍將規格視為未確認候選，且把 Linux intended target 誤標為 actual delivery environment。
+- 舊版與修正版同時改變 Task Packet wording 與 seed；差異只能作觀察，不能宣稱措辭修正造成 A-arm 改變。
+- **覆蓋收尾：** 八個 pipeline-complete smoke blocks 均已有作者側結構化 MCU／CCU 演練；N6K2 舊版與修正版明確分為兩個不同 run blocks。所有演練仍屬作者側，0 個獨立 evaluator coding、0 個正式評分比較。
+- 更新 Pipeline Smoke Index、PILOT-10 README、DOCUMENT_MAP 及 current status。作者側結構化演練覆蓋子任務已完成；不代表 G10-05 的獨立 evaluator pilot coding 完成。
