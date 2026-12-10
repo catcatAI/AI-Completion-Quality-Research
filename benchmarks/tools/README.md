@@ -44,4 +44,4 @@ python -m unittest discover -s benchmarks/tools/tests -v
 
 The current unit tests cover input-order invariance, six-order balance, non-multiple-of-six balance, stable per-block sampling seeds, changed-seed behavior, hash tampering, expected-block mismatch and duplicate IDs.
 
-**Status boundary:** the scheduler and tests have been added as source files. Until the tests are executed in a clean checkout and their output is archived, they are implementation candidates, not passed validation. The scheduler is not yet integrated into the model runner.
+**Test result:** GitHub Actions run [48662221154](https://github.com/catcatAI/AI-Completion-Quality-Research/actions/runs/48662221154) completed successfully on commit `19b965809b04f94bc46efc900398c2729ace4d34` (Ubuntu 26.04.1, Python 3.12.16): syntax compilation passed and all 10 scheduler unit tests passed. The scheduler is still not integrated into the model runner; these unit tests do not close the full runner FR-01–FR-15 acceptance gates or establish experiment-level blinding/custody.
