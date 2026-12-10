@@ -33,6 +33,7 @@
 - [完整文件地圖](DOCUMENT_MAP.md) — 主類、文件副類與狀態索引。
 - [文件中繼資料標準（候選）](DOCUMENTATION_METADATA_STANDARD.md) — 區分文件類型、狀態、可見性、來源與版本。
 - [2026-12-11 文件結構稽核](DOCUMENTATION_AUDIT_2026-12-11.md) — 157 份 Markdown 的第一輪結構掃描；不等同語義審查。
+- [導覽與資訊架構修訂紀錄](records/2026-12-11_DOCUMENTATION_INFORMATION_ARCHITECTURE_REORGANIZATION.md) — Navigation v1 的分類設計、已完成範圍與尚未完成的文件品質工作。
 
 ## 導覽分類
 
