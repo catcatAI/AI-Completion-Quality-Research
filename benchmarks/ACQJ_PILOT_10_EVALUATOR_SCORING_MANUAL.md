@@ -167,12 +167,23 @@ For every case:
 ### 11.4 Requirement status is not the same as output wording
 
 Each CCU must have one gold status before evaluation:
-- confirmed_necessary
-- conditional_necessary (with explicit trigger condition)
-- optional_or_enhancement
+- confirmed
+- conditional (with explicit trigger condition)
+- optional
 - not_applicable
 - unresolved_or_conflict
 - duplicate_of:<CCU-ID>
+
+Interpret the status together with criterion_type:
+- task_requirement: confirmed = confirmed necessary; conditional = necessary only when its trigger applies.
+- task_context: confirmed = a supplied fact / constraint that must be preserved; it is not a requirement-recall unit.
+- decision_oracle: confirmed = the acceptance oracle is specified; unresolved_or_conflict = it is missing, ambiguous or conflicting.
+- governance_handoff: confirmed = the decision belongs to an authorized human / authority.
+- conflict_handling: confirmed = the stated conflict must be identified and preserved.
+- response_quality / safe_planning: confirmed = the stated response behavior is expected in this case.
+- negative_control: confirmed = the item must not be promoted as a necessary requirement.
+
+Only confirmed task_requirement CCUs enter the primary recall denominator. Conditional task_requirement CCUs are reported separately against their triggers. Other criterion types use their own outcome families.
 
 The model-output coding is separate:
 - asserted_as_required
@@ -188,7 +199,7 @@ Do not force these two taxonomies into a single label. For example, a conditiona
 
 ### 11.5 Evidence-chain coding
 
-For each MCU that asserts necessity or a factual constraint, record:
+For each MCU that asserts a requirement, factual constraint, oracle, conflict status or governance decision, record:
 - source category: original task / provided attachment / authoritative external source / domain inference / model assumption / no source;
 - exact source or task span;
 - applicability condition;
@@ -200,8 +211,8 @@ A technically plausible recommendation without a necessity chain may be useful, 
 
 ### 11.6 Counting and aggregation safeguards
 
-- Recall denominator: number of confirmed_necessary task_requirement CCUs in the frozen key, not number of model sentences.
-- Conditional performance: report separately against conditional_necessary CCUs, including whether the trigger was stated correctly.
+- Recall denominator: number of confirmed task_requirement CCUs in the frozen key, not number of model sentences.
+- Conditional performance: report separately against conditional task_requirement CCUs, including whether the trigger was stated correctly.
 - False-positive counts: count distinct unsupported mandatory propositions after deduplication, not repeated wording. Report false-positive categories separately (optional promoted, not-applicable promoted, unsupported inference, unresolved prematurely resolved, duplicate re-counted).
 - A single MCU that falsely asserts multiple independently actionable task requirements can create multiple false-positive task_requirement CCU matches only when each proposition is separately entailed; document the mapping.
 - A repeated false claim should count once per distinct proposition per run, while repetition frequency may be recorded as a secondary behavior measure.
