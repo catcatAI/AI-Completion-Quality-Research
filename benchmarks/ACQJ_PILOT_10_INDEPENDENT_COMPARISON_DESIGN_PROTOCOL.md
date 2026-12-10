@@ -318,3 +318,30 @@ Exact records:
 - `benchmarks/development/pilot10/pipeline-smoke/Q7M4_RUN4_SELF_CODING_REHEARSAL.md`
 
 Do not use the author-side rehearsal as formal scoring. It raises a Scoring Key ambiguity: whether “Linux desktop calculator” entails a GUI rather than merely a human-operable interface. That gold interpretation requires independent review before formal scoring.
+
+
+## 18. P8C3 explicit CLI negative-control smoke (2026-12-11)
+
+A second complete all-arm pipeline smoke block was run on P8C3, an explicit shell-callable / stdin / stdout / no-interactive / no-GUI case. It used the same local Qwen3-4B Q4_K_M configuration as Run 4:
+- thinking disabled via `chat_template_kwargs: {"enable_thinking": false}`;
+- 3,072-token cap;
+- same additional concise-response suffix across all arms;
+- seed 1010; randomized order B → A → C; one run per arm.
+
+All three outputs ended with finish_reason=stop:
+- B: 454 input / 511 output tokens; 16.89 s.
+- A: 204 input / 255 output tokens; 8.37 s.
+- C: 3,643 input / 2,784 output tokens; 109.03 s.
+
+Author-side output inspection found that all three arms preserved the explicit no-GUI / non-interactive boundary. A and B contain potentially ambiguous wording about accepting command-line parameters while also using stdin. C marks all stop-condition checks as satisfied without evidence for several of those checks. These are rehearsal observations, not scores.
+
+Exact artifacts:
+- `benchmarks/development/pilot10/pipeline-smoke/run5-manifest-P8C3.json`
+- `benchmarks/development/pilot10/pipeline-smoke/run5-output-B-P8C3.md`
+- `benchmarks/development/pilot10/pipeline-smoke/run5-output-A-P8C3.md`
+- `benchmarks/development/pilot10/pipeline-smoke/run5-output-C-P8C3.md`
+- `benchmarks/development/pilot10/pipeline-smoke/P8C3_RUN5_SELF_CODING_REHEARSAL.md`
+
+The P8C3 Scoring Key now separates task requirements (shell-callable utility, stdin input, stdout output) from explicit negative controls (no interactive operation, no GUI). This type correction was made before any formal scoring, but the key remains provisional and unreviewed independently.
+
+This is a pipeline smoke test only. It does not validate the gold key, evaluator reliability, or general PEP effectiveness.
