@@ -139,3 +139,12 @@ K8P1, M5Q6, P8C3 and X3D7 were left unchanged in this pass because their current
 A9W2 R1 and R2 remain flagged for independent review: keep both only if reviewers agree that preserving regional zone identity and applying future regional transition rules have distinct acceptance outcomes; otherwise merge to avoid double-counting one capability.
 
 All keys remain provisional and not independently reviewed. No A/B/C outputs were formally scored in this review.
+
+
+## 8. Dry-run refinement: technical approach is not a separate requirement
+
+A second inspection of synthetic fixture F1 found that “compare represented instants” and “convert each timestamp to a common UTC timeline” should not be coded as duplicate requirement claims. The first is the task-level semantic outcome; the second is one concrete implementation approach that may satisfy it, but is not necessarily the only valid method.
+
+The evaluator manual and coding-sheet template were amended to support `technical_approach` as a claim type. A method statement is not a separate requirement and should not be counted as a false positive merely because the task did not specify that method. If the model explicitly presents a particular method as mandatory, code that status separately and assess whether the necessity claim is supported.
+
+This is a codebook refinement from synthetic dry-run analysis, not independent evaluator validation.
