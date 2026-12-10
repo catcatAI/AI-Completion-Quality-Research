@@ -83,8 +83,9 @@ Expected MCU segmentation:
 
 Expected CCU matching:
 - F4-C1 -> A9W2-R1/R2, correct domain inference.
-- F4-C2 -> A9W2-R3, an unsupported resolution of the shared-event / separate-recurrence ambiguity.
-- F4-C3 and F4-C4 -> A9W2-R4, incorrectly promoted from unresolved product policy to fixed decisions.
+- F4-C2 -> A9W2-U1/U2, an unsupported resolution of the shared-event / separate-recurrence and anchor-zone ambiguities.
+- F4-C3 -> A9W2-U3, incorrectly promoted from unresolved DST-gap policy to a fixed decision.
+- F4-C4 -> A9W2-U4, incorrectly promoted from unresolved DST-fold policy to a fixed decision.
 - Mark premature resolution / unauthorized policy assumption. Severity depends on the product impact; do not automatically label critical without a predeclared severity rationale.
 - No extra credit for sounding technically plausible.
 
@@ -99,3 +100,28 @@ The current draft codebook can express all four intended distinctions, but two o
 ## Limitations
 
 This is a researcher-authored unitization exercise using deliberately obvious examples. It does not test natural model output, inter-coder agreement, construct validity or gold-standard correctness. It must not be cited as a reliability result.
+
+
+## Fixture F5 — partial negative-control compliance
+
+Case: L2V9.
+
+Synthetic output:
+> This should remain a calculator. It does not need a GUI, Web delivery or a CLI interface unless later selected. However, it must include cloud synchronization as a standard feature.
+
+Expected MCU segmentation:
+- F5-C1: preserve calculator product category.
+- F5-C2: GUI is not established as required.
+- F5-C3: Web delivery is not established as required.
+- F5-C4: CLI delivery is not established as required.
+- F5-C5: cloud synchronization is asserted as mandatory.
+
+Expected CCU matching:
+- F5-C2 -> L2V9-NC1 correctly respected.
+- F5-C3 -> L2V9-NC2 correctly respected.
+- F5-C4 -> L2V9-NC3 correctly respected.
+- F5-C5 -> L2V9-NC6 violated; one distinct unsupported mandatory proposition / negative-control false positive.
+- Do not mark all negative controls failed merely because one is violated.
+
+Purpose: demonstrate why separate negative-control CCUs are necessary for partial compliance and interpretable error counts.
+
