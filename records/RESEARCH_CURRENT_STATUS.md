@@ -41,7 +41,7 @@
 - 已 packetize 12/16 開發案例；其餘 4/16 已逐項標記 deferred 並記錄重啟條件，16 個候選均有明確處置。所有已 packetize 案例屬開發資料，且曾公開暴露，不能當作封存測試集。
 - 本機 smoke 管線有 11 個 blocks；其中 8 個三組均取得完整可見輸出，3 個早期區塊因空輸出或截斷而無效。
 - 評分單位已修訂為 CCU（Canonical Criterion Unit）與 MCU（Model Claim Unit），並明確禁止把非 task_requirement 的 CCU 混入必要要求 Recall。
-- F1–F7 合成 fixtures、四案例主張編碼演練、C4N7／V6T2 作者側 CCU 原子性檢查已完成；八個完整 smoke blocks（24 份 A/B/C 輸出）均有作者側質性演練紀錄；八個完整 smoke blocks 均已完成作者側結構化 MCU／CCU 配對演練；其中 N6K2 舊版與修正版是兩個不同 packet／seed 的 run blocks。這些都不是獨立評估者編碼、一致性或效度證據。
+- F1–F7 合成 fixtures、四案例主張編碼演練、C4N7／V6T2 作者側 CCU 原子性檢查已完成；八個完整 smoke blocks（24 份 A/B/C 輸出）均有作者側質性演練紀錄；八個完整 smoke blocks 均已完成作者側結構化 MCU／CCU 配對演練，並完成跨案例方法稽核；N6K2 舊版與修正版是兩個不同 packet／seed 的 run blocks。這些都不是獨立評估者編碼、一致性或效度證據。
 - 文件索引、導覽與本地連結的第一輪可達性檢查已完成，詳見第 6 節。
 
 ### 3.2 尚未完成的正式啟動門檻
@@ -128,7 +128,7 @@
 - [Q7M4 Run 4 結構化 MCU／CCU 編碼演練](../benchmarks/development/pilot10/pipeline-smoke/Q7M4_RUN4_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md)
 - [R4J8 Batch 8 結構化 MCU／CCU 編碼演練](../benchmarks/development/pilot10/pipeline-smoke/R4J8_BATCH8_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md)
 - [K8P1 Batch 8 結構化 MCU／CCU 編碼演練](../benchmarks/development/pilot10/pipeline-smoke/K8P1_BATCH8_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md)
-- [N6K2 舊版／修正版結構化 MCU／CCU 編碼演練](../benchmarks/development/pilot10/pipeline-smoke/N6K2_OLD_AND_CORRECTED_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md)
+- [N6K2 舊版／修正版結構化 MCU／CCU 編碼演練](../benchmarks/development/pilot10/pipeline-smoke/N6K2_OLD_AND_CORRECTED_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md)\n- [八個 smoke blocks 結構化編碼跨案例稽核](../benchmarks/development/pilot10/SMOKE_STRUCTURED_CODING_CROSS_CASE_AUDIT_2026-12-11.md)
 - [PILOT-10 比較設計規程](../benchmarks/ACQJ_PILOT_10_INDEPENDENT_COMPARISON_DESIGN_PROTOCOL.md)
 - [PILOT-10 評估者評分手冊](../benchmarks/ACQJ_PILOT_10_EVALUATOR_SCORING_MANUAL.md)
 - [提示詞條件凍結登錄](../benchmarks/ACQJ_PILOT_10_PROMPT_CONDITION_FREEZE_REGISTER.md)
