@@ -41,14 +41,14 @@ LLAMA_BUILD_DIR="$LLAMA_LAB_ROOT/build/vulkan-portable-clean" \
 ```
 
 ## Reproducibility hardening after the configure inspection
-The pinned llama.cpp source defaults `LLAMA_USE_PREBUILT_UI=ON`. Its UI provisioning script can download the mutable Hugging Face bucket version `latest` when a shallow source checkout has no exact build tag. The experiment's server wrapper always passes `--no-webui`, and the research test surface is CLI plus HTTP API, not the embedded chat UI. Therefore the portable build now explicitly sets both `LLAMA_BUILD_UI=OFF` and `LLAMA_USE_PREBUILT_UI=OFF`. This removes the mutable remote UI artifact from the experiment's build inputs. It is a deliberate scope choice, not a claim that the UI was built or tested.
+The pinned llama.cpp source defaults `LLAMA_USE_PREBUILT_UI=ON`. Its UI provisioning script can download the mutable Hugging Face bucket version `latest` when a shallow source checkout has no exact build tag. The experiment's server wrapper always passes `--no-webui`, and the research test surface is CLI plus HTTP API, not the embedded chat UI. Therefore the portable build now explicitly sets both `LLAMA_BUILD_UI=OFF` and `LLAMA_USE_PREBUILT_UI=OFF`. This disables building the embedded UI and selecting prebuilt UI assets for the experiment. The configure log still prints a shallow-clone `latest` UI version stamp; the subsequent provisioning target reported zero embedded assets. We therefore record the observed no-assets result, but do not claim that no remote metadata lookup of any kind occurred. It is a deliberate scope choice, not a claim that the UI was built or tested.
 
 ## Initial checkpoint conclusion (superseded by the 2026-12-11 validation below)
 At the time this section was first written, the clean configuration had succeeded but the full build had not yet completed. The build was subsequently resumed and completed successfully; executable version checks, clean-build CLI/HTTP smoke tests, function-tool round trip, and explicit Vulkan inference checks are recorded in the later sections below. Cross-machine and fresh-OS replication remain unperformed.
 
 
 ## Follow-up: remote UI input removed from the build
-The portable build now sets `LLAMA_BUILD_UI=OFF` and `LLAMA_USE_PREBUILT_UI=OFF`. The pinned llama.cpp source defaults the latter to ON and, with a shallow checkout, can otherwise resolve a mutable Hugging Face UI asset version named `latest`. This experiment uses CLI and HTTP API only; its server wrapper passes `--no-webui`, so the embedded chat UI is outside the test scope.
+The portable build sets `LLAMA_BUILD_UI=OFF` and `LLAMA_USE_PREBUILT_UI=OFF`. The pinned llama.cpp source defaults the latter to ON and, with a shallow checkout, its configure log can still print a mutable Hugging Face UI version stamp named `latest`. This experiment uses CLI and HTTP API only; its server wrapper passes `--no-webui`, so the embedded chat UI is outside the test scope. The later provisioning target reported zero embedded assets; remote metadata access itself was not independently traced.
 
 The clean build's `llama-ui-assets` target was run after changing these flags. It completed successfully and reported `UI: embedded 0 assets`; the CMake cache confirmed both options OFF. The warning that no embedded UI assets are available is expected for this explicitly headless/API-only experiment. It does not affect CLI or HTTP API functionality, but the resulting server must not be used with the built-in UI enabled.
 
@@ -95,3 +95,45 @@ The same-host clean portable build and its CLI, loopback HTTP health/chat, and s
 ## Explicit Vulkan inference confirmation
 
 A separate verbose CLI generation was run against the clean portable binary with `-ngl 99`. The debug output identified `Vulkan0` on the Intel Arc B570 for transformer KV-cache layers (layer 0 through layer 35), reported a 144 MiB Vulkan KV buffer and an 83.01 MiB Vulkan compute buffer, and the runtime memory report assigned approximately 2.49 GB of model memory to Vulkan0 (with a smaller host allocation). The prompt completed with the expected `GPU_OFFLOAD_CHECK` marker. This is direct runtime evidence that the clean build used the Vulkan backend during inference, not merely that the GPU was enumerated by `--version`.
+
+
+## 2026-12-11 — fresh repository checkout rebuild and runtime validation
+
+### Checkout and provenance
+- Created a separate shallow clone at `/home/cxuo/文件/AI-Experiments/llama.cpp-rebuild-checkout-2026-12-11`; after syncing documentation/script fixes, checkout HEAD was `3985e6f89ef3c03dc128e69a29143b622cceae66`.
+- Original lab directory was not overwritten. The new checkout fetched and verified llama.cpp commit `e571a692a21a9588bbd591c1f730f77cb2d8e963` via `scripts/prepare-source.sh`.
+- The model was linked from the original M.2-backed model path instead of duplicating 2.5 GB. The updated `download-model.sh` followed the symlink and verified size 2,497,280,256 bytes and SHA-256 `7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5`.
+
+### Toolchain preparation
+The host did not have CMake, Ninja, glslc, SPIR-V Headers, or Vulkan development headers installed as system packages. To avoid privileged system modification, package payloads were obtained using `apt-get download` and extracted inside the new checkout; no system packages were installed. The CMake runtime also required locally extracted `librhash0` and `libjsoncpp25`. The exact package versions and SHA-256 hashes are listed in `toolchain-lock-2026-12-10.md`.
+
+Build tools used in this fresh checkout:
+- CMake 3.28.3-1build7.
+- Ninja 1.11.1-2.
+- glslc / libshaderc 2023.8-1build1.
+- SPIR-V Headers 1.6.1+1.4.309.0-1~ubuntu0.24.04.2.
+- GCC/G++ 13.3.0 from the host.
+- Host Vulkan loader 1.3.275.0-1build1 and Mesa 25.2.8; Intel Arc B570 driver/device.
+
+The private extraction required two layout corrections: resolve the staged `libvulkan.so` link to the host's Vulkan loader, and place SPIR-V Headers under the `toolchain/spirv/usr` prefix expected by `scripts/env.sh`. These are specific to the unprivileged package-extraction test; the documented `sudo apt install` route installs files in system paths and was not executed.
+
+### Build result
+- Build directory: `build/vulkan-rebuild-clean`.
+- Command: `LLAMA_BUILD_DIR="$ROOT/build/vulkan-rebuild-clean" bash scripts/build-vulkan-portable.sh` with the private CMake runtime library path exported.
+- Ninja completed all 558 steps; wrapper reported `Build complete`; process exit code 0; runtime 545.20 seconds.
+- Cache confirmed: `GGML_NATIVE=OFF`, `GGML_VULKAN=ON`, `LLAMA_BUILD_UI=OFF`, `LLAMA_USE_PREBUILT_UI=OFF`.
+- `llama-cli`, `llama-server`, and `llama-bench` all ran version checks: 1.1.1-dev, commit e571a692a, GNU 13.3.0, Linux x86_64. `ldd` reported no unresolved shared-library dependencies for the three executables.
+- llama-bench startup identified Intel Arc B570 (BMG G21) through the Intel open-source Mesa Vulkan driver.
+
+### UI build observation
+The configure log still printed `UI: shallow clone, prebuilt UI version: latest`. During the build, the UI provisioning step warned that no assets were available and reported `UI: embedded 0 assets`; `ui.cpp` was still compiled into a static library. The CMake flags were OFF as intended. This confirms no UI assets were embedded; it does not establish that no remote metadata lookup occurred. The server remains configured for `--no-webui`.
+
+### Runtime validation using only the new checkout's binaries
+- `LLAMA_BUILD_DIR=.../build/vulkan-rebuild-clean bash scripts/run-smoke-tests.sh`: CLI output marker found; HTTP health and chat passed with `REPRODUCIBLE_HTTP_OK`; exit code 0.
+- `LLAMA_BUILD_DIR=.../build/vulkan-rebuild-clean bash scripts/run-tool-call-test.sh`: model called `add_numbers(a=19,b=23)`; harness returned 42; model final answer contained 42; markers `TOOL_ROUNDTRIP_OK` and `TOOL_CALL_TEST_PASSED`; exit code 0.
+- A verbose CLI generation with `-ngl 99` assigned KV-cache layers 0–35 to Vulkan0 on Intel Arc B570; Vulkan KV buffer 144 MiB, compute buffer 83.01 MiB, and approximately 2.49 GB model allocation on Vulkan0. The expected `CLEAN_CHECKOUT_GPU_OK` prompt output was produced.
+
+### Conclusion and limits
+A clean repository checkout on the same host can now rebuild the pinned source with a different CMake/Ninja version set, run CLI and HTTP API tests, complete a function-tool round trip, and execute Vulkan inference. This is stronger than merely reusing a clean build directory and demonstrates the documented source/model path is not tied to the original lab's CMake 4.5.1 / Ninja 1.13.2 toolchain.
+
+It is still **not** a second-computer or clean-OS replication. The trial used the existing host's GCC, base system libraries, Vulkan loader/driver, kernel, and GPU. It used privately extracted apt payloads rather than executing the documented system package installation. The full transitive dependency closure and package repository snapshot remain unpinned. No HTTPS, embedded Web UI, long-duration, concurrency, broad tool-schema, or performance-equivalence claim is made.
