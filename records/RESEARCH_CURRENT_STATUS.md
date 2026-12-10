@@ -188,3 +188,18 @@ Added an independent schedule utility:
 The utility deterministically allocates the six possible A/B/C arm permutations across stable case/repeat block IDs, with counts differing by at most one; reordering the input case list does not change assignments. Per-block sampling seeds are derived independently from stable block identity and constrained to the non-negative signed 64-bit range for API compatibility. Seed values are supplied through owner-only files rather than command-line arguments; on POSIX systems, group/other-readable seed files are rejected. The schedule is written with owner-only permissions through a unique temporary file followed by atomic replacement.
 
 **Validation result:** GitHub Actions run [48662221154](https://github.com/catcatAI/AI-Completion-Quality-Research/actions/runs/48662221154), on commit `19b965809b04f94bc46efc900398c2729ace4d34`, passed Python 3.12.16 syntax compilation and all 10 scheduler unit tests on Ubuntu 26.04.1. The scheduler is not yet integrated into the model runner; these tests do not constitute full FR-01–FR-05 or FR-01–FR-15 acceptance. G10-07 remains not passed; G10-03 remains partial; G10-08 remains not passed; G10-12 remains not started.
+
+
+### 2026-12-11 — Runner 0.4 preflight implementation and CI
+
+Added a separate preflight-only implementation; runner 0.3-draft remains unchanged:
+- `benchmarks/tools/pilot10_runner_v04.py`
+- `benchmarks/tools/tests/test_pilot10_runner_v04.py`
+- [Preflight contract](../benchmarks/tools/PILOT10_RUNNER_V04_PREFLIGHT.md)
+- [CI evidence report](../benchmarks/development/pilot10/RUNNER_V04_PREFLIGHT_CI_REPORT_2026-12-11.md)
+
+The preflight consumes the pre-generated schedule and validates the exact expected case/repeat block set, schedule integrity/balance, frozen model/runtime/tokenizer-template metadata, B/C prompt and Task Packet hashes, known evaluator metadata leakage markers, and output-directory state. It computes per-case A/B/C assembled-input hashes and writes the report atomically.
+
+**Validation:** GitHub Actions run [48667575587](https://github.com/catcatAI/AI-Completion-Quality-Research/actions/runs/48667575587), commit `8473c4dc722132c90776cdf65456581695a759df), Ubuntu 26.04.1 / CPython 3.12.16; syntax compilation passed and 20 tests passed. An earlier end-to-end run exposed an empty-common-suffix validation bug; it was corrected and the final run passed. The failed run remains documented.
+
+**Strict limit:** preflight only; no model request was sent. HTTP model identity verification, raw request/response byte retention, HTTP failure injection, retry/crash recovery, full artifact inventory, blind evaluator package and OS-account custody separation remain unimplemented. G10-03 remains partial; G10-07 and G10-08 remain not passed; G10-12 remains not started.
