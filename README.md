@@ -74,7 +74,7 @@
 
 研究主線不等同於 PILOT-10。PILOT-10 是驗證 PEP 候選的一條實驗分支；Runner、CI、盲化與資料保存是支援它的研究基礎設施，不代表整個 ACQJ 研究進度。
 
-目前主線優先工作是跨領域完成定義盤點與比較：識別完成對象、完成主張、範圍、判定權、證據與時間；並直接研究 AI／Agent 的成功條件、停止條件及部署後結果。最新綜合見 [跨領域完成定義第二輪蒐集與主線綜合分析](research/CROSS_DOMAIN_COMPLETION_DEFINITION_SYNTHESIS_2026-12-11.md)。
+目前主線優先工作是跨領域完成定義盤點與比較：識別完成對象、完成主張、範圍、判定權、證據與時間；並直接研究 AI／Agent 的成功條件、停止條件及部署後結果。已新增第二輪跨領域來源，並對 16 筆來源進行作者側第一輪分類試編碼，發現來源層與完成主張層需要分開。詳見 [跨領域完成定義綜合分析](research/CROSS_DOMAIN_COMPLETION_DEFINITION_SYNTHESIS_2026-12-11.md) 與 [完成主張分類架構試編碼](research/COMPLETION_CLAIM_SCHEMA_PILOT_2026-12-11.md)。
 
 ## PILOT-10：PEP 候選比較分支
 
