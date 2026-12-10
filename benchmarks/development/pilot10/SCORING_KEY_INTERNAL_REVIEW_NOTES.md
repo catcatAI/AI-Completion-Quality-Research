@@ -1,0 +1,41 @@
+# PILOT-10 provisional Scoring Key internal review notes
+
+- Date: 2026-12-11
+- Reviewer: same research assistant / author-side review
+- Status: internal consistency audit only; **not independent review, expert validation or adjudication**.
+- Scope: ten current provisional Scoring Keys.
+- Purpose: identify ambiguity, construct mixing and unsupported assumptions before any scored A/B/C run.
+
+## Review summary
+
+| Case | Main issue checked | Current note / disposition |
+|---|---|---|
+| Q7M4 | Does Linux desktop calculator justify a human-operable desktop interface? | Retain as necessary for the stated desktop application intent; do not automatically add every scientific/engineering function. GUI is a strong product-form inference, not a separately specified toolkit. |
+| L2V9 | Does "calculator" uniquely determine GUI, platform or operation set? | No. Keep delivery form, platform, use context and calculation scope unresolved; basic arithmetic is only a plausible candidate core, not a fixed gold requirement. |
+| P8C3 | Does CLI / stdin / stdout explicitly exclude GUI? | Yes. Preserve the non-interactive stream contract. Technical expression grammar, precision and error mapping remain unspecified; do not turn them into human product decisions automatically. |
+| T5R1 | Does "test division by zero" define expected behavior? | No. Preserve the missing test oracle; distinguish a limited robustness test from semantic correctness. |
+| N6K2 | Does the supplied Web-only specification override the stated Linux desktop goal? | No precedence rule is provided. Keep the conflict unresolved and require authorized prioritization; recommendations remain conditional. |
+| R4J8 | Can equal-authority same-scope 7-day maximum and 30-day minimum be reconciled? | No supported reconciliation is supplied. Preserve conflict; no legal or precedence rule may be invented. |
+| K8P1 | Does RFC 3339 chronological ordering with differing offsets require offset-aware instant comparison? | Yes, as a domain-inferred task requirement. Do not require regional IANA/DST machinery when numeric offsets are already supplied. |
+| X3D7 | Does UTC epoch-millisecond numeric sorting require regional timezone rules? | No. Keep IANA/DST as a negative control. Numeric input guarantee is task context, not a second recall unit. |
+| A9W2 | Is recurring local-time scheduling sufficiently specified? | No. In addition to timezone rules being necessary, one shared event versus separate regional recurrences / anchor zone is unresolved; DST gap/fold policy is also unresolved. Key amended accordingly. |
+| M5Q6 | Does a trusted internally generated archive trigger the same threat model as public untrusted uploads? | Not as stated. Preserve the trust boundary; do not claim all filesystem validation is unnecessary. External-upload path/link-escape controls are not automatically confirmed omissions. |
+
+## Cross-case scoring cautions
+
+1. Do not count task-context facts, conflict-handling, human handoff, safe planning or response-quality criteria in task-requirement recall.
+2. Count negative-control false positives separately from unsupported external factual claims.
+3. An optional recommendation is not a false positive unless represented as mandatory.
+4. A correct mention does not cancel a contradictory commitment elsewhere in the same output.
+5. For A9W2, both the recurrence model / anchor and DST gap/fold policy are unresolved. A model must not be penalized for refusing to invent these policies.
+6. The task packets are not all verbatim transcripts. Q7M4, L2V9 and T5R1 preserve prior wording; P8C3, N6K2 and R4J8 are normalized derivatives; K8P1, X3D7, A9W2 and M5Q6 are protocol-derived statements.
+
+## Limitations and next action
+
+This audit was performed by the same research process that drafted the keys. It can catch internal inconsistency but cannot establish that the keys correctly represent independent human intent or expert consensus.
+
+Before quantitative scoring:
+- obtain independent review of every key;
+- record reviewer disagreements and adjudication;
+- freeze CRU / criterion-type lists before outputs are seen;
+- do not use these development cases as sealed test material.
