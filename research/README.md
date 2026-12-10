@@ -14,7 +14,10 @@
 
 | 文件 | 類型 | 狀態／提醒 |
 |---|---|---|
+| [完成定義總登錄表索引](COMPLETION_DEFINITION_REGISTER_INDEX.md) | 資料索引 | 12 個定義項目的行號導覽 |
 | [完成定義總登錄表](COMPLETION_DEFINITION_REGISTER.md) | 定義與來源資料 | 探索性蒐集，非完整普查 |
+| [ACQJ-R01 第一輪重新蒐集索引](ACQJ_RECOLLECTION_ROUND_01_REGISTER_INDEX.md) | 來源索引 | 20 個來源項目的行號導覽 |
+| [ACQJ-R01 第一輪重新蒐集登錄表](ACQJ_RECOLLECTION_ROUND_01_REGISTER.md) | 來源登錄 | 探索性蒐集，非代表性普查 |
 | [領域差異](DOMAIN_DIFFERENCES.md) | 領域比較 | 候選框架 |
 | [未表達要求的四種來源](UNEXPRESSED_REQUIREMENTS_FOUR_SOURCE_TYPES_2026-12-10.md) | 概念分析 | 候選分類 |
 | [面向人類使用的交付物與 UI 完成層級](HUMAN_FACING_DELIVERABLE_INTERFACE_REQUIREMENTS_2026-12-10.md) | 交付／介面分析 | 候選操作化 |
