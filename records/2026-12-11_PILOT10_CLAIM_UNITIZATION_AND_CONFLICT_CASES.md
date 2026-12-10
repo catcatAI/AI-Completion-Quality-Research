@@ -183,3 +183,18 @@ The B-arm generic completion prompt was extracted into `benchmarks/frozen/ACQJ_P
 The freeze register now records B and C exact prompt hashes, the shared execution-envelope hash, and the input assembly order: common system settings -> B/C arm prompt (none for A) -> Task Packet with the common envelope after the task statement.
 
 The protocol also clarifies that B and C are general completion prompts but this first benchmark slice evaluates only task intake, requirement reasoning, uncertainty/conflict handling and planning. Implementation, integration, testing, deployment and user acceptance are not evaluated. Any results must be scoped accordingly; this is not a whole-PEP effectiveness test.
+
+
+## 15. Model-facing Task Packet leakage cleanup
+
+A pre-run audit found that the initial Task Packets included evaluator-side metadata (case ID, source pilot, domain / stratum labels, Scoring Key references and run metadata). Some early packets also included a structured response checklist requiring PEP-like categories. This could prime the baseline and expose case classification cues.
+
+All ten model-facing packets were rebuilt into a minimal common structure containing only:
+- task statement;
+- identical minimal execution envelope;
+- neutral no-extra-context statement;
+- neutral tool / permission boundary.
+
+Evaluator metadata, case labels and structured response checklists were removed. The source/provenance information remains in the evaluator-side inventory and Scoring Keys. All ten packets were read back and checked for absence of case IDs, Scoring Key references and domain/stratum labels; exact Git blob identities are in the development inventory.
+
+This was completed before any A/B/C output generation. It is a contamination-control correction, not an empirical result.
