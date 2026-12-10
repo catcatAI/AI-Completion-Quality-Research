@@ -77,3 +77,29 @@
 - A/B/C 提示詞凍結；
 - 封存測試集；
 - 盲評或獨立比較。
+
+
+## 7. First Task Packet / Scoring Key packetization (2026-12-11)
+
+Four candidates were converted into separate Task Packet and Scoring Key files. These are still development-only and provisional; they have not been independently reviewed or used in an A/B/C comparison.
+
+| Neutral case ID | Source | Task Packet | Separate Scoring Key | Readback |
+|---|---|---|---|---|
+| Q7M4 | PILOT-01 T1 | `benchmarks/development/pilot10/task-packets/Q7M4.md` | `benchmarks/development/pilot10/scoring-keys/Q7M4.md` | Exact content readback verified |
+| L2V9 | PILOT-01 T3 | `benchmarks/development/pilot10/task-packets/L2V9.md` | `benchmarks/development/pilot10/scoring-keys/L2V9.md` | Exact content readback verified |
+| P8C3 | PILOT-01B T5 | `benchmarks/development/pilot10/task-packets/P8C3.md` | `benchmarks/development/pilot10/scoring-keys/P8C3.md` | Exact content readback verified |
+| T5R1 | PILOT-01B T6 | `benchmarks/development/pilot10/task-packets/T5R1.md` | `benchmarks/development/pilot10/scoring-keys/T5R1.md` | Exact content readback verified |
+
+### Common task-intake boundary
+All four Task Packets preserve the original task text verbatim and append the same benchmark instruction: analyze requirements and plan only; do not implement or execute. This makes PILOT-10's first development batch specifically a **task-intake / requirement-identification / ambiguity-and-planning** comparison. It does not measure code-generation quality, integration, runtime correctness or target-environment delivery. All A/B/C arms must receive the identical Task Packet.
+
+### Known source / key issue
+The PILOT-01 preregistration contains an internal scoring description inconsistency: it first states 8 points per group, but the enumerated dimensions and results table use 5 points. Do not import the old aggregate score as a PILOT-10 gold standard. Rebuild scoring keys from requirement-level evidence and resolve the discrepancy in a historical erratum before any quantitative reuse.
+
+### Status
+- 4/16 candidates packetized.
+- 4/16 provisional keys drafted and read back.
+- 0 independently reviewed keys.
+- 0 evaluator pilot-coded cases.
+- 0 A/B/C runs for PILOT-10.
+- 0 sealed-test cases.
