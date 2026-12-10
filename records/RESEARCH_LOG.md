@@ -1050,3 +1050,12 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - 論文 §4.3 報告 1,150 instructions、5,306 scoring questions；官方 README 說 2025-01-29 釋出英文版 data/data_final.json；直接解析目前英文檔案為 1,150 tasks、5,297 questions，差 9 題。
 - 類別平均題數大致吻合 Table 2，但尚無證據確定差異成因。列為版本／統計差異待釐清，不推斷是翻譯遺失。
 - 本輪來源依據：NeurIPS 2024 論文 §4.2、§4.3、§5.2.3；官方 GitHub README 與英文資料快照。
+
+
+### 第九輪：建立 CCDR-02 受控實驗方案
+- 新增 methodology/CCDR_CONTROLLED_EXPERIMENT_PROTOCOL.md。
+- 以配對任務控制要求數與單項難度，操縱 And、Chain、Selection、Mixed topology。
+- 區分 marginal hit rate、strict joint success、dependency-adjusted success、integration success、overclaim/underclaim 與成本。
+- 將獨立性乘積作為參考基準而非真實預測定律，檢查要求失敗是否共同發生。
+- 加入雙盲評分、未知／不適用／未測狀態、依賴圖人工覆核、重複執行、混合效應分析與分階段驗收。
+- 文件只是一份預先設計；沒有執行任何模型實驗，不得把 H1–H6 當成已證實。
