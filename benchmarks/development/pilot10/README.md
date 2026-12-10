@@ -35,14 +35,14 @@
 - [Claim-level coding sheet template](../../templates/ACQJ_PILOT_10_CLAIM_CODING_SHEET_TEMPLATE.md)
 - The evaluator scoring manual has added Section 11 on CRU / MCU unitization and claim matching.
 
-The evaluator manual now contains explicit claim extraction and requirement-unitization rules (canonical requirement units / model claim units), including split/merge rules, matching, evidence-chain fields, deduplication and conflict/handoff coding. A reusable coding sheet is linked above. This remains a draft; it has not been pilot-coded by independent evaluators.
+The evaluator manual now contains explicit claim extraction and requirement-unitization rules (canonical requirement units / model claim units), including split/merge rules, matching, evidence-chain fields, deduplication and conflict/handoff coding. It also separates task requirements from task context, decision oracles, governance handoffs, response quality and negative controls; requirement recall must not mix these categories. A reusable coding sheet is linked above. This remains a draft; it has not been pilot-coded by independent evaluators.
 
 The initial shared instruction was found to leak PEP-like structure into the baseline and has been replaced in the first six packets, and the four subsequently added packets were authored with the same minimal envelope by the minimal common envelope. The comparison design protocol records the amendment. A is therefore described as a minimal/task-only baseline under a shared task-phase boundary, not an unprompted model.
 
 ## Current status
 
 - 10 of 16 candidates packetized.
-- 10 provisional Scoring Keys drafted and read back.
+- 10 provisional Scoring Keys drafted, read back and given an internal criterion-type audit. This is not independent review.
 - 0 independent Scoring Key reviews.
 - 0 evaluator pilot-coded cases.
 - 0 PILOT-10 A/B/C runs.
