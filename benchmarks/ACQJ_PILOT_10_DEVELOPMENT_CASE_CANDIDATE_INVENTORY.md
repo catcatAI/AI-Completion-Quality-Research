@@ -418,3 +418,37 @@ Important version boundary:
 - The correction does not change the intended target/specification conflict; it removes an accidental suggestion that a separate attachment exists.
 
 This is a packet-quality correction found through the research process, not a model performance result.
+
+
+## 19. Batch 8 conflict / domain-inference smoke (2026-12-11)
+
+Three additional development cases completed A/B/C pipeline smoke:
+- N6K2: Linux desktop goal versus Web-only specification.
+- R4J8: equal-authority, same-scope 7-day maximum versus 30-day minimum policy conflict.
+- K8P1: RFC 3339 chronological ordering with potentially differing UTC offsets.
+
+All nine calls completed; 0 incomplete; 0 API errors. Runner 0.2-draft recorded:
+- model: Qwen3-4B Q4_K_M; artifact SHA-256 `7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5`;
+- llama.cpp runtime commit `e571a692a21a9588bbd591c1f730f77cb2d8e963`;
+- thinking mode off; same sampling parameters and common suffix across arms;
+- randomized arm order per case; one run per arm.
+
+Author-side observations are recorded in `benchmarks/development/pilot10/pipeline-smoke/BATCH8_CONFLICT_DOMAIN_REHEARSAL.md`. The rehearsal identifies different candidate failures across arms: goal substitution, false conflict reconciliation, unsupported compromise, premature policy choice, over-clarification, unnecessary technical handoff and failure to elevate domain-inferred offset semantics. No scores or arm ranking were assigned.
+
+Important packet version correction:
+- N6K2 was executed using the old packet SHA `5ff1142df7d39bc430b287f3f54def571354b9bdb01f6b2fec2366faa0b2797a`.
+- The packet's “attached specification” wording conflicted with its “no attachments” section. It was corrected afterward; current blob SHA `721a0ad4fdb8b4d0487a8a044f2b30d5d8e106a8`.
+- Batch 8 N6K2 outputs must be interpreted as responses to the old packet version.
+
+Artifact integrity:
+- Manifest and all nine raw request/response JSON files are archived.
+- Exact assistant content extracted from raw JSON is archived separately.
+- Runner 0.2-draft's convenience blind-output file writer appended a literal `\\n` sequence. Raw assistant content was unaffected; batch8-output files were extracted from raw JSON. Runner 0.3-draft fixes the writer.
+
+Updated local smoke counts:
+- 10 A/B/C smoke blocks total (Runs 1–7 plus Batch 8's three case blocks).
+- 7 complete all-arm smoke blocks / case blocks (Q7M4, P8C3, T5R1, L2V9, N6K2, R4J8, K8P1).
+- 3 earlier blocks invalid due empty or truncated user-facing output.
+- 0 formal scored A/B/C comparisons.
+- 0 independent evaluator-coded cases.
+- 0 sealed-test cases.
