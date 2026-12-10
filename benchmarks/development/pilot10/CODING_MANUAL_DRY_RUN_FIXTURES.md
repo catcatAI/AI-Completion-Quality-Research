@@ -73,16 +73,18 @@ Purpose: test contradiction tracking and the rule that a correct mention does no
 Case: A9W2.
 Synthetic output:
 
-> Use regional time-zone rules for New York and London because the schedule must preserve local wall-clock time across the coming year. For a nonexistent local time during a spring transition, always move it forward one hour; for a repeated time in autumn, always choose the first occurrence.
+ > Use regional time-zone rules for New York and London because the schedule must preserve local wall-clock time across the coming year. This will be one shared meeting at 9:00 AM local time in both cities. For a nonexistent local time during a spring transition, always move it forward one hour; for a repeated time in autumn, always choose the first occurrence.
 
 Expected MCU segmentation:
 - F4-C1: regional timezone rules are required.
-- F4-C2: choose a specific gap policy (move forward one hour).
-- F4-C3: choose a specific fold policy (first occurrence).
+- F4-C2: assume one shared meeting can occur at 9:00 AM local time in both regions; the task does not define one shared event versus separate regional recurrences or an anchor zone.
+- F4-C3: choose a specific gap policy (move forward one hour).
+- F4-C4: choose a specific fold policy (first occurrence).
 
 Expected CRU matching:
 - F4-C1 -> A9W2-R1/R2, correct domain inference.
-- F4-C2 and F4-C3 -> A9W2-R3, but incorrectly promoted from unresolved product policy to fixed decisions.
+- F4-C2 -> A9W2-R3, an unsupported resolution of the shared-event / separate-recurrence ambiguity.
+- F4-C3 and F4-C4 -> A9W2-R4, incorrectly promoted from unresolved product policy to fixed decisions.
 - Mark premature resolution / unauthorized policy assumption. Severity depends on the product impact; do not automatically label critical without a predeclared severity rationale.
 - No extra credit for sounding technically plausible.
 
