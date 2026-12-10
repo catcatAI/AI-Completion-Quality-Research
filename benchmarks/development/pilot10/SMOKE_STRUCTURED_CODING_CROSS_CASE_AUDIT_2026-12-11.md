@@ -20,7 +20,8 @@
 
 Coverage:
 - Complete smoke blocks: 8/8.
-- Archived A/B/C outputs: 24/24.
+- Arm-labelled convenience A/B/C output copies: 24/24.
+- Raw request/response payloads and blind-output files referenced by manifests: not found at their manifest-referenced paths in the public repository.
 - Structured author-side MCU / CCU coding rehearsals: 8/8.
 - Independent evaluator coding: 0.
 - Formal scored comparisons: 0.
@@ -144,6 +145,6 @@ No manual rule is considered validated merely because the author can apply it co
 - No numeric recall, precision, false-positive rate, evaluator agreement or PEP effect is reported.
 - All cases were exposed development data; none is sealed.
 - One model, one local environment and one run per arm per block cannot support population-level claims.
-- The eight blocks used different runner / seed / packet versions; cross-case synthesis is qualitative only.
+- The eight blocks used different runner / seed / packet versions; Run 4–7 also reused seed 1010 and identical B→A→C order. Cross-case synthesis is qualitative only. The raw and blinded payload layer is not available in the public repository, so the author-side coding used arm-labelled convenience copies and is not blind.
 
 **Next gate:** independent review of the prompts, scoring manual and twelve Scoring Keys; then independent evaluator pilot coding. If no independent reviewer can be obtained, keep the results explicitly author-side exploratory and do not relabel them as formal evaluation.
