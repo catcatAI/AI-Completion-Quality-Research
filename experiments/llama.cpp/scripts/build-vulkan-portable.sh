@@ -3,8 +3,14 @@ set -euo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC="$ROOT/src/llama.cpp"
 BUILD="$ROOT/build/vulkan"
+PIN="e571a692a21a9588bbd591c1f730f77cb2d8e963"
 if [ ! -f "$SRC/CMakeLists.txt" ]; then
   echo "Missing source. Run: bash scripts/prepare-source.sh" >&2
+  exit 2
+fi
+ACTUAL="$(git -C "$SRC" rev-parse HEAD)"
+if [ "$ACTUAL" != "$PIN" ]; then
+  echo "Refusing to build unexpected source revision: $ACTUAL (expected $PIN)" >&2
   exit 2
 fi
 for cmd in cmake ninja c++ glslc; do
@@ -23,4 +29,4 @@ cmake -S "$SRC" -B "$BUILD" -G Ninja \
   -DGGML_VULKAN=ON \
   "-DGGML_NATIVE=$NATIVE"
 nice -n 19 ninja -C "$BUILD" -j1 llama-cli llama-server llama-bench
-echo "Build complete. GGML_NATIVE=$NATIVE"
+echo "Build complete. Source=$ACTUAL GGML_NATIVE=$NATIVE"
