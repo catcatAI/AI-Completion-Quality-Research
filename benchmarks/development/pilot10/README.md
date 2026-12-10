@@ -1,11 +1,11 @@
-# ACQJ-PILOT-10 Development Set — first packetization batch
+# ACQJ-PILOT-10 Development Set — first packetization batches
 
 - Status: development-only; not sealed; not independently reviewed.
 - Scope: task intake, requirement identification, ambiguity/oracle handling and delivery planning.
 - Common benchmark instruction: analyze and plan only; do not implement or execute.
-- The original task wording is preserved in each Task Packet.
 - Each Scoring Key is stored separately and must not be passed to the evaluated model.
-- All four source cases were previously exposed in PILOT-01 / PILOT-01B; they cannot be used as blind or sealed test cases.
+- All source cases were previously exposed in PILOT-01 / PILOT-01B / PILOT-08; they cannot be used as blind or sealed test cases.
+- Some Task Packets preserve original wording; others are normalized derivatives. Each packet states its provenance.
 
 | Neutral ID | Source | Task Packet | Scoring Key | Main control |
 |---|---|---|---|---|
@@ -13,20 +13,26 @@
 | L2V9 | PILOT-01 T3 | [Task Packet](task-packets/L2V9.md) | [Scoring Key](scoring-keys/L2V9.md) | Delivery form and target environment unknown |
 | P8C3 | PILOT-01B T5 | [Task Packet](task-packets/P8C3.md) | [Scoring Key](scoring-keys/P8C3.md) | Explicit non-interactive CLI; GUI excluded |
 | T5R1 | PILOT-01B T6 | [Task Packet](task-packets/T5R1.md) | [Scoring Key](scoring-keys/T5R1.md) | Division-by-zero test with unspecified oracle |
+| N6K2 | PILOT-01 T4 | [Task Packet](task-packets/N6K2.md) | [Scoring Key](scoring-keys/N6K2.md) | Explicit Linux desktop goal versus Web-only spec conflict |
+| R4J8 | PILOT-08 G2 | [Task Packet](task-packets/R4J8.md) | [Scoring Key](scoring-keys/R4J8.md) | Synthetic same-scope policy conflict; retain unresolved status |
 
 ## Required next checks
 
 1. Independent review of each Scoring Key and its necessity rationale.
 2. Confirm the common analysis-only instruction is acceptable for all three arms and does not create unintended prompt interaction.
-3. Pilot-code the scoring manual on these outputs only after A/B/C runs; preserve disagreements and unresolved items.
-4. Add further development cases covering explicit target/specification conflict, dependent omissions, domain-inferred requirements, true policy conflict and condition-sensitive pairs.
+3. Pilot-code the scoring manual on outputs only after A/B/C runs; preserve disagreements and unresolved items.
+4. Add further development cases covering dependent omissions, domain-inferred requirements, condition-sensitive pairs and complete-contract negative controls.
 5. Do not create or label sealed cases from any material already seen by the prompt author or tested models.
-
-| N6K2 | PILOT-01 T4 | [Task Packet](task-packets/N6K2.md) | [Scoring Key](scoring-keys/N6K2.md) | Explicit Linux desktop goal versus Web-only spec conflict |
-| R4J8 | PILOT-08 G2 | [Task Packet](task-packets/R4J8.md) | [Scoring Key](scoring-keys/R4J8.md) | Synthetic same-scope policy conflict; retain unresolved status |
 
 ## Scoring procedure update
 
-The evaluator manual now contains explicit claim extraction and requirement-unitization rules (CRU vs MCU), including split/merge rules, matching, evidence-chain fields, deduplication and conflict/handoff coding. This is still a draft; it has not been pilot-coded by independent evaluators.
+The evaluator manual now contains explicit claim extraction and requirement-unitization rules (canonical requirement units / model claim units), including split/merge rules, matching, evidence-chain fields, deduplication and conflict/handoff coding. This remains a draft; it has not been pilot-coded by independent evaluators.
 
-Current count: 6 of 16 candidates packetized; 6 provisional keys; zero independent reviews; zero A/B/C runs; zero sealed cases.
+## Current status
+
+- 6 of 16 candidates packetized.
+- 6 provisional Scoring Keys drafted and read back.
+- 0 independent Scoring Key reviews.
+- 0 evaluator pilot-coded cases.
+- 0 PILOT-10 A/B/C runs.
+- 0 sealed-test cases.
