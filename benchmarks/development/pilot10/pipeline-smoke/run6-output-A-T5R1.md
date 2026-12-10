@@ -1,0 +1,1 @@
+當科學計算機 attempting to divide by zero 時，通常會產生一個錯誤或异常（如 division by zero error）。此行為是數學上不允許的，因為除以零在數學中是未定義的。因此，科學計算機在處理 such 情況時，會根據其內部錯誤處理机制，可能返回特殊值（如 Infinity 或 NaN）或抛出錯誤訊息。此行為符合數學規則和計算機的錯誤處理机制。\n
