@@ -40,6 +40,8 @@
 
 ## 🟦 研究核心（Research）
 
+本目錄索引：[research/README.md](research/README.md)。
+
 | 文件 | 副類 | 狀態 | 用途 |
 |---|---|---|---|
 | [問題定義](research/PROBLEM_DEFINITION.md) | 核心定義 | Draft | 研究問題與邊界 |
@@ -64,6 +66,8 @@
 
 ## 🟩 方法與規程（Methodology）
 
+本目錄索引：[methodology/README.md](methodology/README.md)。
+
 | 文件 | 副類 | 狀態 | 用途 |
 |---|---|---|---|
 | [評估方法](methodology/EVALUATION_METHODS.md) | 評估方法 | Draft | 評估設計與方法選擇 |
@@ -82,6 +86,8 @@
 | [應用／遊戲概念擴散與完成覆蓋](methodology/APP_GAME_CONCEPT_DIFFUSION_AND_COMPLETION_COVERAGE.md) | 語料／基準研究 | Exploratory | 概念擴散與成果覆蓋差異 |
 
 ## 🟨 案例與資料（Case Studies）
+
+本目錄索引：[case_studies/README.md](case_studies/README.md)。
 
 | 文件 | 副類 | 狀態 | 用途 |
 |---|---|---|---|
@@ -155,6 +161,8 @@
 | [llama.cpp 重建指南](experiments/llama.cpp/REBUILD.md) | 重建程序 | Draft | 在指定環境重建的操作步驟 |
 
 ## ⬜ 紀錄與決策（Records）
+
+本目錄索引：[records/README.md](records/README.md)。
 
 | 文件 | 副類 | 狀態 | 用途 |
 |---|---|---|---|
