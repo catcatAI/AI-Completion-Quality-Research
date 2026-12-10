@@ -2072,3 +2072,5 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 1. 審查重建文件是否真的能從研究庫乾淨 checkout 開始，避免依賴本機未追蹤的 toolchain／資料夾。
 2. 產生可保存的環境盤點與依賴清單，明確區分可下載固定輸入、系統套件依賴、GPU driver／硬體條件。
 3. 在跨機重建前先做同機「只用研究庫追蹤檔案」重建演練，查出隱藏依賴；之後再安排第二台機器驗證。
+
+- Post-validation dependency audit: `ldd` on clean-build `llama-cli` found no unresolved shared-library dependencies. The successful build used experiment-local staged CMake 4.5.1, Ninja 1.13.2, glslc 2023.8 and Vulkan development paths; these are not all installed as system apt packages on this host. The local lab directory is not itself a Git checkout. Thus the result is a clean build-directory build with staged local toolchain, not a clean-OS or tracked-files-only rebuild. The fresh-machine apt-based route in `REBUILD.md` remains untested. This distinction is added to clean-build validation.
