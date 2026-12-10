@@ -18,7 +18,8 @@
 
 ## 歷史與變更
 
-- [研究紀錄總表](RESEARCH_LOG.md) — 長期日誌，保留當時判斷；部分中途快照已被後續更正。
+- [研究紀錄索引](RESEARCH_LOG_INDEX.md) — 65 個主要章節的行號導覽。
+- [研究紀錄總表](RESEARCH_LOG.md) — 長期日誌原文，保留當時判斷；部分中途快照已被後續更正。
 - [2026-12-10 決策交接更新](2026-12-10_DECISION_HANDOFF_UPDATE.md) — HADH 方法修訂。
 - [2026-12-10 參照基準與目標更新](2026-12-10_REFERENCE_CRITERIA_UPDATE.md) — 差異與判定概念修訂。
 - [2026-12-10 llama.cpp 可重現性紀錄](2026-12-10_LLAMA_CPP_REPRODUCIBILITY.md) — 初始實驗環境保存。
