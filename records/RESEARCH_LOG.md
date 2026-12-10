@@ -2301,3 +2301,15 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 以上只屬單一 local Qwen3-4B Q4_K_M、每臂每案例單次執行的作者側描述；runner／seed／packet 版本並非全部相同，不能彙總為正式效果估計或 A/B/C 排名。
 - 八個 blocks 的 structured coding author-side coverage 已完成；但獨立 evaluator coding 仍為 0，正式 scored comparisons 仍為 0，sealed test cases 仍為 0。
 - **階段判定：** 作者側結構化編碼與跨案例稽核子任務完成；G10-05 獨立 evaluator pilot coding、G10-01／02／04 獨立審查及 G10-07／08／09／10／11／12 仍未完成。
+
+## 2026-12-11 — Smoke manifest 隨機化、執行環境及原始／盲化輸出保存稽核
+
+- 逐一解析六份 smoke manifest（Run 4、5、6、7、Batch 8、N6K2 corrected），比較 runner、model/runtime metadata、sampling、seed、arm order、packet hash、B/C prompt hash 及 assembled-input hash。
+- Run 4–7 全部使用 seed 1010，且四個 block 的 arm order 都是 B→A→C；manifest 註明每個 case/repeat 重新使用 Python random.Random shuffle，故相同 seed 重現相同 permutation。這是早期 smoke 的實際隨機化缺陷。
+- Batch 8 使用每案不同 seed，三個案例順序分別 C→A→B、C→B→A、A→C→B；但每案僅一個 repeat，仍不足以驗證平衡或穩定性。
+- Runner 0.1-draft 未記錄 runner source SHA、model artifact SHA、runtime build ID、thinking mode／chat-template flags；Runner 0.2／0.3 增加這些欄位，但 source SHA 不同，不能視為同一凍結條件。
+- 六份 manifest 均記錄 packet SHA、arm prompt SHA、assembled input SHA；每個 block 三臂 packet SHA／sampling seed 相同，B/C prompt hashes 與凍結候選一致。
+- **新增證據保存缺口：** manifest 引用的 raw request/response JSON 與 blind output 路徑，在目前公開研究庫的相對路徑均未找到；精確 run ID 的 GitHub 搜尋只找到 manifest。現存 convenience outputs 使用 A/B/C 標記，不能當作可稽核的盲化輸出。
+- 此結果不證明使用者本機或其他儲存位置沒有原始檔；但目前公開研究庫不能單獨重建 assembled request bytes、核驗 raw response bytes 或驗證 output anonymization。
+- 更新 smoke run condition audit、smoke rehearsal coverage audit、cross-case coding audit、current status、PILOT-10 README、Pipeline Smoke Index 及 DOCUMENT_MAP。
+- **Gate 判定：** G10-03 仍部分完成；G10-07 未通過；G10-08 未通過。Run 4–7 仍可供 arm-labelled author-side qualitative coding，但不得作盲評或正式效果估計。
