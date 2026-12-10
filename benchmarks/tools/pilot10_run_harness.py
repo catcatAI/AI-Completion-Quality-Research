@@ -101,7 +101,7 @@ def main() -> int:
     run_rng = random.Random(args.seed)
     manifest = {
         "runner": "ACQJ-PILOT-10 local A/B/C task-intake runner",
-        "runner_version": "0.2-draft",
+        "runner_version": "0.3-draft",
         "runner_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "base_url": args.base_url,
@@ -239,7 +239,7 @@ def main() -> int:
                     if not blind_text:
                         blind_text = "[No user-facing assistant content returned; run incomplete.]"
                     (blind_dir / f"{case_id}_{output_id}.md").write_text(
-                        blind_text + "\\n", encoding="utf-8"
+                        blind_text + "\n", encoding="utf-8"
                     )
                     run_entry.update({
                         "status": "incomplete" if incomplete else "success",
