@@ -114,7 +114,7 @@
 - [研究主頁](../README.md)
 - [完整文件地圖](../DOCUMENT_MAP.md)
 - [R0 研究原始意圖與執行基準](../research/R0_INTENT_AND_EXECUTION_BASELINE.md)
-- [PILOT-10 開發集索引](../benchmarks/development/pilot10/README.md)
+- [PILOT-10 開發集索引](../benchmarks/development/pilot10/README.md)\n- [開發候選處置與早期規程可用性稽核](../benchmarks/development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md)
 - [PILOT-10 Pipeline Smoke 索引](../benchmarks/development/pilot10/pipeline-smoke/PIPELINE_SMOKE_INDEX.md)
 - [PILOT-10 比較設計規程](../benchmarks/ACQJ_PILOT_10_INDEPENDENT_COMPARISON_DESIGN_PROTOCOL.md)
 - [PILOT-10 評估者評分手冊](../benchmarks/ACQJ_PILOT_10_EVALUATOR_SCORING_MANUAL.md)
