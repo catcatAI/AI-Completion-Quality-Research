@@ -146,7 +146,7 @@ Use two logically and access-separated deliverables:
 
 A public release, if later appropriate, must be a separately reviewed export. Do not publish sealed cases, answer keys, credentials, private raw data or a mapping that defeats blinding. Public reproducibility may use a post-study release or synthetic fixture set; it must not weaken the sealed-set custody boundary.
 
-A manifest path is only a reference. Completion requires the referenced bytes to exist, be readable by the intended custodian, match recorded hashes and be recoverable from a verified backup.
+A manifest path is only a reference. Completion requires the referenced bytes to exist, be readable by the intended custodian, match recorded hashes and be recoverable from a verified backup. Randomization seeds and the generated schedule are custody-sensitive: do not pass seeds as command-line literals (process listings and shell history may expose them); store seed files with owner-only permissions, reject permissive POSIX modes, and write schedule files owner-only.
 
 ## 6. Current source review disposition
 
