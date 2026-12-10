@@ -2027,3 +2027,10 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - Static audit found `scripts/run-smoke-tests.sh` hard-coded `build/vulkan`, which would silently test the primary build instead of an overridden clean build. Fixed it to source `scripts/env.sh` and use `$LLAMA_BUILD_DIR`; local `bash -n` passed. Repository version was committed and read back (blob SHA `a160cb7fe12794bb3fe17a3596b8047bcf633b87`).
 - Updated `experiments/llama.cpp/REBUILD.md` with explicit `LLAMA_BUILD_DIR` examples for build, CLI/HTTP smoke tests, and tool-call test; readback confirmed.
 - Full clean build and clean-binary runtime tests remain pending. No success claim is made.
+
+
+### 2026-12-10 — Portable clean build resumed; diagnostic wrapper aligned
+- At 23:59 +0800, host availability recovered to approximately 10 GiB available RAM and load average 0.54/0.26/0.14. Resumed the existing `build/vulkan-portable-clean` Ninja build with the documented single-job script; no build directory was deleted.
+- The resumed build reconfigured successfully against the pinned llama.cpp commit and Vulkan backend. Progress reached 190/352 Ninja steps in the captured output; compilation was still running at the time of this log update. No final build-success claim yet.
+- Fixed `scripts/check-gpu.sh` to source `scripts/env.sh` and inspect artifacts under `$LLAMA_BUILD_DIR/bin`, avoiding misleading hard-coded primary-build paths. Local shell syntax checks passed. The matching repository script was updated and read back.
+- Existing clean-build cache still records Release, Vulkan ON, GGML_NATIVE OFF, LLAMA_BUILD_UI OFF and LLAMA_USE_PREBUILT_UI OFF. OpenSSL remains unavailable (HTTPS disabled); ccache absence remains a non-fatal performance warning.
