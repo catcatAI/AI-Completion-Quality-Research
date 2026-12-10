@@ -163,3 +163,13 @@ Added line-addressable indexes without modifying the source records:
 The PILOT-10 comparison protocol's duplicate section number 20 was corrected to sequential numbering 1–29 after confirming there were no inbound Markdown heading-anchor links to that protocol. The development inventory's duplicate L2V9 section 17 was corrected; a duplicated corrected-N6K2 summary was consolidated into one detailed section 21, preserving all unique run metadata and artifact links. The inventory now has sequential numbered sections.
 
 The ACQJ-R01 recollection register still has legacy non-sequential top-level numbering (2.2–2.5 appears after sections 3–5). This is left unchanged pending a deliberate restructuring decision because moving or renumbering source-register sections could alter anchors and historical references. Its line-addressable index provides navigation in the meantime.
+
+
+## 12. Current link recheck after navigation and content-index updates
+
+A subsequent local fast-forward to repository commit `9dcfbb14942d216a022456d85bb474780b3f5e4c` rescanned the current Markdown tree:
+- 164 Markdown files.
+- 438 local relative Markdown links.
+- 0 missing local targets.
+
+This extends the earlier 157-file baseline scan; the counts differ because new navigation, index and audit documents were added. The check still validates target-path existence only, not every heading anchor or semantic correctness.
