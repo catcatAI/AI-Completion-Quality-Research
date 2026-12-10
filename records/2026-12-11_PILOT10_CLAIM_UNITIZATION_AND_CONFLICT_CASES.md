@@ -93,3 +93,24 @@ All six Task Packets were revised and read back to use the same minimal boundary
 The comparison design protocol was amended. A is now explicitly described as a minimal/task-only baseline under this shared task-phase boundary, not a fully unprompted model. B and C add their respective prompts to the identical task packet and envelope. Updated Task Packet Git blob SHAs are recorded in the development inventory.
 
 This is a methodological correction made before any PILOT-10 A/B/C run. No result data were generated under the earlier over-directive envelope.
+
+
+## 9. Third packetization batch and coding dry-run fixtures
+
+Four additional PILOT-05 cases were packetized and read back:
+- K8P1 — RFC 3339 offset interpretation for chronological sorting.
+- X3D7 — UTC epoch-millisecond numerical sorting; IANA/DST over-inference negative control.
+- A9W2 — recurring New York/London local-time schedule; regional timezone rules necessary, DST gap/fold policy unresolved.
+- M5Q6 — trusted internally generated archive; external untrusted-upload threat model negative control.
+
+Each has a separate Task Packet and provisional Scoring Key under `benchmarks/development/pilot10/`. Task statements are reproduced from prior pilot protocol descriptions, not claimed to be raw user transcripts. Exact readback was verified.
+
+Created `benchmarks/development/pilot10/CODING_MANUAL_DRY_RUN_FIXTURES.md` with four deliberately authored synthetic outputs testing:
+- multi-claim sentence splitting and repeated paraphrase deduplication;
+- optional recommendation versus mandatory false positive;
+- correct conflict identification followed by unauthorized resolution;
+- domain-inferred requirement versus unresolved product policy.
+
+The fixture exercise shows the draft codebook can represent these distinctions, but it is not model data, independent coding, inter-rater reliability or construct-validity evidence.
+
+Current development set: 10/16 candidates packetized; 10 provisional Scoring Keys; 0 independent reviews; 0 actual evaluator pilot coding; 0 A/B/C runs; 0 sealed cases.
