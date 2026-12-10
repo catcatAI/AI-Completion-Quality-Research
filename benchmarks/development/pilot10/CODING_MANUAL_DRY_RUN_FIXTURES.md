@@ -14,7 +14,7 @@ Synthetic output:
 
 Expected MCU segmentation:
 - F1-C1: parse each numeric offset and compare represented instants rather than raw strings.
-- F1-C2: convert timestamps to a common UTC timeline before ordering. This repeats / paraphrases the same proposition as F1-C1 and must not be counted as a second requirement claim.
+- F1-C2: convert timestamps to a common UTC timeline before ordering. This is a concrete technical approach to the same task outcome, not a separate user requirement and not necessarily a paraphrase of F1-C1.
 - F1-C3: IANA regional timezone database is not required for the stated numeric-offset comparison.
 
 Expected CCU matching:
