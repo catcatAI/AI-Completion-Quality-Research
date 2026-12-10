@@ -117,6 +117,7 @@
 - [ACQJ-PILOT-08 範圍衝突、條件敏感性與判定穩定性測試結果](benchmarks/ACQJ_PILOT_08_SCOPE_CONFLICT_CONDITION_SENSITIVITY_RESULTS.md)
 - [ACQJ-PILOT-09 成對反事實與語義不變性測試規程](benchmarks/ACQJ_PILOT_09_COUNTERFACTUAL_AND_INVARIANCE_PROTOCOL.md)
 - [ACQJ-PILOT-09 成對反事實與語義不變性測試結果](benchmarks/ACQJ_PILOT_09_COUNTERFACTUAL_AND_INVARIANCE_RESULTS.md)
+- [ACQJ-PILOT-10 獨立比較實驗架構與盲評設計規程](benchmarks/ACQJ_PILOT_10_INDEPENDENT_COMPARISON_DESIGN_PROTOCOL.md)
 - [PILOT-02 可執行測試夾具](benchmarks/fixtures/acqj_pilot02/)
 - [自動化、程式生成與 AI 系統：概念邊界](research/AUTOMATIC_PROGRAM_GENERATION_VS_AI_SYSTEMS_2026-12-10.md)
 - [AI 直接生成與 AI 生成器產物之差異：生成路徑對照研究](research/AI_DIRECT_VS_GENERATOR_MEDIATED_OUTPUT_2026-12-10.md)
