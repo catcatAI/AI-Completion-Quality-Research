@@ -50,6 +50,7 @@ bash scripts/run-server-local.sh "$LLAMA_MODELS_DIR/Qwen3-4B-Q4_K_M.gguf"
 4. 執行 `scripts/build-vulkan-portable.sh` 重新編譯。
 5. 執行 `scripts/download-model.sh` 下載模型並驗證 SHA-256。
 6. 執行 `scripts/run-smoke-tests.sh` 重跑 CLI／HTTP 測試。
+7. 執行 `scripts/run-tool-call-test.sh` 重跑工具呼叫往返測試。
 
 ## 研究庫保存項目
 - `experiments/reproducibility-manifest-2026-12-10.md`：來源、模型、參數及可重現層級。
