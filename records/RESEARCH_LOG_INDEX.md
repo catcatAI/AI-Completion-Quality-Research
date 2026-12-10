@@ -91,6 +91,7 @@
 | [2026-12-11 — PILOT-10 獨立審查交接包建立與主線狀態校正](RESEARCH_LOG.md#L2184) | 2184 |
 | [2026-12-11 — 早期試點規程歷史核驗更正與 PILOT-10 開發集擴充至 12 案](RESEARCH_LOG.md#L2193) | 2193 |
 | [2026-12-11 — C4N7／V6T2 新增 Scoring Key 的作者側 CCU 原子性檢查](RESEARCH_LOG.md#L2204) | 2204 |
+| [2026-12-11 — PILOT-10 八個完整 smoke blocks 的作者側演練覆蓋稽核](RESEARCH_LOG.md#L2213) | 2213 |
 
 ## 使用規則
 
