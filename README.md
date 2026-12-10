@@ -3,7 +3,7 @@
 **英文名稱：** AI Completion & Quality Judgment Research  
 **研究代號：** ACQJ  
 **目前狀態：** 探索性研究；PILOT-10 開發與評估流程整理中  
-**版本：** 0.2.0-navigation
+**導覽修訂：** 2026-12-11（Navigation v1）
 
 ## 研究定位
 
