@@ -65,6 +65,7 @@
 - [GHACT 事件級資料登錄表](case_studies/GHACT_EVENT_REGISTER.md)
 - [ACQJ-APP-01 應用／遊戲概念擴散與完成覆蓋研究](methodology/APP_GAME_CONCEPT_DIFFUSION_AND_COMPLETION_COVERAGE.md)
 - [ACQJ-CCDR-01 完成覆蓋、任務難度與 AI 命中關係研究](methodology/COMPLETION_COVERAGE_DIFFICULTY_RELATIONSHIP.md)
+- [CCDR-02 受控實驗方案：要求數量、組合拓撲與整體命中](methodology/CCDR_CONTROLLED_EXPERIMENT_PROTOCOL.md)
 - [CCDR-01 ComplexBench 任務級抽樣登錄表](case_studies/CCDR_TASK_SAMPLE_REGISTER.md)
 - [研究紀錄](records/RESEARCH_LOG.md)
 - [案例登錄表](case_studies/CASE_REGISTER.md)
