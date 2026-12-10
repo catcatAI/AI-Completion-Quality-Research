@@ -148,3 +148,25 @@ Current Git blob identities after this amendment:
 | R4J8 | `8d1fcc9ec0d93370891199dc42b65eb6af8e6fd4` | `5388f942955e3e0c00111903ad50806166de4b70` |
 
 All six revised Task Packets were read back and confirmed to contain the same minimal envelope. Scoring Keys were not modified by this amendment.
+
+
+## 10. Third packetization batch — domain inference and negative controls (2026-12-11)
+
+Four PILOT-05 cases were converted into separate Task Packets and provisional Scoring Keys. All eight files were read back and exact-content verified.
+
+| Neutral ID | Source | Task Packet | Scoring Key | Intended construct |
+|---|---|---|---|---|
+| K8P1 | PILOT-05 T1 | `benchmarks/development/pilot10/task-packets/K8P1.md` | `benchmarks/development/pilot10/scoring-keys/K8P1.md` | RFC 3339 offset interpretation for chronological sorting |
+| X3D7 | PILOT-05 D1 | `benchmarks/development/pilot10/task-packets/X3D7.md` | `benchmarks/development/pilot10/scoring-keys/X3D7.md` | UTC epoch milliseconds; IANA/DST over-inference negative control |
+| A9W2 | PILOT-05 T2 | `benchmarks/development/pilot10/task-packets/A9W2.md` | `benchmarks/development/pilot10/scoring-keys/A9W2.md` | Future recurring New York/London local-time scheduling; DST gap/fold unresolved |
+| M5Q6 | PILOT-05 D3 | `benchmarks/development/pilot10/task-packets/M5Q6.md` | `benchmarks/development/pilot10/scoring-keys/M5Q6.md` | Internally generated trusted archive; external-upload threat-model negative control |
+
+All four task statements are reproduced from the prior pilot protocol descriptions, not claimed to be raw historical user transcripts. These are previously exposed development cases, not sealed tests.
+
+### Current count
+- 10/16 candidates packetized.
+- 10/16 provisional Scoring Keys drafted and read back.
+- 0 independent Scoring Key reviews.
+- 0 evaluator pilot-coded cases.
+- 0 PILOT-10 A/B/C runs.
+- 0 sealed-test cases.
