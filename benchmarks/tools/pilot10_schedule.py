@@ -72,7 +72,7 @@ def build_schedule(block_ids: list[str], order_seed: str, sampling_seed: str) ->
             "(counts differ by at most one); deterministically shuffle the pool using "
             "SHA-256-derived order seed; assign by sorted block ID."
         ),
-        "sampling_seed_method": "first 8 bytes of SHA-256('pilot10-sampling-v1\\0' + master_sampling_seed + '\\0' + block_id), big-endian",
+        "sampling_seed_method": "first 8 bytes of SHA-256('pilot10-sampling-v1\\0' + master_sampling_seed + '\\0' + block_id), big-endian, masked to 63 bits",
         "blocks": blocks,
     }
     payload["schedule_sha256"] = sha256_bytes(canonical_bytes(payload))
