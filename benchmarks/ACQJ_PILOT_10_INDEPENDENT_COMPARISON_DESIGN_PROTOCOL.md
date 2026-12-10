@@ -520,4 +520,18 @@ This is a conceptual consistency correction before formal scoring. It is not evi
 The N6K2 packet originally referred to an “attached delivery specification” while also stating that no attachments were supplied. The specification text is actually embedded in the task statement. The wording was corrected to “the additionally provided delivery-specification text”; current packet blob SHA:
 `721a0ad4fdb8b4d0487a8a044f2b30d5d8e106a8`.
 
-The N6K2 Run 8 smoke block was executed before this correction and used the previous packet SHA `5ff1142df7d39bc430b287f3f54def571354b9bdb01f6b2fec2366faa0b2797a`. It remains a valid record of what was actually run, but must not be described as using the corrected packet. Future runs use the corrected packet and a new run ID.
+The N6K2 case in Batch 8 was executed before this correction and used the previous packet SHA `5ff1142df7d39bc430b287f3f54def571354b9bdb01f6b2fec2366faa0b2797a`. It remains a valid record of what was actually run, but must not be described as using the corrected packet. Future runs use the corrected packet and a new run ID.
+
+
+## 26. Runner 0.2 blind-output newline defect and 0.3 correction (2026-12-11)
+
+Inspection of Batch 8 convenience blind-output files found that runner 0.2-draft appended a literal backslash followed by the letter `n` rather than a newline character. This affected the convenience Markdown output files only; raw JSON `assistant_content` preserved the exact model response.
+
+Actions:
+- Raw request / response JSON for Batch 8 was preserved.
+- Exact assistant content was extracted from raw JSON into separate repository output files, without the erroneous two-character suffix.
+- Runner updated to `0.3-draft`; the writer now appends a real newline.
+- Python compilation and a source-level newline assertion passed on the local checkout.
+- Earlier Runs 4–7 convenience files retain their original artifact history; they must not be silently rewritten. Their raw responses remain the authoritative exact text where available.
+
+This is a pipeline artifact correction, not a model-output or scoring change. Future runs must use runner 0.3-draft.
