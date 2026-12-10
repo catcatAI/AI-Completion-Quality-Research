@@ -39,6 +39,9 @@
 
 ## Scoring procedure update
 
+- [Ten-key CCU atomicity and criterion-type audit](SCORING_KEY_ATOMICITY_AUDIT_2026-12-11.md) — author-side review; identifies and corrects grouped negative controls and unresolved decision units. Not independent adjudication.
+
+
 - [Provisional Scoring Key internal review notes](SCORING_KEY_INTERNAL_REVIEW_NOTES.md) — same-author audit only, not independent validation.
 
 
