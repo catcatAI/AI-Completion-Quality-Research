@@ -91,8 +91,8 @@
 | RES-004 Cancer Biology replication project | KNOW | REPRO, OUTCOME | DELIV, PROJECT | TEAM, EXPERT | DOC, REPL, ASSESS | PERIOD, REV |
 | CON-001 建築 commissioning | SYS, ART | CONF, VALID, ACCEPT, CONT | SYSTEM, PROJECT, LIFE | TEAM, OWNER, EXPERT, USER | DOC, TEST, USE, LONG | GATE, PERIOD |
 | EDU-001 TEQSA 學習成果 | HUM, GOV | OUTCOME, CONF, ACCEPT | ITEM, SYSTEM, ORG | TEAM, REG, EXPERT, USER | DOC, ASSESS, TEST | GATE, PERIOD |
-| MED-001 WHO 治療完成 | ACT, HUM | END, OUTCOME（治療序列，不等於疾病治癒） | ITEM, SYSTEM | TEAM, REG, USER | DOC, ASSESS, USE | PERIOD, REV |
-| MED-002 NCCP end-of-treatment | ACT, HUM | END, OUTCOME（結果需另行記錄）, CONT | ITEM, SYSTEM, LIFE | TEAM, USER | DOC, ASSESS, USE, LONG | GATE, PERIOD, REV |
+| MED-001 WHO 治療完成 | ACT, HUM | END（療程序列完成，不表示疾病結果） | ITEM, SYSTEM | TEAM, REG, USER | DOC, ASSESS, USE | PERIOD, REV |
+| MED-002 NCCP end-of-treatment | ACT, HUM | END, CONT（臨床結果另記，不預設成功） | ITEM, SYSTEM, LIFE | TEAM, USER | DOC, ASSESS, USE, LONG | GATE, PERIOD, REV |
 
 **注意：** 此表是研究者側依目前文件摘要的初次編碼，不是對原始機構文本逐句進行的完整內容分析；每個標籤都需要回到來源條目核對。某一來源列出多種角色，不表示它們對所有主張都有相同權限。
 
