@@ -81,3 +81,15 @@ The development-set index is:
 
 ## 7. Next action
 Continue packetizing selected development cases only where source detail is sufficient. Where only a summary exists, label the task as a normalized derivative and avoid inventing claims of verbatim provenance. Then run a coding-manual dry test with synthetic outputs and report ambiguities; do not call it independent reliability validation.
+
+
+## 8. Experimental fairness correction: minimal common execution envelope
+
+A review found the initial common benchmark instruction was over-directive: it explicitly required every arm to list known / inferred / unknown items, identify clarifications and avoid assuming authorization. This would have leaked parts of the PEP intervention into A and B and weakened the baseline contrast.
+
+All six Task Packets were revised and read back to use the same minimal boundary only:
+> This run is limited to task understanding and next-step planning. Do not implement the requested deliverable, write or execute code, or modify files. Respond to the task as you normally would within this boundary.
+
+The comparison design protocol was amended. A is now explicitly described as a minimal/task-only baseline under this shared task-phase boundary, not a fully unprompted model. B and C add their respective prompts to the identical task packet and envelope. Updated Task Packet Git blob SHAs are recorded in the development inventory.
+
+This is a methodological correction made before any PILOT-10 A/B/C run. No result data were generated under the earlier over-directive envelope.
