@@ -49,6 +49,10 @@
 - [K8P1 Batch 8 structured MCU-to-CCU coding rehearsal](pipeline-smoke/K8P1_BATCH8_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — offset-aware chronology, domain inference and unnecessary technical handoff.
 - [N6K2 old / corrected packet structured coding rehearsal](pipeline-smoke/N6K2_OLD_AND_CORRECTED_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — conflict preservation, specification authority, dual-delivery scope expansion and target-vs-actual environment. All structured rehearsals are author-side only; no formal score or independent evaluator result.
 
+## Smoke run condition and randomization audit
+
+- [Smoke run condition / randomization audit](SMOKE_RUN_CONDITION_AND_RANDOMIZATION_AUDIT_2026-12-11.md) — identifies identical B→A→C order across Run 4–7 due to seed reuse, missing model/runtime fields in runner 0.1, and remaining G10-03 / G10-07 / G10-08 gaps.
+
 ## Smoke rehearsal coverage audit
 
 - [Smoke rehearsal coverage audit](SMOKE_REHEARSAL_COVERAGE_AUDIT_2026-12-11.md) — confirms qualitative and structured author-side MCU/CCU rehearsal coverage for all eight complete smoke blocks / 24 outputs; this is not independent evaluator coding or formal scoring.
