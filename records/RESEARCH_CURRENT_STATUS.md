@@ -160,3 +160,18 @@
 - DEV-13 與 DEV-15 在讀取原始 PILOT-05／PILOT-08 規程後分別建立 C4N7、V6T2；DEV-06／07／08 因缺少完整契約或可重現資料仍 deferred；DEV-16 延後至 paired-condition study。
 - 初次對 PILOT-03／04／05／08／09 原始規程的 file-fetch 曾回傳 404；後續從 Git commit 歷史找到原始加入提交，並確認五份目前 default-branch blob SHA 與歷史內容一致。初次「文件不可取得」判斷已撤回。
 - 詳見 [開發候選處置與原始規程歷史可用性稽核](../benchmarks/development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md)。
+
+
+## 8. Runner acceptance work — 2026-12-11
+
+A source-level review of `benchmarks/tools/pilot10_run_harness.py` (runner 0.3-draft) was converted into a versioned acceptance specification: [PILOT-10 frozen-runner acceptance checklist](../benchmarks/development/pilot10/FROZEN_RUNNER_ACCEPTANCE_CHECKLIST_2026-12-11.md).
+
+Newly formalized requirements include:
+- pre-generated balanced allocation of all six A/B/C arm permutations, assigned to stable case/repeat block IDs; input-list order must not alter a block's assigned order;
+- separation of order-randomization seed from per-block sampling seeds;
+- preservation of exact serialized request bytes and raw response/error bytes, not hashes or parsed response objects alone;
+- immutable attempt records, retry lineage, atomic writes, crash recovery and an artifact inventory with byte lengths and SHA-256 hashes;
+- separate custodian and evaluator packages, with an independently tested access boundary rather than directory names alone;
+- failure-injection acceptance tests FR-01–FR-15, preferably against a local mock HTTP server before spending model tokens.
+
+**Current disposition:** this is a design and source-review deliverable only. Runner 0.3-draft has not passed these acceptance tests; no new runner was implemented or executed in this step. G10-03 remains partial, G10-07 and G10-08 remain not passed, and G10-12 remains not started. Existing smoke results are not upgraded.
