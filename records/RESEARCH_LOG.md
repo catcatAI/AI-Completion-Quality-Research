@@ -811,3 +811,41 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 1. 直接取得 Smithsonian 口述史逐字稿，核對目前索引摘要。
 2. 進一步蒐集表演、互動、數位及合作作品的完成／版本邊界。
 3. 建立同一作品由藝術家、策展人、委託者與觀眾分別判定的案例，檢查判定差異，不先設單一真值。
+
+
+## 2026-12-10 — ACQJ-ART/RES-03：作品迭代層與研究出版後狀態
+
+### 新增來源與定義登錄
+更新 research/COMPLETION_DEFINITION_REGISTER.md，新增：
+- ART-003：The Met 2024-12 Bulletin No. 36 的 Purgatory 展示案例，區分 Identity Report（作品身份／score）與 Iteration Report（單次安裝／performance）。
+- ART-004：Fiordelmondo et al.（Frontiers in Signal Processing, 2023）的互動多媒體藝術 MDP 模型，區分作品、單次展示／啟動 DPO、components、score、documentation。
+- RES-003：COPE Retraction Guidelines v3（2025-08），區分 correction、expression of concern 與 retraction。
+- RES-004：Center for Open Science 的 Reproducibility Project: Cancer Biology（RP:CB）官方專案結果。
+
+### 本輪來源觀察
+1. The Met 的 Purgatory 案例區分不可變特徵（例如 soap/card 配對）與可變展示安排（例如配對順序）；Identity Report 記錄作品概念／規格，Iteration Report 記錄一次展覽的實際配置、決策及參與者。故作品身份與單次展示驗收不能混為一談。
+2. Fiordelmondo et al. 的 MDP 模型把作品、單次展覽／啟動、元件、score 與 documentation 分層；互動作品被描述為一個跨多次啟動的過程。案例 Il caos delle sfere 在 2022–2023 重新啟動時，部分原始資訊未被記錄，需原技術人員協助重建。
+3. COPE v3（2025-08）將撤稿目的定位為修正學術紀錄，而非懲罰作者；證據不足時可先發布 expression of concern，局部且不動搖整體可靠性的錯誤可能採 correction。出版狀態因此可隨後續證據改變。
+4. RP:CB 八年計畫原準備重現 53 篇論文的 193 項實驗，最後完成 50 項、涵蓋 23 篇原論文與 158 個 effects。官方頁面稱 2% 實驗有開放資料、0% protocol 完全描述；67% 實驗需修改才能完成，但只有 41% 修改完全實施。這些障礙必須與「重現後結果不一致」分開。
+5. RP:CB 官方摘要稱重現效果量平均比原始結果小 85%，46% effects 在更多判準上成功而非失敗，原始正向結果的成功重現比例 40%、原始虛無結果 80%。這些統計依計畫的 effects 與判定方法，不能簡化成「只有某個百分比的論文是真的」或全科學領域成功率。
+
+### 新增研究問題
+- research/RESEARCH_QUESTIONS.md 新增 RQ13–RQ14、H15–H17，要求分開記錄作品身份與單次 iteration、出版版本與後續更正／關切／撤稿、重現任務是否可執行及結果支持程度。
+
+### 方法限制
+- The Met Bulletin 是機構案例；Frontiers MDP 是研究者提出的保存模型及特定案例，均非藝術界通用完成標準。
+- COPE 是出版倫理指引，不等同研究真偽裁決。
+- RP:CB 官方頁面提供計畫摘要與統計，未在本輪逐項核對 50 個實驗的原始論文、資料與 effect-level classification；193、50、158 的分母不能互換。
+- 本輪沒有新增雙人編碼或外部專家審查；不修改 ACQJ-STD-02 v0.2.0。
+
+### 檢索紀錄
+- 搜尋詞組：time-based media art identity report iteration report score performance artwork installation conservation museum; interactive multimedia art reactivation preservation documentation model MDP DPO; COPE Retraction Guidelines version 3 correction expression of concern retraction 2025; Reproducibility Project Cancer Biology official results experiments protocols reagents replication.
+- 平台：公開網頁搜尋；優先來源為 The Met 官方 Bulletin PDF、Frontiers 同儕審查論文、COPE 官方指引／PDF、Center for Open Science 官方計畫頁。
+- 本輪全文核對：Frontiers 文章 §§2–4；The Met Bulletin pp. 3–5；RP:CB 官方專案頁面。COPE DOI 頁面無法直接開啟，使用官方 PDF 搜尋摘要（第 7、9 頁）及 COPE 搜尋摘要，已在定義表標明此限制。
+- 限制：目的性探索檢索，未完成跨資料庫系統性搜尋及雙人篩選；不得宣稱藝術／研究領域已飽和。
+
+### 下一步
+1. 蒐集表演藝術／音樂演出與數位軟體藝術的作品身份、score、版本、每次演出與觀眾體驗差異。
+2. 選取 1–2 個有完整公開資料的撤稿／更正案例，建立 publication → concern/correction/retraction → downstream follow-up 的事件時間線。
+3. RP:CB 若要作為實證個案，需抽取部分原始論文與 replication paper，逐項核對未完成原因、實驗完成狀態及結果判定；不可只引用專案總結數字。
+4. 回到 AI Agent 評估，檢查現有 benchmark 是否有「作品身份 vs 單次實現」與「交付後狀態更新」的對應測量。
