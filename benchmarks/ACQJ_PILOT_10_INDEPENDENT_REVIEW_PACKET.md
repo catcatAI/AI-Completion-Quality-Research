@@ -74,6 +74,8 @@ Scoring Key paths: `development/pilot10/scoring-keys/<ID>.md`
 
 ## 5. Review questions — prompt and method
 
+Before reviewing the packets, consult the [Task Packet leakage and common-envelope audit](development/pilot10/TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md). It records a limited author-side structural check, not independent fairness approval.
+
 The reviewer should explicitly answer:
 
 1. Does B provide a credible generic completion baseline without secretly embedding PEP's full eight-stage procedure?
