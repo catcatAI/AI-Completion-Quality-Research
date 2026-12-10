@@ -500,8 +500,8 @@ This remains a development-only pipeline observation, not a PEP effectiveness re
 
 The first-pass candidate audit is complete. This means every candidate has an explicit disposition; it does **not** mean every candidate was packetized or independently validated.
 
-- 10/16 packetized with separate provisional Scoring Keys.
-- 6/16 deferred with documented reasons and restart conditions.
+- 12/16 packetized with separate provisional Scoring Keys.
+- 4/16 deferred with documented reasons and restart conditions.
 - 0/16 left without a disposition.
 - 0 independently reviewed Scoring Keys.
 
@@ -509,10 +509,23 @@ Deferred cases:
 - DEV-06: PILOT-03 C2 complete pure-Python library API — full original contract not available in the current evidence.
 - DEV-07: PILOT-04 M5 CSV encoding/output collision — exact task and acceptance conditions not recoverable from the result summary alone.
 - DEV-08: PILOT-04 M8 field-mapping root cause — original mapping data and causal oracle unavailable.
-- DEV-13: PILOT-05 T4 public password reset — original task scope and threat model insufficiently preserved for necessity adjudication.
-- DEV-15: PILOT-08 G7 one-off CSV script — summary lacks the complete task contract.
+- DEV-13: PILOT-05 T4 public password reset — packetized as C4N7; protocol-derived; independent security review pending.
+- DEV-15: PILOT-08 G7 one-off CSV script — packetized as V6T2; normalized synthetic derivative; independent review pending.
 - DEV-16: PILOT-09 P1 read-only versus write access — deferred to a paired-condition study because it is a two-task contrast and the construct has already been exposed.
 
 See [candidate disposition and early protocol availability audit](development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md) for the detailed rationale and the separate finding that five historical protocol paths are not retrievable from the current default branch.
 
 **G10-06 status:** candidate inventory and disposition complete (10 packetized, 6 deferred). This is not a claim that all 16 candidates are usable test cases.
+
+
+## 15. Correction after historical protocol recovery and second disposition pass (2026-12-11)
+
+The five PILOT-03 / 04 / 05 / 08 / 09 protocol files were subsequently located through their original Git commits and verified on the current default branch. The earlier 404-based conclusion that the files were unavailable is withdrawn; see the corrected availability audit.
+
+After reading the recovered full protocols:
+- DEV-13 (PILOT-05 T4) was packetized as C4N7. Its Scoring Key separates single-use and expiry into distinct CCUs; this is a unitization amendment requiring independent review.
+- DEV-15 (PILOT-08 G7) was packetized as V6T2, a normalized synthetic derivative with explicit CSV columns and overwrite/error behavior. It is not a verbatim reproduction of the original case.
+- DEV-06, DEV-07 and DEV-08 remain deferred because the protocols describe the construct and missing fields but do not preserve enough concrete task data / contract values / mapping fixtures to define a reproducible Scoring Key.
+- DEV-16 remains deferred to a paired-condition study; it is a relation between two tasks rather than a single task-intake case.
+
+**Corrected candidate count:** 12/16 packetized; 4/16 deferred; 0 unclassified. The 12 packetized cases remain development-only and provisional, not sealed or independently reviewed.
