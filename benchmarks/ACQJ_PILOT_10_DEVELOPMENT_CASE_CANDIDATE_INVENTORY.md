@@ -234,20 +234,21 @@ The earlier 213-byte envelope and preceding packet SHAs are historical versions 
 
 ## 13. Current status after local runner smoke tests (2026-12-11)
 
-The local runner has performed three Q7M4 A/B/C pipeline smoke blocks:
-1. Initial run without Qwen3 no-think control: all three outputs exhausted 1,024 completion tokens with no user-facing content.
-2. Second run with common `/no_think` suffix and 2,048 completion tokens: A/B produced user-facing content; C was truncated at the cap.
-3. Third run with the revised 288-byte concise common envelope, common `/no_think` suffix and 2,048 completion tokens: A/B produced user-facing content; C was still truncated at the cap.
+The local runner has performed four Q7M4 A/B/C pipeline smoke blocks:
+1. Initial run without Qwen3 thinking control: all three outputs exhausted 1,024 completion tokens and returned no user-facing content.
+2. Run with a common `/no_think` suffix and 2,048 completion tokens: A/B returned content; C was truncated.
+3. Run with the revised 288-byte common Task Packet envelope, common `/no_think` suffix and 2,048 completion tokens: A/B returned content; C was truncated.
+4. Run with explicit `chat_template_kwargs: {"enable_thinking": false}`, 3,072 completion tokens and an additional identical concise-response suffix after each Task Packet: all three arms returned complete user-facing content (B 745 tokens, A 213, C 2,173).
 
-All three are **invalid for comparative scoring**. The third run and all outputs / manifests are archived in `benchmarks/development/pilot10/pipeline-smoke/2026-12-11.md`.
+Runs 1–3 are invalid due missing / truncated output. Run 4 is a **successful pipeline smoke test but still invalid for comparative scoring**: one case, one model, one run per arm, no independent scoring, and a non-final generation envelope. All run records and outputs are archived in `benchmarks/development/pilot10/pipeline-smoke/`; Run 4 has a separate manifest and three exact output files. An author-side coding rehearsal is also stored there.
 
 Current counts:
 - 10/16 candidate cases packetized.
 - 10 provisional Scoring Keys drafted and internally type-audited.
 - 0 independent Scoring Key reviews.
-- 0 actual evaluator pilot-coded cases.
-- 3 local A/B/C pipeline smoke blocks, all invalid for comparative scoring.
+- 0 formal evaluator pilot-coded cases.
+- 4 local A/B/C pipeline smoke blocks (one complete all-arm smoke; none scored).
 - 0 valid scored A/B/C comparison blocks.
 - 0 sealed-test cases.
 
-The current local Qwen3-4B configuration is not yet suitable for a scored run with the full C-arm PEP prompt at a 2,048-token output cap. Do not increase the cap or change the C prompt silently; register any new generation budget or scoped prompt adapter as a new protocol condition.
+For this local Qwen3-4B configuration, explicit thinking disable plus a 3,072-token cap allowed the full C-arm output to complete in the smoke run. The PEP prompt still produced substantially more input and output tokens than A/B in this single case. Do not infer general model performance. Formal runs must freeze the model, server, thinking mode, generation budget, common suffix, and exact Task Packet hashes before execution; any scoped adapter or changed generation envelope is a new registered condition.
