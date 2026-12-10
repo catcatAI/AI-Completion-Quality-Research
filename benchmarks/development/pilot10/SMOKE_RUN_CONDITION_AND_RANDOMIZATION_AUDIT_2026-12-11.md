@@ -75,22 +75,25 @@ Therefore the exact model/runtime configuration cannot be fully reconstructed fr
 
 The 0.2 / 0.3 manifests record model artifact SHA, runtime build ID and thinking mode off. However, the runner source SHA differs between versions 0.2 and 0.3, so they are not one frozen runner condition.
 
-### 3.5 Input assembly evidence
+### 3.5 Input assembly and evidence-retention gap
 
 The manifests record:
 - Task Packet SHA per run;
 - arm prompt SHA;
 - assembled input SHA;
-- arm order, sampling seed, token usage and elapsed time.
+- arm order, sampling seed, token usage and elapsed time;
+- relative paths for raw request/response JSON and blind output files.
 
-Within each block, the packet SHA and sampling seed match across arms; B/C prompt hashes match the frozen candidate identities. However, this audit did not independently retrieve and byte-compare every raw request payload. Manifest hashes are traceability evidence, not a substitute for raw payload availability and assembly-code verification.
+Within each block, the packet SHA and sampling seed match across arms; B/C prompt hashes match the frozen candidate identities. However, the raw payloads referenced by the manifests were not found in the current repository at the referenced relative paths. Exact run-ID searches returned the manifest entries, not the referenced raw JSON files. The manifest-referenced blind output paths were also not found. The currently accessible convenience outputs are stored as arm-labelled files (for example, run4-output-A-Q7M4.md), so the public repository does not currently preserve an independently inspectable blinded-output layer.
+
+This does not prove the files are absent from the user's local machine or another storage location. It does mean that the public research repository alone cannot currently reproduce the exact assembled requests, verify the raw response bytes, or audit the claimed output anonymization. Manifest hashes are traceability claims, not a substitute for the missing payload bytes.
 
 ## 4. Gate status
 
 | Gate | What this audit contributes | Current result |
 |---|---|---|
-| G10-03 A/B/C input assembly consistency | Confirms same packet SHA / sampling seed within each block and stable B/C prompt hashes | Partial; raw assembled payload bytes and full system-message assembly not independently verified |
-| G10-07 randomization / anonymization | Exposes identical order across Run 4–7; Batch 8 varies order but only one repeat | Not passed |
+| G10-03 A/B/C input assembly consistency | Confirms same packet SHA / sampling seed within each block and stable B/C prompt hashes | Partial; raw assembled payload files referenced by manifests are not present in the public repository, so exact payload bytes cannot be verified |
+| G10-07 randomization / anonymization | Exposes identical order across Run 4–7; Batch 8 varies order but only one repeat; manifest blind-output paths are not present and accessible convenience outputs reveal A/B/C | Not passed; no auditable blind-output layer in current public repository |
 | G10-08 execution environment freeze | 0.2 / 0.3 record model/runtime hashes; 0.1 does not; runner versions differ | Not passed |
 | G10-12 formal comparison | All runs are one-repeat smoke diagnostics, with no formal coding | Not started |
 
@@ -99,9 +102,10 @@ Within each block, the packet SHA and sampling seed match across arms; B/C promp
 1. Freeze one runner version and record its source hash.
 2. Record model artifact SHA, runtime build ID, model template, thinking mode, system message, sampling settings, context limit, token limit and tool permissions.
 3. Use a reproducible randomization schedule that varies arm order across case/repeat blocks; store the schedule before execution.
-4. Verify assembled A/B/C request payload bytes, not only hashes; retain raw request and response payloads in an accessible custodian location.
-5. Keep arm output anonymization separate from randomization and check for style leakage.
-6. Run multiple repeats per case under frozen conditions; one repeat per arm is insufficient for stability estimates.
+4. Restore or re-export the raw request/response payloads referenced by manifests into a reproducible, access-controlled custodian archive; verify assembled A/B/C request bytes, not only hashes.
+5. Recreate a true blinded-output layer with neutral IDs and keep the arm mapping in a separate access-controlled custodian location; the public development set cannot be made blind retroactively.
+6. Keep arm output anonymization separate from randomization and check for style leakage.
+7. Run multiple repeats per case under frozen conditions; one repeat per arm is insufficient for stability estimates.
 
 ## 6. Decision
 
