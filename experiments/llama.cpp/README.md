@@ -16,7 +16,7 @@
 - src/llama.cpp：固定 commit 的官方原始碼（可重新下載）
 - build/vulkan：Vulkan + CPU backend 編譯目錄（可重新編譯）
 - toolchain/：本機獨立編譯工具鏈（可重新建立）
-- models/：模型權重連結至 M.2；可從固定來源重新下載及驗證
+- models/：原機模型權重連結至 M.2；新電腦預設下載到此目錄，也可自行改接其他磁碟
 - experiments/：測試規格、結果、鎖定清單
 - logs/：本機原始日誌（不直接上傳，避免絕對路徑／機器資訊）
 - scripts/：環境、建置及啟動腳本
