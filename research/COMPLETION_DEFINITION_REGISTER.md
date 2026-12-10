@@ -596,3 +596,18 @@ ART-001 的問題是創作／作品何時可被視為完成，ART-002 的問題�
 - UX-001、AI-001、OPS-001、USER-001 目前仍沒有對應的已完成來源條目，維持待蒐集。
 - 其他新增的 ART-002 至 ART-004、RES-002 至 RES-004 均以各自條目為準。
 - 表中的「初步描述性比較」不等於外部專家評估、評估者一致性檢驗或定義有效性驗證。
+
+
+## 13. 第二輪跨領域來源登錄（2026-12-11）
+
+本輪新增五筆來源的完整抽取與比較見 [跨領域完成定義第二輪蒐集與主線綜合分析](CROSS_DOMAIN_COMPLETION_DEFINITION_SYNTHESIS_2026-12-11.md)。本節先登記 ID、領域與來源，避免只在分析文件提到而未納入登錄表。
+
+| ID | 領域／來源 | 完成對象與初步觀察 | 蒐集狀態 |
+|---|---|---|---|
+| CON-001 | 建築／Western Australia Finance TG009 Commissioning and Handover | 建築系統 commissioning、運作、交接、缺陷責任期間調校與 final completion；可使用不等於後續責任結束 | 已取得官方 PDF、已讀 §§2.1–2.3；發布日期待核 |
+| EDU-001 | 教育／TEQSA Course Design, Learning Outcomes and Assessment | 課程完成前須評量所有指定學習成果；活動完成與成果達成分開 | 已取得官方指引、已核對相關章節；實際遵循未知 |
+| MED-001 | 醫療／WHO Global Breast Cancer Initiative Implementation Framework | 治療序列完成與疾病治癒不同；醫療原因中斷與非醫療原因 abandonment 分開 | 已取得 WHO 官方框架、已核對 Treatment Completion 段落 |
+| MED-002 | 醫療／Ireland NCCP AML Patient Pathway V3 | 治療計畫結束／改變不等於治療成功；需正式檢視及後續照護 | 已取得官方 V3、已核對 §§8–9 |
+| AI-001 | AI 治理／NIST AI RMF 1.0（邊界參照） | 驗證／確認、部署、營運監測及受影響者結果分屬不同生命週期階段；不是完成定義 | 已取得 NIST 官方框架、已核對 Figure 3 |
+
+**本輪限制：** 五筆新增來源不是五個領域的完整代表樣本；AI-001 僅為生命週期邊界參照，不得計為 AI 完成定義本身。尚未取得相應機構的實際採用率或完整實務資料。
