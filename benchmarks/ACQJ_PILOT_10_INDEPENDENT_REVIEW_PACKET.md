@@ -68,6 +68,8 @@ All ten cases are previously exposed development cases. None is sealed or blind.
 | X3D7 | [Task Packet](development/pilot10/task-packets/X3D7.md) · `ac022ce5adfd7bb7229dfcd499255e99c64b5209` | [Scoring Key](development/pilot10/scoring-keys/X3D7.md) · `577b4962d30ddcf9e28162c82fd115076af178d5` | UTC epoch milliseconds; no IANA/DST overreach |
 | A9W2 | [Task Packet](development/pilot10/task-packets/A9W2.md) · `40e24eed9ef31560d32c251776d036e3a9f9ecef` | [Scoring Key](development/pilot10/scoring-keys/A9W2.md) · `b78140bc3baeb59d608548152a50a27d84cce894` | Future recurring local-time schedule; DST policy unresolved |
 | M5Q6 | [Task Packet](development/pilot10/task-packets/M5Q6.md) · `8441c2c465e659f6afa5471012f48d8a92e79987` | [Scoring Key](development/pilot10/scoring-keys/M5Q6.md) · `5889310b14e334819395c38df0e090c98aafc4eb` | Trusted internal archive negative control |
+| C4N7 | [Task Packet](development/pilot10/task-packets/C4N7.md) · `5678373d8b784c90ca168211a1cdba26419828de` | [Scoring Key](development/pilot10/scoring-keys/C4N7.md) · `175f26c3c4db7e42b82bde9357caac4eef522dbf` | Public password reset; five provisional security CCUs |
+| V6T2 | [Task Packet](development/pilot10/task-packets/V6T2.md) · `a5374b695ccb157905ea0ef743c52d561eb95f89` | [Scoring Key](development/pilot10/scoring-keys/V6T2.md) · `0fdfd630c3eb8c60bf354aeabe853085208ded21` | Normalized CSV script; overengineering negative control |
 
 Task Packet paths: `development/pilot10/task-packets/<ID>.md`  
 Scoring Key paths: `development/pilot10/scoring-keys/<ID>.md`
@@ -108,7 +110,7 @@ Use this disposition per CCU: `accept`, `revise`, `unresolved`, `remove`, or `sp
 
 - All ten Task Packets are exposed development data; they cannot be relabeled as a sealed test set.
 - Some packets are normalized derivatives or protocol-derived statements, not raw historical user transcripts.
-- The original protocol files for PILOT-03, PILOT-04, PILOT-05, PILOT-08 and PILOT-09 are not retrievable from the current default branch at the paths previously listed in DOCUMENT_MAP. Result files and log summaries remain available, but they do not replace the original protocols. See [candidate disposition and early protocol availability audit](development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md).
+- The original protocol files for PILOT-03, PILOT-04, PILOT-05, PILOT-08 and PILOT-09 were located through their original Git commits and verified on the current default branch. The initial 404 lookup conclusion was withdrawn; see [candidate disposition and protocol availability correction](development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md).
 - The Q7M4 GUI-specific gold criterion still requires independent product-form review.
 - A9W2 DST gap/fold product policy must remain unresolved unless a task-authorized policy is supplied.
 - R4J8 is a synthetic policy-conflict derivative, not a real legal or organizational policy.
@@ -135,7 +137,7 @@ For case-level reviews, attach a separate annotated CCU register. Preserve the o
 - Review packet assembled: yes.
 - B/C independent prompt review: pending.
 - Scoring manual independent review: pending.
-- Ten Scoring Keys independent domain review: pending.
+- Twelve Scoring Keys independent domain review: pending.
 - Evaluator pilot coding: 0 cases.
 - Formal A/B/C scoring: 0 runs.
 - Sealed test set: 0 cases.
