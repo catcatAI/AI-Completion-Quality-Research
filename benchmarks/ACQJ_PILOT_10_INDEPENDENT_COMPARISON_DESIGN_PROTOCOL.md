@@ -453,3 +453,27 @@ The evaluator manual and claim-coding sheet were extended with provisional field
 3. clarification / handoff quality, including human product intent versus AI technical choices.
 
 These refinements remain author-side and unvalidated. No TP / FP / FN scores or arm ranking were assigned. They do not establish evaluator reliability, key correctness or PEP effectiveness.
+
+
+## 22. Runner manifest reproducibility correction (2026-12-11)
+
+Inspection of the Run 7 manifest showed that it recorded the requested model name and health response but did not expose the runner's explicit thinking-mode setting or a model artifact / runtime build identifier. The exact request payload was retained in local custodian input records, but those records were not included in the public smoke artifact bundle.
+
+The runner was amended to version `0.2-draft`:
+- manifest now records the explicit thinking mode and corresponding `chat_template_kwargs` policy;
+- optional `--model-artifact-sha256` records the model file hash;
+- optional `--runtime-build-id` records the runtime build / commit;
+- manifest records the runner source SHA-256;
+- each run records the model identifier returned by the completion response.
+
+Source:
+`benchmarks/tools/pilot10_run_harness.py`
+
+Verification on the local clean checkout:
+- fast-forwarded to repository commit `e2e747cd15098858628b2629a8323d4b1799a6fb`;
+- `python3 -m py_compile` passed;
+- `--help` exposes the new metadata arguments;
+- runner SHA-256: `c463b6b2703666fe9039cdd3b5256cac2598fadc295df1fcaf4ac007ce8d132f`;
+- generated `__pycache__` removed; working tree clean after verification.
+
+This is a reproducibility improvement only. It does not retroactively fill missing fields in Runs 4–7 and does not upgrade any smoke run to a formal comparison. Future runs should supply the model artifact hash and runtime build ID and preserve the exact custodian request payloads alongside the manifest.
