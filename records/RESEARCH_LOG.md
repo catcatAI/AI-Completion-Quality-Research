@@ -229,3 +229,40 @@
 2. 尋找同一專案中未披露 AI 的工作事件，先標記 U／未披露，不預設 H。
 3. 再找至少兩個不同類型、具有直接 AI 披露與可追蹤驗證結果的專案。
 4. 建立事件級資料表、證據等級、排除理由與資料擷取時間戳，再開始比較。
+
+
+## 2026-12-10 — GHACT-01 第二輪：merit 原始 Issue／PR／Commit 核驗與更正
+
+### 本輪核驗
+
+取得並檢查 dmprav/merit 的 Issue #1004、#1005、#219，PR #64、#65，PR timeline，及 commits c849ea243e401f20e8419d3c853cc4637ebd9ab7、76b7b410d7307ba0e6a110ddcf325824f4f61d2e、50b31edff7d95bde72e323410ee7877aa8dde687。
+
+### 重要更正
+
+- Issue #1004、#1005 都是 Open 提案，不能視為修復完成。
+- #1004 引用的 c849ea24 已核實為 Claude 帳號提交的 failing integration test commit；該 commit 新增失敗測試，不是修復實作。
+- #1005 有 surviving-mutation 證據及測試設計，但本次未發現完成修復 PR。
+- PR #64、#65 均已合併，屬 AI 明確參與的實際維護工作。
+- PR #64 修改兩份文件（6 additions、4 deletions）；PR #65 修改兩份測試檔（110 additions、132 deletions）。兩者均有 Claude Code session 生成披露與 Greptile Bot review 摘要。
+- PR #65 記錄兩種 package test commands 及 pre-commit checks 通過、五種 mutation checks 的結果，並披露 persisted integration suites 未執行及一項 follow-up。
+- Issue #219 為 Open 狀態，取得 298 則 comments；最新內容包含 scout start/advance、mutation/test 結果與狀態游標。這是持續性維護流程，不可把每則 comment 計為獨立成果。
+
+### 新增方法觀察
+
+- 失敗測試、驗收規格、實作、合併與長期結果必須分開編碼。
+- PR 合併只支持該 PR 範圍內的流程完成，不證明整體系統或文件／測試品質全面完成。
+- Mutation checks 比單純 coverage percentage 更能提供測試敏感度證據，但仍不證明所有重要缺陷皆可被抓到。
+- Bot review、AI 生成、GitHub 帳號發布／批准分欄記錄。
+- 對 PR #64/#65 查詢 push 與 pull_request workflow runs 均回傳空陣列；這是本次未取得 CI run 證據，不代表 CI 未執行。Commit／PR 文字中的測試執行聲明仍待原始 workflow 證據佐證。
+
+### 文件更新
+
+- GHACT-01 文件新增 7.5「第二輪原始資料核驗與更正」，修正初步分類及事件狀態，並記錄證據缺口。
+
+### 下一步
+
+1. 追蹤 #1004、#1005 後續 PR／關閉／放棄狀態。
+2. 追查 #64/#65 的 checks、workflow 與合併後缺陷／revert。
+3. 把 #219 comments 聚合成 scout run 事件資料，不按 comment 數計成果。
+4. 尋找同一專案內有可驗證人類主導證據的對照事件。
+5. 再擴展其他專案，避免單一專案與單一維護者偏差。
