@@ -25,9 +25,9 @@
 | 完成定義與相關研究蒐集 | 持續探索 | 有定義登錄、探索性來源及相關研究整理 | 完整普查、代表性樣本、外部專家審查 |
 | 核心概念與操作化 | 候選／草案 | 已形成完成性、品質、意圖落差、環境對齊、決策交接等工作框架 | 反例充分性、跨領域效度、獨立編碼與一致性 |
 | PILOT-01 至 PILOT-09 | 探索性試點完成其既定單次試跑 | 找出案例維度、方法問題與後續受控比較需求 | 不可視為正式效果比較；不可外推母體性能 |
-| PILOT-10 開發集 | 進行中 | 16 個候選中 10 個已 packetize；Task Packet 與 Scoring Key 分離；作者側稽核及評分規則修訂 | 剩餘案例處理、Scoring Key 獨立審查、獨立評估者試編碼 |
+| PILOT-10 開發集 | 候選盤點完成；案例集仍為開發狀態 | 16 個候選均已處置：10 個 packetized、6 個 deferred；十份 provisional Scoring Keys 分離保存；Task Packet 結構洩漏子檢查完成 | 十份 Scoring Key 獨立審查、評分手冊獨立試編碼、正式公平性與執行環境核對 |
 | PILOT-10 本機管線 smoke | 初輪診斷完成，非正式驗證 | 11 個 blocks；8 個三臂完整輸出；3 個早期無效；原始輸出與 manifest 有索引 | 正式評分、效果比較、獨立評估、正式條件凍結 |
-| PILOT-10 A/B/C 提示詞條件 | 預備候選 | A/B/C 定義、共同執行邊界、B/C 候選抽取與 hash | B/C 獨立審查、C 正式凍結、完整執行環境一致性驗證 |
+| PILOT-10 A/B/C 提示詞條件 | 預備候選；審查包已備妥 | A/B/C 定義、共同執行邊界、B/C 候選抽取與 hash、獨立審查交接包 | B/C 獨立審查、C 正式凍結、完整執行環境一致性驗證 |
 | PILOT-10 封存測試與預註冊 | 未開始／未完成 | 設計規程及模板已建立 | 全新未曝光案例、評分鍵隔離、預註冊、模型／工具／版本凍結 |
 | 獨立比較與跨模型／領域驗證 | 未開始 | 已有設計規程 | 獨立評估者、正式試次、跨模型／跨領域重現 |
 | 總體研究結論 | 未完成 | 已辨認多條研究主線及各自狀態 | 不可用單一 PILOT-10 或文件整理代替全研究結論 |
@@ -82,8 +82,8 @@
 不得跳過前置 Gate，也不得以重複 smoke runs 代替獨立審查。
 
 1. **開發資料盤點收尾（已完成）：** 16 個候選已逐一處置；10 個 packetized，6 個因原始任務／Oracle 資訊不足或構念不適合而 deferred。不要為湊數而重建原始任務。
-2. **提示詞與評分規則審查包：** 把 B/C 完整提示詞、三臂共同條件、評分手冊、Scoring Keys 及已知偏差整理成可供獨立審查者使用的單一審查包。
-3. **評分手冊實際演練：** 以已完成的 smoke outputs 作開發資料，完成作者側逐項編碼，再明確標示需要獨立評估者裁定的分歧；不可把作者側演練寫成正式分數。
+2. **提示詞與評分規則審查包（已完成）：** [獨立審查交接包](../benchmarks/ACQJ_PILOT_10_INDEPENDENT_REVIEW_PACKET.md) 已整理 B/C 提示詞、共同條件、評分手冊、十組 Task Packet／Scoring Key 及審查問題；下一步是取得真正獨立的審查，而不是再重複整理。
+3. **評分手冊實際演練：** 已完成四案例作者側主張編碼演練及 F1–F7 合成 fixtures；尚需擴展到更多完整 smoke outputs，記錄 CCU／MCU 配對、證據鏈及未決分歧。作者側演練不能替代獨立評估者試編碼。
 4. **執行管線最終化：** 以正式候選模型及條件重跑公平性、隨機化、匿名化、輸入保存、輸出完整性、錯誤與重試處理。
 5. **獨立審查與封存資料：** 取得獨立審查後才修訂／凍結條件；建立全新封存案例及評分鍵。
 6. **預註冊與正式比較：** 固定模型／工具／試次／分析方案後才開始。若獨立評估者仍未到位，明確停止正式盲評主張，不得自行補造獨立性。
@@ -119,6 +119,7 @@
 - [開發候選處置與早期規程可用性稽核](../benchmarks/development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md)
 - [PILOT-10 Pipeline Smoke 索引](../benchmarks/development/pilot10/pipeline-smoke/PIPELINE_SMOKE_INDEX.md)
 - [PILOT-10 獨立審查交接包](../benchmarks/ACQJ_PILOT_10_INDEPENDENT_REVIEW_PACKET.md)
+- [PILOT-10 Task Packet 洩漏與共同邊界稽核](../benchmarks/development/pilot10/TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md)
 - [PILOT-10 Task Packet 洩漏與共同邊界稽核](../benchmarks/development/pilot10/TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md)
 - [PILOT-10 比較設計規程](../benchmarks/ACQJ_PILOT_10_INDEPENDENT_COMPARISON_DESIGN_PROTOCOL.md)
 - [PILOT-10 評估者評分手冊](../benchmarks/ACQJ_PILOT_10_EVALUATOR_SCORING_MANUAL.md)
