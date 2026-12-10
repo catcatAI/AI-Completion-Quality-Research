@@ -273,3 +273,20 @@ The B and C prompts are general completion prompts and contain instructions for 
 - PILOT-10 results from this batch can only support claims about task intake, requirement reasoning, uncertainty / conflict handling and planning.
 - They cannot establish whole-PEP effectiveness for implementation, integration, testing, deployment or user acceptance.
 - Any future full-execution benchmark requires separate task packets, tool permissions, runtime oracles and end-to-end acceptance evidence.
+
+
+## 16. Neutral concise-response constraint after local pipeline smoke test (2026-12-11)
+
+The first local Qwen3-4B pipeline smoke test used a 1,024-token completion cap. The A and B arms returned user-facing text, but the C arm used the entire cap and ended with `finish_reason=length`. After adding the same Qwen3 `/no_think` generation suffix to all arms, the C arm still reached a 2,048-token cap and remained incomplete; its output reproduced much of the PEP framework rather than staying focused on the requested planning slice.
+
+To reduce this task-stage output-length confound, the common execution envelope was amended identically across all ten packets to add: “Keep the response concise and avoid reproducing the instructions verbatim.”
+
+Updated common envelope:
+- UTF-8 bytes: 288.
+- SHA-256: `6dd8673c2bf3508eb67a8442e638dede3c973d50c9480c5fbadfb7eeba318b51`.
+
+This is a neutral formatting / scope constraint, not a requirement-category checklist. All ten Task Packets were updated and read back. Their new Git blob SHAs are recorded in the development inventory. The earlier 213-byte envelope is superseded; any run using it must be identified as a separate protocol version.
+
+The first two pipeline smoke runs are not scored:
+- Initial no suffix: all three arms exhausted 1,024 completion tokens and returned no user-facing content; invalid for scoring.
+- With `/no_think`, A and B returned user-facing content, while C exhausted 2,048 tokens and was marked incomplete. This remains a runner / generation-boundary smoke test only, not a PEP comparison result.
