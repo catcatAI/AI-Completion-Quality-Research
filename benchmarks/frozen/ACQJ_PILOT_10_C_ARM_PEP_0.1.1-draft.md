@@ -4,7 +4,10 @@
 - Source blob SHA at extraction: `63262a079a007c7b1b64938c1632e62d904c21ae`
 - Source version: PEP 0.1.1-draft
 - Extraction rule: text after the heading `## B. 主提示詞（可直接複製）` and before `## C. 精簡啟動版（上下文受限時使用）`; the section heading itself is excluded.
-- Freeze status: extracted candidate; independent review and execution-environment consistency checks remain pending.
+- Exact extracted prompt UTF-8 bytes: 12,886.
+- Exact extracted prompt SHA-256: `c342bfb6b4c2f2240c5868d4121dbbde2f5e3c0a9f44e031857eb71f9dc2ff72`.
+- Wrapper file SHA-256 at initial verification: `8c76ac50bf6947b7d8b03b2efa789ae6c063bc93c492c0a33d5f1c6cdfb1b537` (wrapper metadata is not part of prompt hash).
+- Freeze status: extracted and content-hashed candidate; independent review and execution-environment consistency checks remain pending.
 - Exact prompt text begins below the delimiter. The text below is the intended C-arm model input; this wrapper metadata is not part of that input.
 
 ---BEGIN C-ARM PROMPT---
