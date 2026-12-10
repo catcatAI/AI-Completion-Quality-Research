@@ -2,7 +2,7 @@
 
 - Status: development-only; not sealed; not independently reviewed.
 - Scope: task intake, requirement identification, ambiguity/oracle handling and delivery planning.
-- Common execution envelope: minimal task-understanding / next-step planning boundary only; do not implement, write or execute code, or modify files. It does not prescribe PEP-specific requirement or uncertainty categories.
+- Common execution envelope: minimal task-understanding / next-step planning boundary, plus a neutral concise-response constraint; no implementation, code execution or file modification. It does not prescribe PEP-specific requirement or uncertainty categories.
 - Each Scoring Key is stored separately and must not be passed to the evaluated model.
 - All source cases were previously exposed in PILOT-01 / PILOT-01B / PILOT-08; they cannot be used as blind or sealed test cases.
 - Some Task Packets preserve original wording; others are normalized derivatives. Each packet states its provenance.
