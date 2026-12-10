@@ -528,3 +528,31 @@ README 已加入該審查文件入口。
 
 ### 狀態
 本輪完成的是方法審核與阻斷問題識別，不代表新版標準已獲外部效度驗證，也沒有新增正式樣本或研究結果。
+
+
+## 2026-12-10 — ACQJ-STD-02 凍結與第一輪重新蒐集啟動
+
+### 標準處理
+- 將 ACQJ-STD-01 的 S1–S8 阻斷修正落實為 methodology/ACQJ_STANDARD_V0_2_FREEZE_AND_PILOT.md，版本 v0.2.0。
+- 以八筆跨來源類型材料進行內部單人試編碼：Scrum Guide 2020、NASA Systems Engineering Handbook SP-2016-6105 Rev2、PM² 官方 Glossary／Artefacts、Atlassian DoD 指引、SWE-bench、OSWorld、METR Time Horizon、OpenAI Evaluation Best Practices。
+- 試編碼確認需要分開：規範性 DoD、規格驗證與目的確認、交付物接受、基準測試成功條件、AI 任務可靠度，以及評估流程指引。
+- 分類軸改採多軸；來源內部明示覆蓋與外部任務必要條件覆蓋分開；第一輪暫停跨領域 0–4 評分；文件未說明不等於實務未處理；工作階段、結果、證據充分度與信心分開。
+- 凍結為內部研究版本，不代表外部效度已建立。尚無第二編碼者，故不報編碼者間一致性。
+
+### 第一輪重新蒐集
+- 新增 research/ACQJ_RECOLLECTION_ROUND_01_REGISTER.md，登錄 8 筆可核對來源與多軸試編碼，保留來源 URL、版本、適用對象、主要內容、外部覆蓋未知及初步缺失觀察。
+- 新增來源包括 SWE-bench、OSWorld、METR 與 OpenAI eval 指引；明確標記它們是 benchmark／評估方法，不是通用完成定義。
+- 新增 PM² 來源需區分 Glossary、Overview、Artefacts 版本；不把不同版本合併。
+- README 已更新為第一輪探索性重新蒐集已啟動。
+
+### 本輪可支持的初步觀察
+- 完成不是單一判定對象：產品增量品質、規格符合、預期目的達成、交付物正式接受、基準任務成功、AI 任務可靠度與評估流程品質是不同層次。
+- NASA 的 Verification／Validation 區分尤其重要：符合已列規格與在預定環境達成預期目的，不可互相替代。
+- SWE-bench／OSWorld 等測試腳本提供可重現的局部成功訊號，但其可推論範圍受任務集、環境與評分腳本限制。
+- 沒有獨立任務必要條件基準時，外部任務覆蓋只能標未知，不可用來源自列條件當分母。
+
+### 限制與下一步
+- 本輪來源偏重軟體、系統工程與 AI 評估；不能代表美術、UX、科學研究、維運及個人情境。
+- NASA 手冊仍需逐節擷取 Product Verification、Product Validation、Acceptance Testing 與相關附錄；PM² v3.1 artefacts 仍需取得原始文件核對。
+- 需要擴展 UX／交互、美術／設計、研究／實驗、維運／服務及個人情境來源，並主動尋找失敗、撤銷接受及長期效益未達案例。
+- 尚未取得外部方法專家審查或第二編碼者。所有結果保持探索性；不計算代表性比例、不做跨領域總分或排名。
