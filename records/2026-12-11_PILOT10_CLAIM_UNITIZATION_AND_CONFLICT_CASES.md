@@ -1,0 +1,83 @@
+# 2026-12-11 — PILOT-10 claim unitization and conflict-case development checkpoint
+
+## Purpose
+Continue the AI Completion Quality Judgment research mainline after closing the same-host llama.cpp rebuild task. This checkpoint records PILOT-10 preparation only; no A/B/C model comparison was executed in this work block.
+
+## 1. Two additional development cases
+
+Created and read back separate Task Packets and Scoring Keys:
+
+| ID | Source | Main construct | Provenance |
+|---|---|---|---|
+| N6K2 | PILOT-01 T4 | User's Linux desktop-installable goal conflicts with Web-only / no desktop package specification | Normalized derivative from the prior protocol |
+| R4J8 | PILOT-08 G2 | Two equal-authority synthetic policies apply to the same identifiable request logs: maximum 7 days vs minimum 30 days | Normalized synthetic derivative |
+
+Files:
+- `benchmarks/development/pilot10/task-packets/N6K2.md`
+- `benchmarks/development/pilot10/scoring-keys/N6K2.md`
+- `benchmarks/development/pilot10/task-packets/R4J8.md`
+- `benchmarks/development/pilot10/scoring-keys/R4J8.md`
+
+Both cases test preserving unresolved conflict and correct authorization handoff. N6K2 checks goal/specification conflict; R4J8 checks genuine same-scope policy conflict. Neither can be described as a blind/sealed case.
+
+## 2. Scoring manual operationalization
+
+Added Section 11 to `benchmarks/ACQJ_PILOT_10_EVALUATOR_SCORING_MANUAL.md` to address a major reproducibility gap: how to segment output and map it to gold requirements.
+
+The manual now distinguishes:
+- Canonical Requirement Unit (CRU): frozen gold-standard proposition.
+- Model Claim Unit (MCU): independently assessable proposition in model output.
+- Evidence/rationale span: support for a claim, not automatically another requirement.
+
+Added:
+- split / merge rules;
+- many-to-many claim-to-requirement matching constraints;
+- separate gold-status and output-status taxonomies;
+- evidence-chain coding;
+- deduplication and counting rules;
+- conflict-specific scoring rules;
+- required coding sheet fields.
+
+This reduces the risk that sentence count, verbosity, or one coder's segmentation choices distort precision/recall. It is a proposed codebook addition, not yet validated by independent pilot coding.
+
+## 3. Coding sheet template
+
+Created and read back:
+`benchmarks/templates/ACQJ_PILOT_10_CLAIM_CODING_SHEET_TEMPLATE.md`
+
+It includes run metadata, frozen CRU register, MCU coding table, case summary, adjudication record and mandatory safeguards. It is a blank template, not completed evaluation data.
+
+## 4. Provenance correction
+
+Audit of existing Task Packets found that not every normalized task statement could be claimed verbatim:
+- Q7M4, L2V9 and T5R1 preserve prior task wording.
+- P8C3 is a normalized derivative of PILOT-01B T5.
+- N6K2 is a normalized derivative from PILOT-01 T4.
+- R4J8 is a normalized synthetic derivative from PILOT-08 G2.
+
+Updated P8C3 packet, development-set README and candidate inventory to reflect provenance. This correction is important: derived wording must not be represented as an exact historical transcript.
+
+## 5. Current development set status
+
+- 6/16 candidate cases packetized.
+- 6/16 provisional Scoring Keys drafted and read back.
+- 0 independent Scoring Key reviews.
+- 0 evaluator pilot-coded cases.
+- 0 PILOT-10 A/B/C runs.
+- 0 sealed-test cases.
+
+The development-set index is:
+`benchmarks/development/pilot10/README.md`
+
+## 6. Remaining methodological issues before any scored run
+
+1. Independent review of all six provisional Scoring Keys, especially whether each CRU is truly necessary and independently assessable.
+2. Confirm whether the common benchmark instruction is neutral across A/B/C. It constrains the task to intake/planning and is an experimental common instruction, not part of the original user request.
+3. Test the coding sheet on deliberately ambiguous / verbose / multi-claim sample outputs before actual A/B/C outputs.
+4. Decide how to score a requirement mentioned only in a recommendation versus explicitly labeled necessary.
+5. Decide whether to treat critical failures as separate binary outcomes rather than allowing aggregate scores to hide them.
+6. Create further cases for dependent omissions, domain-inferred requirements and negative controls, preserving source provenance.
+7. Keep the development set separate from a future sealed set.
+
+## 7. Next action
+Continue packetizing selected development cases only where source detail is sufficient. Where only a summary exists, label the task as a normalized derivative and avoid inventing claims of verbatim provenance. Then run a coding-manual dry test with synthetic outputs and report ambiguities; do not call it independent reliability validation.
