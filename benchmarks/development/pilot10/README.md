@@ -30,6 +30,9 @@
 
 ## Scoring procedure update
 
+- [Provisional Scoring Key internal review notes](SCORING_KEY_INTERNAL_REVIEW_NOTES.md) — same-author audit only, not independent validation.
+
+
 - [Synthetic coding-manual dry-run fixtures](CODING_MANUAL_DRY_RUN_FIXTURES.md) — deliberately authored, not model outputs or reliability evidence.
 
 - [Claim-level coding sheet template](../../templates/ACQJ_PILOT_10_CLAIM_CODING_SHEET_TEMPLATE.md)
