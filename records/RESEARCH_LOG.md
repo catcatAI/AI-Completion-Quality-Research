@@ -2089,3 +2089,36 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - Initial configure attempts exposed two extraction-path issues (Vulkan loader symlink and SPIR-V Headers CMake prefix). After correcting the private toolchain layout, CMake successfully configured Vulkan and glslc. Build is in progress in the fresh checkout at `build/vulkan-rebuild-clean`; final status is not yet known.
 - The new checkout reused the already SHA-256-verified model through a symlink rather than duplicating 2.5 GB. This exposed a real defect: `download-model.sh` used `stat -c %s`, which measured the symlink itself (74 bytes) while `sha256sum` followed the target and returned the correct model hash. Updated the script to use `stat -L -c %s` so model integrity checks support symlinked model storage. GitHub update was read back and verified at commit `990364a3059d341e7ac33adbddd84c7f282b901b`. This is directly relevant because the lab's model storage is on a separate drive and uses a link.
 - This trial is a clean repository checkout on the same host, not a clean OS or second computer. It still relies on the host's GCC, base system libraries, Vulkan loader/driver, and hardware. The documented apt-install route was not executed with sudo; package payloads were extracted privately to avoid system-wide changes.
+
+
+## 2026-12-11 — clean research checkout rebuild completed
+
+### Result
+- Fresh repository checkout at `/home/cxuo/文件/AI-Experiments/llama.cpp-rebuild-checkout-2026-12-11`; synchronized HEAD `3985e6f89ef3c03dc128e69a29143b622cceae66` at the time of build validation.
+- `prepare-source.sh` fetched exact llama.cpp commit `e571a692a21a9588bbd591c1f730f77cb2d8e963`.
+- Fresh-checkout portable build used CMake 3.28.3, Ninja 1.11.1, glslc 2023.8, GCC 13.3.0, Vulkan loader 1.3.275.0, Mesa 25.2.8, Intel Arc B570. Ninja completed 558/558 steps; process exit code 0; 545.20 seconds.
+- CMake cache: `GGML_NATIVE=OFF`, `GGML_VULKAN=ON`, `LLAMA_BUILD_UI=OFF`, `LLAMA_USE_PREBUILT_UI=OFF`.
+- CLI, server and bench binaries passed version checks (1.1.1-dev, commit e571a692a); `ldd` found no unresolved shared dependencies.
+- Clean checkout CLI and HTTP health/chat smoke tests passed (marker `REPRODUCIBLE_HTTP_OK`, exit 0).
+- Clean checkout function tool-call round trip passed: `add_numbers(a=19,b=23)` returned 42; markers `TOOL_ROUNDTRIP_OK` and `TOOL_CALL_TEST_PASSED`, exit 0.
+- Verbose CLI inference with `-ngl 99` assigned transformer KV-cache layers 0–35 to Vulkan0 (Intel Arc B570), with 144 MiB KV and 83.01 MiB compute buffers; approximately 2.49 GB model allocation on Vulkan0. Prompt marker `CLEAN_CHECKOUT_GPU_OK` observed.
+- Model symlink verification passed after changing size measurement to `stat -L`: 2,497,280,256 bytes and expected SHA-256.
+
+### Toolchain preparation boundary
+- Host lacked system-installed CMake, Ninja, glslc, SPIR-V Headers and Vulkan development headers. Rather than using sudo, Ubuntu 24.04 .deb payloads were downloaded with `apt-get download` and privately extracted into the new checkout. No packages were installed system-wide.
+- Exact package versions and hashes are preserved in `experiments/llama.cpp/experiments/toolchain-lock-2026-12-10.md`.
+- This verifies a clean Git checkout rebuild on the same host with a different toolchain version set from the first clean build. It does not verify a clean OS or second computer, and it did not execute the documented `sudo apt install` route.
+
+### UI observation correction
+- The CMake configure log still printed `UI: shallow clone, prebuilt UI version: latest`. The provisioning step later warned no assets were available and reported `UI: embedded 0 assets`; `ui.cpp` was still compiled. Flags were OFF. Record zero embedded assets, but do not claim that no remote metadata lookup occurred unless network activity is independently traced.
+
+### Updated artifacts
+- `clean-build-validation-2026-12-10.md`: fresh checkout build, package preparation, binary checks, smoke tests and Vulkan inference evidence appended.
+- `toolchain-lock-2026-12-10.md`: added exact .deb package versions and SHA-256 hashes for alternate same-host toolchain.
+- `README.md`: same-host fresh checkout rebuild marked complete; second-computer / clean-OS rebuild remains open.
+- `REBUILD.md`: model symlink verification behavior documented; UI asset claim requires correction to match observed logs.
+
+### Next
+1. Correct the remaining UI asset wording in `REBUILD.md`.
+2. Audit whether the fresh-machine apt installation instructions are complete and whether a clean OS can satisfy them without local toolchain assumptions.
+3. Arrange a second-computer or clean-OS trial; until then, mark cross-machine reproduction as unverified.
