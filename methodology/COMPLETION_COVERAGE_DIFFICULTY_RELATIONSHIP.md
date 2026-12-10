@@ -309,3 +309,8 @@ category 是任務層級互斥分類；composition_types 可重疊，同一任�
 
 ComplexBench 可作 CCDR 第一批「組合結構／依賴」資料來源，但不能直接作完整軟體任務 benchmark。它有明確任務、評分問題與依賴欄位，適合建立任務級 schema；然而，規則型 oracle 覆蓋有限，且存在待核實的自我依賴資料異常。後續抽樣應先做資料品質過濾，再分析模型結果。
 
+
+
+## 15. 任務級抽樣試編碼
+
+ComplexBench 第一批 8 題分層 pilot sample、抽樣規則、任務結構摘要與逐題欄位見 [CCDR-01 任務級抽樣登錄表](../case_studies/CCDR_TASK_SAMPLE_REGISTER.md)。這 8 題只供建立編碼 schema，不代表模型表現或任務母體分布。
