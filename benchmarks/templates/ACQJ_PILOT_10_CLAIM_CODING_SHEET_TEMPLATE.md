@@ -26,11 +26,11 @@
 
 | CCU ID | Criterion type | Proposition | Gold status | Applicability / trigger | Source span | Necessity rationale | Acceptance oracle | Severity |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 |  |  | confirmed_necessary / conditional_necessary / optional_or_enhancement / not_applicable / unresolved_or_conflict / duplicate_of |  |  |  |  |  |
+| R1 |  |  | confirmed / conditional / optional / not_applicable / unresolved_or_conflict / duplicate_of |  |  |  |  |  |
 | R2 |  |  |  |  |  |  |  |  |
 | R3 |  |  |  |  |  |  |  |  |
 
-## Model Claim Unit coding
+Interpret gold_status together with criterion_type. For task_requirement, confirmed means confirmed necessary and conditional means necessary only under its trigger. For task_context, confirmed means a supplied fact / constraint to preserve. For decision_oracle, confirmed means the oracle is specified. For governance_handoff / conflict_handling / response_quality / safe_planning, confirmed means the criterion is expected in this case. For negative_control, confirmed means the item must not be promoted as necessary. Only confirmed task_requirement CCUs enter primary recall; conditional task_requirement CCUs are reported separately.\n\n## Model Claim Unit coding
 
 | MCU ID | Exact output span | Claim type | Status-claim subtype (if any) | Matched CCU ID(s) | Matched criterion type(s) | Output status | Source category | Evidence span | Language / locale interpretation (if material) | Applicability stated correctly? | Necessity rationale adequate? | Contradiction? | Duplicate of MCU | Severity | Coder confidence | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
