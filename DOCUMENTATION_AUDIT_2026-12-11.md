@@ -181,3 +181,6 @@ This extends the earlier 157-file baseline scan; the counts differ because new n
 - Added `technical_approach` as a claim type so implementation methods are not mistaken for separate user requirements.
 - Expanded synthetic coding fixtures to F1–F7, covering duplicate claims, optional recommendations, premature conflict resolution, domain rules versus unresolved policy, partial negative-control compliance, unsupported artifact/test claims and unnecessary technical handoff.
 - These are codebook and documentation refinements only. They do not create formal scores, independent reliability evidence or PEP effectiveness evidence.
+
+
+A final recheck after the evaluator-manual / synthetic-fixture revisions at commit `c7bbbf7868f2a9425ad5bedf5ded5eb79fa3473b` returned the same 164 Markdown files, 438 local relative links and 0 missing targets. The PILOT-10 protocol (29 numbered sections) and development inventory (21 numbered sections) have no duplicate numbered headings. Evaluator manual Sections 11.8–11.11 now appear before Sections 12 and 13.
