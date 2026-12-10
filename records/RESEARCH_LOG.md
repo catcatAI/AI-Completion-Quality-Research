@@ -2354,3 +2354,11 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 新增 `benchmarks/development/pilot10/SCHEDULE_UTILITY_CI_TEST_REPORT_2026-12-11.md`，逐項保存 10 項測試名稱、結果、CI run ID、測試 commit、Python／Ubuntu 環境及不涵蓋範圍。
 - 更新 tools README、PILOT-10 README 與 DOCUMENT_MAP，分別索引排程器、測試程式、CI workflow 及測試報告，避免將工具、測試與證據混成單一文件。
 - 再次明確限制：CI 10/10 通過只代表排程器單元測試通過，不代表 runner 整合、盲化、custody、模型執行或正式實驗 gate 通過。
+
+
+## 2026-12-11 — PILOT-10 開發集 README 數量更正
+
+- 重新讀取 GitHub 目前 `task-packets/` 與 `scoring-keys/` 目錄：各有 12 份檔案。
+- `records/RESEARCH_CURRENT_STATUS.md` 已記載 12/16 packetized、12 份 provisional Scoring Keys；但 `benchmarks/development/pilot10/README.md` 的摘要仍停留在 10/16、10 份。
+- 已將 README 更正為 12/16 packetized、12 份 provisional Scoring Keys；4 個 deferred 不變。
+- 這是文件摘要過期更正，不代表新增案例或完成獨立審查。
