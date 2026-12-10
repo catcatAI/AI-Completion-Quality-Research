@@ -405,7 +405,7 @@ Exact artifacts:
 This is a pipeline smoke block only; no formal score or general effectiveness conclusion is supported.
 
 
-## 20. L2V9 calculator lexical-interpretation smoke (2026-12-11)
+## 21. L2V9 calculator lexical-interpretation smoke (2026-12-11)
 
 A fourth complete all-arm smoke block was run on L2V9, a minimal Traditional Chinese request to produce a `計算機` with delivery form and target platform unspecified.
 
@@ -434,7 +434,7 @@ Exact artifacts:
 This is a pipeline smoke block only, not a scored comparison. No independent gold review, evaluator reliability or general PEP-effectiveness claim is supported.
 
 
-## 21. Four-case claim-coding rehearsal and codebook refinement (2026-12-11)
+## 22. Four-case claim-coding rehearsal and codebook refinement (2026-12-11)
 
 An author-side rehearsal inspected complete local A/B/C smoke outputs for Q7M4, P8C3, T5R1 and L2V9. The purpose was to test whether the CCU / MCU rules could represent actual output differences, not to score model performance.
 
@@ -455,7 +455,7 @@ The evaluator manual and claim-coding sheet were extended with provisional field
 These refinements remain author-side and unvalidated. No TP / FP / FN scores or arm ranking were assigned. They do not establish evaluator reliability, key correctness or PEP effectiveness.
 
 
-## 22. Runner manifest reproducibility correction (2026-12-11)
+## 23. Runner manifest reproducibility correction (2026-12-11)
 
 Inspection of the Run 7 manifest showed that it recorded the requested model name and health response but did not expose the runner's explicit thinking-mode setting or a model artifact / runtime build identifier. The exact request payload was retained in local custodian input records, but those records were not included in the public smoke artifact bundle.
 
@@ -479,7 +479,7 @@ Verification on the local clean checkout:
 This is a reproducibility improvement only. It does not retroactively fill missing fields in Runs 4–7 and does not upgrade any smoke run to a formal comparison. Future runs should supply the model artifact hash and runtime build ID and preserve the exact custodian request payloads alongside the manifest.
 
 
-## 23. A/B/C prompt fairness and instruction-interaction audit (2026-12-11)
+## 24. A/B/C prompt fairness and instruction-interaction audit (2026-12-11)
 
 An author-side audit was added at:
 `benchmarks/development/pilot10/ARM_FAIRNESS_AUDIT_2026-12-11.md`.
@@ -495,7 +495,7 @@ Key findings:
 No formal frozen comparison condition is established by this audit.
 
 
-## 24. Evaluation-unit terminology correction: CCU versus task requirement (2026-12-11)
+## 25. Evaluation-unit terminology correction: CCU versus task requirement (2026-12-11)
 
 The four-case rehearsal and inspection of N6K2 / R4J8 exposed a terminology problem: several Scoring Keys contain conflict handling, governance handoff, response quality, safe planning and task-context preservation criteria, not only user-facing task requirements. Calling every numbered scoring item a “requirement unit” would blur the construct and could contaminate the requirement-recall denominator.
 
@@ -515,7 +515,7 @@ Updated:
 This is a conceptual consistency correction before formal scoring. It is not evidence of evaluator reliability; the revised codebook still requires independent review and pilot coding.
 
 
-## 25. N6K2 Task Packet wording correction after smoke execution (2026-12-11)
+## 26. N6K2 Task Packet wording correction after smoke execution (2026-12-11)
 
 The N6K2 packet originally referred to an “attached delivery specification” while also stating that no attachments were supplied. The specification text is actually embedded in the task statement. The wording was corrected to “the additionally provided delivery-specification text”; current packet blob SHA:
 `721a0ad4fdb8b4d0487a8a044f2b30d5d8e106a8`.
@@ -523,7 +523,7 @@ The N6K2 packet originally referred to an “attached delivery specification” 
 The N6K2 case in Batch 8 was executed before this correction and used the previous packet SHA `5ff1142df7d39bc430b287f3f54def571354b9bdb01f6b2fec2366faa0b2797a`. It remains a valid record of what was actually run, but must not be described as using the corrected packet. Future runs use the corrected packet and a new run ID.
 
 
-## 26. Runner 0.2 blind-output newline defect and 0.3 correction (2026-12-11)
+## 27. Runner 0.2 blind-output newline defect and 0.3 correction (2026-12-11)
 
 Inspection of Batch 8 convenience blind-output files found that runner 0.2-draft appended a literal backslash followed by the letter `n` rather than a newline character. This affected the convenience Markdown output files only; raw JSON `assistant_content` preserved the exact model response.
 
@@ -537,7 +537,7 @@ Actions:
 This is a pipeline artifact correction, not a model-output or scoring change. Future runs must use runner 0.3-draft.
 
 
-## 27. Corrected N6K2 follow-up block (2026-12-11)
+## 28. Corrected N6K2 follow-up block (2026-12-11)
 
 After correcting the N6K2 Task Packet's accidental “attached specification” / “no attachments” inconsistency, a new A/B/C smoke block was run using the corrected packet SHA-256 `cbf3a6698fec0f7816d777f4375bba4af71cd05e462ca31cc72cb7c59200d4af`.
 
@@ -553,7 +553,7 @@ The earlier N6K2 block used the previous packet and a different sampling seed. T
 Runner 0.3-draft was used, with explicit thinking-mode metadata, model artifact hash and runtime build ID. This remains a smoke test, not a scored comparison.
 
 
-## 28. Criterion-type-aware CCU gold-status registers (2026-12-11)
+## 29. Criterion-type-aware CCU gold-status registers (2026-12-11)
 
 A further codebook review found that the previous gold-status vocabulary (`confirmed_necessary`, `conditional_necessary`, etc.) was requirement-centric even though CCUs also include task context, decision oracles, governance handoffs, conflict handling, response quality, safe planning and negative controls.
 
