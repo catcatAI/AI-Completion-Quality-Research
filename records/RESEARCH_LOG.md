@@ -2336,3 +2336,14 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 新增 `benchmarks/tools/tests/test_pilot10_schedule.py`，涵蓋輸入清單順序不變性、六排列平衡、非六倍數平衡、sampling seed 穩定性及範圍、order seed 變化、hash tampering、block mismatch、duplicate ID、seed file 權限及輸出檔權限。
 - 新增 `benchmarks/tools/README.md`，並更新 PILOT-10 README、凍結 runner checklist、current status 及 DOCUMENT_MAP。
 - **重要限制：** 本輪只新增程式碼與測試檔，未在乾淨 checkout 實際執行 unittest，未整合至 runner，也未用獨立帳號驗證 custody。原始碼提交不等於測試通過；FR-01–FR-05 仍未通過，G10-07 仍未通過，G10-03 仍部分完成，G10-08 未通過，G10-12 未開始。
+
+
+## 2026-12-11 — PILOT-10 排程器 CI 驗收：10 項單元測試通過
+
+- 新增 GitHub Actions workflow：`.github/workflows/pilot10-schedule-tests.yml`，在相關程式碼 push／pull request 時執行 Python 語法編譯及 scheduler unittest。
+- Run ID：`48662221154`；結果 `success`；Commit：`19b965809b04f94bc46efc900398c2729ace4d34`。
+- 環境：Ubuntu 26.04.1、CPython 3.12.16。
+- `py_compile` 通過；`unittest` 執行 10 項，10 passed、0 failures、0 errors。
+- 測試涵蓋：六排列 60 blocks 平衡、17 blocks 非六倍數平衡、輸入清單重排不變、order seed 改變、sampling seed 穩定／block-specific／signed-64-bit 範圍、排程 hash tampering、expected block mismatch、duplicate ID、POSIX seed file 權限及 owner-only schedule output。
+- 這是乾淨 checkout 的工具單元測試證據；不等於 runner 整合、正式預先登錄區塊執行、HTTP failure injection、raw request/response retention、blinding 或 evaluator/custodian access separation 通過。
+- **Gate 不變：** G10-03 partial；G10-07 not passed；G10-08 not passed；G10-12 not started。不得把 10/10 unit tests 轉寫成 PILOT-10 正式比較成功。
