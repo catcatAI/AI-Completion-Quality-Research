@@ -12,8 +12,8 @@ Example:
 python benchmarks/tools/pilot10_schedule.py generate \
   --case Q7M4 L2V9 P8C3 T5R1 \
   --repeat 6 \
-  --order-seed "replace-with-preregistered-order-seed" \
-  --sampling-seed "replace-with-preregistered-sampling-seed" \
+  --order-seed-file /restricted/custodian/order.seed \
+  --sampling-seed-file /restricted/custodian/sampling.seed \
   --output /restricted/custodian/arm-order-schedule.json
 
 python benchmarks/tools/pilot10_schedule.py verify \
