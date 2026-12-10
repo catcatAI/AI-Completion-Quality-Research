@@ -162,7 +162,7 @@
 | [PILOT-10 平衡隨機化排程器](benchmarks/tools/pilot10_schedule.py) | 隨機化工具 | Verified (limited) | 預先產生六種 A/B/C 排列、穩定 block ID、獨立 sampling seed 與排程雜湊；10 項工具單元測試通過 |
 | [PILOT-10 排程器單元測試](benchmarks/tools/tests/test_pilot10_schedule.py) | 自動測試 | Test | 排程器穩定性、平衡度、雜湊與 seed 權限測試；CI 10/10 通過 |
 | [PILOT-10 排程器 CI 測試報告](benchmarks/development/pilot10/SCHEDULE_UTILITY_CI_TEST_REPORT_2026-12-11.md) | 測試報告 | Evidence | 記錄 GitHub Actions run 48662221154、環境、測試結果及證據限制 |
-| [PILOT-10 排程器 CI workflow](.github/workflows/pilot10-schedule-tests.yml) | CI 設定 | Automation | 相關檔案變更時執行語法編譯及 unittest |
+| [PILOT-10 排程器與 preflight CI workflow](.github/workflows/pilot10-schedule-tests.yml) | CI 設定 | Automation | main 分支更新時執行工具語法編譯及完整 unittest |
 | [PILOT-10 runner 0.4 preflight](benchmarks/tools/pilot10_runner_v04.py) | 執行前驗證工具 | Verified (limited) | 排程、block 集合、凍結 metadata、提示詞／Task Packet hash 與輸入組裝雜湊檢查；不執行模型 |
 | [PILOT-10 runner 0.4 preflight tests](benchmarks/tools/tests/test_pilot10_runner_v04.py) | 自動測試 | Test | 單元及端到端 fixture tests；與排程器合計 CI 20/20 通過 |
 | [PILOT-10 runner 0.4 preflight contract](benchmarks/tools/PILOT10_RUNNER_V04_PREFLIGHT.md) | 工具規格 | Draft | frozen config 欄位、使用方式及未實作項目 |
