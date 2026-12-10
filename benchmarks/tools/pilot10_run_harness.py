@@ -191,9 +191,20 @@ def main() -> int:
                     message = choice.get("message") or {}
                     answer = message.get("content") or ""
                     usage = response.get("usage") or {}
+                    safe_response = {
+                        "id": response.get("id"),
+                        "object": response.get("object"),
+                        "created": response.get("created"),
+                        "model": response.get("model"),
+                        "choice_index": choice.get("index"),
+                        "message_role": message.get("role"),
+                        "assistant_content": answer,
+                        "finish_reason": choice.get("finish_reason"),
+                        "usage": usage,
+                    }
                     raw_record = {
                         "request_metadata": request_record,
-                        "response": response,
+                        "response": safe_response,
                         "elapsed_seconds": elapsed,
                         "usage": usage,
                         "finish_reason": choice.get("finish_reason"),
