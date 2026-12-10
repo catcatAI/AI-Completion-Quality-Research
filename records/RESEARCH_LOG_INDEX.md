@@ -100,6 +100,7 @@
 | [2026-12-11 — K8P1 Batch 8 結構化 MCU／CCU RFC 3339 offset 編碼演練](RESEARCH_LOG.md#L2276) | 2276 |
 | [2026-12-11 — N6K2 舊版／修正版結構化 MCU／CCU 編碼及 smoke 演練覆蓋收尾](RESEARCH_LOG.md#L2286) | 2286 |
 | [2026-12-11 — 八個 PILOT-10 smoke blocks 作者側結構化編碼覆蓋完成與跨案例稽核](RESEARCH_LOG.md#L2296) | 2296 |
+| [2026-12-11 — Smoke manifest 隨機化、執行環境及原始／盲化輸出保存稽核](RESEARCH_LOG.md#L2305) | 2305 |
 
 ## 使用規則
 
