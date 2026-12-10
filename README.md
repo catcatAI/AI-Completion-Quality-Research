@@ -50,6 +50,7 @@
 - [領域差異](research/DOMAIN_DIFFERENCES.md)
 - [研究問題與假設](research/RESEARCH_QUESTIONS.md)
 - [評估方法](methodology/EVALUATION_METHODS.md)
+- [CCSH-01 完成覆蓋形態假說與操作化草案](methodology/COMPLETION_COVERAGE_SHAPE_HYPOTHESIS.md)
 - [證據要求](methodology/EVIDENCE_REQUIREMENTS.md)
 - [實驗規程](methodology/EXPERIMENT_PROTOCOL.md)
 - [EOD-01 三種分布受控試驗設計](methodology/EXPOSURE_LEARNING_OPERATIONAL_DISTRIBUTION_EXPERIMENT.md)
