@@ -15,7 +15,7 @@
 ## 目錄配置
 - src/llama.cpp：固定 commit 的官方原始碼（可重新下載）
 - build/vulkan：原機已通過測試的 Vulkan + CPU backend 編譯目錄
-- build/vulkan-portable-clean：同機乾淨建置測試目錄（目前部分建置，尚未通過）
+- build/vulkan-portable-clean：同機乾淨 portable 建置已完成，CLI／HTTP／tool-call smoke tests 通過
 - toolchain/：原機獨立編譯工具鏈（可重新建立）
 - models/：原機模型權重連結至 M.2；新電腦預設下載到此目錄，也可自行改接其他磁碟
 - experiments/：測試規格、結果、鎖定清單
@@ -59,7 +59,7 @@ bash scripts/run-tool-call-test.sh
 6. 執行 `bash scripts/run-smoke-tests.sh` 重跑 CLI／HTTP 測試。
 7. 執行 `bash scripts/run-tool-call-test.sh` 重跑工具呼叫往返測試。
 
-建置前應確認沒有其他大型編譯／訓練工作造成記憶體壓力。原機乾淨建置曾因另一個高記憶體工作正在執行而主動中斷；目前僅證明 CMake/Vulkan 設定成功，尚未證明完整乾淨建置成功。
+建置前應確認沒有其他大型編譯／訓練工作造成記憶體壓力。原機乾淨建置曾因另一個高記憶體工作正在執行而主動中斷；目前已完成同機乾淨 portable build 及 CLI／HTTP／tool-call 驗收；跨機重建仍未完成。
 
 ## 研究庫保存項目
 - `experiments/reproducibility-manifest-2026-12-10.md`：來源、模型、參數及可重現層級。
@@ -98,6 +98,6 @@ bash scripts/run-tool-call-test.sh
 ## 重要限制
 - 原機已測 build 使用 `GGML_NATIVE=ON`；portable build 預設用 `OFF`，兩者不能混為同一性能配置。
 - 當前 build 未找到 OpenSSL development files，HTTPS 停用。
-- 上游 UI 資產目前由 shallow clone／prebuilt UI `latest` 提供，尚非完全不可變輸入。
+- UI 資產未嵌入；本實驗停用內建 Web UI，且不驗證其可用性。
 - 單次 smoke test 的 tokens/s 不是穩態性能結論。
 - 目前只有原機測試成功，尚未宣稱跨電腦重建已驗證。
