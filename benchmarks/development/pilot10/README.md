@@ -59,6 +59,8 @@
 
 ## Scoring procedure update
 
+- [C4N7 / V6T2 additional CCU atomicity review](ADDITIONAL_TWO_KEY_ATOMICITY_REVIEW_2026-12-11.md) — author-side review of the two newly added keys; identifies reviewer attention points, not independent adjudication.
+
 - [Ten-key CCU atomicity and criterion-type audit](SCORING_KEY_ATOMICITY_AUDIT_2026-12-11.md) — author-side review; identifies and corrects grouped negative controls and unresolved decision units. Not independent adjudication.
 
 
