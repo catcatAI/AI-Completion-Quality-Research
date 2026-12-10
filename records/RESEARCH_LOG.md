@@ -67,3 +67,29 @@
 ### 下一步
 
 先蒐集各領域具代表性的原始定義及版本，再以真實案例檢查紙面定義與實際執行差距；每筆資料均保存來源、證據與未知項目。
+
+
+## 2026-12-10 — 第一輪原始定義蒐集：軟體／系統工程
+
+### 已核對來源
+
+1. Scrum Guide（Ken Schwaber、Jeff Sutherland，2020 年 11 月版）：抽取 Definition of Done 與 Increment 的正式定義、適用層級及團隊遵循要求。
+2. NASA Systems Engineering Handbook（NASA SP-2016-6105 Rev2）：抽取 Product Verification、Product Validation、產品驗證完成的客觀證據及差異結案要求。
+3. Atlassian Definition of Done 指引：作為廠商實務二手說明，抽取 DoD 與 Acceptance Criteria 的層級區分；不將其當作正式標準。
+
+### 初步觀察
+
+- Scrum DoD 是 Increment 的品質狀態承諾，不等同單一工作項目清單。
+- NASA 將規格符合（Verification）與預期目的達成（Validation）明確分開。
+- Atlassian 的 DoD／AC 區分可作為操作層級參考，但來源屬廠商指引，證據權重不可與原始規範等同。
+- 這些材料顯示完成判定具有層級差異，且「符合規格」不能直接推導「目的達成」。
+
+### 限制
+
+- 尚未取得實際團隊或專案的執行紀錄，不能判斷紙面定義與實務落差。
+- 尚未建立可比較的必要條件集合，因此不進行 0–4 分評級。
+- 目前樣本集中於軟體／系統工程，不能代表其他領域。
+
+### 下一步
+
+補查專案管理的正式交付／結案定義，並為已登錄的 DoD、Verification、Validation 尋找真實執行案例；之後擴展到 UX 與美術／設計領域。
