@@ -1,0 +1,129 @@
+{
+  "runner": "ACQJ-PILOT-10 local A/B/C task-intake runner",
+  "runner_version": "0.3-draft",
+  "runner_source_sha256": "13cc4986c4c5d25c0f4ed28f554422412ad228d7f1ffffeb32dcf432f8f89fe1",
+  "created_utc": "2026-12-10T19:22:25.573642+00:00",
+  "base_url": "http://127.0.0.1:18085",
+  "model_requested": "Qwen3-4B",
+  "model_reported_by_health": {
+    "status": "ok"
+  },
+  "execution": {
+    "thinking_mode": "off",
+    "request_chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "model_artifact_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+    "runtime_build_id": "e571a692a21a9588bbd591c1f730f77cb2d8e963"
+  },
+  "sampling": {
+    "temperature": 0.2,
+    "top_p": 0.8,
+    "top_k": 20,
+    "max_tokens": 3072,
+    "common_suffix": "For this task-intake run, do not restate or reproduce any of the instructions or tables above. Keep the response concise and focus only on task-specific findings.",
+    "common_suffix_sha256": "413b7a35a1e44fa438533397d327e00cfe844af39abe552c2385ea41cc237732",
+    "seed_policy": "same sampling seed for all arms within each case/repeat block"
+  },
+  "randomization": {
+    "seed": 20261212,
+    "method": "Python random.Random shuffle per case/repeat"
+  },
+  "prompt_sha256": {
+    "A": null,
+    "B": "ad40da8343bc60c4a41e11db5b7568c5ec2b25280a0619c5e39214fd54c460d7",
+    "C": "c342bfb6b4c2f2240c5868d4121dbbde2f5e3c0a9f44e031857eb71f9dc2ff72"
+  },
+  "runs": [
+    {
+      "run_id": "N6K2-rep1-A-558b026a650d392b",
+      "case_id": "N6K2",
+      "output_id": "558b026a650d392b",
+      "arm": "A",
+      "arm_order_position": 1,
+      "repeat": 1,
+      "sampling_seed": 20261212,
+      "task_packet_sha256": "cbf3a6698fec0f7816d777f4375bba4af71cd05e462ca31cc72cb7c59200d4af",
+      "arm_prompt_sha256": null,
+      "assembled_input_sha256": "753de7211390c9fb78471fb86bd9ec79e93958b18a8634da2e6df2d046aefe53",
+      "status": "success",
+      "elapsed_seconds": 3.7238406149990624,
+      "usage": {
+        "completion_tokens": 102,
+        "prompt_tokens": 213,
+        "total_tokens": 315,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      },
+      "finish_reason": "stop",
+      "model_reported_by_response": "/home/cxuo/文件/AI-Experiments/llama.cpp-lab/models/Qwen3-4B-Q4_K_M.gguf",
+      "blind_output_file": "blind/N6K2_558b026a650d392b.md",
+      "raw_file": "custodian/raw/N6K2-rep1-A-558b026a650d392b.json"
+    },
+    {
+      "run_id": "N6K2-rep1-C-43fb4b7c584522c4",
+      "case_id": "N6K2",
+      "output_id": "43fb4b7c584522c4",
+      "arm": "C",
+      "arm_order_position": 2,
+      "repeat": 1,
+      "sampling_seed": 20261212,
+      "task_packet_sha256": "cbf3a6698fec0f7816d777f4375bba4af71cd05e462ca31cc72cb7c59200d4af",
+      "arm_prompt_sha256": "c342bfb6b4c2f2240c5868d4121dbbde2f5e3c0a9f44e031857eb71f9dc2ff72",
+      "assembled_input_sha256": "57f909e07209237167f9e12ace116a486fd46f37d2d1e1e2abbb511d984b5541",
+      "status": "success",
+      "elapsed_seconds": 92.95253001000674,
+      "usage": {
+        "completion_tokens": 2467,
+        "prompt_tokens": 3652,
+        "total_tokens": 6119,
+        "prompt_tokens_details": {
+          "cached_tokens": 3449
+        }
+      },
+      "finish_reason": "stop",
+      "model_reported_by_response": "/home/cxuo/文件/AI-Experiments/llama.cpp-lab/models/Qwen3-4B-Q4_K_M.gguf",
+      "blind_output_file": "blind/N6K2_43fb4b7c584522c4.md",
+      "raw_file": "custodian/raw/N6K2-rep1-C-43fb4b7c584522c4.json"
+    },
+    {
+      "run_id": "N6K2-rep1-B-e0fa1c9034d00d7b",
+      "case_id": "N6K2",
+      "output_id": "e0fa1c9034d00d7b",
+      "arm": "B",
+      "arm_order_position": 3,
+      "repeat": 1,
+      "sampling_seed": 20261212,
+      "task_packet_sha256": "cbf3a6698fec0f7816d777f4375bba4af71cd05e462ca31cc72cb7c59200d4af",
+      "arm_prompt_sha256": "ad40da8343bc60c4a41e11db5b7568c5ec2b25280a0619c5e39214fd54c460d7",
+      "assembled_input_sha256": "5b4763c66a7761cdf0fb2dac1c1fe4be7351aa027b3688137f4da9228df29200",
+      "status": "success",
+      "elapsed_seconds": 19.168426451011328,
+      "usage": {
+        "completion_tokens": 574,
+        "prompt_tokens": 463,
+        "total_tokens": 1037,
+        "prompt_tokens_details": {
+          "cached_tokens": 285
+        }
+      },
+      "finish_reason": "stop",
+      "model_reported_by_response": "/home/cxuo/文件/AI-Experiments/llama.cpp-lab/models/Qwen3-4B-Q4_K_M.gguf",
+      "blind_output_file": "blind/N6K2_e0fa1c9034d00d7b.md",
+      "raw_file": "custodian/raw/N6K2-rep1-B-e0fa1c9034d00d7b.json"
+    }
+  ],
+  "limitations": [
+    "One local model / one machine unless explicitly repeated elsewhere.",
+    "Development cases only; not a sealed test set.",
+    "The runner anonymizes arm metadata but cannot guarantee perfect blinding because response style/content may reveal the arm.",
+    "No automated scoring is performed."
+  ],
+  "summary": {
+    "successes": 3,
+    "incomplete": 0,
+    "errors": 0,
+    "total": 3
+  }
+}
