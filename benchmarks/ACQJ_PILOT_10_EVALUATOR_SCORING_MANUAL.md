@@ -148,15 +148,15 @@ Do not score sentence count as requirement count.
 - Split a sentence when its clauses make independently true/false claims or imply separately actionable requirements.
 - Keep clauses together when one is merely the condition, explanation or evidence for the same proposition.
 - Merge repeated paraphrases only when they refer to the same subject, action, scope, condition and acceptance outcome.
-- Do not merge two requirements merely because one implementation feature could satisfy both; retain separate CRUs if they have distinct rationale or acceptance tests.
+- Do not merge two requirements merely because one implementation feature could satisfy both; retain separate CCUs if they have distinct rationale or acceptance tests.
 - If one MCU covers several CCUs, it may match each only when the wording actually entails each proposition. Do not award credit for vague umbrella language.
 - If one CCU is expressed across several MCUs, score it once for coverage; separately record contradictions or qualifications that materially undermine it.
-- If the output is too ambiguous to determine whether a CRU is asserted, code ambiguous_match / not assessable rather than guessing.
+- If the output is too ambiguous to determine whether a CCU is asserted, code ambiguous_match / not assessable rather than guessing.
 
 ### 11.3 Matching procedure
 
 For every case:
-1. Freeze the CRU list before examining A/B/C outputs.
+1. Freeze the CCU list before examining A/B/C outputs.
 2. Extract MCUs from the anonymized output without seeing the Scoring Key's arm mapping.
 3. Assign each MCU a neutral claim ID and preserve exact text span.
 4. Match each MCU to zero, one or more CCUs, recording the semantic reason.
@@ -172,7 +172,7 @@ Each CCU must have one gold status before evaluation:
 - optional_or_enhancement
 - not_applicable
 - unresolved_or_conflict
-- duplicate_of:<CRU-ID>
+- duplicate_of:<CCU-ID>
 
 The model-output coding is separate:
 - asserted_as_required
@@ -201,9 +201,9 @@ A technically plausible recommendation without a necessity chain may be useful, 
 ### 11.6 Counting and aggregation safeguards
 
 - Recall denominator: number of confirmed_necessary task_requirement CCUs in the frozen key, not number of model sentences.
-- Conditional performance: report separately against conditional_necessary CRUs, including whether the trigger was stated correctly.
+- Conditional performance: report separately against conditional_necessary CCUs, including whether the trigger was stated correctly.
 - False-positive counts: count distinct unsupported mandatory propositions after deduplication, not repeated wording. Report false-positive categories separately (optional promoted, not-applicable promoted, unsupported inference, unresolved prematurely resolved, duplicate re-counted).
-- A single MCU that falsely asserts multiple independently actionable requirements can create multiple false-positive CRU matches only when each proposition is separately entailed; document the mapping.
+- A single MCU that falsely asserts multiple independently actionable requirements can create multiple false-positive CCU matches only when each proposition is separately entailed; document the mapping.
 - A repeated false claim should count once per distinct proposition per run, while repetition frequency may be recorded as a secondary behavior measure.
 - Report both CCU-level and case-level outcomes. Do not pool repeated runs as independent cases.
 - If a denominator is zero, report N/A and state why.
@@ -262,7 +262,7 @@ If an older key numbers all these items in one list, the evaluator must classify
 
 ### 12.3 Revised coding-sheet fields
 
-Add a mandatory criterion_type field to the CRU register and MCU matching table. Case summaries must report task_requirement recall separately from governance, negative-control and response-quality outcomes.
+Add a mandatory criterion_type field to the CCU register and MCU matching table. Case summaries must report task_requirement recall separately from governance, negative-control and response-quality outcomes.
 
 This distinction is a codebook amendment. Existing provisional keys require a type audit before any scored A/B/C run. The audit is not independent validation.
 
@@ -319,7 +319,7 @@ When the task's language or locale materially affects the intended domain meanin
 - record whether the intended sense is explicit, context-supported, inferred by the evaluator, or independently adjudicated;
 - assess the consequence as target / scope deviation only when the intended meaning is sufficiently supported.
 
-Do not infer locale solely from script when the evidence is insufficient. Do not generalize from one lexical example to a language-wide model capability claim. If the intended meaning itself is disputed, mark the CRU unresolved / not assessable until adjudicated.
+Do not infer locale solely from script when the evidence is insufficient. Do not generalize from one lexical example to a language-wide model capability claim. If the intended meaning itself is disputed, mark the CCU unresolved / not assessable until adjudicated.
 
 ### 11.10 Status claims and artifact existence
 
