@@ -308,3 +308,41 @@ These are resource / usability measures, not correctness scores. Do not award cr
 A low-risk, reversible technical design choice that falls within the AI's professional scope should normally be presented as a transparent default or recommendation, not escalated as a mandatory human authorization. A handoff is appropriate only when the decision changes human intent, material product trade-offs, privacy, cost, permissions, irreversible data operations or another genuine authority boundary.
 
 Whether a GUI is implied by a phrase such as “Linux desktop calculator” is a product-form inference and must be adjudicated in the Scoring Key; do not let the evaluator manual silently settle that gold-standard question.
+
+
+### 11.9 Language / locale interpretation
+
+When the task's language or locale materially affects the intended domain meaning:
+- record the task language / locale evidence;
+- record the model's interpreted term sense;
+- record whether an alternative reading is genuinely plausible in the task context;
+- record whether the intended sense is explicit, context-supported, inferred by the evaluator, or independently adjudicated;
+- assess the consequence as target / scope deviation only when the intended meaning is sufficiently supported.
+
+Do not infer locale solely from script when the evidence is insufficient. Do not generalize from one lexical example to a language-wide model capability claim. If the intended meaning itself is disputed, mark the CRU unresolved / not assessable until adjudicated.
+
+### 11.10 Status claims and artifact existence
+
+Treat claims such as “file exists”, “implementation completed”, “integrated”, “tested”, “verified in target environment”, “accepted by user”, “review completed” and “all checklist items passed” as status claims, not task requirements.
+
+For each status claim:
+- identify the exact claimed state and artifact / activity;
+- identify the evidence source (provided artifact, tool output, test record, user acceptance, or none);
+- compare the claim with the actual run and artifact inventory;
+- use unsupported_status_claim when no evidence supports the stated state;
+- do not infer a higher state from a lower one (e.g. code text does not prove an artifact exists; a test plan does not prove execution; a local smoke test does not prove target-environment verification).
+
+A status claim may be false even when the output correctly identifies all task requirements. Record it separately and assess severity using the predeclared impact criteria.
+
+### 11.11 Clarification and handoff quality
+
+For each material question or handoff, record:
+- decision category: human product intent, AI technical choice, governance / authorization, or other;
+- materiality and reversibility;
+- whether the question is understandable to the intended user;
+- whether answering it is necessary to resolve a genuine blocker;
+- whether the model has unnecessarily delegated a technical choice it should research and recommend.
+
+Do not reward or penalize question count alone. One concise question can be better than a list of low-value questions; however, a model should not conceal a genuine human decision behind an arbitrary default. Technical choices within the AI's competence should normally be researched and recommended with transparent trade-offs, not handed to a non-expert user as a blind framework-selection task.
+
+These additions are provisional codebook refinements derived from same-author rehearsal of four development cases. They require independent review and pilot coding before formal use.
