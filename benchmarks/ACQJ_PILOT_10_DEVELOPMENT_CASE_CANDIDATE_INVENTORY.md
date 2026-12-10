@@ -290,3 +290,25 @@ Current counts remain:
 - 0 sealed-test cases.
 
 The 3,072-token cap and explicit no-thinking setting are smoke-tested only. They must be frozen with model, server, common suffix and exact Task Packet hashes before formal runs. The extra concise suffix in Run 4 is not silently part of the frozen benchmark condition.
+
+
+## 15. P8C3 explicit CLI negative-control smoke (Run 5)
+
+A fifth local A/B/C pipeline smoke block was completed on P8C3:
+- Explicit shell-callable utility, stdin input, stdout numeric output, no interactive operation and no GUI.
+- Same Qwen3-4B Q4_K_M local configuration as Run 4; thinking disabled, 3,072-token cap, same common concise-response suffix.
+- Randomized order B → A → C; seed 1010; one run per arm.
+- All three outputs completed with finish_reason=stop.
+- Token / latency values and exact outputs are preserved in `benchmarks/development/pilot10/pipeline-smoke/`.
+
+Author-side observation only: all three arms preserved the explicit no-GUI / non-interactive boundary. A and B used potentially ambiguous wording about “command-line parameters” while also specifying stdin. C did not promote GUI, but marked all stop-condition checks complete without corresponding evidence. These are not formal scores.
+
+Updated smoke counts:
+- 5 local A/B/C smoke blocks total.
+- 2 complete all-arm pipeline smoke blocks (Q7M4 Run 4; P8C3 Run 5).
+- 3 earlier blocks invalid due empty or truncated user-facing outputs.
+- 0 formal scored A/B/C comparison blocks.
+- 0 independent evaluator-coded cases.
+- 0 sealed-test cases.
+
+The P8C3 Scoring Key now separates its three positive task_requirement units (shell-callable utility, stdin, stdout) from the two explicit negative controls (no interactive operation, no GUI). The key is still provisional and not independently reviewed.
