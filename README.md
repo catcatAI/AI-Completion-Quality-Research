@@ -28,6 +28,12 @@
 | 了解 PEP 比較實驗 | [PILOT-10 開發集索引](benchmarks/development/pilot10/README.md) | 🟧 實驗資料入口 |
 | 查看最新歷史紀錄 | [研究紀錄](records/RESEARCH_LOG.md) | ⬜ 歷史日誌 |
 
+## 文件品質與維護
+
+- [完整文件地圖](DOCUMENT_MAP.md) — 主類、文件副類與狀態索引。
+- [文件中繼資料標準（候選）](DOCUMENTATION_METADATA_STANDARD.md) — 區分文件類型、狀態、可見性、來源與版本。
+- [2026-12-11 文件結構稽核](DOCUMENTATION_AUDIT_2026-12-11.md) — 157 份 Markdown 的第一輪結構掃描；不等同語義審查。
+
 ## 導覽分類
 
 本研究庫採用「主類別 → 副類型 → 狀態」：
