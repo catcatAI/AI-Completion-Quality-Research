@@ -15,7 +15,7 @@ else
   curl --fail --location --retry 3 --output "$DEST.part" "$URL"
   mv "$DEST.part" "$DEST"
 fi
-ACTUAL_SIZE="$(stat -c '%s' "$DEST")"
+ACTUAL_SIZE="$(stat -L -c '%s' "$DEST")"
 ACTUAL_SHA="$(sha256sum "$DEST" | awk '{print $1}')"
 if [ "$ACTUAL_SIZE" != "$EXPECTED_SIZE" ] || [ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]; then
   echo "Model integrity check failed." >&2
