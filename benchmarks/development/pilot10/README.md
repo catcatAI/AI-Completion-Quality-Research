@@ -57,5 +57,6 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 - 10 provisional Scoring Keys drafted, read back and given an internal criterion-type audit. This is not independent review.
 - 0 independent Scoring Key reviews.
 - 0 evaluator pilot-coded cases.
-- 0 PILOT-10 A/B/C runs.
+- 3 local A/B/C pipeline smoke runs, all invalid for comparative scoring (two with incomplete output conditions).
+- 0 valid scored A/B/C comparison runs.
 - 0 sealed-test cases.
