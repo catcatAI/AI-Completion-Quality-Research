@@ -222,10 +222,11 @@ The preflight consumes the pre-generated schedule and validates the exact expect
 - 對照既有 Scrum、NASA V&V、PM²、藝術作品、研究可重現與出版後狀態等來源，形成候選發現：不同來源未必互相矛盾，可能是在判定不同完成對象、主張、範圍、判定權、證據與時間。
 - 提出「完成主張最小描述」候選欄位：對象、主張、範圍、判定權、證據、時間、結果。這是待反例檢驗的分析架構，不是正式標準，也不取代領域品質規準。
 - 對現有 16 筆領域定義來源完成作者側第一輪試編碼，見 [完成主張分類架構第一輪試編碼](../research/COMPLETION_CLAIM_SCHEMA_PILOT_2026-12-11.md)。結果顯示單一來源常含多個不同完成主張，應分為來源層與完成主張層；此為可容納性試編碼，不是獨立一致性或效度證據。
+- 對 NASA V&V、PM²、ART-001、MED-002 四個多主張來源再拆分為 10 個 claim units，見 [多主張來源拆分試點](../research/MULTI_CLAIM_SOURCE_DECOMPOSITION_PILOT_2026-12-11.md)。這是作者側拆分試點，尚未經獨立評估者逐條編碼。
 
 ### 10.3 研究主線下一步
 
-1. 將來源層／完成主張層資料模型落實到 16 筆來源；優先逐條拆分 NASA V&V、PM²、ART-001 與 MED-002，檢查多主張與反例處理。
+1. 將 16 筆來源的來源層／完成主張層資料模型補齊，將四個來源拆分結果回鏈至原始段落；建立 END／OUTCOME、CONF／VALID、ACCEPT／CONT 的正例與反例。
 2. 直接蒐集 AI／Agent benchmark 的 task success、grader、stop condition、partial success、retry、human approval、environment state 與 deployment outcome；不可用 NIST lifecycle 代替 AI 完成定義。
 3. 為建築、教育、醫療及 AI 尋找規範與實際執行資料配對；沒有實務資料就標示未知。
 4. 對候選模型加入程序結束但結果失敗、交付接受但仍有後續責任、要求清單全達標但目標未達、完成判定被新證據撤銷、刻意開放／迭代等反例。
