@@ -26,7 +26,7 @@ Properties:
 - All six A/B/C permutations are used; counts differ by at most one.
 - Allocation is keyed by stable `CASE::repeat-NNNN` block IDs.
 - Reordering the input case list does not change block-to-order assignments.
-- Sampling seeds are independently derived per stable block ID.
+- Sampling seeds are independently derived per stable block ID and constrained to the non-negative signed 64-bit range for API compatibility.
 - The schedule has a canonical SHA-256 integrity field.
 - Seed values are read from owner-only files, not command-line arguments (which may be exposed in process listings or shell history).
 - On POSIX systems, seed files with group/other permissions are rejected; generated schedule files are written owner-only (0600).
