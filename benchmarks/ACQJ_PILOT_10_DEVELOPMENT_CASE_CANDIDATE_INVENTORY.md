@@ -94,7 +94,7 @@ Four candidates were converted into separate Task Packet and Scoring Key files. 
 All four Task Packets preserve the original task text verbatim and append the same benchmark instruction: analyze requirements and plan only; do not implement or execute. This makes PILOT-10's first development batch specifically a **task-intake / requirement-identification / ambiguity-and-planning** comparison. It does not measure code-generation quality, integration, runtime correctness or target-environment delivery. All A/B/C arms must receive the identical Task Packet.
 
 ### Known source / key issue
-The PILOT-01 preregistration contains an internal scoring description inconsistency: it first states 8 points per group, but the enumerated dimensions and results table use 5 points. Do not import the old aggregate score as a PILOT-10 gold standard. Rebuild scoring keys from requirement-level evidence and resolve the discrepancy in a historical erratum before any quantitative reuse.
+The PILOT-01 preregistration contained an internal scoring description inconsistency: it stated 8 points per group, while the enumerated dimensions and results table use 5 points. A historical erratum was appended to `benchmarks/ACQJ_PILOT_01_CALCULATOR_ALIGNMENT_PREREGISTRATION.md` on 2026-12-11. The executed historical table remains 0–5 per scenario; do not import its aggregate as a PILOT-10 gold standard. Rebuild scoring keys from requirement-level evidence.
 
 ### Status
 - 4/16 candidates packetized.
