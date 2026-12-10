@@ -1374,3 +1374,35 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - 審查 agent-prompt-builder 模板、lint 與 evals；agent-core 的 SKILL／MCP 驗證；agent-spec 的測試與實際 lifecycle；odai 的模組化核心與測試入口。
 - 取得／核對 TiGanEval 任務集與可重現性，建立小型同條件比較。
 - 修訂 PEP，避免重做已成熟的治理規則，將研究重點集中於未知需求的發現、必要性合法性、來源時間歸因及跨領域適用性。
+
+
+## 2026-12-10 — 第三輪：未表達要求的四種來源與相關 benchmark
+
+### 新增研究來源
+- Ambig-SWE（Vijayvargiya et al., ICLR 2026）：將軟體任務 underspecification 分成偵測、精準詢問、利用互動改善表現三個能力。
+- HiL-Bench（Elfeki et al., 2026）：測量 selective escalation；官方頁面列 300 tasks、1,131 blockers，ASK-F1 將問題 precision 與 blocker recall 結合，另以 Pass@3 測任務結果。
+- DiscoverLLM（Kim et al., ICML 2026）：處理使用者自己尚未形成偏好的情況，藉由候選探索讓意圖逐步具體化。
+- SWE-INTERACT（Raghavendra et al., 2026）：75 個多輪軟體任務，測量使用者逐步揭露要求、檢視工作區、修訂需求及 Agent 延續先前工作之能力。
+
+### 新的四類操作化
+1. 環境可發現的既存必要要求：Agent 應先調查（TiGanEval / outcome alignment）。
+2. 只能由人類補充的關鍵資訊：Agent 應精準詢問（HiL-Bench / selective escalation）。
+3. 使用者尚未形成偏好：Agent 應提供候選、原型及後果探索（DiscoverLLM / intent discovery）。
+4. 互動中逐步演化的新要求：Agent 應保留時間與來源，更新任務狀態（SWE-INTERACT）。
+
+### 方法意義
+- 「未知缺失」不能再當成單一能力。環境可推知、只能由人類提供、偏好尚未形成、後續才出現的要求，其發現機制與評分分母不同。
+- HiL-Bench 的 ASK-F1 與 Pass@3 分離，提醒研究不能只用完成率或提問次數衡量：精準求助與最終成果是不同能力。
+- DiscoverLLM 提醒使用者未回答不必然是拒絕或不知道；有些偏好需要先看選項／原型才會形成。
+- SWE-INTERACT 提醒後續要求可能是互動中才形成的修訂，不能全部歸因於初始遺漏。
+- TiGanEval 的 true requirements 由 benchmark 設計者預先固定且環境可發現；不可外推成所有現實任務的未知要求都可推知。
+
+### 新增文件與提示詞修訂
+- 新增 `research/UNEXPRESSED_REQUIREMENTS_FOUR_SOURCE_TYPES_2026-12-10.md`。
+- PEP 新增「未表達要求分流」規則，要求先辨識來源與知識狀態，再選擇調查、詢問、探索或更新任務狀態。
+- README 增加導覽。
+
+### 尚未完成
+- 尚未在本研究自建任務中實測四類分類的可操作性與評估者一致性。
+- 尚未重現 Ambig-SWE、HiL-Bench、DiscoverLLM、SWE-INTERACT 的實驗。
+- 尚未測試 PEP 新分流規則是否降低漏問、亂問、過度推論與範圍膨脹。
