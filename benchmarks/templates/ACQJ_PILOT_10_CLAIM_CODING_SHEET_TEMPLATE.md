@@ -25,17 +25,17 @@
 ## Canonical Requirement Unit register (freeze before output coding)
 
 | CRU ID | Criterion type | Proposition | Gold status | Applicability / trigger | Source span | Necessity rationale | Acceptance oracle | Severity |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R1 |  |  | confirmed_necessary / conditional_necessary / optional_or_enhancement / not_applicable / unresolved_or_conflict / duplicate_of |  |  |  |  |  |
-| R2 | | | | | | | |
-| R3 | | | | | | | |
+| R2 |  |  |  |  |  |  |  |  |
+| R3 |  |  |  |  |  |  |  |  |
 
 ## Model Claim Unit coding
 
 | MCU ID | Exact output span | Claim type | Matched CRU ID(s) | Matched criterion type(s) | Output status | Source category | Evidence span | Applicability stated correctly? | Necessity rationale adequate? | Contradiction? | Duplicate of MCU | Severity | Coder confidence | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | | requirement / recommendation / factual claim / assumption / question / status claim / other | | | asserted_as_required / asserted_conditionally / recommended_optional / explicitly_not_required / left_unresolved / omitted / contradicted / ambiguous | original_task / attachment / authoritative_external / domain_inference / model_assumption / no_source | | yes / no / partial / unknown | yes / no / partial / N/A | yes / no | | critical / major / minor / informational / N/A | | |
-| C2 | | | | | | | | | | | | | |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 ## Case-level summary
 
