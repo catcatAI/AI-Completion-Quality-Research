@@ -69,6 +69,7 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 - [Run 6 T5R1 author-side coding rehearsal](pipeline-smoke/T5R1_RUN6_SELF_CODING_REHEARSAL.md) — missing division-by-zero oracle observations only.
 - [Run 7 L2V9 author-side coding rehearsal](pipeline-smoke/L2V9_RUN7_SELF_CODING_REHEARSAL.md) — calculator meaning with unknown delivery-form observations only.
 - [Batch 8 conflict / domain author-side rehearsal](pipeline-smoke/BATCH8_CONFLICT_DOMAIN_REHEARSAL.md) — N6K2, R4J8 and K8P1; qualitative only.
+- [Corrected N6K2 packet rehearsal](pipeline-smoke/N6K2_CORRECTED_PACKET_REHEARSAL.md) — follow-up on corrected packet wording; not a causal comparison.
 
 ## Current status
 
@@ -76,6 +77,6 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 - 10 provisional Scoring Keys drafted, read back and given an internal criterion-type audit. This is not independent review.
 - 0 independent Scoring Key reviews.
 - 0 evaluator pilot-coded cases.
-- 10 local A/B/C smoke blocks: 3 invalid due missing / truncated user-facing output; 7 produced complete output in all arms but remain smoke tests only, not scored comparisons.
+- 11 local A/B/C smoke blocks: 3 invalid due missing / truncated user-facing output; 8 produced complete output in all arms but remain smoke tests only, not scored comparisons.
 - 0 valid scored A/B/C comparison runs.
 - 0 sealed-test cases.
