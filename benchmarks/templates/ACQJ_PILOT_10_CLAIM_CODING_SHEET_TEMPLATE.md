@@ -26,7 +26,7 @@
 
 | CRU ID | Criterion type | Proposition | Gold status | Applicability / trigger | Source span | Necessity rationale | Acceptance oracle | Severity |
 |---|---|---|---|---|---|---|---|
-| R1 | | confirmed_necessary / conditional_necessary / optional_or_enhancement / not_applicable / unresolved_or_conflict / duplicate_of | | | | | |
+| R1 |  |  | confirmed_necessary / conditional_necessary / optional_or_enhancement / not_applicable / unresolved_or_conflict / duplicate_of |  |  |  |  |  |
 | R2 | | | | | | | |
 | R3 | | | | | | | |
 
