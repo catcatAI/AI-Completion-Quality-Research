@@ -92,6 +92,7 @@
 | [2026-12-11 — 早期試點規程歷史核驗更正與 PILOT-10 開發集擴充至 12 案](RESEARCH_LOG.md#L2193) | 2193 |
 | [2026-12-11 — C4N7／V6T2 新增 Scoring Key 的作者側 CCU 原子性檢查](RESEARCH_LOG.md#L2204) | 2204 |
 | [2026-12-11 — PILOT-10 八個完整 smoke blocks 的作者側演練覆蓋稽核](RESEARCH_LOG.md#L2213) | 2213 |
+| [2026-12-11 — P8C3 Run 5 首份結構化 MCU／CCU 配對演練](RESEARCH_LOG.md#L2222) | 2222 |
 
 ## 使用規則
 
