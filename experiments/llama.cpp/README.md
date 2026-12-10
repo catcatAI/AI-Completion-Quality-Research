@@ -10,12 +10,13 @@
 - CPU：Intel i5-12400F，6C/12T
 - RAM：16 GiB
 - GPU：Intel Arc B570；Mesa 25.2.8；Vulkan 可辨識
-- M.2：CT1000P3PSSD8；模型存放於獨立模型目錄
+- M.2：CT1000P3PSSD8；原機模型存放於獨立模型目錄
 
 ## 目錄配置
 - src/llama.cpp：固定 commit 的官方原始碼（可重新下載）
-- build/vulkan：Vulkan + CPU backend 編譯目錄（可重新編譯）
-- toolchain/：本機獨立編譯工具鏈（可重新建立）
+- build/vulkan：原機已通過測試的 Vulkan + CPU backend 編譯目錄
+- build/vulkan-portable-clean：同機乾淨建置測試目錄（目前部分建置，尚未通過）
+- toolchain/：原機獨立編譯工具鏈（可重新建立）
 - models/：原機模型權重連結至 M.2；新電腦預設下載到此目錄，也可自行改接其他磁碟
 - experiments/：測試規格、結果、鎖定清單
 - logs/：本機原始日誌（不直接上傳，避免絕對路徑／機器資訊）
@@ -35,36 +36,44 @@ bash scripts/run-cli.sh "$LLAMA_MODELS_DIR/Qwen3-4B-Q4_K_M.gguf" \
 
 ```bash
 source scripts/env.sh
-export LLAMA_API_KEY="$(openssl rand -hex 32)"
 bash scripts/run-server-local.sh "$LLAMA_MODELS_DIR/Qwen3-4B-Q4_K_M.gguf"
 ```
 
-預設只綁定 127.0.0.1、要求 API Key、停用內建 Web UI。HTTPS 尚未啟用，不要公開到區域網路或網際網路。
+Server 預設只綁定 127.0.0.1、要求 API Key、停用內建 Web UI。HTTPS 尚未啟用，不要公開到區域網路或網際網路。
+
+工具呼叫往返測試（自動產生臨時 API Key、啟動／清理 Server）：
+
+```bash
+bash scripts/run-tool-call-test.sh
+```
 
 ## 重建（重裝系統／換電腦）
 不要複製原電腦的 build 目錄。依序照做：
 
 1. 閱讀 `REBUILD.md`。
 2. 安裝該文件列出的 Ubuntu 24.04 相容依賴及 Vulkan driver。
-3. 執行 `scripts/prepare-source.sh` 固定取得 llama.cpp commit。
-4. 執行 `scripts/build-vulkan-portable.sh` 重新編譯。
-5. 執行 `scripts/download-model.sh` 下載模型並驗證 SHA-256。
-6. 執行 `scripts/run-smoke-tests.sh` 重跑 CLI／HTTP 測試。
-7. 執行 `scripts/run-tool-call-test.sh` 重跑工具呼叫往返測試。
+3. 執行 `bash scripts/prepare-source.sh` 固定取得 llama.cpp commit。
+4. 執行 `bash scripts/build-vulkan-portable.sh` 重新編譯。
+5. 執行 `bash scripts/download-model.sh` 下載模型並驗證 SHA-256。
+6. 執行 `bash scripts/run-smoke-tests.sh` 重跑 CLI／HTTP 測試。
+7. 執行 `bash scripts/run-tool-call-test.sh` 重跑工具呼叫往返測試。
+
+建置前應確認沒有其他大型編譯／訓練工作造成記憶體壓力。原機乾淨建置曾因另一個高記憶體工作正在執行而主動中斷；目前僅證明 CMake/Vulkan 設定成功，尚未證明完整乾淨建置成功。
 
 ## 研究庫保存項目
 - `experiments/reproducibility-manifest-2026-12-10.md`：來源、模型、參數及可重現層級。
 - `experiments/toolchain-lock-2026-12-10.md`：實際工具鏈版本及本機套件雜湊。
-- `experiments/build-and-device-check-2026-12-10.md`：建置及 GPU 辨識證據。
+- `experiments/build-and-device-check-2026-12-10.md`：原機建置及 GPU 辨識證據。
 - `experiments/model-baseline.md`：模型來源、固定 revision、大小與 SHA-256。
 - `experiments/first-inference-and-server-smoke-2026-12-10.md`：CLI、Server、wrapper 測試結果。
 - `experiments/tool-call-roundtrip-evidence-2026-12-10.md`：工具呼叫往返證據。
+- `experiments/clean-build-validation-2026-12-10.md`：乾淨建置測試與中斷原因。
 - `scripts/`：重建及重測腳本。
 
 ## 已完成
 - [x] 建立獨立實驗目錄及 M.2 模型儲存位置
 - [x] 固定 llama.cpp 原始碼 commit
-- [x] CMake 設定及 Vulkan 編譯成功
+- [x] 原機 Vulkan 編譯成功
 - [x] Intel Arc B570 Vulkan0 辨識
 - [x] Qwen3-4B Q4_K_M 下載、大小、GGUF v3 header 及 SHA-256 驗證
 - [x] CLI 文字生成
@@ -72,8 +81,12 @@ bash scripts/run-server-local.sh "$LLAMA_MODELS_DIR/Qwen3-4B-Q4_K_M.gguf"
 - [x] 簡單 function tool-call round trip
 - [x] CLI／Server launcher wrapper
 - [x] 新增跨機重建腳本及依賴／模型鎖定資料
+- [x] 修正原機 env helper 的 CMake PATH 順序及本機 Vulkan 工具鏈路徑
+- [x] 乾淨 build directory 的 CMake/Vulkan configure 成功
 
 ## 尚未完成
+- [ ] 完成同機乾淨 portable build（目前 Ninja 210/559 後因記憶體壓力主動中斷）
+- [ ] 使用乾淨 build 的 CLI／Server 二進位檔重跑 smoke tests
 - [ ] 從研究庫乾淨 checkout，在另一個乾淨環境完整重建一次
 - [ ] 重複性能基準與 CPU-only 對照
 - [ ] 4K／8K／16K／32K context VRAM/RAM 測量
@@ -82,7 +95,8 @@ bash scripts/run-server-local.sh "$LLAMA_MODELS_DIR/Qwen3-4B-Q4_K_M.gguf"
 - [ ] 其他模型及量化版本比較
 
 ## 重要限制
-- `GGML_NATIVE=ON` 是原機最佳化設定；跨 CPU 重建預設用 `OFF`。
+- 原機已測 build 使用 `GGML_NATIVE=ON`；portable build 預設用 `OFF`，兩者不能混為同一性能配置。
 - 當前 build 未找到 OpenSSL development files，HTTPS 停用。
+- 上游 UI 資產目前由 shallow clone／prebuilt UI `latest` 提供，尚非完全不可變輸入。
 - 單次 smoke test 的 tokens/s 不是穩態性能結論。
 - 目前只有原機測試成功，尚未宣稱跨電腦重建已驗證。
