@@ -4,13 +4,15 @@
 
 ## Core research documents
 
+- [Development candidate disposition and historical protocol availability audit](DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md) — first-pass disposition of all 16 candidates (10 packetized, 6 deferred) and provenance limitations for five unavailable historical protocol paths.
+
 - [Independent comparison design protocol](../../ACQJ_PILOT_10_INDEPENDENT_COMPARISON_DESIGN_PROTOCOL.md) — experiment arms, fairness controls, evaluation, reproducibility and current amendments.
 - [Evaluator scoring manual](../../ACQJ_PILOT_10_EVALUATOR_SCORING_MANUAL.md) — CCU/MCU unitization, claim matching, evidence and criterion-family scoring.
 - [Development candidate inventory](../../ACQJ_PILOT_10_DEVELOPMENT_CASE_CANDIDATE_INVENTORY.md) — 16 candidates, packetization history and current status.
 - [Pipeline smoke index](pipeline-smoke/PIPELINE_SMOKE_INDEX.md) — run validity, manifests and output entry points.
 
 
-- Status: development-only; not sealed; not independently reviewed.
+- Status: development-only; not sealed; not independently reviewed.\n- Candidate disposition: 16/16 reviewed; 10 packetized, 6 deferred (not usable cases); see disposition audit.
 - Scope: task intake, requirement identification, ambiguity/oracle handling and delivery planning.
 - Common execution envelope: minimal task-understanding / next-step planning boundary, plus a neutral concise-response constraint; no implementation, code execution or file modification. It does not prescribe PEP-specific requirement or uncertainty categories.
 - Each Scoring Key is stored separately and must not be passed to the evaluated model.
