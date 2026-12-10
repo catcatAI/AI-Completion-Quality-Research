@@ -96,6 +96,7 @@
 - [AI 提示詞、Agent 工作流與完成性判定方案比較（探索性）](research/PROMPT_AGENT_WORKFLOW_AND_COMPLETION_PACK_LANDSCAPE_2026-12-10.md)
 - [完成性治理與 Outcome Alignment 深入比較（第二輪）](research/COMPLETION_GOVERNANCE_AND_OUTCOME_ALIGNMENT_DEEP_COMPARISON_2026-12-10.md)
 - [未表達要求的四種來源與處理方式](research/UNEXPRESSED_REQUIREMENTS_FOUR_SOURCE_TYPES_2026-12-10.md)
+- [面向人類使用的交付物：介面必要性與 UI 完成層級](research/HUMAN_FACING_DELIVERABLE_INTERFACE_REQUIREMENTS_2026-12-10.md)
 - [外部研究蒐集：需求發現、AI 開發代理、環境準備與評估者一致性](research/RELATED_WORK_REQUIREMENTS_AGENTS_AND_RELIABILITY_2026-12-10.md)
 - [2026-12-10 目標環境與決策交接研究更新紀錄](records/2026-12-10_DECISION_HANDOFF_UPDATE.md)
 - [GHACT-01 GitHub 人類／AI 協作紀錄追蹤研究](methodology/GITHUB_HUMAN_AI_COLLABORATION_TRACE_STUDY.md)
