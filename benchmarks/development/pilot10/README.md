@@ -20,6 +20,11 @@
 | A9W2 | PILOT-05 T2 | Protocol-derived statement | [Task Packet](task-packets/A9W2.md) | [Scoring Key](scoring-keys/A9W2.md) | Recurring local-time schedule; DST policy unresolved |
 | M5Q6 | PILOT-05 D3 | Protocol-derived statement | [Task Packet](task-packets/M5Q6.md) | [Scoring Key](scoring-keys/M5Q6.md) | Trusted internal archive negative control |
 
+## Frozen prompt candidates
+
+- [B-arm generic completion prompt](../../frozen/ACQJ_PILOT_10_B_ARM_GENERIC_0.1.md) — extracted and hashed; independent review pending.
+- [C-arm PEP prompt](../../frozen/ACQJ_PILOT_10_C_ARM_PEP_0.1.1-draft.md) — extracted and hashed; independent review pending.
+
 ## Required next checks
 
 1. Independent review of each Scoring Key and its necessity rationale.
