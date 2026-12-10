@@ -289,7 +289,7 @@ category 是任務層級互斥分類；composition_types 可重疊，同一任�
 | 412 | Chain_2 | 5 |
 | 686 | Selection_1 | 1 |
 
-官方 README 將 dep 定義為「此評分問題所依賴的評分問題編號」。依照該定義，point_id 依賴自身會形成循環；暫列為**資料品質疑點／待作者確認**，不直接判定作者原意或 benchmark 整體失效。分析依賴深度、拓撲或任務難度時，必須先排除或單獨處理這些紀錄，並保留原始資料。
+官方 README 將 dep 定義為「此評分問題所依賴的評分問題編號」。依照該定義，point_id 依賴自身是**自我依賴標註異常／待作者確認**。但官方 aggregation.py 的 get_rely_judgment() 是單次迴圈，對自我依賴只會讀取該問題自己的原始判定：原始判定為 False 時仍是 False，為 True 時仍是 True；因此在目前實作中它不會造成遞迴，也不改變該問題結果。仍需保留為資料標註異常，不能拿來計算正常依賴深度。
 
 ### 14.4 可供 CCDR 使用的欄位
 
@@ -314,3 +314,41 @@ ComplexBench 可作 CCDR 第一批「組合結構／依賴」資料來源，但�
 ## 15. 任務級抽樣試編碼
 
 ComplexBench 第一批 8 題分層 pilot sample、抽樣規則、任務結構摘要與逐題欄位見 [CCDR-01 任務級抽樣登錄表](../case_studies/CCDR_TASK_SAMPLE_REGISTER.md)。這 8 題只供建立編碼 schema，不代表模型表現或任務母體分布。
+
+
+### 14.7 官方評估程式的依賴傳播稽核
+
+直接讀取官方 evaluation/aggregation.py（blob SHA：ae36602b9c81616303d976f8cb526714cda226fd），檢查 get_rely_judgment(entry)：
+
+- 函式先複製原始 point_judges 到 point_judges_rely。
+- 之後每個 scoring question 的 dep 都讀取 entry['point_judges'][dep]；若原始依賴判定為 False，就將目前問題的 point_judges_rely[i] 設為 False。
+- 函式沒有讀取已更新的 point_judges_rely[dep]，因此目前只傳播直接依賴的原始失敗，不會遞迴計算整條依賴鏈的傳遞閉包。
+
+**可重現的程式邏輯例：** 若 A 的原始判定為 False、B 依賴 A、C 依賴 B，原始判定為 [False, True, True]，現有程式會產生 [False, False, True]。若 dep 的語義要求「前置條件失敗後，下游所有依賴節點都應失敗」，C 仍為 True 就可能高估下游通過；若作者刻意只做一層直接依賴調整，則需在方法說明中明確限定。
+
+資料中存在真實的兩層依賴例：
+- task 69 / Chain_2：point 4 depends on point 0；point 1 depends on point 4；point 1 未直接列 point 0 為依賴。
+- 若 point 0 原始判定失敗、point 4 原始判定成功，現有程式會把 point 4 的依賴調整結果設為 False，但 point 1 仍會查看 point 4 的原始成功判定，因此不會被連帶設為 False。
+
+這是**評估器邏輯風險／待確認**，不是已證明所有 benchmark 結果錯誤。需要核對作者對 dep 的形式定義、論文評分公式與其預期的傳遞規則。
+
+### 14.8 依賴圖深度分布（自我依賴邊排除後）
+
+依照資料 dep 欄位建立有向圖，排除 4 條自我依賴邊後，計算每個任務的最長依賴路徑深度：
+
+| 最長依賴深度 | 任務數 |
+|---:|---:|
+| 0 | 476 |
+| 1 | 408 |
+| 2 | 239 |
+| 3 | 21 |
+| 4 | 3 |
+| 5 | 1 |
+| 9 | 2 |
+| **合計** | **1,150** |
+
+- 深度至少 2：266 題（23.1%）。
+- 深度至少 3：27 題（2.3%）。
+- 最大深度：9。
+- 此深度是依資料 dep 邊計算的圖論指標，不是經驗難度分數，也不代表任務實際需要的認知步數。
+- 這個分布讓依賴複雜度可以獨立於評分問題數進行分析；但在使用模型結果前，仍需先解決上述評估器是否應做傳遞失敗傳播的問題。
