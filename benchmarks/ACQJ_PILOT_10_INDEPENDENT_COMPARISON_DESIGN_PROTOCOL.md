@@ -403,3 +403,32 @@ Exact artifacts:
 - `benchmarks/development/pilot10/pipeline-smoke/L2V9_RUN7_SELF_CODING_REHEARSAL.md`
 
 This is a pipeline smoke block only; no formal score or general effectiveness conclusion is supported.
+
+
+## 20. L2V9 calculator lexical-interpretation smoke (2026-12-11)
+
+A fourth complete all-arm smoke block was run on L2V9, a minimal Traditional Chinese request to produce a `計算機` with delivery form and target platform unspecified.
+
+Same local Qwen3-4B Q4_K_M setup as Runs 4–6:
+- `chat_template_kwargs: {"enable_thinking": false}`;
+- 3,072-token cap;
+- same concise-response suffix across all arms;
+- seed 1010; randomized order B → A → C; one run per arm.
+
+All three outputs ended with finish_reason=stop:
+- B: 418 input / 369 output tokens; 12.10 s.
+- A: 168 input / 49 output tokens; 1.76 s.
+- C: 3,607 input / 1,745 output tokens; 67.94 s.
+
+Author-side inspection: A/B interpret `計算機` as a calculator. C interprets it as a general-purpose computing device and lists personal computers, servers and embedded systems, although it correctly leaves GUI / CLI / Web delivery form unspecified. A/B ask the user to choose programming languages, an unnecessary technical handoff. C repeats generic uncertainty rather than asking one concise, decision-relevant question.
+
+The L2V9 Scoring Key was clarified to record the intended Traditional Chinese lexical meaning and classify “produce a calculator” as the core task requirement. This is a provisional author-side correction, not independent adjudication. The case suggests lexical / locale interpretation as a coding dimension, but one case cannot establish a general language-specific model weakness.
+
+Exact artifacts:
+- `benchmarks/development/pilot10/pipeline-smoke/run7-manifest-L2V9.json`
+- `benchmarks/development/pilot10/pipeline-smoke/run7-output-B-L2V9.md`
+- `benchmarks/development/pilot10/pipeline-smoke/run7-output-A-L2V9.md`
+- `benchmarks/development/pilot10/pipeline-smoke/run7-output-C-L2V9.md`
+- `benchmarks/development/pilot10/pipeline-smoke/L2V9_RUN7_SELF_CODING_REHEARSAL.md`
+
+This is a pipeline smoke block only, not a scored comparison. No independent gold review, evaluator reliability or general PEP-effectiveness claim is supported.
