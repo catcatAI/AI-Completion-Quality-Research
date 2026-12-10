@@ -172,3 +172,14 @@ Created `benchmarks/development/pilot10/SCORING_KEY_INTERNAL_REVIEW_NOTES.md` an
 - trusted internal archive versus untrusted public-upload threat model.
 
 The review identified and corrected the A9W2 recurrence-model ambiguity. It also reinforces the criterion-type separation. This review was performed by the same author-side process and is not independent review, expert validation or adjudication.
+
+
+## 14. B-arm prompt extraction and planning-only benchmark scope
+
+The B-arm generic completion prompt was extracted into `benchmarks/frozen/ACQJ_PILOT_10_B_ARM_GENERIC_0.1.md`, read back and content-hashed:
+- 1,143 UTF-8 bytes.
+- SHA-256: `ad40da8343bc60c4a41e11db5b7568c5ec2b25280a0619c5e39214fd54c460d7`.
+
+The freeze register now records B and C exact prompt hashes, the shared execution-envelope hash, and the input assembly order: common system settings -> B/C arm prompt (none for A) -> Task Packet with the common envelope after the task statement.
+
+The protocol also clarifies that B and C are general completion prompts but this first benchmark slice evaluates only task intake, requirement reasoning, uncertainty/conflict handling and planning. Implementation, integration, testing, deployment and user acceptance are not evaluated. Any results must be scoped accordingly; this is not a whole-PEP effectiveness test.
