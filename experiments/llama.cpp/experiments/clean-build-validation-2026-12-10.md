@@ -86,3 +86,11 @@ Commands were run with `LLAMA_BUILD_DIR="$ROOT/build/vulkan-portable-clean"` so 
 
 ### Conclusion and boundaries
 The same-host clean portable build and its CLI, loopback HTTP health/chat, and simple function-tool round trip are now verified for the pinned source/model setup. This closes the previous clean-build blocker. It does not establish cross-machine reproduction, a hermetic dependency closure, HTTPS, embedded Web UI, long-duration stability, concurrency, broad tool-schema reliability, or performance equivalence with the host-native build. The HTTP server remains loopback-only and API-key protected.
+
+
+## Post-validation dependency audit
+
+- `ldd` on the clean-build `llama-cli` found no unresolved shared-library dependencies. Its Vulkan loader path resolves through the experiment-local staged path to the host's Vulkan loader file.
+- The successful build used the experiment-local staged CMake 4.5.1, Ninja 1.13.2, glslc 2023.8 and Vulkan development payload paths. These are recorded in `toolchain-lock-2026-12-10.md`; they are not all installed as system apt packages on this host.
+- Therefore this test is a clean build-directory build, not a clean-OS or tracked-files-only rebuild. The separate `REBUILD.md` path installs distribution packages (including CMake, Ninja, glslc and Vulkan development files) on a fresh Ubuntu-compatible machine; that exact package-install route has not yet been executed here.
+- The local experiment working directory itself is not a Git checkout. The authoritative rebuild scripts and records are in the research repository. This audit found no missing runtime shared-library dependency for the tested executable, but it does not establish the full build-time dependency closure.
