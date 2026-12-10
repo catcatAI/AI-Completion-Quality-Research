@@ -12,7 +12,7 @@ Install prerequisites (this is an explicit system-level step; the scripts do not
 sudo apt update
 sudo apt install -y \
   build-essential git cmake ninja-build pkg-config curl ca-certificates \
-  python3 vulkan-tools libvulkan-dev glslc spirv-headers
+  python3 vulkan-tools libvulkan-dev mesa-vulkan-drivers glslc spirv-headers
 ```
 
 For HTTPS-enabled llama-server builds, install `libssl-dev` before building. The original experiment did not find OpenSSL development files, so its server was HTTP-only and loopback-bound.
@@ -23,7 +23,7 @@ Check that the GPU driver and Vulkan loader work:
 vulkaninfo --summary
 ```
 
-The output should list the intended physical GPU. Seeing only llvmpipe means the software Vulkan driver is active, not the intended hardware acceleration.
+The output should list the intended physical GPU. On Intel/AMD open-source Mesa systems, `mesa-vulkan-drivers` supplies the Vulkan ICD; NVIDIA systems need the matching vendor driver instead. Seeing only llvmpipe means the software Vulkan driver is active, not the intended hardware acceleration.
 
 ## 2. Obtain this experiment package
 
