@@ -198,3 +198,40 @@ All ten model-facing packets were rebuilt into a minimal common structure contai
 Evaluator metadata, case labels and structured response checklists were removed. The source/provenance information remains in the evaluator-side inventory and Scoring Keys. All ten packets were read back and checked for absence of case IDs, Scoring Key references and domain/stratum labels; exact Git blob identities are in the development inventory.
 
 This was completed before any A/B/C output generation. It is a contamination-control correction, not an empirical result.
+
+
+## 16. Local Qwen3-4B pipeline smoke test and output-boundary correction
+
+A local runner was added at `benchmarks/tools/pilot10_run_harness.py`. It:
+- loads frozen B/C prompts and model-facing Task Packets;
+- verifies that Task Packets do not expose case / Scoring Key / domain / stratum metadata;
+- randomizes A/B/C order per case/repeat;
+- uses a matched sampling seed within each case/repeat block;
+- records exact assembled-input hashes, prompt hashes, model usage, elapsed time and finish reason;
+- saves raw user-facing outputs in a custodian directory and arm-anonymized output files separately;
+- detects incomplete outputs and does not score them as successful.
+
+The runner was syntax-checked on the fresh repository checkout; B and C extracted prompt hashes matched their registered SHA-256 values.
+
+### Pipeline smoke run 1 — no Qwen3 thinking control
+- Case: Q7M4 only; one run per arm; randomized order B, A, C.
+- Model: local Qwen3-4B Q4_K_M, llama.cpp commit e571a692a.
+- All three API requests returned HTTP success, but each used 1,024 completion tokens and returned no user-facing content because the budget was consumed in the model's reasoning mode.
+- These are invalid / incomplete outputs and are not scored.
+
+### Pipeline smoke run 2 — common Qwen3 /no_think suffix
+- Case: Q7M4 only; one run per arm; randomized order B, A, C.
+- Same local model, server, sampling parameters and matched seed.
+- Common suffix `/no_think` applied identically to all arms (10 UTF-8 bytes; SHA-256 `c20b6b4e71fc88e1c67af02d36306644db844546d4a5cb5e9fdc4ab15bc98f60`).
+- A: user-facing output, 290 completion tokens, finish_reason stop.
+- B: user-facing output, 819 completion tokens, finish_reason stop.
+- C: reached 2,048 completion tokens, finish_reason length; marked incomplete. The partial answer reproduced much of the PEP workflow rather than staying concise.
+
+### Interpretation
+The runner's randomization, API call, metadata capture, raw/blind separation and incomplete detection worked for this one-case smoke test. However, the C output length boundary was inadequate. No result from either smoke run is a valid comparative efficacy result; the A/B outputs are pipeline artifacts only, not independently scored.
+
+To address the C-arm verbosity, a neutral concise-response constraint was added identically to all ten Task Packets:
+“Keep the response concise and avoid reproducing the instructions verbatim.”
+The revised common envelope is 288 UTF-8 bytes, SHA-256 `6dd8673c2bf3508eb67a8442e638dede3c973d50c9480c5fbadfb7eeba318b51`. Current Task Packet hashes are recorded in the development inventory. Any subsequent smoke run must use these revised packets.
+
+The hidden reasoning fields were not extracted or used; the runner stores only user-facing assistant content and standard response metadata.
