@@ -181,6 +181,7 @@ Newly formalized requirements include:
 
 Added an independent schedule utility:
 - `benchmarks/tools/pilot10_schedule.py`
+- [Scheduler CI test report](../benchmarks/development/pilot10/SCHEDULE_UTILITY_CI_TEST_REPORT_2026-12-11.md)
 - `benchmarks/tools/tests/test_pilot10_schedule.py`
 - `benchmarks/tools/README.md`
 
