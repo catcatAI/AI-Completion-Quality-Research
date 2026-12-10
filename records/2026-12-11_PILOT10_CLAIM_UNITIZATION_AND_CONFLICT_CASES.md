@@ -114,3 +114,14 @@ Created `benchmarks/development/pilot10/CODING_MANUAL_DRY_RUN_FIXTURES.md` with 
 The fixture exercise shows the draft codebook can represent these distinctions, but it is not model data, independent coding, inter-rater reliability or construct-validity evidence.
 
 Current development set: 10/16 candidates packetized; 10 provisional Scoring Keys; 0 independent reviews; 0 actual evaluator pilot coding; 0 A/B/C runs; 0 sealed cases.
+
+
+## 10. Internal key review found an additional ambiguity in A9W2
+
+A closer review of the cross-region recurring-meeting case found that "each region maintains its local wall-clock time" does not establish whether the user intends:
+- one shared meeting instant anchored to a designated timezone; or
+- separate regional recurring meetings, each at a local wall-clock time.
+
+A single shared event cannot generally occur at the same local clock time in New York and London simultaneously. The original key only marked DST gap/fold behavior unresolved and missed this earlier scheduling-model ambiguity. The A9W2 Scoring Key was amended to add a separate unresolved unit for the meeting model / anchor zone, and the synthetic coding fixture was updated accordingly.
+
+This is an internal reviewer correction, not independent gold-standard validation. It demonstrates why the Scoring Key itself must be audited for hidden assumptions before scoring outputs.
