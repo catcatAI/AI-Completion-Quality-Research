@@ -1,0 +1,20 @@
+# 紀錄與決策導覽
+
+本目錄保存研究歷史、執行 checkpoint、狀態更正及變更紀錄。歷史文件原則上不覆寫；若舊紀錄與目前狀態不同，應閱讀後續更正文件。
+
+## 目前優先閱讀
+
+| 文件 | 類型 | 閱讀目的 |
+|---|---|---|
+| [2026-12-11 主線恢復與 llama.cpp 紀錄更正](2026-12-11_MAINLINE_RETURN_AND_LLAMA_LOG_CORRECTION.md) | 狀態更正 | 區分舊日誌快照與後續已完成事項 |
+| [2026-12-11 PILOT-10 主張單位化與衝突案例 checkpoint](2026-12-11_PILOT10_CLAIM_UNITIZATION_AND_CONFLICT_CASES.md) | 研究 checkpoint | CCU／MCU、案例來源與方法修正 |
+| [2026-12-11 llama.cpp 乾淨 checkout checkpoint](2026-12-11_LLAMA_CPP_FRESH_CHECKOUT_CHECKPOINT.md) | 實驗 checkpoint | 同機乾淨 checkout 的有限重建驗證 |
+
+## 歷史與變更
+
+- [研究紀錄總表](RESEARCH_LOG.md) — 長期日誌，保留當時判斷；部分中途快照已被後續更正。
+- [2026-12-10 決策交接更新](2026-12-10_DECISION_HANDOFF_UPDATE.md) — HADH 方法修訂。
+- [2026-12-10 參照基準與目標更新](2026-12-10_REFERENCE_CRITERIA_UPDATE.md) — 差異與判定概念修訂。
+- [2026-12-10 llama.cpp 可重現性紀錄](2026-12-10_LLAMA_CPP_REPRODUCIBILITY.md) — 初始實驗環境保存。
+
+**閱讀規則：** 舊日誌用來重建歷史，不用來直接判定目前狀態。遇到衝突時，依文件明確標示的後續更正、版本與證據判斷；不可刪除舊紀錄來製造從未出錯的假象。
