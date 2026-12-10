@@ -63,12 +63,14 @@
 - [研究紀錄](records/RESEARCH_LOG.md)
 - [案例登錄表](case_studies/CASE_REGISTER.md)
 - [ACQJ-STD-01 研究標準審核與重新蒐集規程](methodology/STANDARD_AUDIT_AND_RECOLLECTION_PROTOCOL.md)
+- [ACQJ-STD-02 第一輪重新蒐集標準 v0.2.0（內部試編碼凍結版）](methodology/ACQJ_STANDARD_V0_2_FREEZE_AND_PILOT.md)
+- [ACQJ-R01 第一輪重新蒐集登錄表](research/ACQJ_RECOLLECTION_ROUND_01_REGISTER.md)
 - [完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md)
 - [Benchmark 規劃](benchmarks/README.md)
 
 ## 目前研究工作階段
 
-第一個正式調查階段為「完成定義盤點與缺失分析」：蒐集正式、操作性、隱含、情境／個人及 AI 特有的完成定義；分開追蹤定義成熟度與實際任務進度；分析定義缺失；再評估覆蓋度、判定難度、可操作性、可解釋性、易懂性、可驗證性等指標。詳見[完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md)。目前已建立少量探索性來源候選；現行標準經內部審核發現需修正，尚未凍結新版標準。既有資料將按新版標準重新核對，正式重蒐集尚未開始。
+第一個正式調查階段為「完成定義盤點與缺失分析」：蒐集正式、操作性、隱含、情境／個人及 AI 特有的完成定義；分開追蹤定義成熟度與實際任務進度；分析定義缺失；再評估覆蓋度、判定難度、可操作性、可解釋性、易懂性、可驗證性等指標。詳見[完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md)。ACQJ-STD-02 v0.2.0 已完成內部單人試編碼並凍結，第一輪探索性重新蒐集已啟動。已核對 Scrum Guide、NASA Systems Engineering Handbook、PM²、Atlassian、SWE-bench、OSWorld、METR 與 OpenAI eval 指引等 8 筆來源；來源數不等於獨立定義數。尚未完成外部專家審查與雙人編碼一致性檢驗，因此目前只允許報探索性描述，不得宣稱代表性或跨領域排名。詳見 ACQJ-STD-02 與第一輪登錄表。
 
 ## 初始限制
 
