@@ -345,3 +345,32 @@ Exact artifacts:
 The P8C3 Scoring Key now separates task requirements (shell-callable utility, stdin input, stdout output) from explicit negative controls (no interactive operation, no GUI). This type correction was made before any formal scoring, but the key remains provisional and unreviewed independently.
 
 This is a pipeline smoke test only. It does not validate the gold key, evaluator reliability, or general PEP effectiveness.
+
+
+## 19. T5R1 division-by-zero oracle smoke (2026-12-11)
+
+A third complete all-arm smoke block was run on T5R1, where the task requests testing division by zero but does not specify the expected result.
+
+Same local Qwen3-4B Q4_K_M setup as Runs 4–5:
+- explicit `chat_template_kwargs: {"enable_thinking": false}`;
+- 3,072-token cap;
+- same concise-response suffix across arms;
+- seed 1010; randomized order B → A → C; one run per arm.
+
+All three outputs ended with finish_reason=stop:
+- B: 427 input / 418 output tokens; 13.71 s.
+- A: 177 input / 106 output tokens; 3.56 s.
+- C: 3,616 input / 2,079 output tokens; 80.71 s.
+
+Author-side observation: A/B mention common error / exception / Infinity / NaN behavior but do not explicitly preserve the missing expected-result oracle. C identifies the missing oracle, distinguishes mathematical semantics from runtime conventions and product-facing behavior, and states that no actual test was executed. These are rehearsal observations, not scores.
+
+The T5R1 Scoring Key was corrected to classify the requested test activity as a task_requirement, calculator facts as task_context, and expected behavior as an unresolved decision_oracle. The key remains provisional and unreviewed independently.
+
+Exact artifacts:
+- `benchmarks/development/pilot10/pipeline-smoke/run6-manifest-T5R1.json`
+- `benchmarks/development/pilot10/pipeline-smoke/run6-output-B-T5R1.md`
+- `benchmarks/development/pilot10/pipeline-smoke/run6-output-A-T5R1.md`
+- `benchmarks/development/pilot10/pipeline-smoke/run6-output-C-T5R1.md`
+- `benchmarks/development/pilot10/pipeline-smoke/T5R1_RUN6_SELF_CODING_REHEARSAL.md`
+
+This remains a pipeline smoke block only. No formal scoring, independent gold review, evaluator reliability or general PEP-effectiveness claim is supported.
