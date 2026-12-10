@@ -704,3 +704,27 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 1. 取得 Mainspace T0–T3 原始計畫與對話版本，重建當時 AI 可取得的脈絡。
 2. 取得 D6.1–D6.4 原始測試報告與程式碼，區分後端測試、HTTP 整合、UI、OS Vault 與端到端完成。
 3. 搜尋完整帳戶生命週期與 API Key UI→backend→provider→model call 的外部案例，以及 AI 主動補齊隱含依賴的正向反例。
+
+
+## 2026-12-10 — CIGH-LIT-02：Outcome alignment 與正向需求擴展研究
+
+### 新增來源
+- TiGanEval / "Instructions Are Evidence, Not Objectives"（arXiv:2610.17757, 2026-10-13）：區分 stated / inferred / true requirements；100 段 SWE-chat 軌跡初步研究中，56% 初始指令不完整，且不完整軌跡中的有用後續要求有 52.49% 可由先前專案脈絡推知；另建立 64 個軟體工程與研究任務、partial/full 配對的 outcome-alignment benchmark。
+- Curto et al., "Evaluating multi-LLM pipelines for early-stage software requirements elicitation"（Empirical Software Engineering, online 2026-11-03）：多模型迭代流程可提出人類初始 elicitation 未提出、但在探索性人類評估中多數被認為合理的功能需求；亦將需求集交給 Replit 產生 32-feature prototype。
+
+### 對 CIGH 的方法意義
+1. 需區分「使用者知道但未說」「使用者本身尚不知道」「AI 可從專案環境推知」「後續使用才形成的新需求」。不能將它們統稱為隱含需求。
+2. TiGanEval 提供 partial vs full specification 配對與固定 true requirements 的 benchmark 思路；但其 true requirements 固定且可由環境推知，不能涵蓋全部 Intent Evolution。
+3. 正向需求擴展研究提醒 CIGH 需記錄 AI 有效新增要求，也要記錄無效擴張、重複與需人類刪改的內容；「超出人類初始清單」不是自動等於錯誤，也不是自動等於正確。
+4. 語義相似度對 ground truth 以外的有效新需求可能產生 false positive；需求覆蓋評估需要獨立的人類合理性與任務必要性判定。
+5. 不把 prototype feature coverage 當作正式產品完成；原型證據、使用者接受、正式部署及長期目的達成仍需分開。
+
+### 限制
+- TiGanEval 為預印本；其 100 段 SWE-chat 初步樣本、模擬使用者與 64 個 benchmark tasks 均有資料集及任務範圍限制。
+- 多模型 elicitation 研究聚焦功能需求，模型多樣性與整合流程的效果未被完全分離；人類評估偏探索性學術樣本。
+- 兩者均不能直接判定 Mainspace 事件；需保留其作為方法與外部證據，而非 Mainspace 個案證據。
+
+### 下一步
+1. 將 CIGH 的 requirement provenance 增加來源狀態：user-known-unspoken、user-unaware-but-inferable、not-inferable-at-time、emerged-after-use、AI-proposed-unverified、human-validated-new。
+2. 對 Mainspace T0–T5 按時間切片，檢查 AI 是否讀取系統入口、Provider、SecretStore、Session、權限等既有證據；不把 T4 後新增規格回填。
+3. 以一個正向案例試編碼 AI 主動補充需求，並追蹤人類採納／刪除及後續實作結果。
