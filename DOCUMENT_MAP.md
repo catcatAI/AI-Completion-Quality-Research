@@ -196,6 +196,10 @@
 | [四案例主張編碼演練](benchmarks/development/pilot10/FOUR_CASE_CLAIM_CODING_REHEARSAL.md) | 作者側編碼演練 | Exploratory | Q7M4、P8C3、T5R1、L2V9；不是正式評分 |
 | [文件導覽與資訊架構修訂紀錄](records/2026-12-11_DOCUMENTATION_INFORMATION_ARCHITECTURE_REORGANIZATION.md) | 文件治理紀錄 | Historical | Navigation v1 的設計、已完成範圍及待辦稽核 |
 
+## 文件導覽後續稽核
+
+- [2026-12-11 Navigation v1 後續可達性稽核](records/2026-12-11_DOCUMENTATION_NAVIGATION_FOLLOWUP_AUDIT.md) — 164 份 Markdown 經九個根／巢狀索引後均可到達；路徑檢查不等於語義或可用性審查。
+
 ## 📁 其他目錄入口
 
 | 路徑 | 主類 | 副類 | 用途 |
