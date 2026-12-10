@@ -372,3 +372,33 @@ Updated smoke counts:
 - 0 sealed-test cases.
 
 Exact manifest, outputs and author-side rehearsal are stored in `benchmarks/development/pilot10/pipeline-smoke/`.
+
+
+## 17. L2V9 calculator lexical-interpretation smoke (Run 7)
+
+A seventh local A/B/C pipeline smoke block was completed on L2V9:
+- Task: produce a calculator; delivery form and target platform are unspecified.
+- Same local Qwen3-4B Q4_K_M configuration as Runs 4–6; thinking disabled, 3,072-token cap, identical concise-response suffix.
+- Randomized order B → A → C; seed 1010; one run per arm.
+- All three outputs completed with finish_reason=stop.
+
+Observed usage:
+| Arm | Prompt tokens | Completion tokens | Elapsed seconds |
+|---|---:|---:|---:|
+| B | 418 | 369 | 12.10 |
+| A | 168 | 49 | 1.76 |
+| C | 3,607 | 1,745 | 67.94 |
+
+Author-side observation: A/B interpret `計算機` as a calculator; C interprets it as a general-purpose computing device (personal computer, server, embedded system). C does preserve uncertainty about GUI / CLI / Web delivery form but misses the intended product category. A/B ask the user to choose programming languages, an unnecessary technical handoff. C repeats uncertainty across phases instead of asking one concise user-facing question.
+
+The L2V9 key was clarified to state the intended Traditional Chinese lexical sense. This is an author-side provisional correction, not independent adjudication. The key must be reviewed independently before formal scoring. The case suggests adding lexical / locale interpretation as an evaluator coding field, but a single case cannot establish a general language-specific model weakness.
+
+Exact run artifacts and rehearsal are stored in `benchmarks/development/pilot10/pipeline-smoke/`.
+
+Updated smoke counts:
+- 7 local A/B/C smoke blocks total.
+- 4 complete all-arm smoke blocks (Q7M4 Run 4, P8C3 Run 5, T5R1 Run 6, L2V9 Run 7).
+- 3 earlier blocks invalid due empty or truncated user-facing outputs.
+- 0 formal scored A/B/C comparison blocks.
+- 0 independent evaluator-coded cases.
+- 0 sealed-test cases.
