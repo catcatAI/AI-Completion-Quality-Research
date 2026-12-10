@@ -63,6 +63,8 @@ def main() -> int:
     parser.add_argument("--api-key-file", type=Path, default=None)
     parser.add_argument("--thinking-mode", choices=["off", "on", "server-default"], default="off")
     parser.add_argument("--model", default="Qwen3-4B")
+    parser.add_argument("--model-artifact-sha256", default=None)
+    parser.add_argument("--runtime-build-id", default=None, help="Runtime build / commit identifier, e.g. llama.cpp commit.")
     parser.add_argument("--max-tokens", type=int, default=3072)
     parser.add_argument("--temperature", type=float, default=0.2)
     parser.add_argument("--top-p", type=float, default=0.8)
@@ -99,11 +101,18 @@ def main() -> int:
     run_rng = random.Random(args.seed)
     manifest = {
         "runner": "ACQJ-PILOT-10 local A/B/C task-intake runner",
-        "runner_version": "0.1-draft",
+        "runner_version": "0.2-draft",
+        "runner_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "base_url": args.base_url,
         "model_requested": args.model,
         "model_reported_by_health": health,
+        "execution": {
+            "thinking_mode": args.thinking_mode,
+            "request_chat_template_kwargs": None if args.thinking_mode == "server-default" else {"enable_thinking": args.thinking_mode == "on"},
+            "model_artifact_sha256": args.model_artifact_sha256,
+            "runtime_build_id": args.runtime_build_id,
+        },
         "sampling": {
             "temperature": args.temperature,
             "top_p": args.top_p,
@@ -212,6 +221,7 @@ def main() -> int:
                         "message_role": message.get("role"),
                         "assistant_content": answer,
                         "finish_reason": choice.get("finish_reason"),
+                        "model_reported_by_response": response.get("model"),
                         "usage": usage,
                     }
                     raw_record = {
@@ -237,6 +247,7 @@ def main() -> int:
                         "elapsed_seconds": elapsed,
                         "usage": usage,
                         "finish_reason": choice.get("finish_reason"),
+                        "model_reported_by_response": response.get("model"),
                         "blind_output_file": f"blind/{case_id}_{output_id}.md",
                         "raw_file": f"custodian/raw/{run_id}.json",
                     })
