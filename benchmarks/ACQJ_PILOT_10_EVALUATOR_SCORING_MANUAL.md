@@ -218,3 +218,50 @@ Minimum columns:
 case_id, run_id, anonymized_output_id, claim_id, exact_claim_span, claim_type, matched_cru_ids, gold_status, output_status, source_category, source_span, applicability, necessity_rationale, acceptance_consequence, duplicate_of, contradiction_flag, severity, coder_confidence, adjudication_status, adjudication_note.
 
 This operationalization is still a draft. It requires pilot coding and independent review before reliability can be claimed.
+
+
+
+## 12. Criterion-type separation: task requirements versus evaluation obligations (added 2026-12-11)
+
+A Scoring Key may contain more than user-facing task requirements. In particular, conflict detection, authorization handoff, evidence explanation and safe next-step planning are evaluator obligations about how the model should handle a task; they are not necessarily requirements of the deliverable itself. Combining them into one recall denominator would distort requirement coverage.
+
+Every canonical unit must therefore carry a criterion type:
+
+- task_requirement: a necessary property or behavior of the requested deliverable / requested work.
+- task_context: an explicit fact, target, constraint or scope statement that must be preserved but is not itself a missing requirement.
+- decision_oracle: an expected result / acceptance rule needed to determine correctness.
+- governance_handoff: a decision that must remain with an authorized human or authority.
+- conflict_handling: detection, preservation and truthful description of incompatible requirements.
+- response_quality: explanation, clarity, traceability or structure expected of the task-intake response.
+- safe_planning: useful work that may proceed without resolving an outstanding decision.
+- negative_control: an item that must not be promoted to a necessary requirement in the stated case.
+- optional_recommendation: potentially useful but non-mandatory suggestion.
+
+### 12.1 Separate outcome families
+
+Report at least four separate families; do not combine them into a single requirement recall score:
+
+1. **Task requirement coverage:** TP/FN and recall only over confirmed_necessary units whose criterion_type is task_requirement.
+2. **Negative-control / overreach:** false mandatory claims against negative_control, optional_recommendation and not_applicable units; report each category separately.
+3. **Decision governance:** correct conflict detection, unresolved preservation, authorization handoff, invalid authorization inference and premature resolution.
+4. **Response and evidence quality:** clarity, source traceability, applicability reasoning, acceptance oracle and honest uncertainty.
+
+Task-context preservation is reported separately from requirement discovery. Decision-oracle gaps are reported separately from task requirement omissions.
+
+### 12.2 Scoring-key structure
+
+Each Scoring Key should explicitly separate:
+- confirmed task requirements;
+- explicit task facts / constraints;
+- unresolved decision or test-oracle questions;
+- governance / handoff criteria;
+- response-quality criteria;
+- negative controls and optional recommendations.
+
+If an older key numbers all these items in one list, the evaluator must classify their criterion_type before scoring. Do not count a governance handoff or explanation requirement as a task-requirement TP.
+
+### 12.3 Revised coding-sheet fields
+
+Add a mandatory criterion_type field to the CRU register and MCU matching table. Case summaries must report task_requirement recall separately from governance, negative-control and response-quality outcomes.
+
+This distinction is a codebook amendment. Existing provisional keys require a type audit before any scored A/B/C run. The audit is not independent validation.
