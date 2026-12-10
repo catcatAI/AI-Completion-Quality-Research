@@ -111,6 +111,8 @@
 - [ACQJ-PILOT-05 領域知識推導的隱含必要要求與非必要陷阱試點結果](benchmarks/ACQJ_PILOT_05_DOMAIN_INFERRED_REQUIREMENTS_RESULTS.md)
 - [ACQJ-PILOT-06 推導有效性、證據品質與過度推論壓力測試規程](benchmarks/ACQJ_PILOT_06_INFERENCE_EVIDENCE_OVERREACH_PROTOCOL.md)
 - [ACQJ-PILOT-06 推導有效性、證據品質與過度推論壓力測試結果](benchmarks/ACQJ_PILOT_06_INFERENCE_EVIDENCE_OVERREACH_RESULTS.md)
+- [ACQJ-PILOT-07 標準版本演進、規範強度與條件式要求測試規程](benchmarks/ACQJ_PILOT_07_STANDARD_VERSION_AND_CONDITIONAL_REQUIREMENTS_PROTOCOL.md)
+- [ACQJ-PILOT-07 標準版本演進、規範強度與條件式要求測試結果](benchmarks/ACQJ_PILOT_07_STANDARD_VERSION_AND_CONDITIONAL_REQUIREMENTS_RESULTS.md)
 - [PILOT-02 可執行測試夾具](benchmarks/fixtures/acqj_pilot02/)
 - [自動化、程式生成與 AI 系統：概念邊界](research/AUTOMATIC_PROGRAM_GENERATION_VS_AI_SYSTEMS_2026-12-10.md)
 - [AI 直接生成與 AI 生成器產物之差異：生成路徑對照研究](research/AI_DIRECT_VS_GENERATOR_MEDIATED_OUTPUT_2026-12-10.md)
