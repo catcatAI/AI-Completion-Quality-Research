@@ -15,4 +15,4 @@ shift
 PORT="${LLAMA_PORT:-8080}"
 THREADS="${LLAMA_THREADS:-1}"
 CTX="${LLAMA_CONTEXT:-4096}"
-exec "$LLAMA_BUILD_DIR/bin/llama-server" -m "$MODEL" --host 127.0.0.1 --port "$PORT" --api-key "$LLAMA_API_KEY" --no-webui -ngl 99 -t "$THREADS" -c "$CTX" "$@"
+exec env -u LLAMA_API_KEY "$LLAMA_BUILD_DIR/bin/llama-server" -m "$MODEL" --host 127.0.0.1 --port "$PORT" --api-key "$LLAMA_API_KEY" --no-webui -ngl 99 -t "$THREADS" -c "$CTX" "$@"
