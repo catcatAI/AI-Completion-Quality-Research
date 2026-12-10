@@ -69,7 +69,34 @@
 - 對 CIGH 的用途：支持「重要資訊不會必然由利害關係人主動說出」這一需求訪談問題；可用於設計澄清清單與主題覆蓋檢查。
 - 限制：訪談情境與傳統需求工程，不直接證明 AI 能或不能自行推知未說出的意圖。
 
+
+
+### CIGH-LIT-007 — Instructions Are Evidence, Not Objectives: Measuring Outcome Alignment of Agents (TiGanEval)
+
+- 作者：Kaiming Liu、Yuxuan Liu、Jinrui Ju、Minyuan Ruan、Xuanyu Lei、Peng Li、Yang Liu。
+- 日期：2026-10-13；arXiv:2610.17757（預印本，非已確認同儕審查版本）。
+- 原文：https://arxiv.org/abs/2610.17757
+- 核心概念：區分使用者陳述的 stated requirements、AI 從專案環境推得的 inferred requirements，以及任務實際要求的 true requirements。作者主張指令是關於目標的證據，而不是目標本身；Agent 應從程式碼、資料、紀錄及執行行為推斷必要要求。
+- 初步真實軌跡研究：從 SWE-chat 隨機抽樣 100 段 user-agent trajectories，平均每段 17.11 個 user turns。作者報告 56% 初始指令不完整；在不完整軌跡的有用後續要求中，52.49% 可由此前軌跡（專案狀態、實作結果、錯誤或既有任務脈絡）合理推知。
+- TiGanEval：64 個任務（40 軟體工程、24 研究），每項固定五個 true requirements，要求未明示的條件仍能從環境證據推知；同時設 partial instruction 與 full-information 對照。評估 12 個模型，部分指令條件下相對完整規格的成功表現有明顯下降。作者並指出部分失敗不是程式執行本身，而是未讀取決定性紀錄、未使用重播輸出的證據，或只修復被回報的個案而未掌握背後規則。
+- 對 CIGH 的用途：直接支持將「使用者尚未知道／未表達的要求」與「AI 可從專案證據推知的要求」分開；提供一個重要的對照設計：同一任務的 partial instruction 與 full specification 配對，並以固定、可驗證的 true requirements 作分母。也支持把 context inspection/evidence use 從 interpretation 與 execution 中分開記錄。
+- 限制：TiGanEval 的 true requirements 在任務開始前固定，且設計為可由環境證據推知；這不涵蓋所有真實專案中會隨使用經驗形成的 Intent Evolution。使用者由 GPT-5.6-Terra 模擬，作者承認模擬器未充分涵蓋真實使用者部分表達信念及逐步主動揭露需求。研究規模受成本限制；100 段 SWE-chat 初步軌跡是特定資料集樣本，不代表所有使用者或領域。其 benchmark 主要支持軟體工程與有限研究任務，不可直接外推至藝術創作或長期個人專案。
+- 與 CIGH 的關係：高度相鄰但不等同。TiGanEval 專注於「可從環境驗證的 true requirements」；CIGH 仍需保留 R1–R5 公平分類、表達／脈絡／解釋／執行／驗收各層落差，以及需求後續形成或變更的時間性。
+
+### CIGH-LIT-008 — Evaluating multi-LLM pipelines for early-stage software requirements elicitation
+
+- 作者：Hayala Curto、Laura Semini、Humberto Torres Marques-Neto。
+- 出版：Empirical Software Engineering；2026-11-03 線上公開，Volume 32、Article 63（2027 卷期）；DOI：https://doi.org/10.1007/s10664-026-10981-6
+- 原文：https://link.springer.com/article/10.1007/s10664-026-10981-6
+- 研究設計：以 Generate–Unify–Improve 多模型迭代流程，從非正式系統描述產生功能需求；實驗一將不同流程配置與四份公開 SRS ground truth 比較；實驗二加入義大利與巴西學術情境中的學生團隊及專業評估者，評估需求清晰度、用途、完整性及由需求生成的 prototype features。
+- 正向證據：人類評估中，多模型流程產生的需求集合涵蓋多數學生團隊自行列出的需求；對學生未自行提出的 AI-only requirements，平均 64% 被評為合理且品質良好，約 92% 以上至少被評為合理（包含重複／有缺陷項目）。專業評估者亦認為較細緻的需求描述有助於減少歧義，並可作為後續 stakeholder 討論的起點。
+- Prototype：研究將 AI 生成需求分多輪交給 Replit 實作，逐步整合 32 項功能，再由學生團隊評估。此證據顯示需求擴展可支持原型討論，但不能等同正式產品上線、長期使用或所有非功能需求達標。
+- 對 CIGH 的用途：作為正向反例方向：AI 不只可能漏掉隱含要求，也可能補充人類初始訪談未提出、但經人類審查認為合理的候選要求。CIGH 因此不能只統計遺漏，還要記錄有效新增、無效擴張、重複及人類刪改。
+- 限制：研究聚焦功能需求，非功能需求不在範圍；多模型配置同時包含模型數量與跨模型整合，無法獨立估計「模型多樣性」的因果效果。部分人類評估是探索性學術樣本；AI-only requirements 的合理性評估與 prototype 評估不等於真實客戶長期驗收。論文指出需更多消融、跨產業及專業利害關係人驗證。
+- 方法提醒：自動語義相似度可能把 ground truth 未涵蓋但有價值的新要求算成 false positives；因此需求評估必須允許「合理新增要求」類別，不可把與既有清單不相似一律視為錯誤。
+
 ## 2. 初步綜合：已知與未知
+
 
 ### 目前可支持的結論
 
