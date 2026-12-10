@@ -289,3 +289,7 @@
 - 新增 ComplexBench 稽核程式與說明後，repository tree 為 35 個檔案：34 個 Markdown 與 1 個 `.mjs` 程式。
 - README 現有 35 個本地檔案連結，全部對應存在檔案；沒有缺失連結，所有檔案均有 README 導覽入口。
 - 此檢查仍只涵蓋 README 的本地路徑，不代表每個文件內部連結、錨點或外部 URL 均有效。
+
+
+### 12.10 CCDR 8 題 pilot 結構計數再次核對
+以官方英文資料快照重新計算 CCDR_TASK_SAMPLE_REGISTER.md 中 8 題的 category、評分問題數、dep refs、有 dep 的問題數及 rule=null 數，八列均與資料一致。這只確認結構計數，不等於語義判斷已獨立驗證，也不增加樣本代表性。
