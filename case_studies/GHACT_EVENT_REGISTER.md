@@ -1,0 +1,53 @@
+# GHACT-01 事件級資料登錄表
+
+**版本：** 0.1.0  
+**資料擷取基準日：** 2026-12-10  
+**狀態：** 探索性登錄；非統計樣本；每列仍需追蹤後續結果
+
+## 編碼說明
+
+- **H/A/HA/B/U**：分別代表可證實人類主導、AI 主導、人機共同、自動化／Bot、不明。U 不代表人類。
+- **E1**：直接 AI 披露或可核對 AI 身分／session。**E2**：工作流程或 bot 證據。**E0**：未取得來源證據。
+- 「事件狀態」區分提案、測試證據、已合併交付、持續維護及尚不可判定。
+- 「完成判定」只針對該列事件的明確範圍，不外推整個專案或原始使用者目的。
+
+| Event ID | Repository / Source | Event type | Source classification | Evidence | Event status | Completion judgment | Key missing evidence |
+|---|---|---|---|---|---|---|---|
+| GHACT-MERIT-001 | dmprav/merit Issue #1004 | Provider accounting defect proposal | A/HA unresolved | E1 Claude Code disclosure; linked Claude commit | Open proposal; failing test evidence only | 未完成：測試證據提出，不是修復 | Implementation PR, tests after fix, follow-up issue state |
+| GHACT-MERIT-002 | dmprav/merit Issue #1005 | PDF authorization test-gap proposal | A/HA unresolved | E1 Claude Code disclosure; surviving mutation evidence | Open proposal | 未完成：測試缺口已指出，修復未證明 | New test PR, mutation rerun, CI and merge |
+| GHACT-MERIT-003 | dmprav/merit Issue #219 | Recurring agent scout state | A/B/HA unresolved | E1 Claude Code disclosure; 298 comments with scout state | Ongoing maintenance record | 尚不可判定：不能以 comment 數量視為成果數 | Run-to-PR mapping, scheduler/agent logs, human oversight |
+| GHACT-MERIT-004 | dmprav/merit PR #64 | Documentation maintenance | HA provisional | E1 Claude Code session/co-author; E2 Greptile Bot review | Merged; 2 files, +6/-4 | PR 範圍已合併；整體文件索引仍有 follow-up | Human edit/approval detail, CI checks, later docs defects |
+| GHACT-MERIT-005 | dmprav/merit PR #65 | Authorization test maintenance | HA provisional | E1 Claude Code session/co-author; E2 Greptile Bot review | Merged; 2 files, +110/-132 | PR 範圍有測試與 mutation 證據；persisted integration suite 未執行 | Raw CI logs, post-merge regressions, owner decision on follow-up |
+| GHACT-GOOSE-001 | aaif-goose/goose PR #13673 | Gemini 4 thinking-level provider fix | HA provisional | E1 Claude Code + Claude co-author; E2 Codex review | Merged; later catalog follow-up | PR merged，但 P2 catalog gap 由 #13684 後續補修；P1 process finding 處置未知 | Explicit P1 exception/approval, raw CI, live provider test |
+| GHACT-GOOSE-002 | aaif-goose/goose PR #13684 | Gemini 4 Neon catalog addition | HA provisional | E1 Claude Code + co-author; E2 Codex review; human approval | Merged; catalog/tests added | PR 範圍有測試聲明與無未解決 Codex finding | Raw CI, later runtime verification, Databricks v2 follow-up #13736 |
+| GHACT-GOOSE-003 | aaif-goose/goose PR #12105 | GCP ADC credential continuity | HA provisional | E1 Claude Fable co-author; E2 Codex review; human approval | Merged; 4 files, +526/-166 | PR 範圍有 focused tests/build/lint 聲明 | Raw CI, full commit-level review, post-release identity regressions |
+| GHACT-GOOSE-004 | aaif-goose/goose Issue #14143 | ACP steering interoperability proposal | U (undisclosed) | E0 AI-use disclosure not found; human account and maintainer response only | Open proposal | 尚不可判定來源；不得列為 H 對照 | Authoring provenance, implementation outcome, related PR |
+| GHACT-QWEN-001 | QwenLM/qwen-code PR #16669 | Windows Terminal flicker handling | HA provisional | E1 Claude Sonnet co-author; E2 Qwen review bot / CI bots | Merged docs-only PR; released v0.29.3 | 文件交付完成；原始 Issue #11929 仍 Open，runtime fix 未在最終 diff，故使用者目的尚不可判定 | Reporter retest, final Windows CI, post-release reports, early code-removal decision chain |
+
+## 初步可比群組
+
+目前不能計算 AI vs human 成功率。只能先建立以下候選對照：
+
+1. **提案品質 vs 實際完成**：MERIT-001/002 與 MERIT-004/005。
+2. **AI coder → AI reviewer → follow-up repair**：GOOSE-001 → GOOSE-002。
+3. **功能修復與多路徑覆蓋**：GOOSE-001/002 與 Issue #13736。
+4. **局部交付 vs 原始目的**：QWEN-001 與原始 Issue #11929。
+5. **持續性 Agent 維護**：MERIT-003，需將 298 comments 聚合成獨立 scout run，而非按留言計數。
+
+## 不可做的推論
+
+- 不得將 U／未披露事件算成人類主導。
+- 不得將所有 Claude co-author 事件都視為 AI 主導；co-author 只證明 AI 參與，不證明決策權與工作比例。
+- 不得把 Bot review 的無 findings 等同沒有缺陷。
+- 不得把 PR merged、release、CI success 或 coverage 100% 單獨視為原始目的完成。
+- 不得將同一事件鏈的 Issue、PR、Commit、review 分別計成獨立成功案例。
+- 不得由這三個專案推論整體 AI coding 水準或因果效果。
+
+## 下一輪資料補齊優先序
+
+1. QWEN #11929：取得使用者實際重測、後續 issue 狀態及 v0.29.3 後續回報。
+2. GOOSE #13736：追蹤 Databricks v2 的後續修復。
+3. MERIT #1004/#1005：追蹤是否建立 implementation PR。
+4. MERIT #219：抽取 scout run 的開始、進展、完成、跳過與產物連結。
+5. 三個專案：取得 PR 最終 head 的 checks/workflow/jobs，區分提交者聲明與機器執行證據。
+6. 建立可直接證實人類主導的事件；未披露不是人類證據。
