@@ -882,3 +882,37 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - 需再核對 GameDevBench 的完整任務類別與 task-level artifacts、Vision2Web 完整類別表、WebCraftBench 評估流程及 UI2App 各 interaction 類別。
 - 下一輪建立跨基準任務矩陣，逐項標記產物層級、UI／交互／狀態要求、測試方式、驗收盲區；再以公開真實專案事件鏈比較「任務描述很廣、驗收範圍很窄」的出現情況。
 - 後續若做詞頻分析，必須明確標示語料來源與抽樣框；不得聲稱代表模型內部訓練資料。
+
+
+## 2026-12-10 — ACQJ-APP-01 第二輪：跨基準驗收矩陣與版本差異
+
+### 本輪工作
+- 將 FrontendBench、Vision2Web、UI2App、WebCraftBench、FlowEval、GameDevBench 依輸入、產物、驗收證據、UI／交互覆蓋與盲區建立比較矩陣。
+- 新增 APP-RQ6–RQ8、APP-H7–H9，處理基準版本漂移、任務名稱與驗收對象差距、互動探索代理的測量誤差。
+- 新增跨基準矩陣及 UI2App 版本差異說明至 ACQJ-APP-01 方法文件。
+
+### 新核實結果
+1. Vision2Web 已在 PMLR 306（ICML 2026）正式論文頁確認：193 tasks、16 categories、918 prototype images、1,255 test cases；任務由 static UI-to-code 到 multi-page frontend、long-horizon full-stack website。來源：https://proceedings.mlr.press/v306/he26n.html
+2. GameDevBench 已在 PMLR 306（ICML 2026）正式論文頁確認：333 tasks；作者摘要稱最佳 Agent/method 解決 53.8%，gameplay-oriented tasks 平均 51.4%，2D graphics tasks 33.0%；視覺回饋使 GPT-5.4 從 41.1% 提升至 52.0%。來源：https://proceedings.mlr.press/v306/chi26a.html
+3. UI2App paper v1 與 live project page 出現版本數字差異。論文記錄 327 screenshots / 45 sets / IIS visual leader 7.5 / 5.2× gap；目前專案頁顯示 600 screenshots / 95 sets / 8.1 / 4.5×。不得混用，先分開保存快照，待核對 commit、dataset revision、release date、評估配置。論文：https://arxiv.org/abs/2607.06306；專案頁：https://chenmancm169.github.io/UI2App-ProjectPage/；資料集：https://huggingface.co/datasets/UI2App/UI2App
+4. UI2App paper 說明：視覺領先模型可能產生較高保真但凍結的外觀介面；互動指標另測 trigger、state transition、結果行為；跨路由狀態是明顯瓶頸。來源同上。
+5. WebCraftBench 明確指出靜態基準可能將源碼中存在但 runtime 不可到達的功能誤計為成功；互動探索也可能因探索不完整而漏掉功能，或把探索代理失敗與應用缺陷混淆。因此其設計分離 exploration 與 scoring，並以 coverage guidance 提高探索覆蓋。來源：https://arxiv.org/abs/2609.15387
+6. FlowEval 以真實網站與生成 UI 的導航軌跡比較評估流程；專家研究規模小，不能泛化成完整 usability 證明。來源：https://machinelearning.apple.com/research/floweval-ui-evaluation
+
+### 綜合判斷
+- 各基準的 completion object 不同：元件／前端、網站階層、從截圖推斷的互動應用、需求導向 Web App、導航流程、遊戲專案任務。
+- UI coverage 不是二元值：畫面可渲染、按鈕可用、跨頁狀態、流程可達、可用性與長期維護屬於不同驗收層。
+- 明確規格遵循與從截圖推斷意圖是不同能力；後者失敗不能自動編碼成前者失敗。
+- 自動互動探索也可能有漏測；「未觸及」必須與「已測失敗」及「未要求」分開。
+- 這輪支持「畫面／源碼成功訊號不足以單獨證明完整應用完成」，但仍不能估計一般 AI coding session 忽略 UI 的總體比例。
+
+### 檢索與方法限制
+- 優先使用 PMLR 正式論文頁、arXiv 論文頁、Apple ML Research 官方頁及作者專案頁。
+- UI2App live page 的擴展資料集版本尚未查明其確切 release / commit / evaluator revision；僅作為 live page snapshot，不當作已確認正式版本。
+- GameDevBench 正式 PMLR 摘要可確認總任務數及成功率，但本輪未能在正式頁面找到此前引用的四類任務百分比，因此這些分類比例暫不在本輪重新確認或擴大解釋；後續需直接核對論文 PDF／資料集 metadata。
+- 各 benchmark 都是研究者選擇的任務分布，不能當成所有 AI 開發工作的隨機樣本。
+
+### 文件更新
+- methodology/APP_GAME_CONCEPT_DIFFUSION_AND_COMPLETION_COVERAGE.md：新增第 9–10 節跨基準矩陣、版本差異與任務級抽樣計畫。
+- research/RESEARCH_QUESTIONS.md：新增 APP-RQ6–RQ8、APP-H7–H9。
+- 寫入後需逐一讀回核對 SHA 與內容。
