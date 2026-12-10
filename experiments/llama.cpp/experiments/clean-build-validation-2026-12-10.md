@@ -49,3 +49,9 @@ The pinned llama.cpp source defaults `LLAMA_USE_PREBUILT_UI=ON`. Its UI provisio
 - Full clean build is **incomplete / not yet passed**.
 - No second-computer or fresh-OS replication has been performed.
 - Do not claim portable build success until the resumed build finishes, executable versions are checked, and CLI/server/tool-call smoke tests run using the clean-build binaries.
+
+
+## Follow-up: remote UI input removed from the build
+The portable build now sets `LLAMA_BUILD_UI=OFF` and `LLAMA_USE_PREBUILT_UI=OFF`. The pinned llama.cpp source defaults the latter to ON and, with a shallow checkout, can otherwise resolve a mutable Hugging Face UI asset version named `latest`. This experiment uses CLI and HTTP API only; its server wrapper passes `--no-webui`, so the embedded chat UI is outside the test scope.
+
+The clean build's `llama-ui-assets` target was run after changing these flags. It completed successfully and reported `UI: embedded 0 assets`; the CMake cache confirmed both options OFF. The warning that no embedded UI assets are available is expected for this explicitly headless/API-only experiment. It does not affect CLI or HTTP API functionality, but the resulting server must not be used with the built-in UI enabled.
