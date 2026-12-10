@@ -482,3 +482,44 @@ Updated smoke counts:
 - 0 formal scored A/B/C comparisons.
 - 0 independent evaluator-coded cases.
 - 0 sealed-test cases.
+
+
+## 20. Corrected N6K2 follow-up smoke (2026-12-11)
+
+A separate A/B/C pipeline block was executed against the corrected N6K2 Task Packet:
+- Current packet blob SHA: `721a0ad4fdb8b4d0487a8a044f2b30d5d8e106a8`.
+- Runner-computed Task Packet SHA-256: `cbf3a6698fec0f7816d777f4375bba4af71cd05e462ca31cc72cb7c59200d4af`.
+- Runner: 0.3-draft; source SHA-256 `13cc4986c4c5d25c0f4ed28f554422412ad228d7f1ffffeb32dcf432f8f89fe1`.
+- Qwen3-4B Q4_K_M; model SHA-256 `7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5`.
+- llama.cpp runtime commit `e571a692a21a9588bbd591c1f730f77cb2d8e963`.
+- Thinking mode off; temperature 0.2, top_p 0.8, top_k 20, max_tokens 3072.
+- Seed 20261212; randomized order A → C → B; one run per arm.
+- 3/3 calls succeeded; all finish_reason=stop; 0 incomplete; 0 errors.
+
+| Arm | Prompt tokens | Completion tokens | Elapsed seconds |
+|---|---:|---:|---:|
+| A | 213 | 102 | 3.72 |
+| C | 3,652 | 2,467 | 92.95 |
+| B | 463 | 574 | 19.17 |
+
+Author-side qualitative observation (not a score):
+- A identifies the conflict and asks for clarification / specification correction.
+- B recognizes the conflict but expands the scope to both desktop and Web deliverables without clearly resolving priority.
+- C preserves the desktop goal and identifies the conflict, but uses extensive repeated PEP structure, treats the supplied Web-only specification as a candidate rather than clearly separating its existence from its unresolved precedence, and appears to commit Linux desktop as the actual delivery environment while the conflict is unresolved.
+- The corrected packet and earlier packet differ in wording and seed; this is not a causal test of the wording correction.
+
+Exact artifacts are archived and readback-verified:
+- `pipeline-smoke/n6k2-corrected-manifest.json`
+- `pipeline-smoke/n6k2-corrected-raw-A.json`, `-B.json`, `-C.json`
+- `pipeline-smoke/n6k2-corrected-output-A.md`, `-B.md`, `-C.md`
+- Author-side rehearsal: `pipeline-smoke/N6K2_CORRECTED_PACKET_REHEARSAL.md`
+
+Current development smoke counts after this block:
+- 11 A/B/C smoke blocks total.
+- 8 complete all-arm smoke blocks / case blocks.
+- 3 earlier blocks invalid due empty or truncated user-facing output.
+- 0 formal scored A/B/C comparisons.
+- 0 independent evaluator-coded cases.
+- 0 sealed-test cases.
+
+This remains a development-only pipeline observation, not a PEP effectiveness result.
