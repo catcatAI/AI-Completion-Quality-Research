@@ -55,6 +55,8 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 
 - [Four-case author-side claim-coding rehearsal](FOUR_CASE_CLAIM_CODING_REHEARSAL.md) — Q7M4, P8C3, T5R1 and L2V9; exploratory only, no formal scores.
 
+- The local runner is now `0.2-draft`; it records thinking mode, optional model artifact SHA-256, runtime build ID, runner source hash and response-reported model identifier. Future runs should supply the model and runtime identifiers and preserve custodian request payloads. This does not retroactively complete Runs 4–7 metadata.
+
 ## Local pipeline smoke
 
 - [2026-12-11 smoke-run log](pipeline-smoke/2026-12-11.md)
