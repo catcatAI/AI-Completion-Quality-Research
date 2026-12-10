@@ -281,3 +281,42 @@
 - 補查專案管理領域的正式交付／結案定義。
 - 為 Scrum DoD 與 NASA V&V 各找一個真實執行案例，對照文件規定與實際證據。
 - 下一輪擴展至 UX／使用者任務成功與美術／設計交付，不讓軟體工程成為唯一標準。
+
+
+### PM-001 — European Commission PM²：專案交付接受與專案結案
+
+- 定義名稱／原文：Deliverables Acceptance、Ready for Closing（RfC）、Closing Phase／Project Closure。
+- 定義類型：正式方法論與操作性流程定義。
+- 領域：專案管理。
+- 發布者／作者：European Commission，Directorate-General for Digital Services。
+- 原始來源：PM² 官方資源入口 https://pm2.europa.eu/pm2-resources_en ；PM² Glossary https://pm2.europa.eu/pm2-methodologies/pm2-glossary_en ；PM² Project Management Methodology Overview（2025）https://pm2.europa.eu/document/download/01738ee9-eac4-4101-8ec6-b9032afb9052_en?filename=PM%C2%B2-PM-Overview.2025.v.1.2_0.pdf
+- 版本／日期：官方資源頁列出 PM² Project Management Guide 3.1；本輪參照的 Methodology Overview 為 2025 版 v1.2；Glossary 網頁存取日期 2026-12-10。需注意 Overview 與完整 Guide 是不同文件，不可混寫版本。
+- 一手或二手：歐盟委員會官方方法論文件／一手。
+- 原文摘錄（短摘）：RfC 要確認 outputs fully delivered、Project Owner accepted deliverables（至少暫時接受）及 transition finalised。
+- 研究者轉述：PM² 把執行階段結束前的「Ready for Closing」設為階段閘門。專案經理須檢查執行階段目標、計畫活動、需求、交付物、業主接受狀態與轉移工作；獲准進入 Closing Phase 後，還需完成專案結束檢討、經驗教訓、最終接受、資源釋放、文件歸檔與正式結案。
+- 完成對象：有三個不同層次：交付物（deliverable）、由執行階段進入結案階段的專案狀態（RfC）、整個專案的行政／治理結案（END／Project Closure）。
+- 預期目的／使用者需求：確保交付物符合約定品質與規格、由客戶側接受並整合進業務／技術環境；確保轉移與組織準備完成；最後完成治理、紀錄及資源收尾。
+- 明確完成條件（交付物接受）：交付物依約定規格完成，並由客戶側正式接受；PM² Overview 說明交付物須符合定義品質標準、適合用途（fit for purpose），並整合進業務與技術環境以支援營運就緒。
+- 明確完成條件（RfC）：執行階段目標達成、計畫活動完成、需求滿足、輸出完整交付、Project Owner 至少暫時接受交付物、轉移完成，並獲得進入 Closing Phase 的核准。
+- 明確完成條件（專案結案）：完成結案檢討與 Project-End Report、最終接受（如要求）、資源釋放、文件歸檔及正式 Project Closure Note／END 核准。
+- 品質門檻：依交付物品質標準、約定規格、適用需求、用途適切性、利害關係人期待與轉移／營運準備程度判斷。
+- 驗收者／判定者：Project Owner 負責接受交付物；Project Manager 評估階段目標與準備狀態並提出階段閘門申請；Project Steering Committee／適當治理角色依責任矩陣核准結案或階段移轉。不同階段角色不可混為單一「AI 自行判定」。
+- 所需證據：Deliverables Acceptance Note、階段閘門評估與核准、Project-End Report、Project Closure Note、轉移與實施紀錄、歸檔資料及正式接受紀錄。
+- 時間尺度／有效期限：以階段閘門串連專案生命週期；交付物接受可先為 provisional（暫時接受），後續仍有最終接受與行政結案活動。專案結案不等於交付物在未來永遠有效或效益已永久實現。
+- 例外、部分完成與未知：RfC 可以是至少暫時接受，但這不等於所有最終結案活動都已完成。若階段閘門條件未達成，應延長階段並採取行動，不應只因時程到期而宣告通過。
+- 失敗或撤銷條件：未滿足階段目標、交付物未完成／未獲接受、轉移未完成時，不應通過 RfC；PM² Programme Management 文件也明確指出未達 Phase Gate 條件時可延長階段。專案正式結案後的缺陷／效益追蹤機制需依後續營運治理另行界定。
+- 蒐集狀態：已找到／已取得官方文件與 Glossary／已核對／已抽取。
+- 定義成熟度：可操作化（具階段、角色、輸出與核准點）；但效益實現與長期價值的完成判定需另查專案／計畫治理文件。
+- 實際採用狀態：歐盟委員會公布的官方方法論；本研究尚未調查特定專案是否依規程執行。
+- 任務進度／驗收進度：不適用於定義本身；尚無特定專案實施紀錄。
+- 初步觀察：PM² 顯示「交付物完成／接受」、「達到可結案條件」與「專案正式結案」是不同節點。階段閘門與正式核准使完成判定具有角色分工與程序證據；但行政結案本身不能直接證明交付後長期效益已實現。
+- 尚未判定：實務中 provisional acceptance 轉為 final acceptance 的比例與條件；交付物接受後的實際營運效果；專案結案與預期效益實現之間的落差。
+- 來源依據：PM² Glossary（RfC、Closing Phase、Project Closure Note）；PM² Project Management Methodology Overview 2025（Executing／Closing Phase 與責任矩陣）；官方資源頁 PM² Guide 3.1。
+
+### 專案管理與工程定義的交叉觀察（暫定）
+
+1. 專案交付物被接受，不等於專案行政結案；專案行政結案也不等於長期效益已實現。
+2. PM² 將「適合用途」納入交付品質目標，補足只對照規格的狹窄判定；但「fit for purpose」仍需具體需求、品質標準及使用情境才能操作化。
+3. RfC 的暫時接受是明確的中間狀態，證明完成狀態可分階段，不應只有二元的完成／未完成。
+4. NASA V&V 與 PM² 互相補充：前者區分規格符合與目的達成；後者進一步展示交付接受、轉移、階段核准與行政結案的治理流程。
+5. 仍未取得實際專案紀錄，因此目前只能說明方法論如何要求，不可推論實務必然照做或必然有效。
