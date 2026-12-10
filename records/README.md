@@ -15,10 +15,11 @@
 | [2026-12-11 主線恢復與 llama.cpp 紀錄更正](2026-12-11_MAINLINE_RETURN_AND_LLAMA_LOG_CORRECTION.md) | 狀態更正 | 區分舊日誌快照與後續已完成事項 |
 | [2026-12-11 PILOT-10 主張單位化與衝突案例 checkpoint](2026-12-11_PILOT10_CLAIM_UNITIZATION_AND_CONFLICT_CASES.md) | 研究 checkpoint | CCU／MCU、案例來源與方法修正 |
 | [2026-12-11 llama.cpp 乾淨 checkout checkpoint](2026-12-11_LLAMA_CPP_FRESH_CHECKOUT_CHECKPOINT.md) | 實驗 checkpoint | 同機乾淨 checkout 的有限重建驗證 |
+| [2026-12-11 PILOT-10 smoke／CCU／文件治理更新](RESEARCH_LOG.md#L2126) | 歷史日誌新增段落 | 11 個 smoke blocks、CCU 評分修正與文件治理後續 |
 
 ## 歷史與變更
 
-- [研究紀錄索引](RESEARCH_LOG_INDEX.md) — 65 個主要章節的行號導覽。
+- [研究紀錄索引](RESEARCH_LOG_INDEX.md) — 68 個主要章節的行號導覽（含 2026-12-11 後續 PILOT-10 與文件治理更新）。
 - [研究紀錄總表](RESEARCH_LOG.md) — 長期日誌原文，保留當時判斷；部分中途快照已被後續更正。
 - [2026-12-10 決策交接更新](2026-12-10_DECISION_HANDOFF_UPDATE.md) — HADH 方法修訂。
 - [2026-12-10 參照基準與目標更新](2026-12-10_REFERENCE_CRITERIA_UPDATE.md) — 差異與判定概念修訂。
