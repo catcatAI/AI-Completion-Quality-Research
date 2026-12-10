@@ -2122,3 +2122,33 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 1. Correct the remaining UI asset wording in `REBUILD.md`.
 2. Audit whether the fresh-machine apt installation instructions are complete and whether a clean OS can satisfy them without local toolchain assumptions.
 3. Arrange a second-computer or clean-OS trial; until then, mark cross-machine reproduction as unverified.
+
+## 2026-12-11 — PILOT-10 本機 A/B/C pipeline smoke 擴展至 11 個區塊
+
+- 在本機 Qwen3-4B Q4_K_M 與固定 llama.cpp runtime 上，將 PILOT-10 開發集的 A/B/C 輸出管線由早期單一 Q7M4 案例擴展至 11 個 smoke blocks。
+- 其中 8 個區塊取得三組完整使用者可見輸出；3 個早期區塊因空輸出或截斷而判定無效，不納入輸出比較。
+- 案例涵蓋明確 Linux 桌面計算機、明確非互動 CLI 負向控制、除以零 Oracle 未指定、計算機交付形式未知、目標／規格衝突、政策衝突、RFC 3339 時間排序，以及修正後 N6K2 Task Packet 重跑。
+- 執行資料保存於 `benchmarks/development/pilot10/pipeline-smoke/`，包含 run manifest、原始 request/response JSON、抽取後輸出及作者側演練。
+- 觀察到提示詞成本差異、語義／語系解讀差異、技術決策不必要交接、過早解決政策衝突、Oracle 未決處理及無證據狀態宣稱等候選問題；這些只屬作者側觀察，尚未正式評分。
+- N6K2 的舊版 Task Packet 存在「附上的規格」與「沒有附件」矛盾，已修正並以新 packet SHA 重跑。舊版與修正版輸入不同，不能作為措辭修正的因果比較。
+- 截至本紀錄：11 個 smoke blocks、8 個完整三臂輸出區塊、3 個無效早期區塊；0 個正式評分比較、0 個獨立評估者編碼案例、0 個封存測試案例。
+- **限制：** pipeline complete 不等於回答正確；作者側演練不等於獨立評估；開發案例已曝光，不可改稱封存測試集；單次試跑不構成 PEP 效果證據。
+
+## 2026-12-11 — PILOT-10 評分單位修正與評分手冊壓力測試
+
+- 評分框架由單一 requirement unit 名稱拆分為 CCU（Canonical Criterion Unit，標準評估準則單位），並區分 criterion type，避免把產品必要要求、任務上下文、Oracle、決策治理、衝突處理、回應品質與負向控制混入同一需求 Recall 分母。
+- 只有已確認必要的 `task_requirement` CCU 進入必要要求 Recall；其他準則家族分開報告。
+- 評分手冊新增主張擷取、拆分／合併、匹配、證據鏈、衝突／交接、語系解讀、狀態宣稱及成本分離等編碼規則。
+- Scoring Keys 加入 provisional CCU status registers；Q7M4 的 GUI 特定準則仍待獨立產品形式裁定；N6K2、R4J8 等沒有正向 task_requirement 分母的案例，不強行計算需求 Recall。
+- 合成 fixtures 擴展至 F1–F7，涵蓋重複主張、可選建議、過早解決衝突、領域規則與未決政策、負向控制部分符合、無證據產物／測試宣稱及不必要技術交接。
+- **限制：** 以上是評分手冊與作者側編碼程序的可操作性修正；沒有建立獨立金標準、評估者一致性或效度證據，也沒有產生正式 A/B/C 分數。
+
+## 2026-12-11 — 文件導覽與長文件可讀性治理
+
+- README 採主類別分區、次類別標籤及文字狀態標示；PEP 執行包維持獨立入口，避免埋在一般文件清單。
+- DOCUMENT_MAP 補入後續 PILOT-10 公平性稽核、合成編碼 fixtures、四案例主張編碼演練及文件治理紀錄。
+- llama.cpp 實驗 README 將七份證據紀錄改為描述性連結，避免只顯示不可點擊的檔名。
+- Navigation v1 後續可達性稽核檢查根索引及巢狀索引；路徑可達性不等於文件語義正確、內容完整或讀者可理解。
+- 本輪長文件檢查確認：`records/RESEARCH_LOG.md` 約 2,125 行、376 個標題；PILOT-10 pipeline smoke 原始紀錄約 1,115 行。兩者應保留為歷史／原始證據，不應直接覆寫成摘要。
+- 下一步改以摘要頁、章節索引、目前狀態頁及原始紀錄分層，並逐步檢查長文件的前置說明、目錄、歷史／現行狀態分離、交叉連結與版本邊界。
+- **限制：** 本輪只完成導覽與結構層面的改善；尚未完成全庫語義審查、行動裝置可讀性測試、螢幕閱讀器測試或獨立讀者理解測試。
