@@ -328,3 +328,22 @@
 - 需確認最終 head 的 Windows CI/job 執行情況及完整測試結果。
 - 需還原早期 runtime code 變更被移除的決策鏈與人類／AI 貢獻比例。
 - 不把 Qwen Code review bot 的 finding 數直接當成真實缺陷數；需逐條核對及追蹤處置。
+
+
+## 2026-12-10 — GHACT-01 第五輪：建立事件級登錄表
+
+### 新增資料表
+- 新增 `case_studies/GHACT_EVENT_REGISTER.md`。
+- 以事件為單位登錄 MERIT、GOOSE、QWEN 三個候選專案的 11 個事件列，分別記錄來源分類、證據等級、事件狀態、完成判定與缺失證據。
+- 登錄表明確禁止把未披露事件算成人類主導、把 co-author 當作 AI 主導、把 Bot review 無 findings 當作無缺陷、把 PR merged／release／CI／coverage 單獨當成目的完成。
+- 初步建立五個可比方向：提案品質與實際完成、AI coder 到 AI reviewer 到 follow-up repair、多 provider 路徑覆蓋、局部交付與原始目的、持續性 Agent 維護。
+
+### README 更新
+- 增加 GHACT 事件級登錄表入口。
+- 將案例蒐集狀態改為「探索性候選已登錄，尚未形成代表性樣本」。
+
+### 狀態
+- 已建立三個專案、11 個事件列的探索性登錄；事件列不是獨立樣本數，部分列屬同一事件鏈。
+- 未建立人類／AI 成效率，未做統計檢定或因果分析。
+- 目前最強的完成性案例是 Qwen PR #16669：文件 PR 完成並發布，但原始 Issue #11929 仍開啟且使用者端重測未知。
+- 下一步優先補齊原始 CI、後續缺陷、Issue/PR 狀態變化及可確認的人類主導對照事件。
