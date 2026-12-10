@@ -1,0 +1,20 @@
+# Rebuildable outputs and large model weights
+/build/
+/toolchain/
+/models/*.gguf
+/models/*.gguf.part
+/src/llama.cpp/
+/debs/
+/logs/*.log
+/logs/*.txt
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+
+# Keep reviewed experiment records and sanitized JSON evidence under experiments/.
+
+# Raw responses may contain machine-local model paths; keep only sanitized evidence.
+/experiments/*response*.json
+/experiments/tool-roundtrip-step*.json
