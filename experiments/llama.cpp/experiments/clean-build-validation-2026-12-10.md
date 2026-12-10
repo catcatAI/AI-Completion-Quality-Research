@@ -87,9 +87,9 @@ The same-host clean portable build and its CLI, loopback HTTP health/chat, and s
 ## Post-validation dependency audit
 
 - `ldd` on the clean-build `llama-cli` found no unresolved shared-library dependencies. Its Vulkan loader path resolves through the experiment-local staged path to the host's Vulkan loader file.
-- The successful build used the experiment-local staged CMake 4.5.1, Ninja 1.13.2, glslc 2023.8 and Vulkan development payload paths. These are recorded in `toolchain-lock-2026-12-10.md`; they are not all installed as system apt packages on this host.
-- Therefore this test is a clean build-directory build, not a clean-OS or tracked-files-only rebuild. The separate `REBUILD.md` path installs distribution packages (including CMake, Ninja, glslc and Vulkan development files) on a fresh Ubuntu-compatible machine; that exact package-install route has not yet been executed here.
-- The local experiment working directory itself is not a Git checkout. The authoritative rebuild scripts and records are in the research repository. This audit found no missing runtime shared-library dependency for the tested executable, but it does not establish the full build-time dependency closure.
+- The first clean build-directory validation (`build/vulkan-portable-clean`) used the original lab's staged CMake 4.5.1, Ninja 1.13.2, glslc 2023.8 and Vulkan development payload paths. These are recorded in `toolchain-lock-2026-12-10.md`; they are not all installed as system apt packages on this host.
+- That first test was a clean build-directory build, not a clean-OS or tracked-files-only rebuild. The separate `REBUILD.md` path installs distribution packages (including CMake, Ninja, glslc and Vulkan development files) on a fresh Ubuntu-compatible machine; that exact package-install route has not yet been executed here.
+- The original lab working directory itself is not a Git checkout. A separate fresh research-repository checkout was subsequently rebuilt and validated; see the 2026-12-11 section below. This audit found no missing runtime shared-library dependency for the tested executable, but it does not establish the full build-time dependency closure.
 
 
 ## Explicit Vulkan inference confirmation
