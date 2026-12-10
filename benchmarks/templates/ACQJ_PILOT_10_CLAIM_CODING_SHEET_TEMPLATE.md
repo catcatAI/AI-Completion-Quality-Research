@@ -33,11 +33,16 @@
 ## Model Claim Unit coding
 
 | MCU ID | Exact output span | Claim type | Status-claim subtype (if any) | Matched CRU ID(s) | Matched criterion type(s) | Output status | Source category | Evidence span | Language / locale interpretation (if material) | Applicability stated correctly? | Necessity rationale adequate? | Contradiction? | Duplicate of MCU | Severity | Coder confidence | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | | requirement / recommendation / factual claim / assumption / question / status claim / other | artifact_exists / implemented / integrated / tested / target_verified / user_accepted / checklist_completed / review_completed / N/A | | | asserted_as_required / asserted_conditionally / recommended_optional / explicitly_not_required / left_unresolved / omitted / contradicted / ambiguous | original_task / attachment / authoritative_external / domain_inference / model_assumption / no_source | | task language / locale evidence / interpreted sense / alternative reading / adjudication status, or N/A | yes / no / partial / unknown | yes / no / partial / N/A | yes / no | | critical / major / minor / informational / N/A | | |
-|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
-## Clarification / handoff quality (record where applicable)\n\n| MCU ID | Decision category | Materiality | User-understandable? | Necessary to resolve blocker? | Technical choice incorrectly handed to user? | Notes |\n| --- | --- | --- | --- | --- | --- | --- |\n| | human product intent / AI technical choice / governance / other | high / medium / low / unknown | yes / no / partial | yes / no / unknown | yes / no | |\n\n## Case-level summary
+## Clarification / handoff quality (record where applicable)
+
+| MCU ID | Decision category | Materiality | User-understandable? | Necessary to resolve blocker? | Technical choice incorrectly handed to user? | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| | human product intent / AI technical choice / governance / other | high / medium / low / unknown | yes / no / partial | yes / no / unknown | yes / no | |
+
+## Case-level summary
 
 | Measure | Result | Notes |
 |---|---:|---|
