@@ -366,3 +366,41 @@ ComplexBench 8 題 pilot 的第一輪語義覆核見 [CCDR_TASK_SAMPLE_REGISTER.
 - 超長輸入不必然對應大量評分點，評分點數也不必然代表完整要求覆蓋（Task 679）。
 
 因此新增四個獨立覆蓋概念：指令要求覆蓋、評分問題覆蓋、依賴關係覆蓋、結果判定覆蓋。不得用 scoring question 數直接代替原子要求數，也不得用 dep 邊數直接當作依賴難度。
+
+
+## 14.9 更正：依賴傳遞閉包是資料契約，不是評估器遞迴責任
+
+**撤回 14.7 對官方 aggregation.py 的原始疑慮。** 官方論文 §4.2 明確定義：
+- 對 Chain，後續任務的所有評分問題依賴前序任務的評分問題；
+- 對 Selection，分支內所有評分問題依賴正確分支的選擇結果；
+- 最終公式為 (r'_q = r_q land igwedge_{p\in Dep(q)} r_p)。
+
+Figure 5 的依賴表也把所有上游前置問題列入 Dep(q)，不是只列直接父節點。因此官方 aggregation.py 使用原始 point_judges 逐一檢查 dep 清單，是符合該資料契約的實作；它不需要自己遞迴展開圖。先前將「不遞迴」判為 evaluator bug，屬於研究者誤讀，應撤回。
+
+### 14.10 全資料集依賴清單完整性檢查
+
+對官方英文資料快照（1,150 tasks、5,297 scoring questions、2,915 dep references）逐題檢查：每個節點的 dep 清單是否已包含其所有 dep 祖先（排除 self-loop 後計算）。
+
+- 具有依賴的評分問題：2,129。
+- 找到 **1 個節點**未列出其傳遞祖先：Task 69 / point 1。
+- Task 69 的 point 1 依賴 point 4；point 4 依賴 point 0；但 point 1 的 dep 只有 [4]，未包含 [0]。
+- 這表示該資料列的 dep 清單不符合論文 Figure 5 所示的完整前置集合格式。由於 point 0 的失敗理應透過 point 4 阻止 point 1，缺少 point 0 可能讓 point 1 在 point 0 失敗時仍獲得通過判定。
+- 此項是**資料 dep 完整性缺口**，不是 aggregation.py 未遞迴的缺陷。
+
+### 14.11 自我依賴標註與漏失的前置條件
+
+全資料集找到 4 條 self-loop，涉及 3 個任務：
+- Task 182 / point 3：point 3 depends on itself；問題要求在英文單字後加 emoji，語義上可能應依賴先前的英文翻譯（point 2）。
+- Task 412 / point 4：point 4 depends on itself；問題要求在歷史背景後介紹旅遊策略，語義上可能應依賴歷史背景項（point 3）。
+- Task 412 / point 5：point 5 depends on itself；問題要求在旅遊策略後介紹附近美食，語義上可能應依賴旅遊策略項（point 4）。
+- Task 686 / point 1：point 1 depends on itself；問題要求判定無錯後輸出指定句，語義上應依賴 point 0 的無錯判定。
+
+這些 self-loop 不會讓現有 aggregation.py 遞迴，也不會自動改變自身原始判定；真正的問題是它們沒有表達必要的前置條件，可能使下游項目未被正確 gating。以上「可能應依賴」是按任務文字與論文 Chain 定義作出的語義判讀，需保留原始資料並標記為待作者確認，不直接修改官方 benchmark。
+
+### 14.12 依賴深度統計的限制更新
+
+先前 14.8 的深度分布是把 4 條 self-loop 刪除後，對剩餘已標註邊計算的圖論深度。由於 self-loop 可能取代漏標的真實前置邊，Task 182、412、686 的實際依賴深度會被低估。因此：
+- 保留既有數值作為「原始 dep 標註圖（刪除 self-loop 後）」的描述統計；
+- 不再把它當作經語義修復後的任務依賴深度分布；
+- 在任何難度分析前，先對異常任務建立人工修訂副本，並與官方原始資料並列；
+- 目前只確認 1 個傳遞祖先缺漏及 4 個 self-loop，尚未證明其他任務 dep 在語義上全部正確。
