@@ -2251,3 +2251,13 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 此差異可能是舊 rehearsal 摘要錯誤或輸出來源版本不一致；目前沒有 raw response JSON 可據以解決，故標記為未決來源差異，不推測原因。
 - 本輪仍是作者側編碼，無正式分數、獨立評估或可靠性結論。
 - **覆蓋更新：** 八個完整 smoke blocks 中已有 3 個結構化 MCU／CCU 演練（P8C3、T5R1、L2V9），其餘 5 個待處理；獨立 evaluator coding 仍為 0。
+
+## 2026-12-11 — Q7M4 Run 4 結構化 MCU／CCU 編碼演練
+
+- 以 Q7M4 Run 4 A/B/C archived outputs 及 provisional Scoring Key 建立 `pipeline-smoke/Q7M4_RUN4_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md`。
+- 分開編碼 Linux desktop target、GUI product-form inference、四則運算、使用者輸入、結果顯示、錯誤回饋，以及 history／engineering functions／cloud sync 三項 negative controls。
+- A/B 正確保留 Linux 桌面與明示功能；Tkinter 是可接受技術實現，不是使用者指定的必要技術。
+- C 保留任務主要功能，但把已明示的 Linux desktop target 重新開放為未知，並將普通 UI 設計提升為人類意圖／明確授權決策；這是目標環境偏離及不必要交接候選。
+- GUI 是否由「Linux desktop calculator」隱含必要仍維持 R2 unresolved，不能因 A/B 選用 Tkinter 就把 GUI 升格成 confirmed gold。
+- 本輪是作者側編碼，沒有正式分數或獨立評估結果。
+- **覆蓋更新：** 八個完整 smoke blocks 中已有 4 個結構化 MCU／CCU 演練（P8C3、T5R1、L2V9、Q7M4），其餘 4 個待處理；獨立 evaluator coding 仍為 0。
