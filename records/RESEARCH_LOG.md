@@ -2376,3 +2376,16 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 新增 preflight contract、CI report，更新 tools README、PILOT-10 README 及 current status。
 - **證據界線：** 這證明 schedule/preflight 的本地程式行為，不證明模型請求執行、HTTP identity check、exact raw request/response retention、headers/status、timeout/429/5xx/partial-body failure injection、retry lineage、crash recovery、artifact inventory、盲化包或 OS-account custody separation。沒有進行模型請求，沒有新增模型輸出或正式分數。
 - **Gate 不變：** G10-03 partial；G10-07 not passed；G10-08 not passed；G10-12 not started。正式比較仍未達啟動門檻。
+
+
+## 2026-12-11 — 研究主線恢復：跨領域完成定義第二輪蒐集與綜合分析
+
+- 使用者指出近期工作可能只顧 PILOT-10 執行環境、條件與 Runner，忽略研究主線。本次重新讀取根 README、R0、問題定義、完成性分類、完成定義總登錄表、CCDR、CCSH、CIGH、TEIA/HADH、GHACT 與評估方法文件，確認 PILOT-10 是 PEP 候選比較分支，不代表整個 ACQJ 研究。
+- 新增第二輪跨領域來源：CON-001 Western Australia Finance TG009 建築 commissioning/handover；EDU-001 TEQSA 學習成果評量；MED-001 WHO 治療療程完成；MED-002 Ireland NCCP AML end-of-treatment；AI-001 NIST AI RMF（僅 AI lifecycle 邊界參照，不是完成定義）。
+- 新增 [跨領域完成定義第二輪蒐集與主線綜合分析](../research/CROSS_DOMAIN_COMPLETION_DEFINITION_SYNTHESIS_2026-12-11.md)，比較 Scrum、NASA V&V、PM²、建築、教育、醫療、藝術、研究及 AI lifecycle。
+- 初步發現：不同來源未必互相矛盾，可能判定不同完成對象、主張、範圍、判定權、證據與時間；程序結束不等於結果達成；交付／接受不等於長期有效；時間與後續責任需進入完成主張描述。
+- 提出候選「完成主張最小描述」欄位：對象、主張、範圍、判定權、證據、時間、結果。此為待反例檢驗的分析架構，不是正式標準，不修改 ACQJ-STD-02。
+- 新增下一輪研究主線：跨領域標籤試編碼；直接蒐集 AI／Agent 的 task success、grader、stop condition、partial success、retry、human approval、environment state 與 deployment outcome；規範—實務配對；反例測試。
+- 更新根 README、research README、完成定義登錄表與索引、DOCUMENT_MAP、RESEARCH_CURRENT_STATUS，明確把研究主線與 PILOT-10 分支／基礎設施分開。
+- **本次沒有新增 Runner 功能。** Runner 0.4 的 20/20 CI 狀態維持不變，僅是研究可重現性支援，不提升研究結論成熟度。
+- 限制：本輪新增來源仍是探索性來源抽取，不代表建築、教育、醫療或 AI 領域的完整普查；制度文件不等於實際採用或執行證據；AI-001 不是 AI 完成定義。
