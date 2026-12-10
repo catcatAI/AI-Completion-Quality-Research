@@ -141,7 +141,7 @@
 | [PILOT-10 獨立審查交接包](benchmarks/ACQJ_PILOT_10_INDEPENDENT_REVIEW_PACKET.md) | 審查材料 | Review-ready / pending review | 集中提供 A/B/C 提示詞、評分手冊及 10 個開發案例的版本識別與獨立審查問題 |
 | [PILOT-10 Task Packet 洩漏與共同邊界稽核](benchmarks/development/pilot10/TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md) | 公平性稽核 | Exploratory / author-side | 十份 Task Packet 的共同執行邊界及 evaluator metadata 洩漏結構檢查 |
 
-[開發候選處置與早期試點規程可用性稽核](benchmarks/development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md) — 16 個候選的第一輪處置及五份早期原始規程檔不可取得的 provenance 限制。
+[開發候選處置與早期試點規程可用性稽核](benchmarks/development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md) — 16 個候選的第一輪處置，以及五份早期原始規程的歷史 commit 核驗與初次 404 判斷更正。
 
 | 文件 | 副類 | 狀態 | 用途 |
 |---|---|---|---|
