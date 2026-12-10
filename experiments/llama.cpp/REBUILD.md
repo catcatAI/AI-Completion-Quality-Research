@@ -51,7 +51,7 @@ The source script checks out commit `e571a692a21a9588bbd591c1f730f77cb2d8e963`. 
 bash scripts/download-model.sh
 ```
 
-The model is not stored in Git because it is approximately 2.5 GB. The script downloads the pinned public file and rejects it if size or SHA-256 differs from the manifest.
+The model is not stored in Git because it is approximately 2.5 GB. The script downloads the pinned public file and rejects it if size or SHA-256 differs from the manifest. If you keep the model on another drive and link it into `models/`, the integrity check follows the symlink and verifies the target file.
 
 ## 5. Run the smoke tests
 
