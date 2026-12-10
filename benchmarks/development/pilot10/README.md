@@ -21,3 +21,12 @@
 3. Pilot-code the scoring manual on these outputs only after A/B/C runs; preserve disagreements and unresolved items.
 4. Add further development cases covering explicit target/specification conflict, dependent omissions, domain-inferred requirements, true policy conflict and condition-sensitive pairs.
 5. Do not create or label sealed cases from any material already seen by the prompt author or tested models.
+
+| N6K2 | PILOT-01 T4 | [Task Packet](task-packets/N6K2.md) | [Scoring Key](scoring-keys/N6K2.md) | Explicit Linux desktop goal versus Web-only spec conflict |
+| R4J8 | PILOT-08 G2 | [Task Packet](task-packets/R4J8.md) | [Scoring Key](scoring-keys/R4J8.md) | Synthetic same-scope policy conflict; retain unresolved status |
+
+## Scoring procedure update
+
+The evaluator manual now contains explicit claim extraction and requirement-unitization rules (CRU vs MCU), including split/merge rules, matching, evidence-chain fields, deduplication and conflict/handoff coding. This is still a draft; it has not been pilot-coded by independent evaluators.
+
+Current count: 6 of 16 candidates packetized; 6 provisional keys; zero independent reviews; zero A/B/C runs; zero sealed cases.
