@@ -2018,3 +2018,5 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 結論：已修正環境腳本與建置配置問題，證明乾淨 configure 成功；尚未證明完整乾淨建置、乾淨二進位 smoke tests 或跨機重建。不得提前標記完成。
 
 補充建置輸入控制：檢查固定 llama.cpp commit 的 `ui/apps/chat/CMakeLists.txt` 與 `scripts/ui-assets.cmake` 後，確認 shallow checkout 預設會允許從 Hugging Face bucket 取用 `latest` 預編譯 UI。由於本研究 server launcher 固定使用 `--no-webui`，且測試只需要 CLI／HTTP API，portable build 已明確設定 `LLAMA_BUILD_UI=OFF`、`LLAMA_USE_PREBUILT_UI=OFF`，避免把未固定的遠端 UI 資產納入實驗建置輸入。CMake configure 已重新成功，Cache 確認兩項均為 OFF；完整 build 仍待資源允許後續跑。
+
+補充驗證：portable clean-build 的 `llama-ui-assets` target 在 `LLAMA_BUILD_UI=OFF`、`LLAMA_USE_PREBUILT_UI=OFF` 下獨立執行成功，產生 0 embedded assets，未下載 HF bucket 的 `latest` UI。此 headless 設定符合本研究只測 CLI／HTTP API、server 固定 `--no-webui` 的範圍；不代表內建 Web UI 已建置或可用。
