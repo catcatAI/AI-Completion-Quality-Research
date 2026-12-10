@@ -29,7 +29,7 @@ Coverage:
 
 ## 2. What these rehearsals establish
 
-They establish that an author-side reader has qualitatively inspected the available outputs and recorded candidate observations, such as:
+They establish that an author-side reader has qualitatively inspected the available arm-labelled convenience copies and recorded candidate observations, such as:
 - preservation or substitution of the intended target;
 - unnecessary technical handoff;
 - correct or premature handling of unresolved oracle / policy decisions;
