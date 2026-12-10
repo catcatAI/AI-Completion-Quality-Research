@@ -39,9 +39,11 @@ def extract_wrapped_prompt(path: Path, markers: tuple[str, str]) -> str:
     return prompt
 
 
-def api_json(url: str, api_key: str, payload: dict | None = None, timeout: int = 300):
+def api_json(url: str, api_key: str | None, payload: dict | None = None, timeout: int = 300):
     data = None if payload is None else json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    headers = {"Authorization": f"Bearer {api_key}"}
+    headers = {}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
     if payload is not None:
         headers["Content-Type"] = "application/json"
     request = urllib.request.Request(url, data=data, headers=headers)
@@ -58,7 +60,8 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=1010)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--base-url", default="http://127.0.0.1:18085")
-    parser.add_argument("--api-key-file", type=Path, required=True)
+    parser.add_argument("--api-key-file", type=Path, default=None)
+    parser.add_argument("--thinking-mode", choices=["off", "on", "server-default"], default="off")
     parser.add_argument("--model", default="Qwen3-4B")
     parser.add_argument("--max-tokens", type=int, default=1024)
     parser.add_argument("--temperature", type=float, default=0.2)
@@ -78,9 +81,11 @@ def main() -> int:
     for directory in (raw_dir, input_dir, blind_dir):
         directory.mkdir(parents=True, exist_ok=True)
 
-    api_key = args.api_key_file.read_text(encoding="utf-8").strip()
-    if not api_key:
-        parser.error("API key file is empty")
+    api_key = None
+    if args.api_key_file is not None:
+        api_key = args.api_key_file.read_text(encoding="utf-8").strip()
+        if not api_key:
+            parser.error("API key file is empty")
 
     b_prompt_path = repo / "benchmarks/frozen/ACQJ_PILOT_10_B_ARM_GENERIC_0.1.md"
     c_prompt_path = repo / "benchmarks/frozen/ACQJ_PILOT_10_C_ARM_PEP_0.1.1-draft.md"
@@ -151,6 +156,8 @@ def main() -> int:
                     "max_tokens": args.max_tokens,
                     "stream": False,
                 }
+                if args.thinking_mode != "server-default":
+                    payload["chat_template_kwargs"] = {"enable_thinking": args.thinking_mode == "on"}
                 request_record = {
                     "run_id": run_id,
                     "case_id": case_id,
