@@ -95,7 +95,60 @@
 - 限制：研究聚焦功能需求，非功能需求不在範圍；多模型配置同時包含模型數量與跨模型整合，無法獨立估計「模型多樣性」的因果效果。部分人類評估是探索性學術樣本；AI-only requirements 的合理性評估與 prototype 評估不等於真實客戶長期驗收。論文指出需更多消融、跨產業及專業利害關係人驗證。
 - 方法提醒：自動語義相似度可能把 ground truth 未涵蓋但有價值的新要求算成 false positives；因此需求評估必須允許「合理新增要求」類別，不可把與既有清單不相似一律視為錯誤。
 
+
+
+### CIGH-LIT-009 — From benchmarks to deployment: a comprehensive review of agentic AI evaluation
+
+- 作者：Tanzila Kehkashan、Muhammad Abdullah、Ahmad Sami Al-Shamayleh、Nikola Ivković、Nor Azman Ismail、Sharifah Sakinah Syed Ahmad、Abdul Rehman 等。
+- 出版：Artificial Intelligence Review，2026-04-24，Volume 59, Article 167。
+- DOI／原文：https://doi.org/10.1007/s10462-026-11571-0
+- 研究方法：系統性回顧；選取 15 個多步驟 Agent benchmark，依 2021–2025 發表、互動深度、社群採用與領域覆蓋等標準納入；由 89 篇符合資格的論文經品質評估後保留 52 篇支持分析。
+- 主要發現：作者指出 benchmark 任務成功與實際部署可行性之間有落差。其 15 個 benchmark 分析中，0/15 將安全／資安納入正式評分，0/15 在主要評估協定納入成本效率，13/15 主要依賴二元成功指標；並指出測試通過不能充分代表維護性、資安、成本、規劃一致性及工作流程整合。
+- 對 ACQJ/CIGH/CCSH 的用途：支持把「局部任務成功」「過程品質」「部署適用性」「端到端整合」「成本與安全」分層記錄；可用來檢查 benchmark 是否把完成定義縮減為可自動測試的部分。
+- 限制：這是對特定 15 個 benchmark 的選擇性回顧，不代表所有 benchmark；作者的 benchmark 納入標準與評分框架本身仍可被檢驗。0/15 的數字只表示該回顧所選 benchmark 的主要評估協定未把相關維度納入正式評分，不代表 benchmark 完全沒有任何安全或成本測試。作者也指出環境非決定性、協定文件不足與高昂評估成本會影響重現性。
+
+### CIGH-LIT-010 — Automated Software Requirements Elicitation: A Systematic Mapping Study
+
+- 作者：Safaa Eltahier、Sumaia Mohammed Al-Ghuribi、Mawal A. Mohammed、Imtithal Saeed。
+- 出版：Information，2026-08-13，17(8), 777。
+- DOI／原文：https://doi.org/10.3390/info17080777
+- 研究方法：依 PRISMA 2020 與系統性映射程序，從五個資料庫及補充追溯搜尋中整理 2021–2025 年 74 篇同儕審查研究；研究 protocol 預先登錄 OSF。
+- 主要發現：74 篇均自動化需求相關資訊的識別；38 篇（51%）進一步結構化；17 篇（23%）做需求整合／去重／排序／追蹤；只有 6 篇（8%）把利害關係人驗證設計進流程。77% 使用自建或自行收集資料集，工業驗證僅 14%，非功能需求覆蓋亦偏斜。研究亦指出部分傳統微調 Transformer 在特定逐項任務仍可勝過大型生成模型，不能把「模型較大」直接等同「需求擷取較好」。
+- 對 CIGH 的用途：提供需求從識別→結構化→整合→人類確認的階段漏斗；CIGH 應將「找出候選需求」與「形成經確認的規格」分開，並追蹤 AI 把多少分析工作真正完成、多少只是轉交人類。
+- 限制：此研究的操作定義將需求 elicitation 限定於從文本來源識別／整理需求；排除主要目的為生成全新需求文字、分類既有清單或互動式對話的研究。因此不能把 8% 解讀為所有 AI 系統的人類確認率，也不能直接用來判斷 Agent 是否已完成實作。77% 自建資料集限制跨研究比較；工業驗證比例也依該研究的納入與編碼標準。
+
+### CIGH-LIT-011 — Debt Behind the AI Boom: A Large-Scale Empirical Study of AI-Generated Code in the Wild
+
+- 作者：Yue Liu、Ratnadira Widyasari、Yanjie Zhao、Ivana Clairine Irsan、Junkai Chen、David Lo。
+- 日期：2026-03-30 首次提交，2026-10-13 更新至 v3；arXiv:2603.28592（預印本）。
+- 原文：https://arxiv.org/abs/2603.28592
+- 研究方法：建立 302,600 筆經驗證的 AI-authored commits，來自 6,299 個 GitHub repositories、五種 AI coding assistants；比較 commit 前後靜態分析結果，追蹤所引入問題直到最新 repository revision。
+- 作者報告：識別 484,366 個問題，其中 code smells 佔 89.3%；不同 assistant 的 7.5%–14.8% commits 至少引入一項問題；追蹤到的 AI 引入問題中，22.7% 在研究觀察到的最新版本仍存在。
+- 對 ACQJ/CCSH 的用途：提供交付後的縱向品質證據；提醒「程式碼已合併／功能已通過」不能代表後續品質成本已消失。應追蹤缺陷是否修復、持續存在、被擴大或引發後續維護。
+- 限制：靜態分析能辨識特定類型的 code smells、correctness 與 security signals，不能涵蓋所有功能、架構、可用性或使用者目的問題；AI commit 身分驗證及分析規則會影響資料集。22.7% 是該資料集已追蹤問題的存活比例，不是 AI 程式碼的整體失敗率，也不代表每項存活問題都造成使用者可見故障。預印本結果仍需獨立重現。
+
+### CIGH-LIT-012 — Echoes of AI: Investigating the downstream effects of AI assistants on software maintainability
+
+- 作者：Markus Borg、Dave Hewett、Nadim Hagatulah、Noric Couderc、Emma Söderberg、Donald Graham、Uttam Kini、Dave Farley 等。
+- 出版：Empirical Software Engineering，2026-06-09，Volume 31, Article 161。
+- DOI／原文：https://doi.org/10.1007/s10664-026-10889-1
+- 研究方法：預先註冊的兩階段受控實驗，共 151 位參與者，95% 為專業開發者。第一階段有／無 AI 協助完成 Java web application 新功能；第二階段由不同開發者在沒有 AI 協助下修改前一階段的程式，並隨機分派。
+- 主要發現：第一階段觀察到 AI 協助的中位完成時間降低 30.7%；但第二階段在後續修改完成時間與程式品質上，未發現顯著差異。研究未找到 AI 協作程式碼在其測試範圍內有系統性較差或較好的可維護性證據。
+- 對 ACQJ/CCSH 的用途：重要反向／限制證據。不能因為 AI 產生程式碼就預設長期維護一定較差；完成性評估應以後續修改與實際品質測量，而不是來源標籤推論。
+- 限制：受控實驗優先控制而非完全真實；只有短期觀察、個人開發者、小型 Java 系統，未研究團隊動態與資安，也未涵蓋大型系統架構或長期演進。作者明確要求更多縱向個案研究。
+
+### CIGH-LIT-013 — Beyond Final Scores: A Systematic Evaluation of Agents for Long-Horizon AI Research and Development
+
+- 作者：Yiwei Li、Wanli Yang、Hexiang Tan、Xiangzhou Huang、Zhengyu Chen、Ziran Li、Borun Chen、Shanglin Lei、Huaisheng Zhu、Hao Tian、Fei Sun、Xunliang Cai、Jingang Wang。
+- 日期：2026-08-13；arXiv:2608.13417（預印本）。
+- 原文：https://arxiv.org/abs/2608.13417
+- 研究方法：評估七個前沿模型於 36 個長時程 AI 研究與開發任務；以 Solution Framing、Execution、Feedback Control 三類規則指標追蹤單次執行過程，並比較跨任務經驗重用。
+- 主要發現：最終分數相近的 run 可能經歷不同的過程瓶頸；Agent 能提出與實作實用改進，但 run 間表現差異大，最佳成果多為既有技術的調整或組合，真正方法創新較少。經驗重用有時有幫助、有時誤導；harness 設計會影響穩定性。
+- 對 ACQJ/CCSH 的用途：支持不能只保存最後產物或最終分數；應記錄每輪假設、實驗、結果、回饋使用、回退與經驗重用，並比較多次 run 的穩定性。
+- 限制：36 個 AI R&D 任務與七個模型是特定研究範圍；規則指標依任務可觀察訊號設計，不等於一般人類研究品質或真實長期科研影響。預印本結果不可外推為所有長期 Agent 任務的能力結論。
+
 ## 2. 初步綜合：已知與未知
+
 
 
 ### 目前可支持的結論
