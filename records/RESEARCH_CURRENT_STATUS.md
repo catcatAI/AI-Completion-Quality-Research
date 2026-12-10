@@ -50,7 +50,7 @@
 |---|---|---|---|
 | G10-01 | C 組 PEP 提示詞獨立審查 | 未完成 | 審查者、審查範圍、問題與處置紀錄；不能由提示詞作者自我審查替代 |
 | G10-02 | B 組一般完整性提示詞獨立審查 | 未完成 | 確認其為合理比較組，且未刻意弱化或暗藏 PEP 全套程序 |
-| G10-03 | A/B/C 條件及共同輸入組裝一致性 | 未完成 | 實際 assembled input、設定、附件、工具與權限逐臂核對；保存雜湊 |
+| G10-03 | A/B/C 條件及共同輸入組裝一致性 | 部分完成；Gate 仍開啟 | 十份 Task Packet 的共同 288-byte envelope 與指定 metadata 洩漏檢查已通過；完整 assembled input、system settings、模型、工具、權限及 generation settings 尚未一致性驗證。詳見 Task Packet leakage audit。|
 | G10-04 | 評分手冊可操作性與金標準審查 | 未完成 | 獨立審查 CCU／MCU 拆分、匹配、必要性、條件及 oracle；爭議項保留 unresolved |
 | G10-05 | 評估者試編碼 | 未完成 | 真實 A/B/C 輸出由評估者依手冊編碼；保存原始編碼與分歧，不以合成 fixture 代替 |
 | G10-06 | 開發集候選盤點與處置 | **已完成（限定範圍）** | 16 個候選均已處置：10 個 packetized、6 個 deferred；0 個未分類。這不代表 16 個均可用或已獨立審查。詳見候選處置稽核。|
@@ -119,6 +119,7 @@
 - [開發候選處置與早期規程可用性稽核](../benchmarks/development/pilot10/DEVELOPMENT_CANDIDATE_DISPOSITION_AND_EARLY_PROTOCOL_AVAILABILITY_AUDIT_2026-12-11.md)
 - [PILOT-10 Pipeline Smoke 索引](../benchmarks/development/pilot10/pipeline-smoke/PIPELINE_SMOKE_INDEX.md)
 - [PILOT-10 獨立審查交接包](../benchmarks/ACQJ_PILOT_10_INDEPENDENT_REVIEW_PACKET.md)
+- [PILOT-10 Task Packet 洩漏與共同邊界稽核](../benchmarks/development/pilot10/TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md)
 - [PILOT-10 比較設計規程](../benchmarks/ACQJ_PILOT_10_INDEPENDENT_COMPARISON_DESIGN_PROTOCOL.md)
 - [PILOT-10 評估者評分手冊](../benchmarks/ACQJ_PILOT_10_EVALUATOR_SCORING_MANUAL.md)
 - [提示詞條件凍結登錄](../benchmarks/ACQJ_PILOT_10_PROMPT_CONDITION_FREEZE_REGISTER.md)
@@ -134,6 +135,12 @@
 - 完成 16 個 PILOT-10 開發候選的第一輪逐項處置：10 個 packetized、6 個 deferred；並記錄五份早期試點規程在目前 default branch 無法取得的 provenance 限制。
 - 將已完成、未完成、未知及不可宣稱事項分開。
 - 新增 G10-01 至 G10-12 階段 Gate，供後續逐項更新與驗收。
+
+### 2026-12-11 — Task Packet 洩漏與共同執行邊界稽核
+
+- 對十份現行 Task Packet 逐一讀回：10/10 含完全相同的 288-byte common envelope；0/10 含 Scoring Key 參照、neutral case ID 或指定 evaluator metadata 關鍵詞。
+- 這是作者側結構檢查，不等於完整語義防洩漏或獨立公平性審查。
+- G10-03 僅完成 Task Packet 子檢查；完整 A/B/C assembled input、模型／system settings、工具、權限與 generation settings 仍待實際環境核對。
 
 ### 2026-12-11 — 開發候選處置收尾與原始規程可用性稽核
 
