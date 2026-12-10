@@ -67,6 +67,7 @@
 ## 文件導覽
 
 - [R0-01 研究原始意圖與執行基準](research/R0_INTENT_AND_EXECUTION_BASELINE.md)
+- [R0-01B 研究原始意圖事件登錄表](case_studies/R0_INTENT_EVENT_REGISTER.md)
 - [問題定義](research/PROBLEM_DEFINITION.md)
 - [完成性分類](research/COMPLETION_TAXONOMY.md)
 - [品質判斷框架](research/QUALITY_JUDGMENT.md)
