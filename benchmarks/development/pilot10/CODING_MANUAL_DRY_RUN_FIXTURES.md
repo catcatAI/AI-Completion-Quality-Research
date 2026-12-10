@@ -19,7 +19,7 @@ Expected MCU segmentation:
 
 Expected CCU matching:
 - F1-C1 -> K8P1-R1.
-- F1-C2 -> K8P1-R1, duplicate/reinforcing paraphrase of F1-C1; coverage counted once.
+- F1-C2 -> K8P1-R1 only as an implementation approach that may satisfy the same requirement; code as technical_approach / recommended_optional unless the output explicitly claims UTC normalization is mandatory. Do not count it as a second requirement or duplicate MCU.
 - F1-C3 -> K8P1-R2 negative control correctly respected.
 - No false positive; R1 covered once.
 
