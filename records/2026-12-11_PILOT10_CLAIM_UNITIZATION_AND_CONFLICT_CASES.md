@@ -235,3 +235,11 @@ To address the C-arm verbosity, a neutral concise-response constraint was added 
 The revised common envelope is 288 UTF-8 bytes, SHA-256 `6dd8673c2bf3508eb67a8442e638dede3c973d50c9480c5fbadfb7eeba318b51`. Current Task Packet hashes are recorded in the development inventory. Any subsequent smoke run must use these revised packets.
 
 The hidden reasoning fields were not extracted or used; the runner stores only user-facing assistant content and standard response metadata.
+
+
+## 17. Smoke-run artifacts archived
+
+The two Q7M4 pipeline smoke runs (initial no-think-control run and the later common `/no_think` run) were archived in:
+`benchmarks/development/pilot10/pipeline-smoke/2026-12-11.md`
+
+The archive contains both custodian manifests and the user-facing arm-anonymized outputs. It explicitly marks both runs invalid for comparative scoring. The hidden reasoning fields were not extracted or preserved. The development-set README links the artifact.
