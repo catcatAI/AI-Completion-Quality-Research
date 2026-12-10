@@ -230,3 +230,24 @@ All ten Task Packets were updated. Current model-facing Task Packet Git blob SHA
 | M5Q6 | `8441c2c465e659f6afa5471012f48d8a92e79987` |
 
 The earlier 213-byte envelope and preceding packet SHAs are historical versions only. Future runs must use the current hashes above and the new envelope hash.
+
+
+## 13. Current status after local runner smoke tests (2026-12-11)
+
+The local runner has performed three Q7M4 A/B/C pipeline smoke blocks:
+1. Initial run without Qwen3 no-think control: all three outputs exhausted 1,024 completion tokens with no user-facing content.
+2. Second run with common `/no_think` suffix and 2,048 completion tokens: A/B produced user-facing content; C was truncated at the cap.
+3. Third run with the revised 288-byte concise common envelope, common `/no_think` suffix and 2,048 completion tokens: A/B produced user-facing content; C was still truncated at the cap.
+
+All three are **invalid for comparative scoring**. The third run and all outputs / manifests are archived in `benchmarks/development/pilot10/pipeline-smoke/2026-12-11.md`.
+
+Current counts:
+- 10/16 candidate cases packetized.
+- 10 provisional Scoring Keys drafted and internally type-audited.
+- 0 independent Scoring Key reviews.
+- 0 actual evaluator pilot-coded cases.
+- 3 local A/B/C pipeline smoke blocks, all invalid for comparative scoring.
+- 0 valid scored A/B/C comparison blocks.
+- 0 sealed-test cases.
+
+The current local Qwen3-4B configuration is not yet suitable for a scored run with the full C-arm PEP prompt at a 2,048-token output cap. Do not increase the cap or change the C prompt silently; register any new generation budget or scoped prompt adapter as a new protocol condition.
