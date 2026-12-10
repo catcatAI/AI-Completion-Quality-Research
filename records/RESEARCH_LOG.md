@@ -1597,3 +1597,40 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - 增加規格過度擴張、oracle 缺失、規格錯誤與共同模式錯誤案例。
 - 可由單一 AI 執行實際計算機核心程式生成及自動化測試，但必須分開記錄程式測試、UI／交互、目標環境及獨立驗收。
 - 獨立評估者、跨模型盲測及真實使用者驗收仍為未完成事項；不可由本輪自評取代。
+
+
+## 2026-12-10 — ACQJ-PILOT-02：直接生成與生成器生成的計算機產物試點
+
+### 實際執行
+- 在本地容器建立一個明確限定範圍的 Python CLI 計算機。
+- A 路徑：直接生成 `direct_calc.py`。
+- B 路徑：生成 `calculator_spec.json` 與 `generate_calc.py`，再產生 `generated_calc.py`。
+- 固定功能：整數／浮點數、四則運算、一元正負號、括號、優先級、除以零錯誤、無效輸入錯誤、stdin／argv 輸入與 stdout／stderr 輸出。
+- 不包含 GUI、歷史紀錄、工程函數或桌面安裝；不得外推為完整桌面計算機。
+
+### 測試結果
+- 共 16 項共用案例：9 個有效算式、7 個無效／不支援算式。
+- A 直接產物：16/16 通過。
+- B 生成器產物：16/16 通過。
+- CLI 冒煙測試：兩者對 `(2+3)*4` 均輸出 20、退出碼 0；對 `1/0` 均輸出明確錯誤、退出碼 2。
+- 檔案 SHA-256 不同，表示表示形式不同；在有限測試集上未觀察到行為差異。不能宣稱普遍等價。
+
+### 受控缺漏注入
+- 複製生成器工作區，刻意從生成規格刪除一元負號運算子，再重新生成。
+- 定向測試中 `1+1` 與 `2*3` 通過；`-3+5` 與 `--4` 失敗。
+- 此試驗展示規格能力清單缺漏可傳遞到生成產物；它是刻意注入，不是自然缺漏發現率測試，也不表示直接生成必然避免缺漏。
+
+### 新增研究資產
+- `benchmarks/ACQJ_PILOT_02_DIRECT_VS_GENERATOR_CALCULATOR_RESULTS.md`
+- `benchmarks/fixtures/acqj_pilot02/direct_calc.py`
+- `benchmarks/fixtures/acqj_pilot02/calculator_spec.json`
+- `benchmarks/fixtures/acqj_pilot02/generate_calc.py`
+- `benchmarks/fixtures/acqj_pilot02/generated_calc.py`
+- `benchmarks/fixtures/acqj_pilot02/test_calc.py`
+- README 已加入結果文件與測試夾具入口。
+
+### 證據限制
+- 同一模型／執行者產生兩條路徑；核心 AST 評估設計高度相似。
+- 單一任務、單次生成、有限測試，沒有統計比較。
+- 本輪只在容器 Python 環境測試，沒有目標 Linux Mint 桌面安裝／GUI 驗收。
+- 沒有獨立評估者、跨模型或真實使用者測試。
