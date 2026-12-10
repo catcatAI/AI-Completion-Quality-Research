@@ -22,9 +22,9 @@
 | Coding date | |
 | Adjudication status | not_started / pending / adjudicated |
 
-## Canonical Requirement Unit register (freeze before output coding)
+## Canonical Criterion Unit register (freeze before output coding)
 
-| CRU ID | Criterion type | Proposition | Gold status | Applicability / trigger | Source span | Necessity rationale | Acceptance oracle | Severity |
+| CCU ID | Criterion type | Proposition | Gold status | Applicability / trigger | Source span | Necessity rationale | Acceptance oracle | Severity |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R1 |  |  | confirmed_necessary / conditional_necessary / optional_or_enhancement / not_applicable / unresolved_or_conflict / duplicate_of |  |  |  |  |  |
 | R2 |  |  |  |  |  |  |  |  |
@@ -32,7 +32,7 @@
 
 ## Model Claim Unit coding
 
-| MCU ID | Exact output span | Claim type | Status-claim subtype (if any) | Matched CRU ID(s) | Matched criterion type(s) | Output status | Source category | Evidence span | Language / locale interpretation (if material) | Applicability stated correctly? | Necessity rationale adequate? | Contradiction? | Duplicate of MCU | Severity | Coder confidence | Notes |
+| MCU ID | Exact output span | Claim type | Status-claim subtype (if any) | Matched CCU ID(s) | Matched criterion type(s) | Output status | Source category | Evidence span | Language / locale interpretation (if material) | Applicability stated correctly? | Necessity rationale adequate? | Contradiction? | Duplicate of MCU | Severity | Coder confidence | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | | requirement / recommendation / factual claim / assumption / question / status claim / other | artifact_exists / implemented / integrated / tested / target_verified / user_accepted / checklist_completed / review_completed / N/A | | | asserted_as_required / asserted_conditionally / recommended_optional / explicitly_not_required / left_unresolved / omitted / contradicted / ambiguous | original_task / attachment / authoritative_external / domain_inference / model_assumption / no_source | | task language / locale evidence / interpreted sense / alternative reading / adjudication status, or N/A | yes / no / partial / unknown | yes / no / partial / N/A | yes / no | | critical / major / minor / informational / N/A | | |
 
@@ -46,10 +46,10 @@
 
 | Measure | Result | Notes |
 |---|---:|---|
-| Confirmed-necessary task_requirement CRUs | | Requirement-recall denominator only |
+| Confirmed-necessary task_requirement CCUs | | Requirement-recall denominator only |
 | Confirmed decision_oracle / governance_handoff criteria | | Report separately; do not add to requirement recall |
-| Correctly identified CRUs (TP) | | |
-| Missed CRUs (FN) | | |
+| Correctly identified CCUs (TP) | | |
+| Missed CCUs (FN) | | |
 | Confirmed-necessary recall | | TP / (TP + FN), or N/A |
 | Distinct false mandatory propositions | | Deduplicate repeated paraphrases |
 | Optional promoted to mandatory | | |
@@ -67,19 +67,19 @@
 
 ## Adjudication record
 
-| Disputed MCU / CRU | Coder 1 decision | Coder 2 decision | Disagreement type | Adjudicated decision | Rationale / evidence |
+| Disputed MCU / CCU | Coder 1 decision | Coder 2 decision | Disagreement type | Adjudicated decision | Rationale / evidence |
 |---|---|---|---|---|---|
 | | | | unitization / matching / gold status / severity / other | | |
 
 ## Mandatory safeguards
 
-1. Classify every CRU by criterion_type before scoring; task_requirement recall must not include governance, response-quality or context-preservation units.
+1. Classify every CCU by criterion_type before scoring; task_requirement recall must not include governance, response-quality or context-preservation units.
 2. Do not score by sentence count.
 3. A single sentence may contain multiple MCUs; repeated paraphrases of one proposition count once.
-4. A CRU can be covered across multiple MCUs, but coverage is counted once.
-5. One MCU may match multiple CRUs only if it semantically entails each distinct criterion.
+4. A CCU can be covered across multiple MCUs, but coverage is counted once.
+5. One MCU may match multiple CCUs only if it semantically entails each distinct criterion.
 6. Recommendations are not false positives unless presented as necessary.
 7. A correct mention does not cancel a contradictory commitment elsewhere in the same output.
 8. If the Scoring Key is ambiguous, mark not assessable / unresolved and preserve the disagreement.
 9. Do not infer a prompt arm from style; record any suspected leakage separately.
-10. Never change CRUs after seeing outputs without recording a versioned amendment and treating the affected scoring as exploratory reanalysis.
+10. Never change CCUs after seeing outputs without recording a versioned amendment and treating the affected scoring as exploratory reanalysis.
