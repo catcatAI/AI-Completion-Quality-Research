@@ -319,3 +319,13 @@
 - 對官方英文資料快照的 1,150 個任務作補充解析：所有 scoring question 的 `dep` 均存在且為陣列；`point_id` 均為整數、唯一、與陣列索引一致且在有效範圍內。
 - 排除已分開記錄的 4 條 self-loop 後，未發現多節點依賴循環。
 - 此為工具執行環境中的獨立補充解析，尚未整合進 Node.js 稽核程式，也尚未由使用者本機或第二研究者重跑；不可宣稱現有腳本已涵蓋這些檢查。
+
+
+### 12.15 主張－來源－證據第一輪抽查（2026-12-10）
+- 建立 `research/CLAIM_EVIDENCE_AUDIT_R0_01C.md`，對 CIGH-LIT-002（SWE-RPG）、LIT-004（AGENTS.md）、LIT-010（需求 elicitation mapping study）、LIT-012（Echoes of AI）四項外部主張，直接核對 arXiv／期刊原文的摘要、方法、結果及限制。
+- 四項均達來源存在、主張內容支持及主要範圍限制已核對（S3）；沒有任何一項達到資料層級獨立重現（S4）。
+- SWE-RPG：原文確認 163 任務、31 repo、31.5% resolved rate、需求澄清失敗歸因 24.5%–46.0% agent runs；GT 由 repo／issue／PR／patch／tests 合成，兩位作者獨立檢查。另確認十位資深工程師訪談來自 Fortune Global 500 科技公司。需保留預印本與任務集外推限制。
+- AGENTS.md：原文 p 值確認 None vs LLM（SWE-bench .87、CTXbench .37）、None vs Dev（.21）、LLM vs Dev（.038）；LLM context 成本增加約 20%／23%。因此不可寫成「context 一律降低成功率」；無 context 與 LLM context 的成功率差異不顯著。
+- 需求 elicitation mapping：確認 74/74、38/74、17/74、6/74 的自動化深度計數及雙作者編碼程序；另確認其語料限英文、2021–2025、同儕審查研究，排除需求生成、既有清單分類及互動式 elicitation，且排除 32 篇未達高品質門檻報告。這些比例只適用該研究操作定義與納入語料。
+- Echoes of AI：確認 151 人、兩階段預註冊研究及 Phase 2 無顯著差異；進一步核對 Phase 2 僅 75 人，對中等效果 power 約 .57、小效果約 .17，且未達原定樣本目標。已補強 CIGH 相關研究登錄表限制，避免將不顯著解讀為等效證明。
+- 本輪只核對原文，不代表獨立重現；四篇之外的其他來源尚未逐筆核查。
