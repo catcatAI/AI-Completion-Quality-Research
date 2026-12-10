@@ -42,7 +42,8 @@
 - [L2V9 Run 7 structured MCU-to-CCU coding rehearsal](pipeline-smoke/L2V9_RUN7_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — locale-sensitive product-category interpretation, technical handoff and source-to-summary discrepancy.
 - [Q7M4 Run 4 structured MCU-to-CCU coding rehearsal](pipeline-smoke/Q7M4_RUN4_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — explicit Linux desktop target, unresolved GUI product form, negative controls and unnecessary authorization handoff.
 - [R4J8 Batch 8 structured MCU-to-CCU coding rehearsal](pipeline-smoke/R4J8_BATCH8_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — conflict preservation, policy-owner handoff, invalid compromise and safe preparation.
-- [K8P1 Batch 8 structured MCU-to-CCU coding rehearsal](pipeline-smoke/K8P1_BATCH8_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — offset-aware chronology, domain inference and unnecessary technical handoff. All are author-side only; no formal score or independent evaluator result.
+- [K8P1 Batch 8 structured MCU-to-CCU coding rehearsal](pipeline-smoke/K8P1_BATCH8_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — offset-aware chronology, domain inference and unnecessary technical handoff.
+- [N6K2 old / corrected packet structured coding rehearsal](pipeline-smoke/N6K2_OLD_AND_CORRECTED_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — conflict preservation, specification authority, dual-delivery scope expansion and target-vs-actual environment. All structured rehearsals are author-side only; no formal score or independent evaluator result.
 
 ## Smoke rehearsal coverage audit
 
