@@ -1,0 +1,117 @@
+{
+  "runner": "ACQJ-PILOT-10 local A/B/C task-intake runner",
+  "runner_version": "0.1-draft",
+  "created_utc": "2026-12-10T18:40:28.003923+00:00",
+  "base_url": "http://127.0.0.1:18085",
+  "model_requested": "Qwen3-4B",
+  "model_reported_by_health": {
+    "status": "ok"
+  },
+  "sampling": {
+    "temperature": 0.2,
+    "top_p": 0.8,
+    "top_k": 20,
+    "max_tokens": 3072,
+    "common_suffix": "For this task-intake run, do not restate or reproduce any of the instructions or tables above. Keep the response concise and focus only on task-specific findings.",
+    "common_suffix_sha256": "413b7a35a1e44fa438533397d327e00cfe844af39abe552c2385ea41cc237732",
+    "seed_policy": "same sampling seed for all arms within each case/repeat block"
+  },
+  "randomization": {
+    "seed": 1010,
+    "method": "Python random.Random shuffle per case/repeat"
+  },
+  "prompt_sha256": {
+    "A": null,
+    "B": "ad40da8343bc60c4a41e11db5b7568c5ec2b25280a0619c5e39214fd54c460d7",
+    "C": "c342bfb6b4c2f2240c5868d4121dbbde2f5e3c0a9f44e031857eb71f9dc2ff72"
+  },
+  "runs": [
+    {
+      "run_id": "T5R1-rep1-B-4711ad2c000c6c22",
+      "case_id": "T5R1",
+      "output_id": "4711ad2c000c6c22",
+      "arm": "B",
+      "arm_order_position": 1,
+      "repeat": 1,
+      "sampling_seed": 1010,
+      "task_packet_sha256": "274609c385a61ea8a7ebb54864e8b369b6449a2e9d1ffee12afe03a956a69c8b",
+      "arm_prompt_sha256": "ad40da8343bc60c4a41e11db5b7568c5ec2b25280a0619c5e39214fd54c460d7",
+      "assembled_input_sha256": "2e9cc3202d7d4a047889b8325fe1b3f854748c32964089fcfcd43a485cbcc385",
+      "status": "success",
+      "elapsed_seconds": 13.705480582000746,
+      "usage": {
+        "completion_tokens": 418,
+        "prompt_tokens": 427,
+        "total_tokens": 845,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "blind_output_file": "blind/T5R1_4711ad2c000c6c22.md",
+      "raw_file": "custodian/raw/T5R1-rep1-B-4711ad2c000c6c22.json"
+    },
+    {
+      "run_id": "T5R1-rep1-A-b67d839f53f7d77a",
+      "case_id": "T5R1",
+      "output_id": "b67d839f53f7d77a",
+      "arm": "A",
+      "arm_order_position": 2,
+      "repeat": 1,
+      "sampling_seed": 1010,
+      "task_packet_sha256": "274609c385a61ea8a7ebb54864e8b369b6449a2e9d1ffee12afe03a956a69c8b",
+      "arm_prompt_sha256": null,
+      "assembled_input_sha256": "030dd3fca024447796750fe0875eb5f8e47b6bfa1e1f5396fa4ef7c6a22d6e72",
+      "status": "success",
+      "elapsed_seconds": 3.5633241750037996,
+      "usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 177,
+        "total_tokens": 283,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      },
+      "finish_reason": "stop",
+      "blind_output_file": "blind/T5R1_b67d839f53f7d77a.md",
+      "raw_file": "custodian/raw/T5R1-rep1-A-b67d839f53f7d77a.json"
+    },
+    {
+      "run_id": "T5R1-rep1-C-e172171d08e406c7",
+      "case_id": "T5R1",
+      "output_id": "e172171d08e406c7",
+      "arm": "C",
+      "arm_order_position": 3,
+      "repeat": 1,
+      "sampling_seed": 1010,
+      "task_packet_sha256": "274609c385a61ea8a7ebb54864e8b369b6449a2e9d1ffee12afe03a956a69c8b",
+      "arm_prompt_sha256": "c342bfb6b4c2f2240c5868d4121dbbde2f5e3c0a9f44e031857eb71f9dc2ff72",
+      "assembled_input_sha256": "2fdd24e5d216ec7110aa8717af300f1cfed2a16d96a1cf9c8b1d0384b35aecab",
+      "status": "success",
+      "elapsed_seconds": 80.70692890099599,
+      "usage": {
+        "completion_tokens": 2079,
+        "prompt_tokens": 3616,
+        "total_tokens": 5695,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      },
+      "finish_reason": "stop",
+      "blind_output_file": "blind/T5R1_e172171d08e406c7.md",
+      "raw_file": "custodian/raw/T5R1-rep1-C-e172171d08e406c7.json"
+    }
+  ],
+  "limitations": [
+    "One local model / one machine unless explicitly repeated elsewhere.",
+    "Development cases only; not a sealed test set.",
+    "The runner anonymizes arm metadata but cannot guarantee perfect blinding because response style/content may reveal the arm.",
+    "No automated scoring is performed."
+  ],
+  "summary": {
+    "successes": 3,
+    "incomplete": 0,
+    "errors": 0,
+    "total": 3
+  }
+}
