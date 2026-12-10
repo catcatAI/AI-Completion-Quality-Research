@@ -849,3 +849,36 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 2. 選取 1–2 個有完整公開資料的撤稿／更正案例，建立 publication → concern/correction/retraction → downstream follow-up 的事件時間線。
 3. RP:CB 若要作為實證個案，需抽取部分原始論文與 replication paper，逐項核對未完成原因、實驗完成狀態及結果判定；不可只引用專案總結數字。
 4. 回到 AI Agent 評估，檢查現有 benchmark 是否有「作品身份 vs 單次實現」與「交付後狀態更新」的對應測量。
+
+
+## 2026-12-10 — ACQJ-APP-01：應用／遊戲概念擴散與完成覆蓋
+
+### 研究動機與範圍
+使用者提出「應用程序」「應用」「遊戲」等 token 的擴散性與擴散面，可能為 AI 偏重程式碼、忽略 UI／交互的問題提供線索。本輪將 token 暫定為語義詞項／概念標籤；不將其與 tokenizer token ID 或模型內部訓練頻率混為一談。
+
+### 新增外部證據
+1. FrontendBench（Zhu et al., arXiv:2506.13832, 2025-06-16）：148 組前端 prompt-test，任務含 demonstrations、tools、mini-games、webpages、data visualizations；其中基本互動 90 題、複雜互動 22 題、複雜頁面／複雜互動 9 題。以 Puppeteer 執行點擊／捲動並檢查頁面狀態。
+2. GameDevBench（ICML 2026）：333 個 Godot 任務，2D 圖形動畫 33.3%、3D 圖形動畫 26.7%、UI 20.1%、Gameplay Logic 19.8%；作者指出視覺回饋可改善部分 Agent 表現。此基準顯示遊戲開發是程式、UI、圖形、動畫與場景理解的多模態整合。
+3. Vision2Web（2026）：193 個任務、918 張原型圖、1,255 個測試案例，從靜態響應式頁面到互動前端及全端系統；結合 GUI workflow testing 與 VLM 視覺判斷。
+4. UI2App（arXiv:2607.06306, 2026-07-07）：327 張截圖、45 組多路由應用；評估可執行性、導航可達性、視覺保真與交互推斷。論文報告視覺領先模型的交互分數 7.5，且半數模型在高複雜度跨頁狀態維度為零。此結果只適用於該截圖推斷任務，不是一般 UI 失敗率。
+5. WebCraftBench（arXiv:2609.15387, 2026-09-14）：369 項真實使用者需求、5,088 個驗收條件；以程式碼覆蓋引導互動探索，評估視覺美感、可用性與需求符合。指出源碼中存在的功能可能在 runtime 不可觸及。
+6. FlowEval（Apple Machine Learning Research, 2026-07）：以真實網站與生成 UI 的導航軌跡比較，嘗試可擴展地評估互動流程；專家驗證研究規模仍小。
+
+### 綜合觀察
+- 應用／遊戲概念在公開 AI 開發基準中擴散到網頁、工具、資料視覺化、迷你遊戲、完整遊戲引擎任務及全端系統。
+- 這些任務實際需要的能力橫跨程式碼、UI、交互、狀態、圖形／動畫、導航、可用性與端到端驗收。
+- 基準設計逐漸由靜態程式碼／畫面檢查擴展至互動測試、狀態轉移與模擬使用者探索。
+- UI2App 與 WebCraftBench 對「畫面或源碼看似完成，但交互／runtime 路徑未完成」提供直接研究支持。
+- 目前不能給出一般 AI 開發任務忽略 UI 的總體比例，也不能由外部可見語料反推模型訓練 token 頻率。
+
+### 文件更新
+- 新增 methodology/APP_GAME_CONCEPT_DIFFUSION_AND_COMPLETION_COVERAGE.md。
+- research/RESEARCH_QUESTIONS.md 新增 APP-RQ1–APP-RQ5、APP-H1–APP-H6 及方法邊界。
+- README.md 加入 ACQJ-APP-01 導覽。
+- 新文件寫入後已讀回驗證，blob SHA：9f4193ac824df14693f8e205937184aecf3602db。
+
+### 限制與下一步
+- 各基準任務集由研究者設計，任務分母、領域、輸入形式及成功定義不同，不得把其任務比例合併為總體比例。
+- 需再核對 GameDevBench 的完整任務類別與 task-level artifacts、Vision2Web 完整類別表、WebCraftBench 評估流程及 UI2App 各 interaction 類別。
+- 下一輪建立跨基準任務矩陣，逐項標記產物層級、UI／交互／狀態要求、測試方式、驗收盲區；再以公開真實專案事件鏈比較「任務描述很廣、驗收範圍很窄」的出現情況。
+- 後續若做詞頻分析，必須明確標示語料來源與抽樣框；不得聲稱代表模型內部訓練資料。
