@@ -330,3 +330,53 @@ https://github.com/aaif-goose/goose/issues/14143
 4. #13673 的 P1 process finding 未見明確處置證據；僅標記疑似流程缺口，不直接判違規。
 5. #13736 是相關後續缺陷，仍待追蹤。
 6. 未披露事件不能自動作為人類對照；CI 原始 runs 尚待取得。
+
+
+## 7.7 第三個候選專案：QwenLM/qwen-code — PR 完成與原始問題完成的落差
+
+Repository: https://github.com/QwenLM/qwen-code
+
+### GHACT-QWEN-01：Windows Terminal 串流閃爍（Issue #11929 / PR #16669）
+
+**原始 Issue #11929**
+- URL: https://github.com/QwenLM/qwen-code/issues/11929
+- 使用者回報 Windows Terminal 串流輸出閃爍／跳幀，附影片、環境資料及 conhost 對照測試資訊。
+- Issue 建立於 2026-09-15，至本次擷取仍為 Open。
+- Issue 內一則回覆記錄 Windows Terminal 從 1.12 升級至 1.24，但重測欄位仍保留「閃屏消失／閃屏依舊」的待選文字，沒有實際結果。
+- 因此原始問題是否已解決，沒有使用者端端到端證據。
+
+**PR #16669**
+- URL: https://github.com/QwenLM/qwen-code/pull/16669
+- 狀態：Merged，2026-12-02 12:43:49 UTC；11 commits；最終 PR diff 只有 1 個文件、6 additions、0 deletions。
+- 最終 PR body 明確寫明：只修改 troubleshooting guide；沒有在 Windows 重現閃爍；最終 diff 不含原先的 runtime code changes。
+- 合併 commit 5ce6007154e76d0c61de29c003d473843ae75661 含 Claude Sonnet 5 co-author。PR 分支 commit 記錄多輪 runtime detection、測試與文件修改；最後收斂為文件說明。
+- PR timeline 中 Qwen Code review bot（評論標示由 DeepSeek V4.1 Flash via Qwen Code /review 執行）曾提出多輪重大 finding：Windows OS build 不代表 Terminal 版本、WSL 判斷不可達、WSL1/WSL2 核心格式弄反、TERM_PROGRAM/WT_SESSION 優先順序錯誤，以及 Ink 已輸出 DECSET 2026 時 Qwen 再包一層會形成重複標記。
+- Review bot 亦記錄 CI failure patrol 無法判斷失敗原因時不自動重跑，要求人工檢查；另有 review pipeline timeout／log write failure。
+- 後續 review 發現原始 runtime code 不再存在於最終 PR diff，因此舊 code findings 被 dismiss；但這只表示它們不再是最終文件 PR 的改動範圍，不代表原始 Windows flicker 問題已修復。
+- 2026-11-29，PR 作者明確表示 final diff is documentation-only，且 Windows flicker remains unverified on a device。
+- 2026-12-02，maintainer 對最終 docs-only head 進行人工核對，確認文件內容、環境變數、Ink 7.0.3 行為及上游連結；補齊 Risk & Scope、修正 tmux 版本引用並等待必要檢查。PR 最終合併。
+- 2026-12-03，bot 記錄文件已在 v0.29.3 release。
+
+### 初步分類與完成狀態
+
+- AI 參與：合併 commit 有 Claude Sonnet 5 co-author；Qwen Code review bot 及其底層模型提供多輪審查；另有 GitHub Actions 自動化。實際人工編輯比例仍未知。
+- 原始問題：Issue #11929 = 尚不可判定是否解決（仍 Open，使用者重測欄位未完成）。
+- PR #16669 範圍：文件修改已合併並發布；可判定該文件交付範圍已完成。
+- Runtime fix：最終 PR 不包含 runtime fix，不能判定完成。
+- 使用者目的：沒有證據證明原始閃爍已消失。
+
+### 本案例的研究價值
+
+1. **局部交付完成不等於原始目的完成。** PR 的文件範圍完成，原始故障仍未驗證。
+2. **範圍收斂可能是正確決策。** 當 runtime 修復無法證明有效時，退回文件說明並不必然是失敗；但必須明確將原始問題保留為未完成／未知。
+3. **自動審查可以發現深層缺陷。** Review bot 以實際 OS、terminal、WSL 環境和 Ink 內部輸出路徑推翻了表面上合理的偵測方案。
+4. **測試通過不等於測試有代表性。** 多個 review findings 指出測試 fixture 注入了真實環境不會提供的變數，或沒有測試關鍵組合。
+5. **審查 finding 被 dismiss 不等於 finding 已修復。** 本例是因 runtime code 從最終 diff 移除，舊 finding 不再適用於 docs-only PR；原始 issue 仍需獨立追蹤。
+6. **AI review pipeline 本身也有完成性問題。** Review timeout、log write failure、CI failure 無法分類，均需記錄為工具流程狀態，不能當作「審查通過」。
+
+### 尚待追蹤
+- Issue #11929 是否後續由使用者補上實際重測結果、是否關閉。
+- v0.29.3 發布後是否仍有同類 Windows Terminal 閃爍回報。
+- 最終 PR head 的 CI checks 與 Windows job 是否完整執行；部分早期 head 的 Windows tests 曾被 skip，且未在本地執行完整專案測試。
+- Qwen Code review bot 的底層模型、提示、審查版本與完整執行紀錄是否可重現。
+- PR 早期 runtime code 變更被移除的完整決策鏈及人類／AI 各自貢獻。
