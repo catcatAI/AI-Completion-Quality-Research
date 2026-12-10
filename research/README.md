@@ -14,7 +14,7 @@
 
 | 文件 | 類型 | 狀態／提醒 |
 |---|---|---|
-| [完成定義總登錄表索引](COMPLETION_DEFINITION_REGISTER_INDEX.md) | 資料索引 | 12 個定義項目的行號導覽 |
+| [完成定義總登錄表索引](COMPLETION_DEFINITION_REGISTER_INDEX.md) | 資料索引 | 第一輪 12 筆來源及第二輪新增來源的導覽；第二輪行號待補 |
 | [完成定義總登錄表](COMPLETION_DEFINITION_REGISTER.md) | 定義與來源資料 | 探索性蒐集，非完整普查 |
 | [ACQJ-R01 第一輪重新蒐集索引](ACQJ_RECOLLECTION_ROUND_01_REGISTER_INDEX.md) | 來源索引 | 20 個來源項目的行號導覽 |
 | [ACQJ-R01 第一輪重新蒐集登錄表](ACQJ_RECOLLECTION_ROUND_01_REGISTER.md) | 來源登錄 | 探索性蒐集，非代表性普查 |
@@ -25,6 +25,10 @@
 | [自動化程式生成與 AI 系統的概念邊界](AUTOMATIC_PROGRAM_GENERATION_VS_AI_SYSTEMS_2026-12-10.md) | 概念邊界 | 研究分析 |
 | [AI 直接生成與生成器中介產物差異](AI_DIRECT_VS_GENERATOR_MEDIATED_OUTPUT_2026-12-10.md) | 生成路徑比較 | 探索性 |
 | [「差」存在於何處：生成鏈差異定位](WHERE_DIFFERENCE_EXISTS_GENERATION_CHAIN_2026-12-10.md) | 差異分解 | 候選框架 |
+
+## 跨領域綜合分析
+
+- [跨領域完成定義第二輪蒐集與主線綜合分析](CROSS_DOMAIN_COMPLETION_DEFINITION_SYNTHESIS_2026-12-11.md) — 新增建築、教育、醫療與 AI lifecycle 邊界來源；提出完成主張的候選描述欄位及下一輪主線研究。探索性，非通用標準。
 
 ## 相關研究與證據
 
