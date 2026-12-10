@@ -129,3 +129,10 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 - 11 local A/B/C smoke blocks: 3 invalid due missing / truncated user-facing output; 8 produced complete output in all arms but remain smoke tests only, not scored comparisons.
 - 0 valid scored A/B/C comparison runs.
 - 0 sealed-test cases.
+
+
+## Runner readiness and acceptance
+
+- [Frozen-runner acceptance checklist](FROZEN_RUNNER_ACCEPTANCE_CHECKLIST_2026-12-11.md) — mandatory preflight, balanced pre-generated randomization, exact request/response retention, error and crash recovery, atomic writes, blinding/custody separation, and FR-01–FR-15 acceptance tests.
+- The checklist is a source-informed specification, not evidence that runner 0.3-draft has passed. No new runner implementation or formal model run is claimed.
+- Current gate impact: G10-03 remains partial; G10-07 and G10-08 remain not passed; G10-12 remains not started.
