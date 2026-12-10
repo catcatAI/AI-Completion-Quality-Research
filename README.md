@@ -104,6 +104,7 @@
 - [差異的參照基準、目標與完成判定](research/DIFFERENCE_REFERENCE_TARGET_AND_COMPLETION_CRITERIA_2026-12-10.md)
 - [外部研究蒐集：需求發現、AI 開發代理、環境準備與評估者一致性](research/RELATED_WORK_REQUIREMENTS_AGENTS_AND_RELIABILITY_2026-12-10.md)
 - [2026-12-10 目標環境與決策交接研究更新紀錄](records/2026-12-10_DECISION_HANDOFF_UPDATE.md)
+- [2026-12-10 差異參照基準與目標對齊研究增補紀錄](records/2026-12-10_REFERENCE_CRITERIA_UPDATE.md)
 - [GHACT-01 GitHub 人類／AI 協作紀錄追蹤研究](methodology/GITHUB_HUMAN_AI_COLLABORATION_TRACE_STUDY.md)
 - [GHACT 事件級資料登錄表](case_studies/GHACT_EVENT_REGISTER.md)
 - [ACQJ-APP-01 應用／遊戲概念擴散與完成覆蓋研究](methodology/APP_GAME_CONCEPT_DIFFUSION_AND_COMPLETION_COVERAGE.md)
