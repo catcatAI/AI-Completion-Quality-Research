@@ -127,3 +127,19 @@ Long tables, heading hierarchy, cross-references and mobile rendering still need
 - It does not change PILOT-10 experimental results or PEP status.
 
 The next scientific-workflow task remains PILOT-10: review the provisional Scoring Keys, rehearse the CCU/MCU coding manual, and keep author-side coding distinct from independent evaluation.
+
+
+## 9. Follow-up after the first structural scan
+
+A concise PILOT-10 pipeline run index was added at:
+`benchmarks/development/pilot10/pipeline-smoke/PIPELINE_SMOKE_INDEX.md`.
+
+It separates the run overview from the long historical smoke log, identifies invalid versus complete pipeline blocks, links manifests and exact outputs, and warns that pipeline completion is not correctness or scoring. The original 1,114-line historical log remains intact.
+
+Heading scan also found:
+- duplicate section number `20` in the PILOT-10 comparison protocol (two distinct L2V9 smoke sections);
+- repeated section number `17` in the development candidate inventory (two distinct L2V9 updates);
+- non-sequential section numbering in the recollection register;
+- duplicate `# Task Packet` headings across ten model-facing packet files.
+
+The Task Packet heading repetition is an intentional common type label; do not change already executed packet content solely to make the headings unique. The duplicate section numbering in living protocol / inventory documents should be corrected only after checking inbound heading-anchor references. The historical log should remain chronological and append-oriented rather than being rewritten as a polished narrative.
