@@ -2003,3 +2003,5 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 新增 Ubuntu 24.04 相容重建路徑；portable build 預設 `GGML_NATIVE=OFF`，與原機 `GGML_NATIVE=ON` 測量配置明確區分。
 - 大型模型權重、原始碼 checkout、編譯產物、本機套件 payload 及含絕對路徑的原始日誌不提交；改保存固定來源、revision、hash、建置參數及可重建腳本。已移除公開文件中的機器名稱與 M.2 mount UUID。
 - 狀態：原機重現腳本已實際通過；乾淨系統／第二台電腦重建尚未執行，因此跨機可重現性仍是待驗證，不宣稱已完成。
+
+補充：最後一輪將 API key 從 server 子程序環境移除，並重新執行工具呼叫往返測試；`add_numbers(19,23)` 與最終答案 42 再次通過。重建指南亦補上 Intel/AMD Mesa Vulkan driver 套件，並改成同一 shell 啟動 server 與測試，避免跨終端傳遞 API key。跨機乾淨重建仍未執行，維持待驗證狀態。
