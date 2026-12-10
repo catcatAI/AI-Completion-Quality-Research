@@ -40,7 +40,7 @@ export LLAMA_API_KEY="$(openssl rand -hex 32)"
 bash scripts/run-server-local.sh "$LLAMA_MODELS_DIR/Qwen3-4B-Q4_K_M.gguf"
 ```
 
-Server 預設只綁定 127.0.0.1、要求 API Key、停用內建 Web UI。建置亦明確設定 `-DLLAMA_BUILD_UI=OFF`、`-DLLAMA_USE_PREBUILT_UI=OFF`，停用嵌入式 UI 及預編譯 UI 下載；本實驗只測 API／CLI，不依賴可變動的遠端 UI latest 資產。HTTPS 尚未啟用，不要公開到區域網路或網際網路。
+Server 預設只綁定 127.0.0.1、要求 API Key、停用內建 Web UI。建置設定 `-DLLAMA_BUILD_UI=OFF`、`-DLLAMA_USE_PREBUILT_UI=OFF`；實際建置的 UI provisioning step 回報 0 embedded assets，但仍會編譯 `ui.cpp`，configure log 也會印出 `latest` 版本戳記。尚未獨立追蹤所有網路活動，因此不宣稱完全沒有遠端 metadata lookup。本實驗只測 API／CLI，server 必須維持 `--no-webui`。HTTPS 尚未啟用，不要公開到區域網路或網際網路。
 
 工具呼叫往返測試（自動產生臨時 API Key、啟動／清理 Server）：
 
