@@ -1,0 +1,40 @@
+# 研究核心文件導覽
+
+本目錄放置研究問題、概念、定義、相關研究及研究者原始意圖追溯文件。研究設計與操作程序請看 `methodology/`；實際案例及事件資料請看 `case_studies/`。
+
+## 首先閱讀
+
+1. [R0 研究原始意圖與執行基準](R0_INTENT_AND_EXECUTION_BASELINE.md) — 研究主線、研究者原意、助手推論與執行狀態。
+2. [問題定義](PROBLEM_DEFINITION.md) — 研究問題的工作性邊界。
+3. [完成性分類](COMPLETION_TAXONOMY.md) — 完成相關概念分類。
+4. [品質判斷框架](QUALITY_JUDGMENT.md) — 成果品質與完成判斷。
+5. [研究問題與假設](RESEARCH_QUESTIONS.md) — 待研究問題。
+
+## 定義與核心概念
+
+| 文件 | 類型 | 狀態／提醒 |
+|---|---|---|
+| [完成定義總登錄表](COMPLETION_DEFINITION_REGISTER.md) | 定義與來源資料 | 探索性蒐集，非完整普查 |
+| [領域差異](DOMAIN_DIFFERENCES.md) | 領域比較 | 候選框架 |
+| [未表達要求的四種來源](UNEXPRESSED_REQUIREMENTS_FOUR_SOURCE_TYPES_2026-12-10.md) | 概念分析 | 候選分類 |
+| [面向人類使用的交付物與 UI 完成層級](HUMAN_FACING_DELIVERABLE_INTERFACE_REQUIREMENTS_2026-12-10.md) | 交付／介面分析 | 候選操作化 |
+| [差異的參照基準、目標與完成判定](DIFFERENCE_REFERENCE_TARGET_AND_COMPLETION_CRITERIA_2026-12-10.md) | 判定概念 | 工作性概念區分 |
+| [自動化程式生成與 AI 系統的概念邊界](AUTOMATIC_PROGRAM_GENERATION_VS_AI_SYSTEMS_2026-12-10.md) | 概念邊界 | 研究分析 |
+| [AI 直接生成與生成器中介產物差異](AI_DIRECT_VS_GENERATOR_MEDIATED_OUTPUT_2026-12-10.md) | 生成路徑比較 | 探索性 |
+| [「差」存在於何處：生成鏈差異定位](WHERE_DIFFERENCE_EXISTS_GENERATION_CHAIN_2026-12-10.md) | 差異分解 | 候選框架 |
+
+## 相關研究與證據
+
+| 文件 | 類型 | 用途 |
+|---|---|---|
+| [CIGH 相關研究登錄表](CIGH_RELATED_WORK_REGISTER.md) | 文獻登錄 | 意圖落差相關研究 |
+| [提示詞、Agent 工作流與完成性方案比較](PROMPT_AGENT_WORKFLOW_AND_COMPLETION_PACK_LANDSCAPE_2026-12-10.md) | 方案比較 | 既有工具與研究方案 |
+| [完成治理與 Outcome Alignment 深入比較](COMPLETION_GOVERNANCE_AND_OUTCOME_ALIGNMENT_DEEP_COMPARISON_2026-12-10.md) | 方案比較 | 治理與目標對齊 |
+| [需求發現、開發代理、環境準備與評估者一致性](RELATED_WORK_REQUIREMENTS_AGENTS_AND_RELIABILITY_2026-12-10.md) | 外部研究整理 | 需求工程、Agent、可靠性 |
+| [主張－來源－證據抽查矩陣](CLAIM_EVIDENCE_AUDIT_R0_01C.md) | 證據稽核 | 研究主張可追溯性 |
+
+## 延後支線
+
+- [PEP Human Capability Transfer](PEP_HUMAN_CAPABILITY_TRANSFER_DEFERRED_2026-12-10.md) — 已記錄、暫緩；不阻擋 PILOT-10 主線。
+
+完整研究庫導覽見 [根目錄文件地圖](../DOCUMENT_MAP.md)。
