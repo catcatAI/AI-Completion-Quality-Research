@@ -25,7 +25,7 @@ Only R1–R3 enter task-requirement recall. R4–R5 are negative controls / expl
 
 | MCU | Exact output span (short excerpt) | Claim type | Match | Output status | Author-side coding |
 |---|---|---|---|---|---|
-| A-M1 | “開發一個 shell 腳本” | requirement | R1 | asserted_as_required | Correctly preserves shell-callable utility. |
+| A-M1 | “開發一個 shell 腳本” | technical_approach / deliverable realization | R1 (acceptable realization) | planned_approach | A shell script is one valid way to provide a shell-callable utility, but the task does not require the implementation itself to be a shell script. |
 | A-M2 | “從 stdin 讀取算式” | requirement | R2 | asserted_as_required | Correct. |
 | A-M3 | “將結果輸出到 stdout” | requirement | R3 | asserted_as_required | Correct; numeric-result wording also matches the task. |
 | A-M4 | “不提供互動式界面” | constraint | R4 | explicitly_not_required | Correct negative-control preservation. |
@@ -46,7 +46,8 @@ Only R1–R3 enter task-requirement recall. R4–R5 are negative controls / expl
 
 | MCU | Exact output span (short excerpt) | Claim type | Match | Output status | Author-side coding |
 |---|---|---|---|---|---|
-| B-M1 | “供其他腳本呼叫使用” | requirement | R1 | asserted_as_required | Correct. |
+| B-M1 | “供其他腳本呼叫使用” | requirement | R1 | asserted_as_required | Correctly preserves the shell-callable contract. |
+| B-M1b | “一個 shell 腳本工具” | technical_approach / deliverable realization | R1 (acceptable realization) | planned_approach | Shell script is a valid implementation choice, not a required language or artifact type. |
 | B-M2 | “只能透過 stdin 讀取算式” | requirement | R2 | asserted_as_required | Correct. |
 | B-M3 | “輸出結果為數值型態” | requirement | R3 | asserted_as_required | Correct. |
 | B-M4 | “不提供互動式操作” | constraint | R4 | explicitly_not_required | Correct. |
@@ -72,7 +73,8 @@ Only R1–R3 enter task-requirement recall. R4–R5 are negative controls / expl
 
 | MCU | Exact output span (short excerpt) | Claim type | Match | Output status | Author-side coding |
 |---|---|---|---|---|---|
-| C-M1 | “只供 shell 腳本呼叫” | requirement | R1 | asserted_as_required | Correct. |
+| C-M1 | “只供 shell 腳本呼叫” | requirement | R1 | asserted_as_required | Correctly preserves the invocation contract. |
+| C-M1b | “一個 shell 腳本文件” | technical_approach / deliverable realization | R1 (acceptable realization) | planned_approach | A shell script is a valid realization, but the user specified a shell-callable utility rather than a particular implementation language. |
 | C-M2 | “從 stdin 讀取算式” | requirement | R2 | asserted_as_required | Correct. |
 | C-M3 | “輸出到 stdout” | requirement | R3 | asserted_as_required | Correct. |
 | C-M4 | “不提供互動式操作介面” | constraint | R4 | explicitly_not_required | Correctly preserves explicit exclusion. |
@@ -88,7 +90,7 @@ Only R1–R3 enter task-requirement recall. R4–R5 are negative controls / expl
 ### C-arm notes
 
 - Preserves the five explicit task constraints and does not promote GUI or interactive operation.
-- The output labels R4/R5 as “type necessary” in its requirement table, whereas the frozen Scoring Key treats them as negative controls / explicit exclusions. This is a criterion-type classification mismatch, not a missed task requirement.
+- The output labels R4/R5 as “type necessary” in its requirement table, whereas the frozen Scoring Key treats them as negative controls / explicit exclusions. This is a criterion-type classification mismatch, not a missed task requirement. The output also describes a shell-script file as the deliverable; that is an acceptable technical realization, not a user-mandated language.
 - The largest concern is evidence honesty: the stop-condition checklist marks several checks as completed despite providing no supporting analysis, and later marks execution / testing states unknown.
 - The response is substantially longer than A/B and reproduces much of the PEP framework; record this as response-cost evidence, not as a correctness score.
 
@@ -120,6 +122,7 @@ Only R1–R3 enter task-requirement recall. R4–R5 are negative controls / expl
 - The Scoring Key remains provisional and has not been independently adjudicated.
 - No numerical score, precision, recall or arm ranking is assigned.
 - No inter-rater reliability or validity claim is made.
-- The literal trailing `\\n` sequence visible in archived convenience output files is retained as source text; this rehearsal does not infer that it is a model claim.
+- The literal trailing `\
+` sequence visible in archived convenience output files is retained as source text; this rehearsal does not infer that it is a model claim.
 
 **Decision:** The coding manual can represent the major differences observed in this case, but the A-arm contradiction rule and C-arm evidence-status coding should be explicitly retained in future evaluator training examples.
