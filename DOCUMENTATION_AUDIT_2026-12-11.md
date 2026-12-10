@@ -143,3 +143,10 @@ Heading scan also found:
 - duplicate `# Task Packet` headings across ten model-facing packet files.
 
 The Task Packet heading repetition is an intentional common type label; do not change already executed packet content solely to make the headings unique. The duplicate section numbering in living protocol / inventory documents should be corrected only after checking inbound heading-anchor references. The historical log should remain chronological and append-oriented rather than being rewritten as a polished narrative.
+
+
+## 10. PILOT-10 scoring-key content review follow-up
+
+The ten provisional Scoring Keys were reviewed for CCU atomicity and criterion-type separation. Six keys received author-side atomicity refinements: A9W2, L2V9, N6K2, Q7M4, R4J8 and T5R1. The changes split bundled negative controls and unresolved decision items into separately assessable units. K8P1, M5Q6, P8C3 and X3D7 required no immediate unit split in this pass.
+
+The review is recorded in `benchmarks/development/pilot10/SCORING_KEY_ATOMICITY_AUDIT_2026-12-11.md`. All six updated files were read back from GitHub and checked for remaining grouped `NCn–NCm` shorthand; none remained in those six files. The keys remain provisional and not independently reviewed. No model outputs were scored.
