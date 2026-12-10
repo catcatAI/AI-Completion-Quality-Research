@@ -2347,3 +2347,10 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 測試涵蓋：六排列 60 blocks 平衡、17 blocks 非六倍數平衡、輸入清單重排不變、order seed 改變、sampling seed 穩定／block-specific／signed-64-bit 範圍、排程 hash tampering、expected block mismatch、duplicate ID、POSIX seed file 權限及 owner-only schedule output。
 - 這是乾淨 checkout 的工具單元測試證據；不等於 runner 整合、正式預先登錄區塊執行、HTTP failure injection、raw request/response retention、blinding 或 evaluator/custodian access separation 通過。
 - **Gate 不變：** G10-03 partial；G10-07 not passed；G10-08 not passed；G10-12 not started。不得把 10/10 unit tests 轉寫成 PILOT-10 正式比較成功。
+
+
+## 2026-12-11 — PILOT-10 排程器測試報告歸檔與文件導航
+
+- 新增 `benchmarks/development/pilot10/SCHEDULE_UTILITY_CI_TEST_REPORT_2026-12-11.md`，逐項保存 10 項測試名稱、結果、CI run ID、測試 commit、Python／Ubuntu 環境及不涵蓋範圍。
+- 更新 tools README、PILOT-10 README 與 DOCUMENT_MAP，分別索引排程器、測試程式、CI workflow 及測試報告，避免將工具、測試與證據混成單一文件。
+- 再次明確限制：CI 10/10 通過只代表排程器單元測試通過，不代表 runner 整合、盲化、custody、模型執行或正式實驗 gate 通過。
