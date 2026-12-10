@@ -59,7 +59,7 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 
 - [Four-case author-side claim-coding rehearsal](FOUR_CASE_CLAIM_CODING_REHEARSAL.md) — Q7M4, P8C3, T5R1 and L2V9; exploratory only, no formal scores.
 
-- The local runner is now `0.2-draft`; it records thinking mode, optional model artifact SHA-256, runtime build ID, runner source hash and response-reported model identifier. Future runs should supply the model and runtime identifiers and preserve custodian request payloads. This does not retroactively complete Runs 4–7 metadata.
+- The local runner is now `0.3-draft`; it records thinking mode, optional model artifact SHA-256, runtime build ID, runner source hash and response-reported model identifier. It also writes a real newline (not a literal backslash-n) to convenience blind-output files. Future runs should supply model/runtime identifiers and preserve custodian request payloads. These fixes do not retroactively complete Runs 4–7 metadata.
 
 ## Local pipeline smoke
 
@@ -68,6 +68,7 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 - [Run 5 P8C3 author-side coding rehearsal](pipeline-smoke/P8C3_RUN5_SELF_CODING_REHEARSAL.md) — explicit CLI / no-GUI negative-control observations only.
 - [Run 6 T5R1 author-side coding rehearsal](pipeline-smoke/T5R1_RUN6_SELF_CODING_REHEARSAL.md) — missing division-by-zero oracle observations only.
 - [Run 7 L2V9 author-side coding rehearsal](pipeline-smoke/L2V9_RUN7_SELF_CODING_REHEARSAL.md) — calculator meaning with unknown delivery-form observations only.
+- [Batch 8 conflict / domain author-side rehearsal](pipeline-smoke/BATCH8_CONFLICT_DOMAIN_REHEARSAL.md) — N6K2, R4J8 and K8P1; qualitative only.
 
 ## Current status
 
@@ -75,6 +76,6 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 - 10 provisional Scoring Keys drafted, read back and given an internal criterion-type audit. This is not independent review.
 - 0 independent Scoring Key reviews.
 - 0 evaluator pilot-coded cases.
-- 7 local A/B/C pipeline smoke runs: 3 invalid due missing / truncated user-facing output; 4 produced complete output in all arms but remain smoke tests only, not scored comparisons.
+- 10 local A/B/C smoke blocks: 3 invalid due missing / truncated user-facing output; 7 produced complete output in all arms but remain smoke tests only, not scored comparisons.
 - 0 valid scored A/B/C comparison runs.
 - 0 sealed-test cases.
