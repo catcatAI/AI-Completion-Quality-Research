@@ -188,4 +188,16 @@ A separate candidate utility now exists at `benchmarks/tools/pilot10_schedule.py
 
 It implements the pre-generated six-permutation schedule, stable block IDs, independent per-block sampling seeds, canonical schedule hash and atomic output write. This reduces coupling between randomization and model execution.
 
-**Not yet demonstrated:** clean-checkout test execution, integration with a new runner, preflight rejection tests, custody protection of seed material, or formal balance under the exact preregistered block set. Do not mark FR-01–FR-05 or G10-07 as passed from source inspection alone.
+**Now demonstrated:** clean-checkout syntax compilation and all 10 scheduler unit tests passed in GitHub Actions run [48662221154](https://github.com/catcatAI/AI-Completion-Quality-Research/actions/runs/48662221154), commit `19b965809b04f94bc46efc900398c2729ace4d34`, Ubuntu 26.04.1 / Python 3.12.16. The tests exercise scheduler-level properties only. **Still not demonstrated:** integration with a new runner, model preflight rejection, exact preregistered block-set execution, end-to-end raw evidence retention, evaluator/custodian access separation, and independent custody. Do not mark G10-07 as passed.
+
+
+## 10. Scheduler unit-test evidence (2026-12-11)
+
+GitHub Actions run [48662221154](https://github.com/catcatAI/AI-Completion-Quality-Research/actions/runs/48662221154) completed with conclusion `success` on commit `19b965809b04f94bc46efc900398c2729ace4d34`.
+
+- Environment: Ubuntu 26.04.1, CPython 3.12.16.
+- `py_compile`: passed for scheduler and test module.
+- `unittest`: 10 tests run, 10 passed, 0 failures, 0 errors.
+- Covered: six-order balance (60 blocks), non-multiple-of-six balance (17 blocks), input-order invariance, order-seed variation, stable/block-specific sampling seed and signed-64-bit range, schedule hash tampering, expected block mismatch, duplicate IDs, POSIX seed-file permission rejection, and owner-only output-file mode.
+- This is a clean-checkout CI run for the scheduler utility. It is not a model-runner integration test, a blind-evaluation test, or evidence that the complete PILOT-10 experiment is ready.
+- G10-07 remains not passed; G10-03 remains partial; G10-08 remains not passed; G10-12 remains not started.
