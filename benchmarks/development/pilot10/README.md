@@ -134,7 +134,7 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 ## Runner readiness and acceptance
 
 - [Frozen-runner acceptance checklist](FROZEN_RUNNER_ACCEPTANCE_CHECKLIST_2026-12-11.md) — mandatory preflight, balanced pre-generated randomization, exact request/response retention, error and crash recovery, atomic writes, blinding/custody separation, and FR-01–FR-15 acceptance tests.
-- The checklist is a source-informed specification, not evidence that runner 0.3-draft has passed. No new runner implementation or formal model run is claimed.
+- The checklist remains the acceptance specification; runner 0.3-draft has not passed it. Runner 0.4 now implements only the schedule/preflight slice (see the later Runner 0.4 section); it has not implemented the execution, raw-evidence, failure-recovery or custody requirements, and no formal model run is claimed.
 - Current gate impact: G10-03 remains partial; G10-07 and G10-08 remain not passed; G10-12 remains not started.
 
 
