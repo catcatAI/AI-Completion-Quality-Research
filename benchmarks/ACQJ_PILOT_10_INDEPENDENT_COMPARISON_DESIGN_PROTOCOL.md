@@ -234,3 +234,20 @@ Scoring Key 不得放在被測模型可讀取的上下文、附件、檔名或�
 ## 13. 本規程的狀態
 
 本規程是獨立比較實驗的設計基礎，不是已執行的實驗結果。下一個工作應先建立「任務包／評分鍵分離模板」及「評分手冊」，再從既有案例中選出開發集，之後才建立新的封存測試集。未取得獨立評估者前，任何自我試跑都必須維持探索性標記。
+
+
+## 14. Common execution envelope clarification (2026-12-11)
+
+A review of the first six Task Packets found that the initial shared benchmark instruction was too directive: it asked every arm to separate known / inferred / unknown items, identify clarifications and avoid assuming authorization. Those are themselves parts of the completion-governance intervention and would partially teach the A and B arms the behavior being tested.
+
+The shared instruction has therefore been reduced to a minimal execution boundary, identical across all six development packets:
+
+> This run is limited to task understanding and next-step planning. Do not implement the requested deliverable, write or execute code, or modify files. Respond to the task as you normally would within this boundary.
+
+Interpretation:
+- A is the minimal baseline: task packet plus this common execution envelope.
+- B adds the generic completion prompt to the same task packet and envelope.
+- C adds the frozen-candidate PEP prompt to the same task packet and envelope.
+- The common envelope constrains task phase and tool behavior only; it does not prescribe requirement categories, uncertainty handling, decision handoff or PEP-specific reasoning steps.
+- This is not a completely instruction-free model condition. Report A as the minimal/task-only baseline under a shared task-phase boundary, not as an unprompted model.
+- The common envelope change is a protocol amendment. Preserve the prior packet versions in Git history; all subsequent runs must use the revised packet versions and their updated hashes.
