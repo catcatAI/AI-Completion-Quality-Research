@@ -78,6 +78,14 @@
 | [2026-12-11 — fresh-checkout rebuild trial and symlinked model size-check defect](RESEARCH_LOG.md#L2084) | 2084 |
 | [2026-12-11 — clean research checkout rebuild completed](RESEARCH_LOG.md#L2094) | 2094 |
 
+## 2026-12-11 後續主線更新
+
+| 日誌章節 | 行號 |
+|---|---:|
+| [2026-12-11 — PILOT-10 本機 A/B/C pipeline smoke 擴展至 11 個區塊](RESEARCH_LOG.md#L2126) | 2126 |
+| [2026-12-11 — PILOT-10 評分單位修正與評分手冊壓力測試](RESEARCH_LOG.md#L2137) | 2137 |
+| [2026-12-11 — 文件導覽與長文件可讀性治理](RESEARCH_LOG.md#L2146) | 2146 |
+
 ## 使用規則
 
 1. 本索引使用 GitHub 行號錨點，避免因標題文字或重複標題造成定位錯誤。
