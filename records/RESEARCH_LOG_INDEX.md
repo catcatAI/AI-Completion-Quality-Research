@@ -104,6 +104,8 @@
 
 | [2026-12-11 — PILOT-10 runner 0.3-draft source review 與凍結執行驗收規格](RESEARCH_LOG.md#L2318) | 2318 |
 
+| [2026-12-11 — PILOT-10 平衡隨機化排程器實作候選與種子保管修正](RESEARCH_LOG.md#L2329) | 2329 |
+
 ## 使用規則
 
 1. 本索引使用 GitHub 行號錨點，避免因標題文字或重複標題造成定位錯誤。
