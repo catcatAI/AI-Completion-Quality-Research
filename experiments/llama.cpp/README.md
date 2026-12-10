@@ -40,7 +40,7 @@ export LLAMA_API_KEY="$(openssl rand -hex 32)"
 bash scripts/run-server-local.sh "$LLAMA_MODELS_DIR/Qwen3-4B-Q4_K_M.gguf"
 ```
 
-Server 預設只綁定 127.0.0.1、要求 API Key、停用內建 Web UI。HTTPS 尚未啟用，不要公開到區域網路或網際網路。
+Server 預設只綁定 127.0.0.1、要求 API Key、停用內建 Web UI。建置亦明確停用嵌入式 UI 及預編譯 UI 下載，因本實驗只測 API／CLI，不依賴可變動的遠端 UI latest 資產。HTTPS 尚未啟用，不要公開到區域網路或網際網路。
 
 工具呼叫往返測試（自動產生臨時 API Key、啟動／清理 Server）：
 
