@@ -52,7 +52,7 @@ Chi et al., *GameDevBench: Evaluating Agentic Capabilities Through Game Developm
 
 - 任務分成 2D Graphics & Animation（33.3%）、3D Graphics & Animation（26.7%）、User Interface（20.1%）、Gameplay Logic（19.8%）。
 - 參考解平均修改 4.7 個檔案、114 行程式碼、3.2 種檔案類型。
-- 論文摘要報告最佳 Agent／方法解決 63.7% 任務；遊戲玩法導向任務平均成功率 51.4%，2D 圖形任務 33.0%。
+- 正式 PMLR 論文摘要報告最佳 Agent／方法解決 53.8% 任務（先前草稿中的 63.7% 為錯誤數字，已更正）；遊戲玩法導向任務平均成功率 51.4%，2D 圖形任務 33.0%。
 - 加入視覺回饋後，GPT-5.4 的結果由 41.1% 提升至 52.0%。
 
 研究意義：遊戲開發不是「程式碼」單一任務，而是程式邏輯、UI、圖形、動畫、資產與場景理解的多模態整合。UI 是基準獨立分類的工作，不是可忽略的裝飾。
