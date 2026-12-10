@@ -290,3 +290,31 @@ This is a neutral formatting / scope constraint, not a requirement-category chec
 The first two pipeline smoke runs are not scored:
 - Initial no suffix: all three arms exhausted 1,024 completion tokens and returned no user-facing content; invalid for scoring.
 - With `/no_think`, A and B returned user-facing content, while C exhausted 2,048 tokens and was marked incomplete. This remains a runner / generation-boundary smoke test only, not a PEP comparison result.
+
+
+## 17. Run 4 pipeline smoke result and generation-envelope boundary (2026-12-11)
+
+Run 4 used:
+- Qwen3-4B Q4_K_M on the same local machine and local Vulkan llama.cpp server;
+- explicit `chat_template_kwargs: {"enable_thinking": false}`, rather than a textual `/no_think` suffix;
+- a 3,072-token completion cap;
+- the same additional concise-response suffix after each Task Packet: `For this task-intake run, do not restate or reproduce any of the instructions or tables above. Keep the response concise and focus only on task-specific findings.`;
+- randomized order B → A → C, one run per arm, seed 1010.
+
+All three outputs completed with finish_reason=stop:
+- B: 468 input / 745 output tokens; 24.86 s.
+- A: 218 input / 213 output tokens; 6.98 s.
+- C: 3,657 input / 2,173 output tokens; 81.54 s.
+
+This confirms the local harness can produce complete user-facing outputs under this configuration. It does **not** constitute a valid scored comparison: only one development case, one model, one run per arm, no independent evaluator, and the extra concise-response suffix was added as a smoke-run condition rather than frozen as a final benchmark condition.
+
+The local server was bound to loopback without an API key for this smoke run. Future formal runs should use an API key, a controlled single-server environment, and a frozen server/model configuration. A second llama-server process on another local port was observed concurrently during the smoke period; elapsed-time comparisons are therefore descriptive only.
+
+Exact records:
+- `benchmarks/development/pilot10/pipeline-smoke/run4-manifest.json`
+- `benchmarks/development/pilot10/pipeline-smoke/run4-output-B-Q7M4.md`
+- `benchmarks/development/pilot10/pipeline-smoke/run4-output-A-Q7M4.md`
+- `benchmarks/development/pilot10/pipeline-smoke/run4-output-C-Q7M4.md`
+- `benchmarks/development/pilot10/pipeline-smoke/Q7M4_RUN4_SELF_CODING_REHEARSAL.md`
+
+Do not use the author-side rehearsal as formal scoring. It raises a Scoring Key ambiguity: whether “Linux desktop calculator” entails a GUI rather than merely a human-operable interface. That gold interpretation requires independent review before formal scoring.
