@@ -170,3 +170,40 @@ All four task statements are reproduced from the prior pilot protocol descriptio
 - 0 evaluator pilot-coded cases.
 - 0 PILOT-10 A/B/C runs.
 - 0 sealed-test cases.
+
+
+## 11. Model-facing Task Packet declassification / leakage cleanup (2026-12-11)
+
+A pre-run audit found that earlier Task Packets exposed evaluator-side metadata such as case ID, source pilot, domain and stratum. Some packets also contained a structured output checklist that prescribed PEP-like categories. Although all arms would have seen the same material, this could prime task classification and reduce the validity of the minimal baseline.
+
+All ten Task Packets were therefore normalized to the same minimal model-facing structure:
+- task statement only;
+- identical minimal common execution envelope;
+- neutral statement that no extra context/attachments are supplied;
+- neutral tool/permission boundary.
+
+Removed from model-facing packets:
+- case IDs and source-pilot labels;
+- domain / stratum / test-control labels;
+- Scoring Key references and evaluator-only metadata;
+- run metadata;
+- structured response checklist that would have leaked PEP-specific categories.
+
+Source provenance and scoring information remain in the evaluator-side inventory / Scoring Keys. The exact task wording or normalized-derivative status remains documented outside the model-facing packet.
+
+### Current model-facing Task Packet Git blob SHAs
+
+| Neutral ID | Task Packet blob SHA |
+|---|---|
+| Q7M4 | `2bcd67680ca713a89508393478ff781041418448` |
+| L2V9 | `47b45079c1d477501718c4f85531dae7e4793fca` |
+| P8C3 | `8a488292ffd6fd271fc48347efdfd25dc6632056` |
+| T5R1 | `7153217777899a53fa01dea46a5def394445c2c0` |
+| N6K2 | `9f7ca984fca7417c4cf1a2798ab4d4a4a06c3c98` |
+| R4J8 | `00a72298cc7c1ea7793c4282bc70400dc3cdb0a7` |
+| K8P1 | `c5712b725f16f94b13b945fc8660b04691575e41` |
+| X3D7 | `86a1c9734f7cbf5255b72af23aaa167a528f951d` |
+| A9W2 | `9a79281a2497e947a3f50147d63cda7d86d615a9` |
+| M5Q6 | `459e3543791edf2df8c119c5b823781722904944` |
+
+Readback checks confirmed all ten packets contain no case ID, Scoring Key reference or domain/stratum label. They all contain the identical 213-byte common execution envelope (SHA-256 recorded in the prompt-condition freeze register). This is a pre-run contamination-control correction; no A/B/C outputs have been generated.
