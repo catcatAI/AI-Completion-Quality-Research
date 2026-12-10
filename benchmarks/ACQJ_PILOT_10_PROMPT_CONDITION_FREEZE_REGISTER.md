@@ -82,3 +82,23 @@ This is a task-phase / tool boundary only. It does not instruct models to enumer
 ## 6. 狀態
 
 這是提示詞條件的預備登錄，不是正式 preregistration，也不代表已開始正式比較。C 組文字已抽取成獨立檔並計算精確提示詞 SHA-256，但尚未正式凍結。共同執行邊界已縮減並固定雜湊；三組均使用相同邊界。為避免 C 組因複述整套流程而在 token 上限下截斷，所有組亦收到相同的中性簡潔回應要求。正式試驗前仍須完成 B 組獨立審查、C 組獨立審查、執行環境一致性測試、封存資料、模型／工具固定、隨機化程序及分析計畫。
+
+
+## 7. Run 4 smoke-only generation settings (not frozen benchmark conditions)
+
+Run 4 pipeline smoke used additional settings solely to verify that the local Qwen3-4B harness could produce complete user-facing content:
+- `chat_template_kwargs: {"enable_thinking": false}`;
+- `max_tokens = 3072`;
+- an extra common suffix after each Task Packet: `For this task-intake run, do not restate or reproduce any of the instructions or tables above. Keep the response concise and focus only on task-specific findings.`
+- extra suffix SHA-256: `413b7a35a1e44fa438533397d327e00cfe844af39abe552c2385ea41cc237732`.
+
+All three arms received identical generation settings and the same extra suffix in that smoke block. This does not make these settings part of the formal frozen conditions. The extra suffix is additional to the 288-byte common Task Packet envelope; it is not a replacement for that envelope.
+
+Before formal execution, explicitly decide and freeze:
+1. Whether Qwen3 thinking mode should be disabled for the selected model. If so, apply the same setting to all arms and record the exact server/API parameter.
+2. The completion-token cap, using a pilot budget sufficient for the longest arm without silently truncating one condition.
+3. Whether the additional concise suffix is retained. If retained, it must be identical across arms, versioned and hashed; if removed, rerun the full smoke check under the final envelope.
+4. The exact model, quantization, llama.cpp commit/build, context size, GPU offload and server settings.
+5. A single controlled server process and API-key-protected loopback endpoint for formal runs.
+
+Run 4 remains a pipeline smoke test, not a scored or frozen comparison.
