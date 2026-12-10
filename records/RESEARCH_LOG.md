@@ -678,3 +678,29 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 
 ### 狀態
 事件候選已登錄；尚未完成 CIGH 編碼、外部配對或任何比例估計。
+
+
+## 2026-12-10 — CIGH-CASE-02：Mainspace 時間線補強與 Goose 憑證來源案例核驗
+
+### Mainspace 歷史時間線補強
+- 透過歷史對話索引定位使用者要求：2026-12-09 05:11:05 UTC，登入介面須涵蓋登入、註冊、API Key，連接系統功能，並檢查同類遺漏。
+- 同時點的初始盤點指出既有程序 Session、Unix peer UID 與 CSRF 防護均不等於帳戶認證；尚無完整帳戶生命週期、憑證儲存、私有 API 驗證及登入／註冊/API Key UI。
+- 後續進度摘要：D6.1 在 05:38 記錄 29 tests passed，帳戶／Profile／Session 後端驗收但尚未接 HTTP；07:09 記錄 D6.1、D6.2 驗收，D6.3 SecretStore、Provider 隔離與不可讀回 API Key 端點已實作，但 OS Vault round-trip 受阻。
+- 此證據只補強 T4→T5；仍缺 T0–T3 原始計畫、逐字對話、程式碼與測試快照，故不能判定早期 AI 已知但漏做，也不能把 T5 的後端測試當作完整 E2E 驗收。
+
+### Goose #11726／PR #12105 外部案例核驗
+- Issue 明確描述 ADC refresh 重新探索來源時，可能由使用者憑證切換到 VM／workload metadata service account；Issue 提出固定來源、缺失時 fail closed、同路徑重新認證替換、metadata source 正常刷新及 401／403 等測試。
+- PR diff、merge commit、CI workflow runs 與 review 已取得；合併 commit 明確列出 Claude Fable 5.2 co-author，故 AI 參與有直接證據。
+- PR 增加來源追蹤與原始來源刷新，並測試缺檔、無效憑證、同路徑替換、metadata source、路徑編碼與 Vertex AI 認證重試。PR head workflow 的 CI、MCP Conformance、Live Provider Tests、Unused Dependencies、Documentation Site Preview 均成功；Codex review 摘要無 findings，維護者 APPROVED。
+- 關鍵語義修正：此 PR 保證 provider 使用原本選定的 ADC source/path，不保證 principal 永遠不變；同一路徑替換不同帳戶憑證是允許的。研究編碼須分離「來源連續性」與「帳戶／principal 連續性」。
+- 因此此案例不等價於 Mainspace 登入／註冊/API Key UI，僅作為憑證來源刷新與安全回退的窄範圍外部案例。
+
+### 方法觀察
+- PR title、Issue title、實際行為規格可能使用不同抽象層次；不能只依標題替需求單位定義。
+- CI 成功、review 無發現、PR 合併是不同證據層，均不能直接等同真實部署環境的目的達成。
+- AI co-author 有直接來源證據時可編碼 AI 參與；不能把此事件簡化為「Claude 獨立完成」，因為 Issue 由人類提出、方案由人類 comment 明確化、PR 由人類作者提交並經維護者審查。
+
+### 下一步
+1. 取得 Mainspace T0–T3 原始計畫與對話版本，重建當時 AI 可取得的脈絡。
+2. 取得 D6.1–D6.4 原始測試報告與程式碼，區分後端測試、HTTP 整合、UI、OS Vault 與端到端完成。
+3. 搜尋完整帳戶生命週期與 API Key UI→backend→provider→model call 的外部案例，以及 AI 主動補齊隱含依賴的正向反例。
