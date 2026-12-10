@@ -51,7 +51,7 @@
 
 ## Smoke rehearsal coverage audit
 
-- [Smoke rehearsal coverage audit](SMOKE_REHEARSAL_COVERAGE_AUDIT_2026-12-11.md) — confirms author-side qualitative rehearsal reports cover all eight complete smoke blocks / 24 outputs; this is not formal evaluator coding.
+- [Smoke rehearsal coverage audit](SMOKE_REHEARSAL_COVERAGE_AUDIT_2026-12-11.md) — confirms qualitative and structured author-side MCU/CCU rehearsal coverage for all eight complete smoke blocks / 24 outputs; this is not independent evaluator coding or formal scoring.
 
 ## Task Packet leakage audit
 
