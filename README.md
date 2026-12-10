@@ -103,6 +103,8 @@
 - [ACQJ-PILOT-01B 負向對照與 Oracle 試點規程](benchmarks/ACQJ_PILOT_01B_NEGATIVE_CONTROLS_PROTOCOL.md)
 - [ACQJ-PILOT-01B 負向對照與 Oracle 試點結果](benchmarks/ACQJ_PILOT_01B_NEGATIVE_CONTROLS_RESULTS.md)
 - [ACQJ-PILOT-02 直接生成與生成器生成的計算機產物試點結果](benchmarks/ACQJ_PILOT_02_DIRECT_VS_GENERATOR_CALCULATOR_RESULTS.md)
+- [ACQJ-PILOT-03 完整需求集零缺失誤報與注入缺失檢出規程](benchmarks/ACQJ_PILOT_03_COMPLETE_REQUIREMENTS_FALSE_POSITIVE_PROTOCOL.md)
+- [ACQJ-PILOT-03 完整需求集零缺失誤報與注入缺失檢出結果](benchmarks/ACQJ_PILOT_03_COMPLETE_REQUIREMENTS_FALSE_POSITIVE_RESULTS.md)
 - [PILOT-02 可執行測試夾具](benchmarks/fixtures/acqj_pilot02/)
 - [自動化、程式生成與 AI 系統：概念邊界](research/AUTOMATIC_PROGRAM_GENERATION_VS_AI_SYSTEMS_2026-12-10.md)
 - [AI 直接生成與 AI 生成器產物之差異：生成路徑對照研究](research/AI_DIRECT_VS_GENERATOR_MEDIATED_OUTPUT_2026-12-10.md)
