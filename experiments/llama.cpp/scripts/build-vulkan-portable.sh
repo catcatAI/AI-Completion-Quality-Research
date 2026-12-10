@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+SRC="$ROOT/src/llama.cpp"
+BUILD="$ROOT/build/vulkan"
+if [ ! -f "$SRC/CMakeLists.txt" ]; then
+  echo "Missing source. Run: bash scripts/prepare-source.sh" >&2
+  exit 2
+fi
+for cmd in cmake ninja c++ glslc; do
+  command -v "$cmd" >/dev/null 2>&1 || {
+    echo "Missing dependency: $cmd. See REBUILD.md for Ubuntu packages." >&2
+    exit 2
+  }
+done
+if ! pkg-config --exists vulkan 2>/dev/null && [ ! -e /usr/lib/x86_64-linux-gnu/libvulkan.so ]; then
+  echo "Vulkan development library not found. Install libvulkan-dev and check the GPU driver." >&2
+  exit 2
+fi
+NATIVE="${LLAMA_GGML_NATIVE:-OFF}"
+cmake -S "$SRC" -B "$BUILD" -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DGGML_VULKAN=ON \
+  "-DGGML_NATIVE=$NATIVE"
+nice -n 19 ninja -C "$BUILD" -j1 llama-cli llama-server llama-bench
+echo "Build complete. GGML_NATIVE=$NATIVE"
