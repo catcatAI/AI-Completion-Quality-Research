@@ -100,6 +100,7 @@
 - [計算機案例：交付對象與介面推導受控測試方案](benchmarks/CALCULATOR_DELIVERY_INTERFACE_ALIGNMENT_PROTOCOL.md)
 - [自動化、程式生成與 AI 系統：概念邊界](research/AUTOMATIC_PROGRAM_GENERATION_VS_AI_SYSTEMS_2026-12-10.md)
 - [AI 直接生成與 AI 生成器產物之差異：生成路徑對照研究](research/AI_DIRECT_VS_GENERATOR_MEDIATED_OUTPUT_2026-12-10.md)
+- [「差」存在於何處：生成路徑差異的定位與分解](research/WHERE_DIFFERENCE_EXISTS_GENERATION_CHAIN_2026-12-10.md)
 - [外部研究蒐集：需求發現、AI 開發代理、環境準備與評估者一致性](research/RELATED_WORK_REQUIREMENTS_AGENTS_AND_RELIABILITY_2026-12-10.md)
 - [2026-12-10 目標環境與決策交接研究更新紀錄](records/2026-12-10_DECISION_HANDOFF_UPDATE.md)
 - [GHACT-01 GitHub 人類／AI 協作紀錄追蹤研究](methodology/GITHUB_HUMAN_AI_COLLABORATION_TRACE_STUDY.md)
