@@ -97,6 +97,7 @@
 | [2026-12-11 — L2V9 Run 7 結構化 MCU／CCU 編碼與來源摘要差異更正](RESEARCH_LOG.md#L2245) | 2245 |
 | [2026-12-11 — Q7M4 Run 4 結構化 MCU／CCU 編碼演練](RESEARCH_LOG.md#L2255) | 2255 |
 | [2026-12-11 — R4J8 Batch 8 結構化 MCU／CCU 政策衝突編碼演練](RESEARCH_LOG.md#L2265) | 2265 |
+| [2026-12-11 — K8P1 Batch 8 結構化 MCU／CCU RFC 3339 offset 編碼演練](RESEARCH_LOG.md#L2276) | 2276 |
 
 ## 使用規則
 
