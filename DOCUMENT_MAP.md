@@ -159,6 +159,7 @@
 | [B 組提示詞凍結候選](benchmarks/frozen/ACQJ_PILOT_10_B_ARM_GENERIC_0.1.md) | 實驗提示詞 | Candidate | 獨立審查未完成 |
 | [PILOT-10 執行工具](benchmarks/tools/pilot10_run_harness.py) | 執行程式 | Draft | A/B/C 執行、隨機化與原始資料保存 |
 | [PILOT-10 凍結執行器驗收清單](benchmarks/development/pilot10/FROZEN_RUNNER_ACCEPTANCE_CHECKLIST_2026-12-11.md) | 執行管線驗收規格 | Draft | runner 0.3-draft 的隨機化、證據保存、失敗復原、盲化保管及 FR-01–FR-15 測試要求；尚未實作／通過 |
+| [PILOT-10 平衡隨機化排程器](benchmarks/tools/pilot10_schedule.py) | 隨機化工具 | Candidate | 預先產生六種 A/B/C 排列、穩定 block ID、獨立 sampling seed 與排程雜湊；尚未整合或執行測試 |
 | [PILOT-10 Pipeline Smoke Run Index](benchmarks/development/pilot10/pipeline-smoke/PIPELINE_SMOKE_INDEX.md) | 執行批次索引 | Exploratory | 11 個 smoke blocks 的狀態、輸出與 manifest 導覽 |
 | [PILOT-10 完整流程試跑歷史紀錄](benchmarks/development/pilot10/pipeline-smoke/2026-12-11.md) | 長篇執行紀錄 | Historical | 詳細診斷與歷史輸出；先看 Run Index 再閱讀 |
 | [PILOT-10 主張單位化與衝突案例 checkpoint](records/2026-12-11_PILOT10_CLAIM_UNITIZATION_AND_CONFLICT_CASES.md) | 決策／變更紀錄 | Historical | CCU/MCU、案例來源、共同指示修正 |
