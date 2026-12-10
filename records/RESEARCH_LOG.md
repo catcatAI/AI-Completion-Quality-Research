@@ -2230,3 +2230,14 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 本次沒有計算正式 recall、precision、總分或 arm ranking；這是作者側單案例編碼演練，不是獨立評估者編碼。
 - 更新 Pipeline Smoke Index、PILOT-10 開發集 README、DOCUMENT_MAP 及當前狀態頁。
 - **狀態：** 八個完整 smoke blocks 中，1 個已有結構化 MCU／CCU 編碼演練，7 個仍待同樣的作者側擷取；獨立 evaluator coding 仍為 0。
+
+## 2026-12-11 — T5R1 Run 6 結構化 MCU／CCU 編碼演練
+
+- 以 T5R1 Run 6 A/B/C 三份完整輸出及 provisional Scoring Key 建立 `pipeline-smoke/T5R1_RUN6_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md`。
+- 明確拆分：科學計算機／四則運算為 task_context；「測試除以零」為唯一 confirmed task_requirement；預期行為及 robustness-only vs semantic-validation scope 為 unresolved oracle／scope。
+- A 列出 error／Infinity／NaN 等可能行為，卻未明確將預期結果保留為待定，並把不同產品語義概括為符合數學規則。
+- B 識別結果格式未指定，但又假設錯誤或特殊值是標準預期，將候選行為推向預設 oracle。
+- C 最清楚保留 oracle 未決及未實際執行測試的狀態，但仍使用「符合科學計算機定義」作過度模糊的驗收準則，並把測試活動誤分類為推知候選。
+- 編碼示例補強規則：數學語義不會自動決定產品行為；「要求執行測試」與「測試預期結果」是不同單位；無 crash 不等於語義正確；產品行為未定時可能需要 task authority / product owner 決策。
+- 本輪仍為作者側單案例編碼，沒有正式分數或獨立評估者結果。
+- **覆蓋更新：** 八個完整 smoke blocks 中已有 2 個結構化 MCU／CCU 演練（P8C3、T5R1），其餘 6 個待處理；獨立 evaluator coding 仍為 0。
