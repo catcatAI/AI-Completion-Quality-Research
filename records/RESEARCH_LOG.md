@@ -965,3 +965,27 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - 任務分解不是天然改善：ComplexBench 的部分多輪分解結果下降，必須同時測分解收益與跨輪資訊損失。
 - 概念組合命中現象在文字到圖像研究亦可觀察，但只能作跨模態類比，不能混合計算成功率。
 - 本研究目前已有「單項 vs 全部命中」「難度層級」「組合拓撲」「跨模態概念綁定」四類互補證據；仍沒有本研究自己的模型實驗。
+
+
+### 第三輪：ComplexBench 官方資料集實際解析與依賴圖稽核
+
+#### 資料快照與解析方式
+- 使用 GitHub connector 直接取得 thu-coai/ComplexBench/data/data_final.json，解析 JSON 全部 1,150 個任務，而非僅引用論文統計。
+- 資料 blob SHA：fc1ffa9a4affcfa67603a003c75ba77e2ac6a404。
+- 解析出 1,150 任務、5,297 個 scoring questions、2,915 條 dep 邊；2,129 個評分問題具有依賴（40.2%）。
+- 4,362 個 scoring questions 的 rule 為 null（82.3%），表示大多數評分問題沒有資料內規則型 oracle，不能將此基準全體評分當作 deterministic verification。
+- category 分布：And 475（41.3%）、Chain_1 70（6.1%）、Chain_2 170（14.8%）、Selection_1 80（7.0%）、Selection_2 224（19.5%）、Selection_3 46（4.0%）、Selection_and_Chain_2 30（2.6%）、Selection_and_Chain_3 55（4.8%）。category 為互斥任務分類；composition_types 為可重疊標籤，不可混用分母。
+
+#### 依賴圖異常
+逐項比對 point_id 與 dep，發現 4 條 self-loop，涉及 3 個任務：
+- task 182 / Chain_2：point 3 depends on 3；
+- task 412 / Chain_2：point 4 depends on 4，point 5 depends on 5；
+- task 686 / Selection_1：point 1 depends on 1。
+依官方 README 的 dep 定義，這些是循環依賴疑點。暫不修正官方資料，也不推論整個資料集失效；後續需核對原始題目、論文定義與程式碼，並在依賴深度統計中排除或單獨處理。
+
+#### 對 CCDR 方法的影響
+- ComplexBench 可提供任務提示、評分問題、組合類型與依賴圖四層結構，適合做第一批任務級資料。
+- scoring question 不能直接等同獨立原子要求；可能是前置條件、子結果或同一要求的不同驗收角度。
+- dep 是評分問題依賴，不等同真實軟體系統的程式呼叫圖／資料流。
+- rule=null 不代表不可評估，但需依 LLM evaluator／人工判斷，另估評估者一致性與偏差。
+- 這次稽核發現 benchmark 自身也可能有依賴資料標註問題；AI 完成能力研究必須先驗證測試資料與 oracle，否則會把 benchmark 缺陷誤判成模型缺陷。
