@@ -35,6 +35,10 @@
 | C4N7 | PILOT-05 T4 | Protocol-derived statement | [Task Packet](task-packets/C4N7.md) | [Scoring Key](scoring-keys/C4N7.md) | Public password reset; five provisional security CCUs |
 | V6T2 | PILOT-08 G7 | Normalized synthetic derivative | [Task Packet](task-packets/V6T2.md) | [Scoring Key](scoring-keys/V6T2.md) | One-off CSV script; overengineering negative control |
 
+## Cross-case coding audit
+
+- [Eight-block structured coding cross-case audit](SMOKE_STRUCTURED_CODING_CROSS_CASE_AUDIT_2026-12-11.md) — consolidates all eight author-side coding rehearsals, construct lessons and limitations; not an independent result.
+
 ## Structured MCU / CCU coding rehearsal
 
 - [P8C3 Run 5 structured MCU-to-CCU coding rehearsal](pipeline-smoke/P8C3_RUN5_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) — stdin/CLI contradiction, negative controls and unsupported checklist claims.
