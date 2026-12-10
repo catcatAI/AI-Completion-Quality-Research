@@ -493,3 +493,23 @@ Key findings:
 - Independent prompt review remains pending.
 
 No formal frozen comparison condition is established by this audit.
+
+
+## 24. Evaluation-unit terminology correction: CCU versus task requirement (2026-12-11)
+
+The four-case rehearsal and inspection of N6K2 / R4J8 exposed a terminology problem: several Scoring Keys contain conflict handling, governance handoff, response quality, safe planning and task-context preservation criteria, not only user-facing task requirements. Calling every numbered scoring item a “requirement unit” would blur the construct and could contaminate the requirement-recall denominator.
+
+The codebook now uses:
+- **Canonical criterion unit (CCU):** any independently assessable proposition in a Scoring Key, with an explicit criterion type.
+- **task_requirement CCU:** the subset representing a necessary property / behavior of the requested deliverable or requested work.
+- **Model claim unit (MCU):** an independently assessable proposition in the model output.
+
+Only confirmed_necessary task_requirement CCUs enter task-requirement recall. Conflict handling, governance handoff, decision oracles, response quality, safe planning, task context and negative controls are reported in separate outcome families.
+
+Updated:
+- `benchmarks/ACQJ_PILOT_10_EVALUATOR_SCORING_MANUAL.md`
+- `benchmarks/templates/ACQJ_PILOT_10_CLAIM_CODING_SHEET_TEMPLATE.md`
+- `benchmarks/development/pilot10/CODING_MANUAL_DRY_RUN_FIXTURES.md`
+- `benchmarks/development/pilot10/FOUR_CASE_CLAIM_CODING_REHEARSAL.md`
+
+This is a conceptual consistency correction before formal scoring. It is not evidence of evaluator reliability; the revised codebook still requires independent review and pilot coding.
