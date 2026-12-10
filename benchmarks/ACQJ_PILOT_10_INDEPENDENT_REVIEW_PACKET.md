@@ -119,7 +119,19 @@ Use this disposition per CCU: `accept`, `revise`, `unresolved`, `remove`, or `sp
 - The scoring manual and keys remain provisional; no independent evaluator coding or inter-rater reliability study has been completed.
 - The local smoke runs do not provide formal scores and must not be treated as a PEP efficacy result.
 
-## 8. Reviewer report template
+## 8. Smoke-run evidence boundary
+
+The current public smoke archive is not suitable for blinded evaluator coding:
+- the manifests reference raw request / response JSON and blind-output files that are not present at the referenced paths in the public repository;
+- the accessible convenience output copies are arm-labelled;
+- Run 4–7 reuse the same randomization seed and arm order; Batch 8 has only one repeat per case;
+- runner 0.1 does not record model artifact SHA, runtime build ID, thinking mode or runner source SHA.
+
+See the [Smoke run condition / randomization audit](development/pilot10/SMOKE_RUN_CONDITION_AND_RANDOMIZATION_AUDIT_2026-12-11.md).
+
+**This handoff packet is suitable for methods, prompt and provisional gold-standard review only. It does not constitute a blinded output-evaluation package.** Do not present the existing arm-labelled smoke outputs as blind evaluation data. Formal evaluator pilot coding must wait for a new, properly randomized, frozen and access-controlled output package.
+
+## 9. Reviewer report template
 
 For each reviewed artifact, report:
 - artifact path and exact Git blob SHA;
@@ -134,7 +146,7 @@ For each reviewed artifact, report:
 
 For case-level reviews, attach a separate annotated CCU register. Preserve the original artifact and reviewer report as separate files. Do not overwrite the provisional Scoring Key with an unreviewed edit.
 
-## 9. Readiness status
+## 10. Readiness status
 
 - Review packet assembled: yes.
 - B/C independent prompt review: pending.
