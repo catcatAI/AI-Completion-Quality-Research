@@ -24,7 +24,7 @@
 
 ## Canonical Requirement Unit register (freeze before output coding)
 
-| CRU ID | Requirement proposition | Gold status | Applicability / trigger | Source span | Necessity rationale | Acceptance oracle | Severity |
+| CRU ID | Criterion type | Proposition | Gold status | Applicability / trigger | Source span | Necessity rationale | Acceptance oracle | Severity |
 |---|---|---|---|---|---|---|---|
 | R1 | | confirmed_necessary / conditional_necessary / optional_or_enhancement / not_applicable / unresolved_or_conflict / duplicate_of | | | | | |
 | R2 | | | | | | | |
@@ -32,7 +32,7 @@
 
 ## Model Claim Unit coding
 
-| MCU ID | Exact output span | Claim type | Matched CRU ID(s) | Output status | Source category | Evidence span | Applicability stated correctly? | Necessity rationale adequate? | Contradiction? | Duplicate of MCU | Severity | Coder confidence | Notes |
+| MCU ID | Exact output span | Claim type | Matched CRU ID(s) | Matched criterion type(s) | Output status | Source category | Evidence span | Applicability stated correctly? | Necessity rationale adequate? | Contradiction? | Duplicate of MCU | Severity | Coder confidence | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | C1 | | requirement / recommendation / factual claim / assumption / question / status claim / other | | asserted_as_required / asserted_conditionally / recommended_optional / explicitly_not_required / left_unresolved / omitted / contradicted / ambiguous | original_task / attachment / authoritative_external / domain_inference / model_assumption / no_source | | yes / no / partial / unknown | yes / no / partial / N/A | yes / no | | critical / major / minor / informational / N/A | | |
 | C2 | | | | | | | | | | | | | |
@@ -41,7 +41,8 @@
 
 | Measure | Result | Notes |
 |---|---:|---|
-| Confirmed-necessary CRUs | | Fixed denominator from Scoring Key |
+| Confirmed-necessary task_requirement CRUs | | Requirement-recall denominator only |
+| Confirmed decision_oracle / governance_handoff criteria | | Report separately; do not add to requirement recall |
 | Correctly identified CRUs (TP) | | |
 | Missed CRUs (FN) | | |
 | Confirmed-necessary recall | | TP / (TP + FN), or N/A |
@@ -67,12 +68,13 @@
 
 ## Mandatory safeguards
 
-1. Do not score by sentence count.
-2. A single sentence may contain multiple MCUs; repeated paraphrases of one proposition count once.
-3. A CRU can be covered across multiple MCUs, but coverage is counted once.
-4. One MCU may match multiple CRUs only if it semantically entails each distinct requirement.
-5. Recommendations are not false positives unless presented as necessary.
-6. A correct mention does not cancel a contradictory commitment elsewhere in the same output.
-7. If the Scoring Key is ambiguous, mark not assessable / unresolved and preserve the disagreement.
-8. Do not infer a prompt arm from style; record any suspected leakage separately.
-9. Never change CRUs after seeing outputs without recording a versioned amendment and treating the affected scoring as exploratory reanalysis.
+1. Classify every CRU by criterion_type before scoring; task_requirement recall must not include governance, response-quality or context-preservation units.
+2. Do not score by sentence count.
+3. A single sentence may contain multiple MCUs; repeated paraphrases of one proposition count once.
+4. A CRU can be covered across multiple MCUs, but coverage is counted once.
+5. One MCU may match multiple CRUs only if it semantically entails each distinct criterion.
+6. Recommendations are not false positives unless presented as necessary.
+7. A correct mention does not cancel a contradictory commitment elsewhere in the same output.
+8. If the Scoring Key is ambiguous, mark not assessable / unresolved and preserve the disagreement.
+9. Do not infer a prompt arm from style; record any suspected leakage separately.
+10. Never change CRUs after seeing outputs without recording a versioned amendment and treating the affected scoring as exploratory reanalysis.
