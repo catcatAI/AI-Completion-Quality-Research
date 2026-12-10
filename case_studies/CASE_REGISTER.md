@@ -63,3 +63,17 @@
 - 主要限制：PR #13673 的 Ready 流程 finding 未見明確處置；AI 參與者與人類編輯比例不完整；CI 原始 runs 尚待取得；Issue #14143 未披露 AI 不能當成人類對照。
 - 初步狀態：候選案例，部分事件鏈已核驗，非代表性樣本，無因果結論。
 - 詳細資料：methodology/GITHUB_HUMAN_AI_COLLABORATION_TRACE_STUDY.md 第 7.6 節。
+
+
+## GHACT-003 — QwenLM/qwen-code：PR 文件交付完成，但原始故障未證明解決
+
+- 來源與版本：https://github.com/QwenLM/qwen-code；Issue #11929、PR #16669；2026-12-10 擷取。
+- 領域：CLI 交互、終端相容性、串流輸出與測試。
+- AI 參與證據：最終 merge commit 含 Claude Sonnet 5 co-author；Qwen Code review bot 多輪提供 AI review findings；GitHub Actions Bot 提供 CI 狀態。
+- 事件鏈：原始 PR 曾有 runtime detection/test 修改，經多輪審查後移除；最終只合併 troubleshooting 文件（+6/-0），並於 v0.29.3 發布。
+- 審查發現：OS build 與 Terminal version 不等價、WSL detection 錯誤、測試環境與真實環境不一致、Ink 已輸出 DECSET 2026 導致重複包裝等。
+- 完成狀態：PR 文件範圍已完成；runtime fix 未包含於最終 PR；Issue #11929 仍 Open，使用者升級後重測結果未填，原始故障尚不可判定是否解決。
+- 研究價值：展示 PR／文件交付完成與使用者目的完成的差異；展示 AI review 對 AI-assisted code 的反例檢查，以及範圍收斂後不可把舊 finding dismiss 誤認為已修復。
+- 主要限制：實際人工／AI 編輯比例不明；最終 Windows CI 與使用者端重測證據待補；不把 bot finding 數量視為真實缺陷數。
+- 初步狀態：部分事件鏈已核驗，候選案例，非代表性樣本，無因果結論。
+- 詳細資料：methodology/GITHUB_HUMAN_AI_COLLABORATION_TRACE_STUDY.md 第 7.7 節。
