@@ -7,7 +7,7 @@
 
 ## 1. 一頁結論
 
-**整體研究尚未完成。當前主要執行階段是 ACQJ-PILOT-10 的獨立比較實驗準備；目前仍屬開發集與管線診斷階段，尚未達到正式獨立比較的啟動門檻。**
+**整體研究尚未完成。PILOT-10 是 PEP 候選的實驗分支，不是整個 ACQJ 研究主線。研究主線目前應回到跨領域完成定義、完成主張類型、完成與結果的區分，以及 AI／Agent 完成判定的直接蒐集；PILOT-10 的管線準備僅作支援工作。**
 
 **文件導覽 Navigation v1 的第一輪整理已完成其限定範圍的結構與可達性驗收；這不等於全庫語義品質、所有長文件可讀性或研究本身已完成。**
 
@@ -203,3 +203,32 @@ The preflight consumes the pre-generated schedule and validates the exact expect
 **Validation:** GitHub Actions run [48667575587](https://github.com/catcatAI/AI-Completion-Quality-Research/actions/runs/48667575587), commit `8473c4dc722132c90776cdf65456581695a759df), Ubuntu 26.04.1 / CPython 3.12.16; syntax compilation passed and 20 tests passed. An earlier end-to-end run exposed an empty-common-suffix validation bug; it was corrected and the final run passed. The failed run remains documented.
 
 **Strict limit:** preflight only; no model request was sent. HTTP model identity verification, raw request/response byte retention, HTTP failure injection, retry/crash recovery, full artifact inventory, blind evaluator package and OS-account custody separation remain unimplemented. G10-03 remains partial; G10-07 and G10-08 remain not passed; G10-12 remains not started.
+
+
+## 10. 研究主線恢復：跨領域定義與完成主張（2026-12-11）
+
+### 10.1 本次狀態修正
+
+前一階段連續投入 PILOT-10 的排程器、Runner 0.4 preflight、CI 與證據保存規格，雖有助於日後可重現比較，但存在將「實驗基礎設施準備」誤當成「研究主線進展」的風險。自本次起明確區分：
+
+- **研究主線：** 研究完成定義、完成對象、完成主張、目標／結果、品質、證據、時間及跨領域差異；直接蒐集 AI／Agent 的完成判定規則。
+- **研究分支：** PILOT-10 用於比較 PEP 與一般完整性提示詞；它不能代表整個 ACQJ。
+- **研究基礎設施：** Runner、CI、隨機化、盲化、原始資料保存，只在支援明確研究問題時投入；工具通過不增加研究結論成熟度。
+
+### 10.2 新增主線研究成果
+
+- [跨領域完成定義第二輪蒐集與主線綜合分析](../research/CROSS_DOMAIN_COMPLETION_DEFINITION_SYNTHESIS_2026-12-11.md)
+- 新增五筆來源：CON-001 建築 commissioning、EDU-001 高等教育學習成果、MED-001 WHO 治療完成、MED-002 NCCP AML end-of-treatment、AI-001 NIST AI RMF（僅生命週期邊界參照）。
+- 對照既有 Scrum、NASA V&V、PM²、藝術作品、研究可重現與出版後狀態等來源，形成候選發現：不同來源未必互相矛盾，可能是在判定不同完成對象、主張、範圍、判定權、證據與時間。
+- 提出「完成主張最小描述」候選欄位：對象、主張、範圍、判定權、證據、時間、結果。這是待反例檢驗的分析架構，不是正式標準，也不取代領域品質規準。
+
+### 10.3 研究主線下一步
+
+1. 對既有 12 筆第一輪來源及本輪新增來源試編碼：完成對象、主張類型、範圍層級、判定角色、證據類型、時間有效性。
+2. 直接蒐集 AI／Agent benchmark 的 task success、grader、stop condition、partial success、retry、human approval、environment state 與 deployment outcome；不可用 NIST lifecycle 代替 AI 完成定義。
+3. 為建築、教育、醫療及 AI 尋找規範與實際執行資料配對；沒有實務資料就標示未知。
+4. 對候選模型加入程序結束但結果失敗、交付接受但仍有後續責任、要求清單全達標但目標未達、完成判定被新證據撤銷、刻意開放／迭代等反例。
+
+### 10.4 基礎設施工作限制
+
+Runner 0.4 preflight 的 20/20 CI 通過仍然成立，但只證明限定程式測試。下一輪不預設繼續擴建 HTTP runner；除非某個主線研究問題或已凍結的 PILOT-10 必要 Gate 明確需要，否則優先完成上述研究資料、比較及反例分析。PILOT-10 gate 狀態不因本次主線研究而改變：G10-03 partial；G10-07／G10-08 not passed；G10-12 not started。
