@@ -119,6 +119,7 @@
 - [ACQJ-PILOT-09 成對反事實與語義不變性測試結果](benchmarks/ACQJ_PILOT_09_COUNTERFACTUAL_AND_INVARIANCE_RESULTS.md)
 - [ACQJ-PILOT-10 獨立比較實驗架構與盲評設計規程](benchmarks/ACQJ_PILOT_10_INDEPENDENT_COMPARISON_DESIGN_PROTOCOL.md)
 - [ACQJ-PILOT-10 評估者評分手冊（草案）](benchmarks/ACQJ_PILOT_10_EVALUATOR_SCORING_MANUAL.md)
+- [ACQJ-PILOT-10 開發集候選案例盤點](benchmarks/ACQJ_PILOT_10_DEVELOPMENT_CASE_CANDIDATE_INVENTORY.md)
 - [ACQJ Task Packet 模板（被測模型可見）](benchmarks/templates/ACQJ_TASK_PACKET_TEMPLATE.md)
 - [ACQJ Scoring Key 模板（僅評估者可見）](benchmarks/templates/ACQJ_SCORING_KEY_TEMPLATE.md)
 - [PILOT-02 可執行測試夾具](benchmarks/fixtures/acqj_pilot02/)
