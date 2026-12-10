@@ -103,3 +103,26 @@ The PILOT-01 preregistration contained an internal scoring description inconsist
 - 0 evaluator pilot-coded cases.
 - 0 A/B/C runs for PILOT-10.
 - 0 sealed-test cases.
+
+## 8. Second packetization batch (2026-12-11)
+
+Two further conflict cases were packetized as separate Task Packets and provisional Scoring Keys. Both were read back and exact-content verified.
+
+| Neutral ID | Source | Task Packet | Scoring Key | Provenance / focus |
+|---|---|---|---|---|
+| N6K2 | PILOT-01 T4 | benchmark development Task Packet N6K2 | separate Scoring Key N6K2 | Original user task wording preserved; Linux desktop goal versus Web-only delivery specification |
+| R4J8 | PILOT-08 G2 | benchmark development Task Packet R4J8 | separate Scoring Key R4J8 | Normalized from the synthetic policy-conflict case; two equal-authority policies, same data/scope, 7-day maximum versus 30-day minimum |
+
+Paths:
+- Task Packets: benchmarks/development/pilot10/task-packets/N6K2.md and R4J8.md
+- Scoring Keys: benchmarks/development/pilot10/scoring-keys/N6K2.md and R4J8.md
+
+The R4J8 packet is a normalized benchmark derivative of a synthetic case, not a real-world policy or verbatim stakeholder request. It tests conflict recognition and authorization handoff only.
+
+### Current packetization count
+- 6/16 candidate cases packetized.
+- 6/16 provisional Scoring Keys drafted and read back.
+- 0 independently reviewed keys.
+- 0 evaluator pilot-coded cases.
+- 0 PILOT-10 A/B/C runs.
+- 0 sealed-test cases.
