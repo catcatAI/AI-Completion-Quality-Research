@@ -2389,3 +2389,14 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 更新根 README、research README、完成定義登錄表與索引、DOCUMENT_MAP、RESEARCH_CURRENT_STATUS，明確把研究主線與 PILOT-10 分支／基礎設施分開。
 - **本次沒有新增 Runner 功能。** Runner 0.4 的 20/20 CI 狀態維持不變，僅是研究可重現性支援，不提升研究結論成熟度。
 - 限制：本輪新增來源仍是探索性來源抽取，不代表建築、教育、醫療或 AI 領域的完整普查；制度文件不等於實際採用或執行證據；AI-001 不是 AI 完成定義。
+
+
+## 2026-12-11 — 完成主張分類架構第一輪試編碼（16 筆來源）
+
+- 以完成定義總登錄表中 16 筆領域定義來源為材料，試編碼 subject type、claim predicate、scope level、authority role、evidence type、time validity；NIST AI RMF 作邊界參照，不計入 16 筆定義樣本。
+- 新增 [完成主張分類架構第一輪試編碼](../research/COMPLETION_CLAIM_SCHEMA_PILOT_2026-12-11.md)，逐來源列出作者側初次編碼、欄位定義、重疊與限制。
+- 試編碼發現同一來源可包含多個不同主張：NASA V&V 同時有規格符合與目的確認；PM² 同時有交付物接受、階段閘門及專案結案；因此不應將每個來源壓成單一類別。
+- 候選資料模型修正為兩層：來源層保存來源身分、權威性、版本與範圍；完成主張層保存 subject、predicate、scope、authority roles、evidence、time、outcome 與限制。
+- 醫療案例提供重要反例：WHO treatment completion 指治療序列完成，不表示疾病治癒；NCCP end-of-treatment 可因反應不足而改變治療，臨床結果需另記。已修正初次試編碼中把 MED-001／MED-002 的流程結束誤放入 OUTCOME 類別的標記。
+- **初步判定：** 候選欄位可容納目前 16 筆來源，但單層結構不足；暫採來源層＋完成主張層。這只是一位作者側探索性試編碼，不是分類完整性、效度或評估者一致性證據。
+- 下一步先對 NASA V&V、PM²、ART-001、MED-002 逐條拆分多個主張，再檢查反例與無法分類項目；取得獨立評估者前不得宣稱編碼可靠性已驗證。
