@@ -1994,3 +1994,12 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 尚未把 C 組抽出文字另存為獨立凍結檔；正式執行時必須完成並記錄內容雜湊。
 - B 組尚未經獨立評估者審查；三組環境一致性、隨機化、封存集及獨立評估者均未完成。
 - 本文件是預備登錄，不是正式 preregistration，沒有開始正式 A/B/C 實驗。
+
+## 2026-12-10 — llama.cpp 本機 Vulkan 實驗環境保存與重現
+
+- 新增 `experiments/llama.cpp/`，保存獨立實驗環境、重建指南、固定版本與模型雜湊、工具鏈紀錄、建置／GPU 證據、CLI／HTTP 測試及可重複工具呼叫測試腳本。
+- 固定 llama.cpp commit `e571a692a21a9588bbd591c1f730f77cb2d8e963`；固定 Qwen3-4B-GGUF repository revision `bc640142c66e1fdd12af0bd68f40445458f3869b`、模型檔案大小及 SHA-256。
+- 本機實際重跑 `prepare-source.sh`、模型大小／SHA-256 驗證、CLI／HTTP smoke tests，退出碼 0；獨立啟動 server 後執行 Python tool-call roundtrip，工具呼叫 `add_numbers(19,23)` 與最終回覆 42 均通過。
+- 新增 Ubuntu 24.04 相容重建路徑；portable build 預設 `GGML_NATIVE=OFF`，與原機 `GGML_NATIVE=ON` 測量配置明確區分。
+- 大型模型權重、原始碼 checkout、編譯產物、本機套件 payload 及含絕對路徑的原始日誌不提交；改保存固定來源、revision、hash、建置參數及可重建腳本。已移除公開文件中的機器名稱與 M.2 mount UUID。
+- 狀態：原機重現腳本已實際通過；乾淨系統／第二台電腦重建尚未執行，因此跨機可重現性仍是待驗證，不宣稱已完成。
