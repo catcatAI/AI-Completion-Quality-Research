@@ -30,3 +30,15 @@
 - 登錄項目是研究資料／來源紀錄，不代表每筆都已獨立驗證。
 - 請核對原始來源、版本、適用範圍、蒐集時間與登錄狀態。
 - 摘要與分析不得取代來源原文；若有修正，保留歷史與更正理由。
+
+## 第二輪跨領域來源（2026-12-11）
+
+以下新增來源目前集中登錄於原始表第 13 節；完整資料抽取及比較見 [跨領域綜合分析](CROSS_DOMAIN_COMPLETION_DEFINITION_SYNTHESIS_2026-12-11.md)。
+
+| ID | 項目 | 原始登錄位置 |
+|---|---|---:|
+| CON-001 | 建築 commissioning and handover（Western Australia Finance TG009） | [第 13 節](COMPLETION_DEFINITION_REGISTER.md#L601) |
+| EDU-001 | 高等教育課程與學習成果評量（TEQSA） | [第 13 節](COMPLETION_DEFINITION_REGISTER.md#L601) |
+| MED-001 | WHO 乳癌治療療程完成 | [第 13 節](COMPLETION_DEFINITION_REGISTER.md#L601) |
+| MED-002 | Ireland NCCP AML end-of-treatment pathway | [第 13 節](COMPLETION_DEFINITION_REGISTER.md#L601) |
+| AI-001 | NIST AI RMF lifecycle（邊界參照，非完成定義） | [第 13 節](COMPLETION_DEFINITION_REGISTER.md#L601) |
