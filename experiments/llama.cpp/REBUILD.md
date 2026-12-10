@@ -61,21 +61,23 @@ bash scripts/run-smoke-tests.sh
 
 The script performs a short CLI generation and starts a local HTTP server on loopback for health and chat checks. It creates a temporary API key and terminates the server on exit.
 
-For the tool-call round trip, start the server separately:
+For the tool-call round trip, run the server and test harness in one shell so the temporary key is inherited by the client without putting it in shell history:
 
 ```bash
 export LLAMA_API_KEY="$(openssl rand -hex 32)"
-export LLAMA_PORT=8080
-bash scripts/run-server-local.sh models/Qwen3-4B-Q4_K_M.gguf
+export LLAMA_PORT=18085
+bash scripts/run-server-local.sh models/Qwen3-4B-Q4_K_M.gguf > /tmp/llama-server.log 2>&1 &
+SERVER_PID=$!
+trap 'kill "$SERVER_PID" 2>/dev/null || true; wait "$SERVER_PID" 2>/dev/null || true' EXIT
+for i in $(seq 1 60); do
+  curl --silent --fail -H "Authorization: Bearer $LLAMA_API_KEY" \
+    "http://127.0.0.1:$LLAMA_PORT/health" >/dev/null && break
+  sleep 1
+done
+LLAMA_BASE_URL="http://127.0.0.1:$LLAMA_PORT" python3 experiments/tool_call_roundtrip.py
 ```
 
-In another terminal, source no credentials into shell history; set the same key in the process environment and run:
-
-```bash
-python3 experiments/tool_call_roundtrip.py
-```
-
-The script asks the model to call a small local addition function, executes the function in the test harness, sends the tool result back, and checks that the model's final answer contains 42.
+The script asks the model to call a small local addition function, validates the exact arguments, executes the function in the test harness, sends the tool result back, and checks that the model's final answer contains 42. The launcher removes the API key from the server process environment after passing it as a command-line option; use only a temporary key on a loopback-only test server.
 
 ## 6. What to record for every replication
 
