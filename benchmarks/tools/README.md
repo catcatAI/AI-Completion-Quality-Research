@@ -1,0 +1,45 @@
+# PILOT-10 tools
+
+This directory contains small, independently testable utilities used by the PILOT-10 experiment pipeline.
+
+## Arm-order scheduler
+
+`pilot10_schedule.py` creates a deterministic, balanced A/B/C order schedule before any model request. It is deliberately separate from the model runner.
+
+Example:
+
+```bash
+python benchmarks/tools/pilot10_schedule.py generate \
+  --case Q7M4 L2V9 P8C3 T5R1 \
+  --repeat 6 \
+  --order-seed "replace-with-preregistered-order-seed" \
+  --sampling-seed "replace-with-preregistered-sampling-seed" \
+  --output /restricted/custodian/arm-order-schedule.json
+
+python benchmarks/tools/pilot10_schedule.py verify \
+  --schedule /restricted/custodian/arm-order-schedule.json \
+  --case Q7M4 L2V9 P8C3 T5R1 \
+  --repeat 6
+```
+
+Properties:
+- All six A/B/C permutations are used; counts differ by at most one.
+- Allocation is keyed by stable `CASE::repeat-NNNN` block IDs.
+- Reordering the input case list does not change block-to-order assignments.
+- Sampling seeds are independently derived per stable block ID.
+- The schedule has a canonical SHA-256 integrity field.
+- Generation writes through a temporary file and atomic rename.
+
+The seed values are experiment secrets / custody data where blinding requires it. Do not put them in evaluator-facing materials or publish them before the sealed study is closed.
+
+## Tests
+
+Run from the repository root:
+
+```bash
+python -m unittest discover -s benchmarks/tools/tests -v
+```
+
+The current unit tests cover input-order invariance, six-order balance, non-multiple-of-six balance, stable per-block sampling seeds, changed-seed behavior, hash tampering, expected-block mismatch and duplicate IDs.
+
+**Status boundary:** the scheduler and tests have been added as source files. Until the tests are executed in a clean checkout and their output is archived, they are implementation candidates, not passed validation. The scheduler is not yet integrated into the model runner.
