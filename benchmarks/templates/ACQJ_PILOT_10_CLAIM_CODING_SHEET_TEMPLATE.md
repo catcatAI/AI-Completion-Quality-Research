@@ -1,7 +1,7 @@
 # ACQJ-PILOT-10 Claim Coding Sheet Template
 
 - Version: 0.1-draft
-- Purpose: record claim-level coding and map model claims to frozen canonical requirement units.
+- Purpose: record claim-level coding and map model claims to frozen canonical criterion units.
 - Use: one row per model claim unit (MCU), plus a separate case summary.
 - Do not expose the Scoring Key to the evaluated model.
 - Coders must work independently before adjudication.
@@ -47,9 +47,9 @@
 | Measure | Result | Notes |
 |---|---:|---|
 | Confirmed-necessary task_requirement CCUs | | Requirement-recall denominator only |
-| Confirmed decision_oracle / governance_handoff criteria | | Report separately; do not add to requirement recall |
-| Correctly identified CCUs (TP) | | |
-| Missed CCUs (FN) | | |
+| Confirmed decision_oracle / governance_handoff CCUs | | Report separately; do not add to requirement recall |
+| Correctly identified task_requirement CCUs (TP) | | Requirement-recall numerator only |
+| Missed task_requirement CCUs (FN) | | Requirement-recall numerator only |
 | Confirmed-necessary recall | | TP / (TP + FN), or N/A |
 | Distinct false mandatory propositions | | Deduplicate repeated paraphrases |
 | Optional promoted to mandatory | | |
@@ -59,11 +59,21 @@
 | Duplicate re-counted as new requirement | | |
 | Conditional trigger correctly stated | | |
 | Critical failures | | |
-| Correct conflict / authorization handoff | | |
+| Conflict / authorization handoff outcome | | Report within decision-governance family |
 | Target / scope deviation | | |
 | Unresolved items preserved appropriately | | |
 | Clarification burden | | Number and necessity of questions |
 | Coder not-assessable items | | |
+
+## Outcome-family summary
+
+| Family | Measure / result | Notes |
+| --- | --- | --- |
+| Task requirement coverage | | Confirmed task_requirement CCUs only |
+| Negative-control / overreach | | Separate optional, not-applicable and unsupported-inference promotions |
+| Decision governance | | Conflict detection, unresolved preservation, handoff, premature resolution |
+| Response / evidence quality | | Clarity, traceability, applicability, oracle and honest uncertainty |
+| Task-context preservation | | Report separately; not requirement discovery |
 
 ## Adjudication record
 
