@@ -1311,3 +1311,32 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - 壓力檢查提示詞後，補入既有專案任務的來源核查規則：先檢查可取得的原始材料與版本，不依專案名稱、README 宣稱或過往摘要推定實作狀態。
 - 明確分開文件宣稱、程式碼存在、可執行、測試通過及目標環境驗收；修改前檢查結構與依賴，修改後讀回或驗證；無法存取材料時揭露證據缺口。
 - 此補強針對「文件看似完整但實際功能未實作」及「依印象推定專案狀態」兩種常見完成判定風險；仍未經實驗驗證。
+
+
+## 2026-12-10 — AI 提示詞、Agent 工作流與完成性判定方案探索性比較
+
+### 搜尋範圍
+- 定向搜尋通用提示工程、Agent 指令文件、規格驅動開發、Agent 工作流、軟體開發方法、LLM／Agent 評測、需求澄清 benchmark 及軟體需求品質指引。
+- 查閱 GitHub Spec Kit、AGENTS.md、Anthropic Building Effective Agents、BMad Method、Promptfoo、OpenAI Prompt Engineering、ClarifyCodeBench、SWE-RPG、Anthropic Demystifying Evals for AI Agents、NASA SWE-050／SWE-051 的官方文件或原始研究頁面。
+- 新增 `research/PROMPT_AGENT_WORKFLOW_AND_COMPLETION_PACK_LANDSCAPE_2026-12-10.md`，整理各方案重疊、差異、限制及來源。
+
+### 初步發現
+1. 相鄰方案並不少，且部分已很成熟；「先規格、再規劃、實作、檢查與收斂」不是 PEP 的獨創。
+2. Spec Kit 是最接近的規格驅動開發流程之一，具 Specify／Plan／Tasks／Implement／Converge 及澄清、檢查清單、跨產物分析等品質閘門；官方也支援自訂工作流與非軟體流程擴展。
+3. AGENTS.md 主要是專案上下文與 coding-agent 指令格式，不是通用完成性判定標準。
+4. Anthropic Agent Patterns 提供可組合工作流模式，強調簡單起步並以實測決定是否增加複雜度。
+5. BMad Method 已具備研究、規劃、建置、獨立審查、端到端測試及 retrospective 等軟體開發技能。
+6. Promptfoo 提供固定測試案例、assertions、模型評分與 Agent 軌跡評測，可作 PEP 的候選比較工具；但它不能自動保證測試規準本身完整。
+7. ClarifyCodeBench 專門評估模糊程式需求澄清；SWE-RPG 將需求澄清、規劃、程式生成及提交放進同一 benchmark，支持將隱含需求恢復視為可獨立診斷階段。
+8. NASA SWE-050／SWE-051 可作需求品質、可追溯性及可驗證性的工程參照，但不應把航太工程規範直接當作所有任務的強制規則。
+
+### PEP 的暫定差異定位
+- 本輪代表性文件中，尚未找到一份可直接確認與 PEP 所列八個整合面向完全相同、且跨領域通用的單一提示詞執行包。
+- 可能的增量不在於發明規劃或驗收流程，而在於嘗試將未知必要要求發現、必要性與適用性判定、目標環境意圖、人機決策授權、要求來源追溯及證據限定完成宣告整合成可測試介入工具。
+- 這是文件層級的初步差異定位，不是系統性新穎性檢索，也不是有效性證明。不可據此宣稱世界上很少人做或 PEP 獨創。
+
+### 方法修正與後續
+- 比較矩陣應使用「文件明確涵蓋／部分涵蓋／目前未見／未評估」，避免將文件層級覆蓋誤當實際有效性。
+- PEP 後續比較不應只對照無提示詞基線；軟體任務應納入 Spec Kit／BMad 等適用工作流，並使用相同任務、模型／工具／預算及獨立評估。
+- 另需加入非軟體任務，才可測試 PEP 的跨領域通用性。
+- 需進一步搜尋 Prompt Marketplace、GitHub Agent playbooks、其他需求工程助理及非英文社群；本輪並非系統性回顧。
