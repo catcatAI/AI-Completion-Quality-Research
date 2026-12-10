@@ -477,3 +477,19 @@ Verification on the local clean checkout:
 - generated `__pycache__` removed; working tree clean after verification.
 
 This is a reproducibility improvement only. It does not retroactively fill missing fields in Runs 4–7 and does not upgrade any smoke run to a formal comparison. Future runs should supply the model artifact hash and runtime build ID and preserve the exact custodian request payloads alongside the manifest.
+
+
+## 23. A/B/C prompt fairness and instruction-interaction audit (2026-12-11)
+
+An author-side audit was added at:
+`benchmarks/development/pilot10/ARM_FAIRNESS_AUDIT_2026-12-11.md`.
+
+Key findings:
+- A receives Task Packet + common suffix; B receives its 1,143-byte generic completion prompt + the same Task Packet and suffix; C receives its 12,886-byte PEP prompt + the same Task Packet and suffix.
+- Run 7 manifest confirms identical Task Packet SHA-256 across A/B/C. The common task-phase boundary and additional concise suffix are shared.
+- This is intentionally not token-matched; prompt and completion token costs must be reported.
+- B's generic prompt and C's PEP contain general implementation / integration instructions, while the later common Task Packet restricts this experimental slice to task understanding and planning only. The later task-specific boundary controls the current run. This prompt interaction is documented as a limitation, not silently edited away after observing outputs.
+- The runner anonymizes arm metadata but response style may reveal the PEP arm; complete blinding is not claimed.
+- Independent prompt review remains pending.
+
+No formal frozen comparison condition is established by this audit.
