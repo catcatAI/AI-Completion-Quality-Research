@@ -38,7 +38,7 @@ Thinking mode 關閉的正式 smoke runner 版本為 0.3-draft。各輪的 sampl
 | Run 5 | P8C3 | Pipeline complete | 明確非互動 CLI、排除 GUI 的負向控制 | [Manifest](run5-manifest-P8C3.json) · [自我編碼演練](P8C3_RUN5_SELF_CODING_REHEARSAL.md) |
 | Run 6 | T5R1 | Pipeline complete | 除以零語義未指定；檢查 Oracle 未決處理 | [Manifest](run6-manifest-T5R1.json) · [自我編碼演練](T5R1_RUN6_SELF_CODING_REHEARSAL.md) |
 | Run 7 | L2V9 | Pipeline complete | 「計算機」詞義與交付形式未知；發現語義解讀問題 | [Manifest](run7-manifest-L2V9.json) · [自我編碼演練](L2V9_RUN7_SELF_CODING_REHEARSAL.md) |
-| Batch 8 | N6K2 / R4J8 / K8P1 | Pipeline complete | 目標／規格衝突、政策衝突、RFC 3339 offset | [Manifest](batch8-manifest-conflict-domain.json) · [演練報告](BATCH8_CONFLICT_DOMAIN_REHEARSAL.md) |
+| Batch 8 | N6K2 / R4J8 / K8P1 | Pipeline complete | 目標／規格衝突、政策衝突、RFC 3339 offset | [Manifest](batch8-manifest-conflict-domain.json) · [演練報告](BATCH8_CONFLICT_DOMAIN_REHEARSAL.md) · [R4J8 structured MCU/CCU coding](R4J8_BATCH8_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md) |
 | Corrected N6K2 | N6K2 | Pipeline complete | 使用修正後 Task Packet 重跑；與舊版不是同一輸入條件 | [Manifest](n6k2-corrected-manifest.json) · [演練報告](N6K2_CORRECTED_PACKET_REHEARSAL.md) |
 
 ## 精確輸出與原始資料
