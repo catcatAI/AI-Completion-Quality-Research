@@ -34,6 +34,7 @@
 - [文件中繼資料標準（候選）](DOCUMENTATION_METADATA_STANDARD.md) — 區分文件類型、狀態、可見性、來源與版本。
 - [2026-12-11 文件結構稽核](DOCUMENTATION_AUDIT_2026-12-11.md) — 157 份 Markdown 的第一輪結構掃描；不等同語義審查。
 - [導覽與資訊架構修訂紀錄](records/2026-12-11_DOCUMENTATION_INFORMATION_ARCHITECTURE_REORGANIZATION.md) — Navigation v1 的分類設計、已完成範圍與尚未完成的文件品質工作。
+- [Navigation v1 後續可達性稽核](records/2026-12-11_DOCUMENTATION_NAVIGATION_FOLLOWUP_AUDIT.md) — 164 份 Markdown 的階層式索引可達性檢查及修正。
 
 ## 導覽分類
 
