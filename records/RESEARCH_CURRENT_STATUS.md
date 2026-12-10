@@ -41,7 +41,7 @@
 - 已 packetize 12/16 開發案例；其餘 4/16 已逐項標記 deferred 並記錄重啟條件，16 個候選均有明確處置。所有已 packetize 案例屬開發資料，且曾公開暴露，不能當作封存測試集。
 - 本機 smoke 管線有 11 個 blocks；其中 8 個三組均取得完整可見輸出，3 個早期區塊因空輸出或截斷而無效。
 - 評分單位已修訂為 CCU（Canonical Criterion Unit）與 MCU（Model Claim Unit），並明確禁止把非 task_requirement 的 CCU 混入必要要求 Recall。
-- F1–F7 合成 fixtures 及四案例作者側編碼演練已完成其程序壓力測試用途；它們不是獨立評估者一致性或效度證據。
+- F1–F7 合成 fixtures 及四案例作者側編碼演練已完成其程序壓力測試用途；C4N7／V6T2 另完成作者側 CCU 原子性檢查。這些都不是獨立評估者一致性或效度證據。
 - 文件索引、導覽與本地連結的第一輪可達性檢查已完成，詳見第 6 節。
 
 ### 3.2 尚未完成的正式啟動門檻
@@ -83,7 +83,7 @@
 
 1. **開發資料盤點收尾（已完成）：** 16 個候選已逐一處置；12 個 packetized，4 個因原始任務／Oracle 資訊不足或構念不適合而 deferred。不要為湊數而重建原始任務。
 2. **提示詞與評分規則審查包（已完成）：** [獨立審查交接包](../benchmarks/ACQJ_PILOT_10_INDEPENDENT_REVIEW_PACKET.md) 已整理 B/C 提示詞、共同條件、評分手冊、十二組 Task Packet／Scoring Key 及審查問題；下一步是取得真正獨立的審查，而不是再重複整理。
-3. **評分手冊實際演練：** 已完成四案例作者側主張編碼演練及 F1–F7 合成 fixtures；尚需擴展到更多完整 smoke outputs，記錄 CCU／MCU 配對、證據鏈及未決分歧。作者側演練不能替代獨立評估者試編碼。
+3. **評分手冊實際演練：** 已完成四案例作者側主張編碼演練、F1–F7 合成 fixtures，以及 C4N7／V6T2 新增鍵的 CCU 原子性檢查；尚需擴展到更多完整 smoke outputs，記錄 CCU／MCU 配對、證據鏈及未決分歧。作者側演練不能替代獨立評估者試編碼。
 4. **執行管線最終化：** 以正式候選模型及條件重跑公平性、隨機化、匿名化、輸入保存、輸出完整性、錯誤與重試處理。
 5. **獨立審查與封存資料：** 取得獨立審查後才修訂／凍結條件；建立全新封存案例及評分鍵。
 6. **預註冊與正式比較：** 固定模型／工具／試次／分析方案後才開始。若獨立評估者仍未到位，明確停止正式盲評主張，不得自行補造獨立性。
@@ -120,6 +120,7 @@
 - [PILOT-10 Pipeline Smoke 索引](../benchmarks/development/pilot10/pipeline-smoke/PIPELINE_SMOKE_INDEX.md)
 - [PILOT-10 獨立審查交接包](../benchmarks/ACQJ_PILOT_10_INDEPENDENT_REVIEW_PACKET.md)
 - [PILOT-10 Task Packet 洩漏與共同邊界稽核](../benchmarks/development/pilot10/TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md)
+- [C4N7／V6T2 CCU 原子性補充審查](../benchmarks/development/pilot10/ADDITIONAL_TWO_KEY_ATOMICITY_REVIEW_2026-12-11.md)
 - [PILOT-10 比較設計規程](../benchmarks/ACQJ_PILOT_10_INDEPENDENT_COMPARISON_DESIGN_PROTOCOL.md)
 - [PILOT-10 評估者評分手冊](../benchmarks/ACQJ_PILOT_10_EVALUATOR_SCORING_MANUAL.md)
 - [提示詞條件凍結登錄](../benchmarks/ACQJ_PILOT_10_PROMPT_CONDITION_FREEZE_REGISTER.md)
