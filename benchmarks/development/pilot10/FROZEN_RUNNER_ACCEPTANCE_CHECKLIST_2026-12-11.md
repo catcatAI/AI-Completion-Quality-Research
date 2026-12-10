@@ -201,3 +201,25 @@ GitHub Actions run [48662221154](https://github.com/catcatAI/AI-Completion-Quali
 - Covered: six-order balance (60 blocks), non-multiple-of-six balance (17 blocks), input-order invariance, order-seed variation, stable/block-specific sampling seed and signed-64-bit range, schedule hash tampering, expected block mismatch, duplicate IDs, POSIX seed-file permission rejection, and owner-only output-file mode.
 - This is a clean-checkout CI run for the scheduler utility. It is not a model-runner integration test, a blind-evaluation test, or evidence that the complete PILOT-10 experiment is ready.
 - G10-07 remains not passed; G10-03 remains partial; G10-08 remains not passed; G10-12 remains not started.
+
+
+## 11. Runner 0.4 preflight implementation update (2026-12-11)
+
+A separate preflight-only module now exists at `benchmarks/tools/pilot10_runner_v04.py`; the historical 0.3-draft runner remains unchanged.
+
+Implemented in this slice:
+- schedule utility integration and exact case/repeat block-set validation;
+- schedule schema/hash/permutation/balance/seed validation;
+- required frozen model, model artifact, runtime, tokenizer/template, thinking-mode and generation-setting metadata;
+- B/C prompt and Task Packet byte-hash verification;
+- known evaluator-metadata leakage-marker checks;
+- output-directory emptiness check;
+- assembled A/B/C input-body hashes;
+- atomic preflight report writing;
+- unit and end-to-end fixture tests.
+
+CI evidence: [Runner 0.4 preflight report](RUNNER_V04_PREFLIGHT_CI_REPORT_2026-12-11.md), run [48667575587](https://github.com/catcatAI/AI-Completion-Quality-Research/actions/runs/48667575587), commit `8473c4dc722132c90776cdf65456581695a759df`, Ubuntu 26.04.1 / CPython 3.12.16; syntax compilation passed and 20 tests passed.
+
+**Not implemented by this slice:** HTTP health/model identity verification, exact serialized request-byte persistence, raw response/error bytes and headers/status, immutable attempt/retry lineage, HTTP failure injection, process-crash recovery, full artifact inventory/integrity verification, blind evaluator package generation, OS-account custody separation, encrypted backup, or formal experiment execution.
+
+Therefore this update closes only the local schedule/preflight implementation slice. It does not mark R1–R8 or FR-01–FR-15 complete, and does not change the gate disposition: G10-03 partial; G10-07 and G10-08 not passed; G10-12 not started.
