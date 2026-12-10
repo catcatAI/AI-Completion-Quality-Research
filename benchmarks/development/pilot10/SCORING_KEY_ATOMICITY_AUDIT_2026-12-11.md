@@ -148,3 +148,12 @@ A second inspection of synthetic fixture F1 found that “compare represented in
 The evaluator manual and coding-sheet template were amended to support `technical_approach` as a claim type. A method statement is not a separate requirement and should not be counted as a false positive merely because the task did not specify that method. If the model explicitly presents a particular method as mandatory, code that status separately and assess whether the necessity claim is supported.
 
 This is a codebook refinement from synthetic dry-run analysis, not independent evaluator validation.
+
+
+## 9. Additional coding-manual dry-run cases
+
+Synthetic fixtures F6 and F7 were added:
+- F6 checks unsupported artifact-existence and target-test claims against the planning-only run boundary and actual evidence inventory.
+- F7 checks whether an AI technical framework choice is unnecessarily handed to a non-expert user as a mandatory decision.
+
+The fixtures confirm that status truthfulness and handoff quality need separate coding fields and must not be mixed into task-requirement recall. They are deliberately authored examples, not natural model outputs or independent evaluator evidence.
