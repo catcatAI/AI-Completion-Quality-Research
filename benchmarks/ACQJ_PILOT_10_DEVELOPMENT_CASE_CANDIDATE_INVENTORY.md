@@ -402,3 +402,19 @@ Updated smoke counts:
 - 0 formal scored A/B/C comparison blocks.
 - 0 independent evaluator-coded cases.
 - 0 sealed-test cases.
+
+
+## 18. N6K2 Task Packet wording correction (2026-12-11)
+
+A post-run packet audit found that N6K2 said “附上的交付規格” (an attached delivery specification) while its context section stated that no attachments were supplied. This was an unintended packet-level ambiguity: the specification text is included directly in the task statement; there is no separate attachment.
+
+The model-facing Task Packet was corrected to say “另外提供的交付規格文字” (the additionally provided delivery-specification text). The current Task Packet blob SHA is:
+`721a0ad4fdb8b4d0487a8a044f2b30d5d8e106a8`.
+
+Important version boundary:
+- The N6K2 smoke run executed immediately before this correction used the previous packet SHA `5ff1142df7d39bc430b287f3f54def571354b9bdb01f6b2fec2366faa0b2797a`.
+- Do not treat that run as using the corrected packet.
+- Any future N6K2 run must use the current packet version and be recorded as a new run block.
+- The correction does not change the intended target/specification conflict; it removes an accidental suggestion that a separate attachment exists.
+
+This is a packet-quality correction found through the research process, not a model performance result.
