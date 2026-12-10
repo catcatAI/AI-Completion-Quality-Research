@@ -53,6 +53,7 @@
 - [CCSH-01 完成覆蓋形態假說與操作化草案](methodology/COMPLETION_COVERAGE_SHAPE_HYPOTHESIS.md)
 - [CIGH-01 完成意圖落差假說與縱向專案案例操作化](methodology/COMPLETION_INTENT_GAP_HYPOTHESIS.md)
 - [CIGH-01 相關研究與外部證據登錄表](research/CIGH_RELATED_WORK_REGISTER.md)
+- [CIGH-01 縱向案例事件登錄表](case_studies/CIGH_EVENT_REGISTER.md)
 - [CCSH-TODO-REQ-01 待辦清單 Demo 要求圖](benchmarks/CCSH_TODO_DEMO_REQUIREMENT_MAP.md)
 - [CCSH-REQ-AUDIT-01 要求圖內部審查清單](benchmarks/CCSH_REQUIREMENT_REVIEW_CHECKLIST.md)
 - [CCSH-TODO-DEMO-ACCEPTANCE-01 驗收操作程序候選稿](benchmarks/CCSH_TODO_DEMO_ACCEPTANCE_PROTOCOL.md)
