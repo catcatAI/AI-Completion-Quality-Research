@@ -34,6 +34,11 @@ Properties:
 
 The seed values are experiment secrets / custody data where blinding requires it. Do not put them in evaluator-facing materials or publish them before the sealed study is closed.
 
+## Test evidence
+
+- [Scheduler CI test report](../development/pilot10/SCHEDULE_UTILITY_CI_TEST_REPORT_2026-12-11.md) — exact run, commit, environment, test names and evidence boundary.
+- [GitHub Actions run](https://github.com/catcatAI/AI-Completion-Quality-Research/actions/runs/48662221154)
+
 ## Tests
 
 Run from the repository root:
