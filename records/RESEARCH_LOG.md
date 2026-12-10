@@ -1340,3 +1340,37 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - PEP 後續比較不應只對照無提示詞基線；軟體任務應納入 Spec Kit／BMad 等適用工作流，並使用相同任務、模型／工具／預算及獨立評估。
 - 另需加入非軟體任務，才可測試 PEP 的跨領域通用性。
 - 需進一步搜尋 Prompt Marketplace、GitHub Agent playbooks、其他需求工程助理及非英文社群；本輪並非系統性回顧。
+
+
+## 2026-12-10 — 第二輪：完成性治理、通用 Agent 提示詞及 Outcome Alignment 深入比較
+
+### 新增直接相關候選
+- `odai`（orziz/odai）：已讀 README、核心 SKILL.md、verification.md、planning.md。通用 Agent 任務治理，涵蓋目標／事實／假設／授權／風險／驗收、依缺口加深、整體規劃、證據與完成判定。與 PEP 高度概念重疊。
+- `agent-prompt-builder`（marmixes/agent-prompt-builder）：已讀 README。跨多種 Agent 與一般 LLM 的提示詞生成工具，包含結構模板、prompt lint 及自述 14 個行為測試。與 PEP 在提示詞用途、驗收、風險、停止條件高度重疊；模板、lint 與 eval 尚待原始檔案審查。
+- `agent.task`（shailvshah/agent-task）：已讀 README 與 v0.1 schema 目錄。機器可讀任務契約涵蓋 goal、accept、constraints、budget、rollback、meta；README 標示 pre-release v0.1.0，部分 adapters 尚未完成。
+- `agent-spec`（ZhangHanDong/agent-spec）：已讀 README、intent-compiler architecture、reference-validation-matrix。需求 IR、人工治理、Task Contract、deterministic lifecycle、traceability 很成熟；README 明確承認 cold-start product judgment 不解決，且契約通過不代表契約完整。
+- `agent-core`（nguyenxp3n/agent-core）：已讀 README。coding agent 行為、八階段執行、checkpoint、主動驗證及 PASS／FAIL／PARTIAL／UNVERIFIED；實際 SKILL 與 MCP 測試尚待審查。
+- TiGanEval／TiGanTrans（Liu et al., 2026）：讀取 arXiv 原始論文及附錄 prompt。這是與研究核心問題最直接的 benchmark／研究，不是一般提示詞商品。
+
+### TiGanEval 的重要研究發現
+- 定義 stated、inferred、true requirements，提出 outcome alignment。
+- 64 個任務（40 software engineering、24 research），每任務五項可由工作區證據發現的真實要求，設 partial／full 條件及 Literal／Partial／Full 配置。
+- 研究報告 100 條 SWE-chat 軌跡中 56% 初始指令未涵蓋後續必要要求；有用後續要求約 52% 可由先前專案證據推知。
+- 研究報告 prompting 將指令視為 evidence 相對 Literal 恢復約 16–34 score points，但仍未達 full-information；plan mode 本身未補足差距。
+- 多數失敗被歸為 evidence-use failure，而非單純 execution failure。
+- 限制：true requirements 由 benchmark 設計者事先固定且需可從環境發現；不能推導現實世界所有未知需求都可被發現。使用者模擬器亦不能完整呈現真實使用者逐步、部分表達信念的複雜行為。
+
+### 對先前結論的修正
+- 不能再以「未找到完全相同方案」作為 PEP 主要差異依據；odai 與 agent-prompt-builder 已是高度接近的通用方案，agent-spec／agent-core／agent.task 在部分功能也重疊。
+- PEP 不能把「把指令視為不完整證據、從專案環境推導未明說必要要求」宣稱為獨有概念；TiGanEval 已將此能力明確化並實驗測量。
+- PEP 暫時應定位為完成性判定導向的研究型提示詞原型；其潛在增量在要求來源／必要性／時間分類、跨領域未知缺失歸因與實證整合，而非一般規劃或驗收流程。
+- 必須區分文件宣稱、原始檔案存在、工具實作、測試通過與獨立實證；本輪未實際安裝或執行所有候選方案。
+
+### 新增文件
+- `research/COMPLETION_GOVERNANCE_AND_OUTCOME_ALIGNMENT_DEEP_COMPARISON_2026-12-10.md`
+- README 增加導覽。
+
+### 下一步
+- 審查 agent-prompt-builder 模板、lint 與 evals；agent-core 的 SKILL／MCP 驗證；agent-spec 的測試與實際 lifecycle；odai 的模組化核心與測試入口。
+- 取得／核對 TiGanEval 任務集與可重現性，建立小型同條件比較。
+- 修訂 PEP，避免重做已成熟的治理規則，將研究重點集中於未知需求的發現、必要性合法性、來源時間歸因及跨領域適用性。
