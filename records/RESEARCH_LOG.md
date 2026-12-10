@@ -93,3 +93,35 @@
 ### 下一步
 
 補查專案管理的正式交付／結案定義，並為已登錄的 DoD、Verification、Validation 尋找真實執行案例；之後擴展到 UX 與美術／設計領域。
+
+
+## 2026-12-10 — 專案管理定義蒐集：PM² 交付接受與結案
+
+### 已核對來源
+
+- European Commission PM² 官方方法論資源與 Glossary。
+- PM² Project Management Methodology Overview（2025 v1.2），核對執行階段、RfC 階段閘門、交付物接受與結案流程。
+- 官方資源頁列有 PM² Project Management Guide 3.1；本輪沒有把 Overview 與 Guide 混為同一文件版本。
+
+### 新增登錄
+
+- research/COMPLETION_DEFINITION_REGISTER.md 新增 PM-001：分開記錄交付物接受、Ready for Closing（RfC）及專案正式結案。
+
+### 初步觀察
+
+- 交付物接受、進入結案階段、專案行政結案是不同狀態，不可互相代替。
+- RfC 要求交付物已完整交付、Project Owner 至少暫時接受、轉移完成並經階段核准；條件不足時應延長階段。
+- 行政結案不能直接證明交付後的長期效益已實現。
+- 「fit for purpose」雖比純規格符合更接近使用目的，但仍需具體情境與指標才能驗收。
+
+### 限制
+
+- 目前取得的是官方方法論文件，未取得實際專案執行紀錄。
+- 未評定分數；未調查 provisional acceptance 到 final acceptance 的實務落差。
+- 長期效益實現仍是待蒐集的獨立定義／流程。
+
+### 下一步
+
+1. 對照 PM² 的正式流程與實際專案案例，檢查規定與執行是否一致。
+2. 蒐集 UX 的使用者任務成功／可用性定義，以及美術／設計的交付與品質驗收定義。
+3. 開始建立不同領域共用的比較欄位，但不強迫共用同一品質尺度。
