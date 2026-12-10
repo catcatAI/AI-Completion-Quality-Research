@@ -88,3 +88,5 @@ Do not compare tokens/s across machines without controlling model bytes, backend
 - Do not bind to `0.0.0.0` or expose this HTTP-only build to a network.
 - Never commit API keys, personal absolute paths, machine identifiers, or unredacted environment dumps.
 - Model weights and compiled build outputs are excluded from Git; their immutable identities are recorded instead.
+
+The `llama-ui-assets` custom target was separately executed after disabling the UI options. It completed successfully, embedded zero assets as expected, and did not fetch a mutable remote UI archive. This is appropriate only because the experiment's server wrapper uses `--no-webui`; the built-in chat UI is intentionally not part of this experiment.
