@@ -136,3 +136,12 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 - [Frozen-runner acceptance checklist](FROZEN_RUNNER_ACCEPTANCE_CHECKLIST_2026-12-11.md) — mandatory preflight, balanced pre-generated randomization, exact request/response retention, error and crash recovery, atomic writes, blinding/custody separation, and FR-01–FR-15 acceptance tests.
 - The checklist is a source-informed specification, not evidence that runner 0.3-draft has passed. No new runner implementation or formal model run is claimed.
 - Current gate impact: G10-03 remains partial; G10-07 and G10-08 remain not passed; G10-12 remains not started.
+
+
+## Pre-generated randomization utility (implementation candidate)
+
+- [PILOT-10 tools README](../../tools/README.md)
+- [Balanced arm-order scheduler](../../tools/pilot10_schedule.py)
+- [Scheduler unit tests](../../tools/tests/test_pilot10_schedule.py)
+- The scheduler creates all six A/B/C permutations with counts differing by at most one, assigns them to stable case/repeat block IDs, derives per-block sampling seeds separately, and emits a canonical schedule hash.
+- It is not yet integrated into runner 0.3-draft or a new runner. The source and tests have been added, but tests have not yet been executed in a clean checkout; no pass claim is made.
