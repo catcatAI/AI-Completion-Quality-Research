@@ -34,7 +34,7 @@ def sha256_bytes(value: bytes) -> str:
 def derive_sampling_seed(master_seed: str, block_id: str) -> int:
     """Stable 64-bit seed; independent of input-list position and arm order."""
     material = f"pilot10-sampling-v1\0{master_seed}\0{block_id}".encode("utf-8")
-    return int.from_bytes(hashlib.sha256(material).digest()[:8], "big")
+    return int.from_bytes(hashlib.sha256(material).digest()[:8], "big") & ((1 << 63) - 1)
 
 
 def build_schedule(block_ids: list[str], order_seed: str, sampling_seed: str) -> dict[str, Any]:
@@ -111,7 +111,7 @@ def validate_schedule(schedule: dict[str, Any], expected_block_ids: list[str] | 
         else:
             orders.append("".join(order))
         seed = block.get("sampling_seed")
-        if not isinstance(seed, int) or seed < 0 or seed >= 2**64:
+        if not isinstance(seed, int) or seed < 0 or seed >= 2**63:
             errors.append(f"invalid sampling_seed for block {block.get('block_id')}")
 
     counts = {order: orders.count(order) for order in PERMUTATIONS}
