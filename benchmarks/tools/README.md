@@ -50,3 +50,14 @@ python -m unittest discover -s benchmarks/tools/tests -v
 The current unit tests cover input-order invariance, six-order balance, non-multiple-of-six balance, stable per-block sampling seeds, changed-seed behavior, hash tampering, expected-block mismatch and duplicate IDs.
 
 **Test result:** GitHub Actions run [48662221154](https://github.com/catcatAI/AI-Completion-Quality-Research/actions/runs/48662221154) completed successfully on commit `19b965809b04f94bc46efc900398c2729ace4d34` (Ubuntu 26.04.1, Python 3.12.16): syntax compilation passed and all 10 scheduler unit tests passed. The scheduler is still not integrated into the model runner; these unit tests do not close the full runner FR-01–FR-15 acceptance gates or establish experiment-level blinding/custody.
+
+
+## Runner 0.4 preflight (new, preflight-only)
+
+- [Runner 0.4 preflight implementation](pilot10_runner_v04.py)
+- [Runner 0.4 preflight tests](tests/test_pilot10_runner_v04.py)
+- [Runner 0.4 preflight contract and example](PILOT10_RUNNER_V04_PREFLIGHT.md)
+
+Runner 0.4 consumes the pre-generated schedule and fails closed on block-set mismatch, schedule integrity/balance errors, missing frozen model/runtime/template metadata, prompt or Task Packet hash drift, known evaluator-metadata leakage markers, and a non-empty output directory. It computes exact assembled A/B/C input hashes and writes its report atomically.
+
+The CI workflow now compiles both tools and runs the complete tools test suite, including runner 0.4 preflight tests. A passing result is limited to local preflight behavior. No model request, HTTP identity check, raw response retention, retry/crash recovery, blind-package generation, or OS-account custody test is performed by this revision.
