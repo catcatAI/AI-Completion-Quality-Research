@@ -64,6 +64,7 @@ def main() -> int:
     parser.add_argument("--temperature", type=float, default=0.2)
     parser.add_argument("--top-p", type=float, default=0.8)
     parser.add_argument("--top-k", type=int, default=20)
+    parser.add_argument("--common-suffix", default="", help="Identical model-specific suffix appended to every arm, e.g. /no_think for Qwen3.")
     args = parser.parse_args()
 
     if args.repeat < 1:
@@ -103,6 +104,8 @@ def main() -> int:
             "top_p": args.top_p,
             "top_k": args.top_k,
             "max_tokens": args.max_tokens,
+            "common_suffix": args.common_suffix,
+            "common_suffix_sha256": sha256_text(args.common_suffix) if args.common_suffix else None,
             "seed_policy": "same sampling seed for all arms within each case/repeat block",
         },
         "randomization": {"seed": args.seed, "method": "Python random.Random shuffle per case/repeat"},
@@ -134,6 +137,7 @@ def main() -> int:
             for arm_position, arm in enumerate(arm_order):
                 prompt = prompt_by_arm[arm]
                 assembled = task_packet if arm == "A" else prompt.rstrip() + "\n\n" + task_packet
+                assembled += args.common_suffix
                 input_hash = sha256_text(assembled)
                 output_id = secrets.token_hex(8)
                 run_id = f"{case_id}-rep{repeat_index + 1}-{arm}-{output_id}"
@@ -156,6 +160,7 @@ def main() -> int:
                     "task_packet_sha256": packet_hash,
                     "arm_prompt_sha256": prompt_hash_by_arm[arm],
                     "assembled_input_sha256": input_hash,
+                    "common_suffix": args.common_suffix,
                     "payload": payload,
                 }
                 (input_dir / f"{run_id}.json").write_text(
@@ -213,11 +218,15 @@ def main() -> int:
                     (raw_dir / f"{run_id}.json").write_text(
                         json.dumps(raw_record, ensure_ascii=False, indent=2), encoding="utf-8"
                     )
+                    incomplete = (not answer.strip()) or choice.get("finish_reason") == "length"
+                    blind_text = answer.rstrip()
+                    if not blind_text:
+                        blind_text = "[No user-facing assistant content returned; run incomplete.]"
                     (blind_dir / f"{case_id}_{output_id}.md").write_text(
-                        answer.rstrip() + "\n", encoding="utf-8"
+                        blind_text + "\\n", encoding="utf-8"
                     )
                     run_entry.update({
-                        "status": "success",
+                        "status": "incomplete" if incomplete else "success",
                         "elapsed_seconds": elapsed,
                         "usage": usage,
                         "finish_reason": choice.get("finish_reason"),
@@ -245,11 +254,12 @@ def main() -> int:
 
     successes = sum(1 for run in manifest["runs"] if run["status"] == "success")
     errors = sum(1 for run in manifest["runs"] if run["status"] == "error")
-    manifest["summary"] = {"successes": successes, "errors": errors, "total": len(manifest["runs"])}
+    incompletes = sum(1 for run in manifest["runs"] if run["status"] == "incomplete")
+    manifest["summary"] = {"successes": successes, "incomplete": incompletes, "errors": errors, "total": len(manifest["runs"])}
     (custodian / "run_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    return 1 if errors else 0
+    return 1 if errors or incompletes else 0
 
 
 if __name__ == "__main__":
