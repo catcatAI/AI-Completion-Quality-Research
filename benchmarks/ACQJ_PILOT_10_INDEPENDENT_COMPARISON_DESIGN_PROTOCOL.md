@@ -6,6 +6,53 @@
 - 本文件用途：把探索性自我試跑轉成可由不同執行者、評估者及模型重現的比較實驗。
 - 重要限制：本文件建立的是實驗架構，不是 PEP 有效性的證據，也不代表已取得獨立評估者。
 
+## 快速閱讀與章節導覽
+
+**本文件回答什麼：** 如何把 PILOT-01 至 PILOT-09 的探索性試跑，轉成可重現、可反駁、能區分一般完整性提醒與 PEP 特有增益的 A/B/C 比較研究。
+
+**三組比較：**
+- A：裸模型／共同任務邊界下的最小基線。
+- B：一般完整性提示詞。
+- C：PEP 0.1.1-draft。
+
+**主要解釋邊界：** A–B 衡量一般完整性提醒增量；B–C 衡量 PEP 結構相對於一般提示詞的增量；A–C 衡量整體介入差異。不能只看 A–C 就宣稱 PEP 特有機制有效。
+
+**目前執行狀態（以開發集索引及 smoke run index 為準）：** 已有 11 個本機 A/B/C pipeline smoke blocks，其中 8 個三組均取得完整輸出、3 個早期區塊無效；0 個正式評分比較、0 個獨立評估者編碼案例、0 個封存測試案例。這些 smoke runs 只驗證管線與暴露待編碼觀察，不是效果比較。
+
+**閱讀建議：** 先看第 1–13 節理解研究設計與門檻；再按第 14–29 節追蹤實際執行中對公平性、輸入、runner、評分單位及金標準狀態的修訂。歷史修訂節不能取代前段規程，若有衝突應以明確標示的後續更正及目前索引核對。
+
+### 章節索引
+
+- [1. 為何需要改變實驗方式](L56)
+- [2. 研究問題與可反駁假設](L69)
+- [3. 比較條件](L92)
+- [4. 任務集設計](L114)
+- [5. 評估者與盲評](L150)
+- [6. 評分維度](L177)
+- [7. 重複次數與分析單位](L202)
+- [8. 統計與報告原則](L211)
+- [9. 版本與可重現性](L228)
+- [10. 首輪實際執行門檻](L242)
+- [11. 目前可執行與不可執行部分](L255)
+- [12. 停止與修訂條件](L273)
+- [13. 本規程的狀態](L281)
+- [14. Common execution envelope clarification (2026-12-11)](L286)
+- [15. Prompt extraction and task-phase input assembly (2026-12-11)](L303)
+- [16. Neutral concise-response constraint after local pipeline smoke test (2026-12-11)](L325)
+- [17. Run 4 pipeline smoke result and generation-envelope boundary (2026-12-11)](L342)
+- [18. P8C3 explicit CLI negative-control smoke (2026-12-11)](L370)
+- [19. T5R1 division-by-zero oracle smoke (2026-12-11)](L397)
+- [20. L2V9 calculator / unknown delivery-form smoke (2026-12-11)](L426)
+- [21. L2V9 calculator lexical-interpretation smoke (2026-12-11)](L455)
+- [22. Four-case claim-coding rehearsal and codebook refinement (2026-12-11)](L484)
+- [23. Runner manifest reproducibility correction (2026-12-11)](L505)
+- [24. A/B/C prompt fairness and instruction-interaction audit (2026-12-11)](L529)
+- [25. Evaluation-unit terminology correction: CCU versus task requirement (2026-12-11)](L545)
+- [26. N6K2 Task Packet wording correction after smoke execution (2026-12-11)](L565)
+- [27. Runner 0.2 blind-output newline defect and 0.3 correction (2026-12-11)](L573)
+- [28. Corrected N6K2 follow-up block (2026-12-11)](L587)
+- [29. Criterion-type-aware CCU gold-status registers (2026-12-11)](L603)
+
 ## 1. 為何需要改變實驗方式
 
 PILOT-01 至 PILOT-09 已探索目標／規格對齊、負向控制、生成路徑、完整需求零誤報、複合缺失、領域推導、證據品質、條件敏感性及語義不變性。這些試跑有助於找出測試維度及程序缺陷，但多數由同一模型／執行者建立案例、知道預期方向並完成初步評分。
