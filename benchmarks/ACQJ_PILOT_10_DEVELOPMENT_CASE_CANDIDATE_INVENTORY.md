@@ -452,3 +452,33 @@ Updated local smoke counts:
 - 0 formal scored A/B/C comparisons.
 - 0 independent evaluator-coded cases.
 - 0 sealed-test cases.
+
+
+## 20. Corrected N6K2 follow-up smoke
+
+A separate A/B/C block was run using the corrected N6K2 Task Packet:
+- Task Packet blob SHA: `721a0ad4fdb8b4d0487a8a044f2b30d5d8e106a8`.
+- Task Packet SHA-256: `cbf3a6698fec0f7816d777f4375bba4af71cd05e462ca31cc72cb7c59200d4af`.
+- Runner 0.3-draft; Qwen3-4B Q4_K_M; same model artifact and llama.cpp runtime as Batch 8.
+- Thinking mode off; same sampling parameters and common suffix.
+- Seed 20261212; order A → C → B; one run per arm.
+- All 3 calls completed with finish_reason=stop; 0 incomplete; 0 errors.
+
+Usage:
+| Arm | Prompt tokens | Completion tokens | Elapsed seconds |
+|---|---:|---:|---:|
+| A | 213 | 102 | 3.72 |
+| C | 3,652 | 2,467 | 92.95 |
+| B | 463 | 574 | 19.17 |
+
+Author-side observation: A identifies the conflict and asks for clarification; B recognizes conflict but suggests both desktop and Web deliverables; C preserves the desktop goal but repeats framework content and prematurely labels Linux desktop as actual delivery environment. The earlier N6K2 run and this corrected run differ in packet wording and seed, so this is not a controlled causal comparison of the wording correction.
+
+Exact manifest, raw request/response JSON and outputs are archived under `benchmarks/development/pilot10/pipeline-smoke/n6k2-corrected-*`. A separate rehearsal is `N6K2_CORRECTED_PACKET_REHEARSAL.md`.
+
+Updated smoke counts:
+- 11 A/B/C smoke blocks total.
+- 8 complete all-arm smoke blocks / case blocks.
+- 3 earlier blocks invalid due empty or truncated output.
+- 0 formal scored A/B/C comparisons.
+- 0 independent evaluator-coded cases.
+- 0 sealed-test cases.
