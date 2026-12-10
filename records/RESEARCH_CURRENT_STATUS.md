@@ -50,12 +50,12 @@
 |---|---|---|---|
 | G10-01 | C 組 PEP 提示詞獨立審查 | 未完成 | 審查者、審查範圍、問題與處置紀錄；不能由提示詞作者自我審查替代 |
 | G10-02 | B 組一般完整性提示詞獨立審查 | 未完成 | 確認其為合理比較組，且未刻意弱化或暗藏 PEP 全套程序 |
-| G10-03 | A/B/C 條件及共同輸入組裝一致性 | 部分完成；Gate 仍開啟 | 十二份 Task Packet 的共同 288-byte envelope 與指定 metadata 洩漏檢查已通過；完整 assembled input、system settings、模型、工具、權限及 generation settings 尚未一致性驗證。詳見 Task Packet leakage audit。|
+| G10-03 | A/B/C 條件及共同輸入組裝一致性 | 部分完成；Gate 仍開啟 | 十二份 Task Packet 的共同 288-byte envelope／metadata 子檢查已通過；smoke manifests 顯示每個 block 的三臂 packet SHA、sampling seed 相同且 B/C prompt hash 固定，但 raw assembled payload 尚未逐 byte 核驗。詳見 Task Packet 與 run-condition audit。|
 | G10-04 | 評分手冊可操作性與金標準審查 | 未完成 | 獨立審查 CCU／MCU 拆分、匹配、必要性、條件及 oracle；爭議項保留 unresolved |
 | G10-05 | 評估者試編碼 | 未完成 | 真實 A/B/C 輸出由評估者依手冊編碼；保存原始編碼與分歧，不以合成 fixture 代替 |
 | G10-06 | 開發集候選盤點與處置 | **已完成（限定範圍）** | 16 個候選均已處置：12 個 packetized、4 個 deferred；0 個未分類。這不代表 16 個均可用或已獨立審查。詳見候選處置稽核。|
-| G10-07 | 隨機化及匿名化流程 | 未完成 | 可重現的隨機化紀錄、匿名輸出、組別資訊洩漏檢查及失敗處理 |
-| G10-08 | 正式執行環境凍結 | 未完成 | 模型識別／版本、推理設定、runner、上下文、token cap、工具、權限、網路及成本記錄 |
+| G10-07 | 隨機化及匿名化流程 | 未完成；已發現早期 smoke 缺陷 | Run 4–7 四個 blocks 共用 seed 1010 且均為 B→A→C；Batch 8 雖每案不同 seed／順序，但每案僅一個 repeat，未達正式隨機化驗收 |
+| G10-08 | 正式執行環境凍結 | 未完成；早期紀錄不足 | Runner 0.1 未記錄 model artifact SHA、runtime build、thinking mode、runner source SHA；0.2／0.3 有更多資訊但 runner source 不同，不能視為同一凍結條件 |
 | G10-09 | 全新封存測試集 | 未建立 | 與 PILOT-01–09 及已曝光開發案例分離；任務包與評分鍵隔離；記錄存取權 |
 | G10-10 | 正式 preregistration 與分析計畫 | 未完成 | 在查看封存測試結果前，固定主要結果、分母、重複次數、排除規則及分析方式 |
 | G10-11 | 獨立評估者與裁決安排 | 未到位／未知 | 明確身份角色、獨立性、雙重編碼比例、裁決程序；無人力時必須保留限制 |
@@ -120,6 +120,7 @@
 - [PILOT-10 Pipeline Smoke 索引](../benchmarks/development/pilot10/pipeline-smoke/PIPELINE_SMOKE_INDEX.md)
 - [PILOT-10 獨立審查交接包](../benchmarks/ACQJ_PILOT_10_INDEPENDENT_REVIEW_PACKET.md)
 - [PILOT-10 Task Packet 洩漏與共同邊界稽核](../benchmarks/development/pilot10/TASK_PACKET_LEAKAGE_AND_COMMON_ENVELOPE_AUDIT_2026-12-11.md)
+- [PILOT-10 Smoke run condition／randomization audit](../benchmarks/development/pilot10/SMOKE_RUN_CONDITION_AND_RANDOMIZATION_AUDIT_2026-12-11.md)
 - [C4N7／V6T2 CCU 原子性補充審查](../benchmarks/development/pilot10/ADDITIONAL_TWO_KEY_ATOMICITY_REVIEW_2026-12-11.md)
 - [PILOT-10 Smoke rehearsal coverage audit](../benchmarks/development/pilot10/SMOKE_REHEARSAL_COVERAGE_AUDIT_2026-12-11.md)
 - [P8C3 Run 5 結構化 MCU／CCU 編碼演練](../benchmarks/development/pilot10/pipeline-smoke/P8C3_RUN5_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md)
