@@ -70,7 +70,7 @@
 
 ## 目前研究工作階段
 
-第一個正式調查階段為「完成定義盤點與缺失分析」：蒐集正式、操作性、隱含、情境／個人及 AI 特有的完成定義；分開追蹤定義成熟度與實際任務進度；分析定義缺失；再評估覆蓋度、判定難度、可操作性、可解釋性、易懂性、可驗證性等指標。詳見[完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md)。ACQJ-STD-02 v0.2.0 已完成內部單人試編碼並凍結，第一輪探索性重新蒐集已啟動。已核對 Scrum Guide、NASA Systems Engineering Handbook、PM²、Atlassian、SWE-bench、OSWorld、METR 與 OpenAI eval 指引等 8 筆來源；來源數不等於獨立定義數。尚未完成外部專家審查與雙人編碼一致性檢驗，因此目前只允許報探索性描述，不得宣稱代表性或跨領域排名。詳見 ACQJ-STD-02 與第一輪登錄表。
+第一個正式調查階段為「完成定義盤點與缺失分析」：蒐集正式、操作性、隱含、情境／個人及 AI 特有的完成定義；分開追蹤定義成熟度與實際任務進度；分析定義缺失；再評估覆蓋度、判定難度、可操作性、可解釋性、易懂性、可驗證性等指標。詳見[完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md)。ACQJ-STD-02 v0.2.0 已完成內部單人試編碼並凍結，第一輪探索性重新蒐集已啟動。已登錄 17 筆跨領域來源候選，涵蓋 Scrum、NASA、PM²、Atlassian、SWE-bench、OSWorld、METR、OpenAI eval、ISO 9241、WCAG、Design Council、RIBA、PRISMA、NIH、FAIR、ISO/IEC 25010 與 Google SRE；來源數不等於獨立定義數。尚未完成外部專家審查與雙人編碼一致性檢驗，因此目前只允許報探索性描述，不得宣稱代表性或跨領域排名。詳見 ACQJ-STD-02 與第一輪登錄表。
 
 ## 初始限制
 
