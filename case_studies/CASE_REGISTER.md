@@ -50,3 +50,16 @@
 - 主要限制：人類編輯與批准比例未知；CI 原始 run 證據尚未取得；後續缺陷與長期結果未追蹤；無人類主導對照組。
 - 初步狀態：候選案例，部分事件鏈已核驗，非代表性樣本，無因果結論。
 - 詳細資料：methodology/GITHUB_HUMAN_AI_COLLABORATION_TRACE_STUDY.md 第 7 節。
+
+
+## GHACT-002 — aaif-goose/goose：AI 參與的程式修改、AI 審查與後續修補鏈
+
+- 來源與版本：https://github.com/aaif-goose/goose；2026-12-10 公開紀錄擷取。
+- 領域：AI Agent、模型供應商整合、憑證安全、文件與測試維護。
+- 原始材料：Issue #11726、#13672、#13736、#14143；PR #12105、#13673、#13684；相關 commits。
+- AI 參與證據：Claude Code 生成聲明、Claude Fable／Opus co-author；Codex Bot review；GitHub Actions Bot；人類 maintainer approval。
+- 重要事件：#13673 的 Codex P2 finding（Gemini 4 Neon catalog 缺口）後續由 #13684 增加 catalog data 與 tests 補上；#13736 另指出 Databricks v2 路徑有相關但不同的 xhigh 缺口。
+- 初步觀察：AI review 可在 AI 產生的 PR 中指出具體缺陷；修補可跨 PR 發生；不同 provider 路徑仍需獨立驗收；流程規則 finding 與技術 finding 必須分開。
+- 主要限制：PR #13673 的 Ready 流程 finding 未見明確處置；AI 參與者與人類編輯比例不完整；CI 原始 runs 尚待取得；Issue #14143 未披露 AI 不能當成人類對照。
+- 初步狀態：候選案例，部分事件鏈已核驗，非代表性樣本，無因果結論。
+- 詳細資料：methodology/GITHUB_HUMAN_AI_COLLABORATION_TRACE_STUDY.md 第 7.6 節。
