@@ -2362,3 +2362,17 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - `records/RESEARCH_CURRENT_STATUS.md` 已記載 12/16 packetized、12 份 provisional Scoring Keys；但 `benchmarks/development/pilot10/README.md` 的摘要仍停留在 10/16、10 份。
 - 已將 README 更正為 12/16 packetized、12 份 provisional Scoring Keys；4 個 deferred 不變。
 - 這是文件摘要過期更正，不代表新增案例或完成獨立審查。
+
+
+## 2026-12-11 — PILOT-10 runner 0.4 preflight integration與端到端測試
+
+- 新增獨立的 `benchmarks/tools/pilot10_runner_v04.py`；保留 runner 0.3-draft 原檔不動。此版本目前刻意只執行 preflight，不發送模型請求。
+- 將 `pilot10_schedule.py` 的 schedule validator 接入 preflight：檢查 schema、canonical hash、六種 A/B/C permutation、平衡、sampling seed 範圍，以及 requested case/repeat block IDs 完全一致；案例清單順序不影響 stable block IDs。
+- preflight 要求 frozen config 明確提供 model ID、model artifact SHA-256、runtime build ID、tokenizer/template ID、thinking mode、generation settings、common suffix、A/B/C prompt hashes 及每個 Task Packet hash。缺少 identity metadata 時 fail closed。
+- 重新讀取 B/C frozen prompt bodies 與 Task Packets，核對 SHA-256，檢查已知 evaluator metadata leakage markers；計算每案 A/B/C assembled input hashes；拒絕非空 output directory；preflight report 使用 atomic write，POSIX 權限 owner-only。
+- 新增 runner 0.4 單元與端到端 fixture tests，覆蓋完整 preflight pass、Task Packet hash drift、非空 output directory、schedule block mismatch/hash tampering、case ID 穩定性及必要身份欄位。
+- 初次端到端 CI 暴露 common suffix 空字串被誤判為缺少設定；空 suffix 是有效且可凍結的條件，已修正 validator，並保留初次失敗紀錄。
+- CI run [48667575587](https://github.com/catcatAI/AI-Completion-Quality-Research/actions/runs/48667575587)，commit `8473c4dc722132c90776cdf65456581695a759df)，Ubuntu 26.04.1 / CPython 3.12.16：語法編譯通過，20 tests passed、0 failures、0 errors。
+- 新增 preflight contract、CI report，更新 tools README、PILOT-10 README 及 current status。
+- **證據界線：** 這證明 schedule/preflight 的本地程式行為，不證明模型請求執行、HTTP identity check、exact raw request/response retention、headers/status、timeout/429/5xx/partial-body failure injection、retry lineage、crash recovery、artifact inventory、盲化包或 OS-account custody separation。沒有進行模型請求，沒有新增模型輸出或正式分數。
+- **Gate 不變：** G10-03 partial；G10-07 not passed；G10-08 not passed；G10-12 not started。正式比較仍未達啟動門檻。
