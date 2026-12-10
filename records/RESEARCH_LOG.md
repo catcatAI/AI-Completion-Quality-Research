@@ -1170,3 +1170,9 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 ### R0-01C 追加：新增分析程式後的 README 再驗證
 - 加入分析程式與說明後，repository tree 為 35 個檔案（34 個 Markdown、1 個 .mjs）。
 - README 35 個本地檔案連結全部有效，沒有缺失路徑；所有 35 個檔案均有導覽入口。
+
+
+### R0-01C 追加：CCDR 8 題 pilot 結構計數重核
+- 以 ComplexBench 官方英文資料快照重新計算任務 ID 0、16、5、688、679、680、615、609 的 category、scoring question 數、dep refs、有 dep 的問題數及 rule=null 數。
+- 八題的結構計數均與 CCDR_TASK_SAMPLE_REGISTER.md §3 一致，未發現計數差異。
+- 此結果只核對結構欄位，不驗證人工語義判斷，不提高八題樣本的代表性。
