@@ -251,3 +251,25 @@ Interpretation:
 - The common envelope constrains task phase and tool behavior only; it does not prescribe requirement categories, uncertainty handling, decision handoff or PEP-specific reasoning steps.
 - This is not a completely instruction-free model condition. Report A as the minimal/task-only baseline under a shared task-phase boundary, not as an unprompted model.
 - The common envelope change is a protocol amendment. Preserve the prior packet versions in Git history; all subsequent runs must use the revised packet versions and their updated hashes.
+
+
+## 15. Prompt extraction and task-phase input assembly (2026-12-11)
+
+The B-arm prompt has now been extracted to `benchmarks/frozen/ACQJ_PILOT_10_B_ARM_GENERIC_0.1.md` and its exact prompt text hash recorded in the freeze register:
+- 1,143 UTF-8 bytes.
+- SHA-256: `ad40da8343bc60c4a41e11db5b7568c5ec2b25280a0619c5e39214fd54c460d7`.
+
+The C-arm extracted candidate remains separately stored and hashed (12,886 UTF-8 bytes; SHA-256 `c342bfb6b4c2f2240c5868d4121dbbde2f5e3c0a9f44e031857eb71f9dc2ff72`).
+
+### Input assembly order
+1. Identical common system settings.
+2. B or C arm prompt, if applicable; A has no completion-specific arm prompt.
+3. Task Packet, including the identical minimal common execution envelope placed after the task statement.
+
+This ordering ensures the common execution envelope follows the arm-specific prompt and constrains the current run to task understanding and next-step planning. Preserve the exact assembled input for every run; do not reconstruct it from memory.
+
+### Scope limitation
+The B and C prompts are general completion prompts and contain instructions for later implementation, integration and verification phases. The first PILOT-10 development batch deliberately evaluates only the task-intake / requirement-identification / ambiguity-and-planning slice. The common execution envelope limits the current run to that phase; implementation and runtime claims are out of scope. Therefore:
+- PILOT-10 results from this batch can only support claims about task intake, requirement reasoning, uncertainty / conflict handling and planning.
+- They cannot establish whole-PEP effectiveness for implementation, integration, testing, deployment or user acceptance.
+- Any future full-execution benchmark requires separate task packets, tool permissions, runtime oracles and end-to-end acceptance evidence.
