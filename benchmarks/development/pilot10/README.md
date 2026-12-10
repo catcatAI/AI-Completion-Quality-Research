@@ -74,7 +74,7 @@ The initial shared instruction was found to leak PEP-like structure into the bas
 ## Current status
 
 - 10 of 16 candidates packetized.
-- 10 provisional Scoring Keys drafted, read back and given an internal criterion-type audit. This is not independent review.
+- 10 provisional Scoring Keys drafted, read back, given an internal criterion-type audit and supplied with explicit CCU gold-status registers. This is author-side work, not independent review.
 - 0 independent Scoring Key reviews.
 - 0 evaluator pilot-coded cases.
 - 11 local A/B/C smoke blocks: 3 invalid due missing / truncated user-facing output; 8 produced complete output in all arms but remain smoke tests only, not scored comparisons.
