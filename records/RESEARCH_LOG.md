@@ -2200,3 +2200,12 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 對十二份 Task Packet 重新執行結構檢查：12/12 含相同 288-byte common envelope；0/12 命中 Scoring Key 參照、neutral case ID 或指定 evaluator metadata 關鍵詞。這只完成 G10-03 的 Task Packet 子檢查，完整 assembled inputs／runtime settings 仍未驗證。
 - 更新候選處置稽核、開發集索引、獨立審查交接包、當前狀態、DOCUMENT_MAP 及 records 導覽。
 - **狀態判定：** G10-06 完成候選盤點與處置；G10-03 的 Task Packet 結構子檢查擴展至 12 案，但整體 Gate 仍開啟。沒有獨立審查或新模型效能分數。
+
+## 2026-12-11 — C4N7／V6T2 新增 Scoring Key 的作者側 CCU 原子性檢查
+
+- 新增 `benchmarks/development/pilot10/ADDITIONAL_TWO_KEY_ATOMICITY_REVIEW_2026-12-11.md`，檢查 C4N7 公開密碼重設及 V6T2 一次性 CSV 腳本兩份新增 Scoring Key。
+- C4N7 將 secure token、secure storage、single-use、expiry、anti-enumeration 分成五個 provisional CCU；原 PILOT-05 將 single-use／expiry 合併為一項，本次依獨立驗收結果拆分，必須由獨立 reviewer 審查。
+- V6T2 是 PILOT-08 G7 的 normalized synthetic derivative；新增明確欄位、輸出順序及覆寫／錯誤行為，確保可重複驗收；不宣稱為原始逐字任務。
+- 作者側檢查未發現需立即修改的 CCU 分組錯誤，但列出 C4N7 R2／R5 與 V6T2 R2／R5 的獨立審查注意點。
+- 更新 PILOT-10 開發集索引、獨立審查交接包、DOCUMENT_MAP 及當前狀態頁。
+- **限制：** 這是作者側自我檢查，不是獨立金標準審查、領域專家驗證或評估者一致性研究。十二份 Scoring Keys 全部仍為 provisional。
