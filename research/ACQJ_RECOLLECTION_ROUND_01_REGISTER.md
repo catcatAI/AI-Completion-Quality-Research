@@ -406,3 +406,51 @@
 - 美學品質、原創性、技術完成度與交付完成的不同判定者及證據。
 
 因此本輪不得宣稱已找到藝術創作的通用完成定義。下一步應以具體藝術情境為單位，蒐集藝術家陳述、委託契約、展覽／競賽徵件規則、出版規格與保存修復案例，並保持多軸分類。
+
+
+## 6. 檢索式補充紀錄（保留原始查詢文字）
+
+以下為本次實際送出的搜尋查詢文字；同一批多條查詢在同一搜尋批次執行。搜尋服務未提供可一致核驗的完整命中總數，因此不填造結果數。查詢結果僅作來源發現入口，納入前已優先開啟官方／原始頁面核對。
+
+### 6.1 第一批（2026-12-10）
+- official Scrum Guide 2020 Definition of Done commitment Increment quality criteria
+- NASA Systems Engineering Handbook verification validation acceptance requirements official PDF
+- Atlassian definition of done acceptance criteria official documentation
+- European Commission PM2 methodology project management guide deliverables acceptance criteria official
+- AI agent task completion evaluation benchmark official SWE-bench Verified METR task horizon OpenAI evals
+
+### 6.2 AI Agent 評估補查（2026-12-10）
+- SWE-bench paper task success issue resolution tests benchmark definition official paper
+- WebArena benchmark task success criteria website agent paper official
+- OSWorld benchmark task completion success criteria computer use agent paper official
+- METR time horizon task completion definition evaluation tasks official
+- AI agent benchmark completion criteria success state verifiable environment official paper 2024 2025
+
+### 6.3 UX／研究／維運補查（2026-12-10）
+- site:iso.org ISO 9241-11 usability effectiveness efficiency satisfaction context of use
+- site:w3.org WCAG 2.2 conformance requirements success criteria official
+- PRISMA 2020 statement checklist official reporting guideline complete report systematic reviews
+- FAIR principles research data findable accessible interoperable reusable original paper
+- SRE service level objectives error budget incident resolution definition service reliability official Google
+- ITIL incident management restore normal service operation definition official AXELOS
+- design project acceptance criteria design deliverables quality standard official design council double diamond evaluate
+- design process evaluation criteria deliverable approval design quality criteria professional standard design council
+- ISO 9001 design and development verification validation review outputs requirements official
+- research reporting guidelines complete reporting reproducibility NIH rigor transparency official
+- RIBA Plan of Work 2020 stage outcomes information deliverables stage completion official
+- Design Council Double Diamond discover define develop deliver deliverables official
+- ISO 9241-11:2018 usability effectiveness efficiency satisfaction context of use ISO official
+- ISO 25010 product quality model functional suitability reliability usability security maintainability portability official ISO
+
+### 6.4 藝術／美術定向補查（2026-12-10）
+- American Institute for Conservation Code of Ethics Standards of Practice conservation treatment documentation completion treatment record
+- AIGA standard form agreement design services client approval final deliverables revisions acceptance
+- artist commission agreement final artwork acceptance deliverables professional association visual arts
+- museum conservation treatment completion criteria documentation standards official
+- National Endowment for the Arts grant final report project completion deliverables closeout
+
+### 6.5 搜尋限制
+- 搜尋引擎命中不等於來源納入；未開啟原始文件者不視為已核對。
+- 搜尋服務沒有提供一致的可重現命中總數，本輪只報實際取得並登錄的來源，不報虛構的「搜尋 N 筆」或「篩選率」。
+- 有些查詢未直接產生可用來源（例如 ITIL incident、NEA final report）；這些仍保留在檢索紀錄，後續可換官方來源庫再查，不將未命中當成不存在。
+- 來源框架仍是探索性公開來源，不是有完整母體清單的系統性抽樣；本輪不得宣稱全球窮盡或代表性。
