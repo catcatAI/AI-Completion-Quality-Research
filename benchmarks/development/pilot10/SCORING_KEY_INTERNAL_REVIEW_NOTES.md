@@ -57,3 +57,16 @@ The Run 4 rehearsal also found:
 - C frames UI design as requiring human authorization, a candidate unnecessary handoff for a low-risk technical default.
 
 These are author-side observations only. No formal scoring or gold-key adjudication occurred.
+
+
+## Follow-up: P8C3 criterion-type correction after Run 5
+
+The original P8C3 criterion audit incorrectly grouped all five numbered items as task requirements. The evaluator manual now requires explicit task constraints and negative controls to be separated from positive task requirements.
+
+The key was corrected:
+- R1 shell-callable utility, R2 stdin input and R3 stdout output remain task_requirement units.
+- R4 no interactive operation and R5 no GUI are negative_control / explicit constraints.
+- Only R1–R3 belong in task-requirement recall.
+- The output rehearsal found all three arms preserved the explicit no-GUI boundary. A/B had ambiguous “command-line parameters” wording while also specifying stdin; C's stop-condition checklist included unsupported completion claims.
+
+This is an author-side correction and rehearsal, not independent gold-standard review.
