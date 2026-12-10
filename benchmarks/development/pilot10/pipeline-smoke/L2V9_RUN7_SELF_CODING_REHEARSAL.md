@@ -71,3 +71,15 @@ A potential additional coding field is **lexical / locale interpretation**: reco
 ## 5. Limits
 
 This is a same-author rehearsal on one local model, not independent scoring. The Scoring Key correction is provisional and must be independently reviewed before formal scoring.
+
+
+## 6. Source-to-summary correction (2026-12-11)
+
+A later structured coding pass re-read the archived output files directly. The earlier note under Output B stating that B offered programming-language options (Python / Java) is **not supported by the current archived `run7-output-B-L2V9.md`**. The archived B output lists the product definition, functionality, use context and environment as unclear, but does not mention those programming-language options.
+
+- Withdraw the earlier claim that B handed off programming-language selection.
+- Keep the observation that A asked the user to choose a programming language; that is directly present in archived Output A.
+- If raw response JSON or a separate original B output is later recovered, compare its content hash before revising this correction.
+- Until then, the archived output file is the source of truth for coding; the previous B-language observation is marked unsupported / not assessable.
+
+See [structured L2V9 MCU / CCU coding rehearsal](L2V9_RUN7_STRUCTURED_MCU_CCU_CODING_REHEARSAL.md).
