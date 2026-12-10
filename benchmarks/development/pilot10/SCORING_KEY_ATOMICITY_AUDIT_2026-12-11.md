@@ -128,7 +128,7 @@ Apply only the atomicity refinements above to the provisional keys, preserve the
 
 The following provisional key edits have been applied and read back from GitHub:
 - A9W2: split recurrence model, anchor-zone decision, DST gap policy and DST fold policy; split three unrelated negative controls.
-- L2V9: split seven unsupported-form / feature-scope negative controls.
+- L2V9: split four unresolved clarification dimensions (use context, delivery form, target platform, calculation scope) and seven unsupported-form / feature-scope negative controls.
 - N6K2: enumerated four conflict / authorization / safe-planning negative controls.
 - Q7M4: enumerated history, engineering-function and cloud-sync exclusions separately.
 - R4J8: split five distinct anti-overreach controls.
