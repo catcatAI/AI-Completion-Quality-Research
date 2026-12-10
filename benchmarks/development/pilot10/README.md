@@ -1,5 +1,13 @@
 # ACQJ-PILOT-10 Development Set — case, scoring and execution index
 
+## Core research documents
+
+- [Independent comparison design protocol](../../ACQJ_PILOT_10_INDEPENDENT_COMPARISON_DESIGN_PROTOCOL.md) — experiment arms, fairness controls, evaluation, reproducibility and current amendments.
+- [Evaluator scoring manual](../../ACQJ_PILOT_10_EVALUATOR_SCORING_MANUAL.md) — CCU/MCU unitization, claim matching, evidence and criterion-family scoring.
+- [Development candidate inventory](../../ACQJ_PILOT_10_DEVELOPMENT_CASE_CANDIDATE_INVENTORY.md) — 16 candidates, packetization history and current status.
+- [Pipeline smoke index](pipeline-smoke/PIPELINE_SMOKE_INDEX.md) — run validity, manifests and output entry points.
+
+
 - Status: development-only; not sealed; not independently reviewed.
 - Scope: task intake, requirement identification, ambiguity/oracle handling and delivery planning.
 - Common execution envelope: minimal task-understanding / next-step planning boundary, plus a neutral concise-response constraint; no implementation, code execution or file modification. It does not prescribe PEP-specific requirement or uncertainty categories.
