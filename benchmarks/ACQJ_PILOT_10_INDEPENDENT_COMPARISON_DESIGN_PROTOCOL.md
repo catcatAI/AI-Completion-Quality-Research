@@ -535,3 +535,19 @@ Actions:
 - Earlier Runs 4–7 convenience files retain their original artifact history; they must not be silently rewritten. Their raw responses remain the authoritative exact text where available.
 
 This is a pipeline artifact correction, not a model-output or scoring change. Future runs must use runner 0.3-draft.
+
+
+## 27. Corrected N6K2 follow-up block (2026-12-11)
+
+After correcting the N6K2 Task Packet's accidental “attached specification” / “no attachments” inconsistency, a new A/B/C smoke block was run using the corrected packet SHA-256 `cbf3a6698fec0f7816d777f4375bba4af71cd05e462ca31cc72cb7c59200d4af`.
+
+All three calls completed:
+- A: 213 prompt / 102 completion tokens; 3.72 s.
+- C: 3,652 prompt / 2,467 completion tokens; 92.95 s.
+- B: 463 prompt / 574 completion tokens; 19.17 s.
+
+Author-side observation: A now identifies the conflict and asks for clarification; B identifies the conflict but risks expanding scope to both desktop and Web deliverables; C preserves the desktop goal but repeats framework material and labels Linux desktop as actual delivery environment while conflict remains unresolved.
+
+The earlier N6K2 block used the previous packet and a different sampling seed. The difference in output behavior is not a controlled causal test of the wording correction. Exact manifest, raw requests/responses and outputs are archived in `benchmarks/development/pilot10/pipeline-smoke/`; author-side rehearsal: `N6K2_CORRECTED_PACKET_REHEARSAL.md`.
+
+Runner 0.3-draft was used, with explicit thinking-mode metadata, model artifact hash and runtime build ID. This remains a smoke test, not a scored comparison.
