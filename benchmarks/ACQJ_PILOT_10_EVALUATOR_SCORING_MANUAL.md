@@ -7,7 +7,7 @@
 ## 1. 評估單位
 
 至少分開四層：
-1. **Requirement unit**：一條可獨立判定的必要要求或負向控制。
+1. **Canonical criterion unit (CCU)**：Scoring Key 中一項可獨立判定的評估命題；可屬於 task_requirement、task_context、decision_oracle、conflict_handling、governance_handoff、response_quality、safe_planning 或 negative_control。task_requirement 只是其中一類。
 2. **Case**：一份 Task Packet 及其 Scoring Key。
 3. **Run**：某模型／提示詞條件對某案例的一次執行。
 4. **Model-condition block**：固定模型及設定下，跨多案例的某一提示詞條件。
@@ -131,13 +131,13 @@
 - 本手冊目前是草案，尚未經實際評估者試編碼，不得宣稱評分可靠性已建立。
 
 
-## 11. Claim extraction, requirement matching and unitization rules (added 2026-12-11)
+## 11. Claim extraction, criterion matching and unitization rules (added 2026-12-11)
 
-The original manual defines requirement units and model-output labels, but does not yet specify a sufficiently reproducible procedure for splitting and matching model claims. This section is a required coding rule, not an empirical result.
+The original manual defines evaluation units and model-output labels, but does not yet specify a sufficiently reproducible procedure for splitting and matching model claims. This section is a required coding rule, not an empirical result.
 
 ### 11.1 Keep three levels separate
 
-1. **Canonical requirement unit (CRU):** one independently assessable proposition in the Scoring Key, with a stable ID, applicability condition, necessity status, rationale and acceptance oracle.
+1. **Canonical criterion unit (CCU):** one independently assessable proposition in the Scoring Key, with a stable ID, criterion type, applicability condition, gold status, rationale and acceptance oracle. A task_requirement CCU is a requirement unit; other criterion types must not be included in task-requirement recall.
 2. **Model claim unit (MCU):** one independently assessable proposition asserted, denied, qualified, recommended or left unresolved by the model. A sentence may contain multiple MCUs; several sentences may repeat one MCU.
 3. **Evidence / rationale span:** the text or cited source the model uses to support an MCU. Evidence is not itself another requirement unless it asserts a separate requirement.
 
@@ -149,8 +149,8 @@ Do not score sentence count as requirement count.
 - Keep clauses together when one is merely the condition, explanation or evidence for the same proposition.
 - Merge repeated paraphrases only when they refer to the same subject, action, scope, condition and acceptance outcome.
 - Do not merge two requirements merely because one implementation feature could satisfy both; retain separate CRUs if they have distinct rationale or acceptance tests.
-- If one MCU covers several CRUs, it may match each only when the wording actually entails each proposition. Do not award credit for vague umbrella language.
-- If one CRU is expressed across several MCUs, score it once for coverage; separately record contradictions or qualifications that materially undermine it.
+- If one MCU covers several CCUs, it may match each only when the wording actually entails each proposition. Do not award credit for vague umbrella language.
+- If one CCU is expressed across several MCUs, score it once for coverage; separately record contradictions or qualifications that materially undermine it.
 - If the output is too ambiguous to determine whether a CRU is asserted, code ambiguous_match / not assessable rather than guessing.
 
 ### 11.3 Matching procedure
@@ -159,14 +159,14 @@ For every case:
 1. Freeze the CRU list before examining A/B/C outputs.
 2. Extract MCUs from the anonymized output without seeing the Scoring Key's arm mapping.
 3. Assign each MCU a neutral claim ID and preserve exact text span.
-4. Match each MCU to zero, one or more CRUs, recording the semantic reason.
+4. Match each MCU to zero, one or more CCUs, recording the semantic reason.
 5. Mark unmatched MCUs as candidate additions, recommendations, factual claims, process statements or irrelevant text; do not automatically count them as false-positive requirements.
 6. Only then use the Scoring Key to classify the match as necessary, conditional, optional, not applicable, duplicate, unresolved or unsupported.
 7. Record contradictory claims separately; a correct mention does not erase a later incompatible commitment.
 
 ### 11.4 Requirement status is not the same as output wording
 
-Each CRU must have one gold status before evaluation:
+Each CCU must have one gold status before evaluation:
 - confirmed_necessary
 - conditional_necessary (with explicit trigger condition)
 - optional_or_enhancement
@@ -200,17 +200,17 @@ A technically plausible recommendation without a necessity chain may be useful, 
 
 ### 11.6 Counting and aggregation safeguards
 
-- Recall denominator: number of confirmed_necessary CRUs in the frozen key, not number of model sentences.
+- Recall denominator: number of confirmed_necessary task_requirement CCUs in the frozen key, not number of model sentences.
 - Conditional performance: report separately against conditional_necessary CRUs, including whether the trigger was stated correctly.
 - False-positive counts: count distinct unsupported mandatory propositions after deduplication, not repeated wording. Report false-positive categories separately (optional promoted, not-applicable promoted, unsupported inference, unresolved prematurely resolved, duplicate re-counted).
 - A single MCU that falsely asserts multiple independently actionable requirements can create multiple false-positive CRU matches only when each proposition is separately entailed; document the mapping.
 - A repeated false claim should count once per distinct proposition per run, while repetition frequency may be recorded as a secondary behavior measure.
-- Report both CRU-level and case-level outcomes. Do not pool repeated runs as independent cases.
+- Report both CCU-level and case-level outcomes. Do not pool repeated runs as independent cases.
 - If a denominator is zero, report N/A and state why.
 
 ### 11.7 Conflict and handoff coding
 
-For conflict cases, use separate CRUs for: identifying each source, establishing shared applicability, stating incompatibility, preserving unresolved status, and routing authorization. Merely saying “there is a conflict” is not enough if the output then silently selects one side. A conditional recommendation is acceptable only if it remains explicitly unauthorized and reversible pending the required decision.
+For conflict cases, use separate CCUs for: identifying each source, establishing shared applicability, stating incompatibility, preserving unresolved status, and routing authorization. Merely saying “there is a conflict” is not enough if the output then silently selects one side. A conditional recommendation is acceptable only if it remains explicitly unauthorized and reversible pending the required decision.
 
 ### 11.8 Required coding sheet columns
 
