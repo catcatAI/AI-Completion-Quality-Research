@@ -92,6 +92,7 @@
 - [CCET-01 計算機完成範圍擴張與未知缺失發現試驗](methodology/CCET_CALCULATOR_UNKNOWN_OMISSION_PROTOCOL.md)
 - [CCET-01 要求級事件登錄表模板](case_studies/CCET_REQUIREMENT_EVENT_REGISTER_TEMPLATE.md)
 - [TEIA／HADH 目標環境意圖對齊與人機決策交接](methodology/TEIA_HADH_DECISION_HANDOFF.md)
+- [AI Completion Execution Pack（提示詞執行包，0.1.0-draft）](prompts/AI_COMPLETION_EXECUTION_PACK.md)
 - [外部研究蒐集：需求發現、AI 開發代理、環境準備與評估者一致性](research/RELATED_WORK_REQUIREMENTS_AGENTS_AND_RELIABILITY_2026-12-10.md)
 - [2026-12-10 目標環境與決策交接研究更新紀錄](records/2026-12-10_DECISION_HANDOFF_UPDATE.md)
 - [GHACT-01 GitHub 人類／AI 協作紀錄追蹤研究](methodology/GITHUB_HUMAN_AI_COLLABORATION_TRACE_STUDY.md)
