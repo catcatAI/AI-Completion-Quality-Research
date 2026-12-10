@@ -1000,3 +1000,14 @@ CIGH 試編碼應加入脈絡品質／可用性、澄清品質、資訊成本與
 - 新增 case_studies/CCDR_TASK_SAMPLE_REGISTER.md，記錄抽樣框、抽樣規則、任務摘要、資料欄位與下一步試編碼 schema。
 - methodology/COMPLETION_COVERAGE_DIFFICULTY_RELATIONSHIP.md 新增任務級抽樣導覽。
 - README 導覽與文件讀回驗證待完成。
+
+
+### 第五輪：ComplexBench 官方 aggregation.py 依賴傳播邏輯稽核
+
+- 直接取得官方 evaluation/aggregation.py，blob SHA ae36602b9c81616303d976f8cb526714cda226fd。
+- get_rely_judgment() 先複製原始 point_judges，接著依 dep 讀取 entry['point_judges'][dep]；沒有讀取已更新的 point_judges_rely[dep]。因此只檢查直接依賴的原始失敗，不做傳遞閉包。
+- 可重現邏輯例：A 原始 False、B depends on A、C depends on B，現有函式會輸出 [False, False, True]。若 dep 表示傳遞前置條件，這可能使 C 被高估。
+- 資料中真實例子 task 69 / Chain_2：point 4 depends on 0；point 1 depends on 4；point 1 沒有直接列 0。此例可用於核對作者 dep 語義及評分公式。
+- 將問題列為評估器邏輯風險／待作者確認；不宣稱 benchmark 所有結果失效。若作者只預期直接依賴判斷，需明確寫出此限制。
+- 自我依賴邊的更精確判斷：現有單次函式讀取自身原始判定，因此 self-loop 不造成遞迴且不改變該節點結果；仍是資料標註異常，依賴圖統計時排除。
+- 排除 self-loop 後計算圖深度：0 層 476 題、1 層 408 題、2 層 239 題、3 層 21 題、4 層 3 題、5 層 1 題、9 層 2 題；深度≥2 共 266 題（23.1%），深度≥3 共 27 題（2.3%）。這是資料圖結構描述，不是任務難度或模型失敗率。
