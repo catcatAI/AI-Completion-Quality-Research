@@ -82,3 +82,22 @@ Run 6 author-side output inspection found:
 - The candidate behaviors remain recommendations / domain context, not authorized expected results.
 
 The key was corrected before formal scoring. This is not independent gold review.
+
+
+## Follow-up: L2V9 lexical / locale interpretation issue after Run 7
+
+The model-facing task packet uses Traditional Chinese `計算機` in the intended calculator sense. Run 7 showed a disagreement between A/B and C:
+- A/B interpret it as a calculator.
+- C interprets it as a general-purpose computing device and lists personal computers, servers and embedded systems.
+
+The L2V9 key now records the intended lexical sense and classifies “produce a calculator” as the core task requirement. This remains author-side gold interpretation; it must be independently reviewed, including whether the task wording and locale context make the intended meaning sufficiently unambiguous.
+
+Candidate codebook addition for evaluator review:
+- Record task language / locale context and the interpreted domain sense when lexical ambiguity materially affects the target.
+- Separate a genuine ambiguous term (where multiple readings are plausible in context) from a model's unsupported reinterpretation.
+- Score the consequence as target / scope deviation only after the intended sense is supported by the task context or independently adjudicated.
+- Do not turn one Traditional Chinese example into a general claim about multilingual capability.
+
+Run 7 also suggests separating clarification quality from the raw number of questions: A/B ask for programming language, an unnecessary technical handoff; C repeats uncertainty across phases rather than asking one concise, user-understandable product question. The current manual's decision-handoff section can express this, but a future coding sheet may need a distinct field for technical-versus-product decision classification.
+
+No scores are assigned here. The key remains provisional and unreviewed independently.
