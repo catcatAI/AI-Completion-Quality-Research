@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+source "$ROOT/scripts/env.sh"
 SRC="$ROOT/src/llama.cpp"
-BUILD="$ROOT/build/vulkan"
+BUILD="${LLAMA_BUILD_DIR:-$ROOT/build/vulkan}"
 PIN="e571a692a21a9588bbd591c1f730f77cb2d8e963"
 if [ ! -f "$SRC/CMakeLists.txt" ]; then
   echo "Missing source. Run: bash scripts/prepare-source.sh" >&2
@@ -19,14 +20,17 @@ for cmd in cmake ninja c++ glslc; do
     exit 2
   }
 done
-if ! pkg-config --exists vulkan 2>/dev/null && [ ! -e /usr/lib/x86_64-linux-gnu/libvulkan.so ]; then
-  echo "Vulkan development library not found. Install libvulkan-dev and check the GPU driver." >&2
-  exit 2
-fi
 NATIVE="${LLAMA_GGML_NATIVE:-OFF}"
+VULKAN_ARGS=()
+if [ -f "$ROOT/toolchain/vulkan/usr/include/vulkan/vulkan.h" ] && [ -f "$ROOT/toolchain/vulkan/usr/lib/x86_64-linux-gnu/libvulkan.so" ]; then
+  VULKAN_ARGS+=("-DVulkan_INCLUDE_DIR=$ROOT/toolchain/vulkan/usr/include")
+  VULKAN_ARGS+=("-DVulkan_LIBRARY=$ROOT/toolchain/vulkan/usr/lib/x86_64-linux-gnu/libvulkan.so")
+  VULKAN_ARGS+=("-DVulkan_GLSLC_EXECUTABLE=$ROOT/toolchain/shaderc/usr/bin/glslc")
+fi
 cmake -S "$SRC" -B "$BUILD" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
   -DGGML_VULKAN=ON \
-  "-DGGML_NATIVE=$NATIVE"
+  "-DGGML_NATIVE=$NATIVE" \
+  "${VULKAN_ARGS[@]}"
 nice -n 19 ninja -C "$BUILD" -j1 llama-cli llama-server llama-bench
 echo "Build complete. Source=$ACTUAL GGML_NATIVE=$NATIVE"
