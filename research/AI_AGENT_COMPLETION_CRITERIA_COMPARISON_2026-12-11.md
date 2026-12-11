@@ -244,4 +244,4 @@ Wang、Pradel、Liu 對 SWE-bench Verified 中被測試判定 plausible/correct 
 4. OSWorld 的 `infeasible` 任務將 FAIL 動作視為正確結果；這類任務的完成主張應記成「正確識別不可完成」，而不是「完成原始操作目標」。
 5. 本輪尚未抽查 SWE-bench 的 harness 程式碼，也未完整遍歷 OSWorld／WebArena 所有 task configs。以上結論僅限所列固定 commit 與檔案。
 
-**本節判定：** 完成 WebArena 與 OSWorld 的有限原始碼抽查；未完成全任務設定稽核、SWE-bench 程式碼核對或實際重跑。第 11 節後續工作仍有效。
+**本節判定：** 完成 WebArena 與 OSWorld 的有限原始碼抽查；未完成全任務設定稽核、SWE-bench 程式碼核對或實際重跑。第 9 節後續工作仍有效。
