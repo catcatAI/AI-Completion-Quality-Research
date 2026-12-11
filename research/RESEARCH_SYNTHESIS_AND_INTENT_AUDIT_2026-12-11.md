@@ -212,3 +212,16 @@ EOD、模型學習／曝光分布、APP token 擴散、PEP/PILOT-10 等，只有
 目前最有價值的進展不是完成定義分類數量，而是建立 T↔A 單一結果核心，並發現過程理解、實際執行、評估器判定與完成宣告不能互相替代。作者側反例已指出舊模型混淆，但真實 run trace、獨立 A 參照及獨立評估尚不足。
 
 因此目前應把研究狀態判為：**核心問題已收斂；候選模型已有概念壓力測試；真實證據驗證正在起步；總體研究尚未完成。**
+
+
+## 11. 真實協作事件補充核驗（2026-12-11）
+
+對 dmprav/merit 的 PR 事件再核對 GitHub API 的 reviews、files 與 Actions runs：
+
+- PR #64 與 PR #65 的 GitHub review API 均回傳空陣列；因此目前沒有可引用的正式 PR review record。PR #64 內文提及 Greptile Bot 摘要，但不能把它當作 GitHub review API 中的獨立 review 記錄。
+- PR #64 的 merge commit 觸發／關聯到一筆 2026-11-13 的排程型「Deferred verification」workflow run，結果為 failure。這是合併後的排程 run，不足以證明 PR 本身造成失敗，也不能視為 PR 的完整測試結果；但它提醒研究者不能只記錄 PR 內文的成功描述而忽略同一 commit 可查到的失敗檢查。
+- PR #65 的該 SHA 查到一筆成功的 Actions run，但 workflow 名稱是「Push on main」、事件類型為 dynamic、路徑是 CodeQL 動態程式碼掃描；不能將它誤記為 PR #65 所述 package tests 或 mutation checks 的 CI 證明。
+- PR #65 內文聲稱兩個 package test commands、pre-commit checks 在 100% coverage 下通過，並由作者手動執行五項 mutation checks；這些仍是 PR／commit 文字中的執行紀錄，尚未取得原始終端輸出或可重現環境，因此證據強度低於可獨立重跑的原始紀錄。
+- PR #64 的兩個檔案 diff 可直接核對；PR #65 的兩個測試檔 diff 可直接核對。這支持「實際變更存在」，但不單獨證明所有預期行為已正確。
+
+**修正後判讀：** PR #64/#65 均可確認已合併且有實際變更；PR #65 有詳細的作者側測試與 mutation 執行主張，但目前未取得可驗證的測試 CI run；PR #64 另有一筆合併後排程驗證失敗。故兩案的 T↔A 只能限定於各自 PR 的變更範圍，整體正確性仍為部分可觀察／unknown。不得將兩個 PR 標成無條件完成成功案例。
