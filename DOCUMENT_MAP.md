@@ -244,3 +244,11 @@
 5. 不以顏色作唯一識別；每個標籤都必須同時有文字。
 6. README 只保留最常用入口與目前狀態；完整文件清單維護於本頁，避免 README 再度膨脹。
 7. 文件改名或移動前先檢查所有相對連結、引用及實驗腳本路徑；第一輪整理以重建導覽為主，不大規模搬動檔案。
+
+
+## 完成差主線（2026-12-11 修訂）
+
+- [完成差核心研究模型](research/COMPLETION_GAP_CORE_MODEL_2026-12-11.md) — 唯一結果差核心 T↔A；G1/G2 成因診斷、G3 判定誤差、C 宣告可信度。
+- [完成差收斂與可檢驗命題](research/COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md) — 候選命題與反例。
+- [完成差成對反事實壓力測試](research/COMPLETION_GAP_COUNTERFACTUAL_STRESS_TEST_2026-12-11.md) — 八組作者側合成案例。
+- [完成差跨領域重新映射試點](research/COMPLETION_GAP_CROSS_DOMAIN_RECODING_PILOT_2026-12-11.md) — 跨領域資料的作者側映射。
