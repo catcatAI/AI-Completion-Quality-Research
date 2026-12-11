@@ -143,6 +143,10 @@
 
 | [2026-12-11 — GHACT 第二輪逐事件重核：QWEN-001、GOOSE-005 與跨案例完成差對照](RESEARCH_LOG.md#L2569) | 2569 |
 
+## 2026-12-11 GOOSE review 補充
+
+| [2026-12-11 — GOOSE Codex findings 與決策交接補充](RESEARCH_LOG.md#L2594) | 2594 |
+
 ## 使用規則
 
 1. 本索引使用 GitHub 行號錨點，避免因標題文字或重複標題造成定位錯誤。
