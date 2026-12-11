@@ -2589,3 +2589,10 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 更新 GOOSE-001／002／003 的 exact-head CI 狀態；新增 #13736 後續整合缺口。
 - 更新研究綜整、current status、README。跨案例比較明確保留局部 aligned、原始目標 unknown、下游整合 gap_confirmed 三種不同 T↔A 結果。
 - **限制：** 這是公開 repository trace 的探索性分析，不能據此估計 AI 成功率、模型差異、付費層級效應或 PEP 因果效果。
+
+
+### GOOSE Codex findings 與決策交接補充（2026-12-11）
+- PR #13673 Codex review 提出 P2：Gemini 4 Neon catalog metadata 缺失，Max 會映射為 high；PR #13684 隨後新增 Neon entries 與 Databricks mapping tests，Codex review summary 為 completed/no unresolved findings。此為可追蹤的 reviewer finding→follow-up repair。
+- PR #13673 同一 review 提出 P1：commit 自述尚無 Ready issue，repo AGENTS.md 要求 external implementation PR 先有 Ready issue 或明確 maintainer direction。PR 後來獲 maintainer approval 並合併，Issue #13672 亦關閉；但目前可見 comments/reviews 未找到該 P1 的明確 disposition 或 policy exception。
+- 狀態只標 governance disposition unknown；沒有足夠證據宣稱違規，也不能假定已解決。技術 P2 修補不等於流程 P1 已處置。
+- 已同步更新 GHACT event register 與研究綜整。
