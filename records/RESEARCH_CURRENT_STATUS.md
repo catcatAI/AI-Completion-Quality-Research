@@ -331,5 +331,5 @@ Runner 0.4 preflight 的 20/20 CI 通過仍然成立，但只證明限定程式�
 - QWEN #11929 仍 Open。回報者 WT 1.24.11911.0 測試結果欄保留未填的「閃屏消失／閃屏依舊」選項模板，不能當作完成重測；conhost 對照仍屬單一回報者自述。PR #16669 明確未在真實 Windows Terminal 驗證 flicker。
 - GOOSE #13736 仍 Open 並指派 michaelneale；唯一留言是 Luxe7 待 Ready 後接手的意向，提出 local gateway request test 與保留 user thinking_config override，未做 Databricks workspace 驗證。Current-main databricks_v2.rs blob 8dcb05b7 仍保留 model-service placeholder 路徑；source gap confirmed、runtime unknown。
 - MERIT #1004（12/9）及 #1005（12/10）均新建、Open、0 comments、agent:ready。Current-main source blob 分別為 provider-request.server.ts 69f92fae、application-pdf.ts 1197d961；前者 settlement normalization 未修，後者兩個 access query 仍用 work_on_grants。#1005 是測試覆蓋缺口，不是已證實生產資料外洩。
-- MERIT #219 全 298 則留言重讀，seq 1–298 無缺號；116 start、181 advance、1 rollback。state v2 部分含 startedAt、claim、lastRunAt、lastCommitSha、lastPrNumber 與掃描結果摘要，但這些不是完整 raw run trace，也不能換算成獨立 run 數。
+- MERIT #219 全 298 則留言重讀，seq 1–298 無缺號；116 start、181 advance、1 rollback。state v2 部分含 startedAt、claim、lastRunAt、lastCommitSha、lastPrNumber 與掃描結果摘要；116 個 start 中 75 個有唯一 claim ID，41 個舊式／多 area start 沒有 per-target claim／startedAt。這些不是完整 raw run trace，也不能直接換算成獨立 run 數。
 - 本輪維持有界 T↔A；QWEN 原始症狀 unknown、GOOSE source-level gap confirmed/runtime unknown、MERIT #1004 source-level gap confirmed、MERIT #1005 test-coverage gap confirmed、MERIT #219 unknown。未計算成功率。
