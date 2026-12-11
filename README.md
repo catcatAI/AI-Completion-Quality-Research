@@ -2,7 +2,7 @@
 
 **英文名稱：** AI Completion & Quality Judgment Research  
 **研究代號：** ACQJ  
-**目前狀態：** 探索性研究；完成差核心候選 v0.2；真實事件 T↔A 證據盤點中；PILOT-10 為獨立介入分支  
+**目前狀態：** 探索性研究；完成差核心候選 v0.2；GHACT 既有事件的第一輪 episode／T↔A 盤點已完成，下一步為獨立重評準備；PILOT-10 為獨立介入分支  
 **導覽修訂：** 2026-12-11（Navigation v1）
 
 ## 研究定位
@@ -78,7 +78,7 @@ T↔A 是唯一結果差核心。I 用於有證據時診斷轉譯偏差；執行
 
 研究主線不等同於 PILOT-10。PILOT-10 是驗證 PEP 候選的一條介入比較分支；Runner、CI、盲化與資料保存是支援該分支的研究基礎設施，不代表整個 ACQJ 研究進度。
 
-**目前優先主線是取得真實、可追溯的 T↔A 證據。** 跨領域完成定義、完成主張抽取、benchmark 欄位及來源分類，只是重建 T、辨識 A 與 J 證據邊界的資料整理方法；不是研究終點，也不再繼續擴張成不同完成類型。下一步優先追蹤真實 Agent／人機協作事件鏈，缺少 I 或獨立 A 時保留 unknown。
+**GHACT 既有事件的第一輪 episode／T↔A 證據盤點已完成。** 12 event rows 已重編為 14 個可辨認的 bounded T claims，並保留目標間關係；14 不代表統計獨立樣本。下一步是準備同一份封存證據包，進行真正獨立的 T／A／判定重評；若無法取得獨立評估者，則明確記錄未執行。跨領域定義、benchmark 欄位及來源分類只用於重建 T、辨識 A 與 J 證據邊界，不再擴張成不同完成理論。
 
 來源整理與作者側試編碼仍保留為資料基礎，詳見 [跨領域完成定義綜合分析](research/CROSS_DOMAIN_COMPLETION_DEFINITION_SYNTHESIS_2026-12-11.md)、[完成主張分類架構試編碼](research/COMPLETION_CLAIM_SCHEMA_PILOT_2026-12-11.md) 及 [研究整體整理與研究意圖縱向稽核](research/RESEARCH_SYNTHESIS_AND_INTENT_AUDIT_2026-12-11.md)。
 
