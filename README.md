@@ -75,9 +75,11 @@ T↔A 是唯一結果差核心。I 用於有證據時診斷轉譯偏差；執行
 
 ## 目前研究主線與執行分支
 
-研究主線不等同於 PILOT-10。PILOT-10 是驗證 PEP 候選的一條實驗分支；Runner、CI、盲化與資料保存是支援它的研究基礎設施，不代表整個 ACQJ 研究進度。
+研究主線不等同於 PILOT-10。PILOT-10 是驗證 PEP 候選的一條介入比較分支；Runner、CI、盲化與資料保存是支援該分支的研究基礎設施，不代表整個 ACQJ 研究進度。
 
-目前主線優先工作是跨領域完成定義盤點與比較：識別完成對象、完成主張、範圍、判定權、證據與時間；並直接研究 AI／Agent 的成功條件、停止條件及部署後結果。已新增第二輪跨領域來源，並對 16 筆來源進行作者側第一輪分類試編碼，發現來源層與完成主張層需要分開。詳見 [跨領域完成定義綜合分析](research/CROSS_DOMAIN_COMPLETION_DEFINITION_SYNTHESIS_2026-12-11.md) 與 [完成主張分類架構試編碼](research/COMPLETION_CLAIM_SCHEMA_PILOT_2026-12-11.md)。
+**目前優先主線是取得真實、可追溯的 T↔A 證據。** 跨領域完成定義、完成主張抽取、benchmark 欄位及來源分類，只是重建 T、辨識 A 與 J 證據邊界的資料整理方法；不是研究終點，也不再繼續擴張成不同完成類型。下一步優先追蹤真實 Agent／人機協作事件鏈，缺少 I 或獨立 A 時保留 unknown。
+
+來源整理與作者側試編碼仍保留為資料基礎，詳見 [跨領域完成定義綜合分析](research/CROSS_DOMAIN_COMPLETION_DEFINITION_SYNTHESIS_2026-12-11.md)、[完成主張分類架構試編碼](research/COMPLETION_CLAIM_SCHEMA_PILOT_2026-12-11.md) 及 [研究整體整理與研究意圖縱向稽核](research/RESEARCH_SYNTHESIS_AND_INTENT_AUDIT_2026-12-11.md)。
 
 ## PILOT-10：PEP 候選比較分支
 
