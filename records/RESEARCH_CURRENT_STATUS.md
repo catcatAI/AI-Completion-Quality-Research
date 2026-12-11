@@ -19,7 +19,7 @@
 
 **本輪新增綜整：** [研究整體整理與研究意圖縱向稽核](../research/RESEARCH_SYNTHESIS_AND_INTENT_AUDIT_2026-12-11.md)。該文件區分使用者原始意圖、後續修訂、助手推導、研究方案、實際執行、產出與驗收，並記錄目前可支持及不可支持的結論。
 
-**目前優先工作已回到真實可追溯 Agent／人機協作事件鏈**，而非繼續擴張完成分類或先行增加 Runner 功能。merit 案例已有部分 Issue／PR／Commit／Actions 證據，但尚缺完整 I、獨立 A 參照及可驗證的部分測試原始紀錄；G1/G2 歸因與 G3 判定仍須保留 unknown。
+**目前優先工作已回到真實可追溯 Agent／人機協作事件鏈**，而非繼續擴張完成分類或先行增加 Runner 功能。GHACT 既有登錄已包含 merit、goose、qwen-code 三個 repositories、10 個事件；本輪新增並直接核驗 quantum-algos #536，擴為 4 個 repositories、11 個事件。merit 部分事件仍缺完整 I、獨立 A 參照及原始測試紀錄；quantum-algos #536 則有明確 T、GPT 執行紀錄、實際 diff、negative control、Claude Fable exact-SHA observer review、CI success 與 merge，可在限定 Issue 範圍內初判 aligned。此 observer 是 AI，不是獨立人類專家；其餘既有 GOOSE／QWEN 事件尚未在本輪逐一重核。
 
 目前不能宣稱：
 - PEP 已被證明有效或優於一般完整性提示詞；
