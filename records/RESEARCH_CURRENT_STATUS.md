@@ -7,7 +7,7 @@
 
 ## 1. 一頁結論
 
-**整體研究尚未完成。PILOT-10 是 PEP 候選的實驗分支，不是整個 ACQJ 研究主線。研究主線目前應回到跨領域完成定義、完成主張類型、完成與結果的區分，以及 AI／Agent 完成判定的直接蒐集；PILOT-10 的管線準備僅作支援工作。**
+**整體研究尚未完成。PILOT-10 是 PEP 候選的實驗分支，不是整個 ACQJ 研究主線。研究主線目前以完成差為核心：唯一結果差比較 T↔A；成因診斷、判定誤差及宣告可信度分開處理。**
 
 **文件導覽 Navigation v1 的第一輪整理已完成其限定範圍的結構與可達性驗收；這不等於全庫語義品質、所有長文件可讀性或研究本身已完成。**
 
@@ -269,7 +269,7 @@ Runner 0.4 preflight 的 20/20 CI 通過仍然成立，但只證明限定程式�
 - 新增 [完成差核心研究模型 v0.1](../research/COMPLETION_GAP_CORE_MODEL_2026-12-11.md)，以 T（Target）、I（Interpreted task）、A（Actual outcome）、J（Judgment）作共同比較結構，另記 AI completion claim C。
 - 分析位置包括目標轉譯差、必要條件差、執行差、目標結果差、判定差、證據差、宣告差及時間／環境差。這些是同一完成差的觀察位置，不是平行完成類型，不可直接加總或重複計數。
 - 已將 [AI／Agent benchmark 比較](../research/AI_AGENT_COMPLETION_CRITERIA_COMPARISON_2026-12-11.md)重新定位為完成差觀察資料：SWE-bench、OSWorld、WebArena、METR、OpenAI eval 的來源細節只用來辨識完成差鏈條的可觀察範圍與盲點，不再作獨立研究終點。
-- **目前判定：** 完成差模型已進一步收斂：核心比較為 T↔A；G1（T→I）與 G2（I→A）是差距形成路徑，G3（A↔J）是判定失真，不與實際成果差混算。宣告 C 與證據強度另作可信度檢查。此為候選綜合，不是已驗證的窮盡分類或普遍結論。\n\n新增 [完成差收斂與可檢驗命題](../research/COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md)，將舊有八個觀察位置重新定位為主要差距路徑、判定問題或比較邊界，避免把研究變成完成細節分類表。\n\n新增 [完成差跨領域重新映射試點](../research/COMPLETION_GAP_CROSS_DOMAIN_RECODING_PILOT_2026-12-11.md)：將 SWE-bench、OSWorld、WebArena、TEQSA、WHO、Ireland NCCP、建築 commissioning 與 NASA V&V 映射至共同骨架。初步顯示 T↔A 可作共同比較核心；G1/G2 常因缺乏 I 的直接紀錄而不能歸因，G3 需獨立參照 A 才能確認。此為作者側試編碼。
+- **目前判定（反例修訂後）：** 完成差唯一結果差核心為 T↔A。G1/G2 是成因診斷，G3 是判定誤差，C 是宣告可信度；不能把它們當成三種完成差或加總分數。P1 反例顯示 G1 可存在但結果差為零；P3 顯示同一 T/A 可被不同 J 判成相反結果。八組合成反例只支持概念區分，不代表獨立驗證或普遍效度。\n\n新增 [完成差收斂與可檢驗命題](../research/COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md)、[跨領域重新映射試點](../research/COMPLETION_GAP_CROSS_DOMAIN_RECODING_PILOT_2026-12-11.md)及[成對反事實壓力測試](../research/COMPLETION_GAP_COUNTERFACTUAL_STRESS_TEST_2026-12-11.md)。後者促成模型實質修訂。
 
 ### 下一步
 
