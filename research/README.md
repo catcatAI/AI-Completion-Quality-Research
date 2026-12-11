@@ -4,6 +4,8 @@
 
 ## 首先閱讀
 
+0. [完成差（Completion Gap）核心研究模型](COMPLETION_GAP_CORE_MODEL_2026-12-11.md) — 本研究收斂後的共同比較基準；各領域定義與 Agent benchmark 都應回到此模型解釋完成差。
+
 1. [R0 研究原始意圖與執行基準](R0_INTENT_AND_EXECUTION_BASELINE.md) — 研究主線、研究者原意、助手推論與執行狀態。
 2. [問題定義](PROBLEM_DEFINITION.md) — 研究問題的工作性邊界。
 3. [完成性分類](COMPLETION_TAXONOMY.md) — 完成相關概念分類。
