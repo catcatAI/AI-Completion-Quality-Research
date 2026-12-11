@@ -2,7 +2,8 @@
 
 **版本：** 0.1.0  
 **資料擷取基準日：** 2026-12-11  
-**狀態：** 探索性登錄；非統計樣本；每列仍需追蹤後續結果  \n**目前盤點：** 4 repositories、12 events；不代表每個事件均已完成重新核驗或可計算成功率。
+**狀態：** 探索性登錄；非統計樣本；每列仍需追蹤後續結果  
+**目前盤點：** 4 repositories、12 events；不代表每個事件均已完成重新核驗或可計算成功率。
 
 ## 編碼說明
 
@@ -33,8 +34,10 @@
 1. **提案品質 vs 實際完成**：MERIT-001/002 與 MERIT-004/005。
 2. **AI coder → AI reviewer → follow-up repair**：GOOSE-001 → GOOSE-002。
 3. **功能修復與多路徑覆蓋**：GOOSE-001/002 與 Issue #13736。
-4. **局部交付 vs 原始目的**：QWEN-001 與原始 Issue #11929。\n7. **上游能力補齊 vs 整合路徑缺口**：GOOSE-001/002 的 Gemini 4 thinking level 與 catalog 變更，仍未覆蓋 Databricks v2 placeholder 路徑（GOOSE-005）。
-5. **持續性 Agent 維護**：MERIT-003，需將 298 comments 聚合成獨立 scout run，而非按留言計數。\n6. **有界 UI 可及性目標的完整 T↔A 鏈**：QALGO-001，具明確量化準則、negative control、exact-SHA AI observer review 與 CI；但仍缺獨立人類專家及使用者驗收。
+4. **局部交付 vs 原始目的**：QWEN-001 與原始 Issue #11929。
+7. **上游能力補齊 vs 整合路徑缺口**：GOOSE-001/002 的 Gemini 4 thinking level 與 catalog 變更，仍未覆蓋 Databricks v2 placeholder 路徑（GOOSE-005）。
+5. **持續性 Agent 維護**：MERIT-003，需將 298 comments 聚合成獨立 scout run，而非按留言計數。
+6. **有界 UI 可及性目標的完整 T↔A 鏈**：QALGO-001，具明確量化準則、negative control、exact-SHA AI observer review 與 CI；但仍缺獨立人類專家及使用者驗收。
 
 ## 不可做的推論
 
