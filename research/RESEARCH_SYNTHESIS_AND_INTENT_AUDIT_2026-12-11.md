@@ -124,7 +124,7 @@ A 裸模型、B 一般完整性提示詞、C PEP 的三臂比較設計已建立�
 
 ### 5.5 GHACT 真實事件初步證據：dmprav/merit
 
-已直接讀取 GitHub Issue #1004、#1005、PR #64、#65 及兩個 merge commit。這是目前比合成案例更接近真實 T/I/A/J 事件鏈的材料，但仍只有單一專案的有限公開紀錄。
+已直接讀取 GitHub Issue #1004、#1005、PR #64、#65 及相關 merge commits；另直接核驗 alinademi/quantum-algos Issue #536 的完整限定事件鏈。既有 GHACT 登錄包含 merit、goose、qwen-code 三個 repositories、10 個事件；新增 quantum-algos 後為 4 repositories、11 個事件。這些是探索性事件登錄，不代表所有事件均已重新核驗。
 
 - Issue #1004：Open 提案，包含 failing integration test 與預期行為；引用的 Claude commit 僅新增 failing test，未證明修復完成。故 T 可由 issue 描述部分重建；A 顯示問題／測試被提出，但目標修復未完成或尚未由事件證明。不能把測試新增當成修復。
 - Issue #1005：Open 提案，使用 surviving mutation 說明現有測試缺口，提出測試補強；未找到對應修復 PR。應記為缺口已識別／提案未完成，不是成功交付。
@@ -143,7 +143,7 @@ A 裸模型、B 一般完整性提示詞、C PEP 的三臂比較設計已建立�
 | 完成差核心模型 v0.2 | 已有跨領域作者側映射及八組反事實合成測試 | 概念候選具初步一致性；真實效度未知 |
 | 跨領域來源蒐集 | 探索性、多來源 | 不代表系統性回顧或窮盡 |
 | AI／Agent benchmark | 第一輪來源比較 | 能比較各自 J／Oracle 邊界；缺少普遍化證據 |
-| 真實 Agent／協作 trace | merit 部分 Issue／PR／Commit 已核實 | 初步真實案例；樣本量與 trace 完整度不足 |
+| 真實 Agent／協作 trace | 既有 4 repositories／11 events 登錄；本輪直接核驗 merit 部分事件與 quantum-algos #536；多數事件尚未逐筆重核 | 探索性真實案例；樣本量與 trace 完整度仍不足 |
 | PEP | 0.1.1-draft | 可試用候選，不是已驗證方法 |
 | PILOT-01–09 | 作者側探索性試點 | 只支持案例與方法問題辨識 |
 | PILOT-10 | 開發與 smoke 階段 | 正式 A/B/C 比較尚未開始 |
@@ -189,7 +189,7 @@ EOD、模型學習／曝光分布、APP token 擴散、PEP/PILOT-10 等，只有
 | 1 | 對現有跨領域試編碼與 claim-level 欄位重新對齊 T↔A | 把欄位保留為來源抽取／證據欄，不再擴張完成類型；完成一批真實來源重編碼 |
 | 2 | 深追 merit #64/#65、#1004/#1005、#219 的原始資料 | 保存 issue、PR、diff、reviews、commit、CI 及缺漏；明確標示不可觀察部分 |
 | 3 | 建立真實 trace 的 T/I/A/J/C 最小證據表 | 沒有 I 不做 G1/G2；沒有獨立 A 不判 G3 |
-| 4 | 尋找第二、第三個不同專案 | 至少包含未完成／未合併事件；先做描述性比較，不作因果推論 |
+| 4 | 逐筆重核既有 GOOSE／QWEN 事件及其他專案 | 至少包含未完成／未合併事件；先做描述性比較，不作因果推論 |
 | 5 | 回查歷史對話及研究庫文件間的意圖變更鏈 | 只引用可取得原文；摘要來源明確標示；找出未記錄的範圍變更與下游影響 |
 | 6 | 重新檢查 PEP/PILOT-10 是否仍對應核心研究問題 | 若不能回答主線問題，降為支線，不再投入 Runner 基礎設施 |
 | 7 | 在有真實證據後再寫階段性研究結論 | 必須同時列支持、反例、unknown、適用範圍及可推翻條件 |
