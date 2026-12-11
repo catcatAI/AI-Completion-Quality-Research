@@ -243,7 +243,7 @@ Runner 0.4 preflight 的 20/20 CI 通過仍然成立，但只證明限定程式�
 - 已辨識的差異：停止不等於成功；工具／補丁執行成功不等於目標達成；benchmark pass 不等於部署、使用者接受或長期有效；人類參與 benchmark 標註不等於人類批准 Agent 的操作。
 - evaluator 本身也可能不足：SWE-bench 後續研究提出測試通過與開發者預期正確性可能不一致；該比例僅限其研究樣本與方法，不外推全體 benchmark。
 - 完成主張模型新增候選欄位：task_intent、task_contract、oracle_type、oracle_coverage、stop_reason、execution_state、outcome_state、retry_policy、human_role、approval_state、environment_state、deployment_state、post_deployment_validity。這些欄位尚待反例與其他 benchmark 測試，不強制每來源全部適用。
-- **狀態：** R-MAIN-02 第一輪部分完成。來源抽取與比較已完成；benchmark 原始 evaluator 程式碼抽查、更多 benchmark 類型、部署後實務證據及獨立評估者編碼尚未完成。不得宣稱已建立通用 Agent 完成標準。
+- **狀態：** R-MAIN-02 第一輪部分完成。來源抽取與比較已完成；WebArena／OSWorld 已完成有限固定 commit 原始碼抽查；SWE-bench harness、更多 benchmark 類型、部署後實務證據及獨立評估者編碼尚未完成。不得宣稱已建立通用 Agent 完成標準。
 - PILOT-10 gate 狀態不變：G10-03 partial；G10-07／G10-08 not passed；G10-12 not started。此輪屬研究主線，不是 Runner 工程進度。
 
 ### 下一步
