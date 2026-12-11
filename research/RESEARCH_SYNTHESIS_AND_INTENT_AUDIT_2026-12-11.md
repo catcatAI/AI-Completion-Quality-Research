@@ -339,3 +339,44 @@ Issue 明確要求：在 light/dark 兩種主題中，讓地圖搜尋輸入、vi
 它直接證明「PR merged」「release published」「CI success」都必須回到各自的 T 才有意義。也顯示 AI reviewer 的發現可以促成範圍修訂，但 reviewer 發現缺陷、程式碼撤回、文件完成和使用者問題解決是不同證據事件，不能混成單一成功。
 
 **下一步：** 不要把 QWEN-001 當作 AI 成功或失敗率的一個簡單計數。保留雙層 T↔A 記錄，追蹤 Issue #11929 是否由回報者補上 WT 1.24 重測及是否在真實環境確認問題解決。
+
+
+## 16. GOOSE-005 重新核驗：Gemini 4 能力補齊後仍有 Databricks 整合缺口
+
+**追蹤鏈：** GOOSE PR #13673 → PR #13684 → Issue #13736。  
+- PR #13673: https://github.com/aaif-goose/goose/pull/13673
+- PR #13684: https://github.com/aaif-goose/goose/pull/13684
+- Follow-up: https://github.com/aaif-goose/goose/issues/13736
+
+### T：各自的目標
+- #13673：Gemini 3+ provider 應依模型能力映射 thinking effort；Gemini 4 Neon／Hydrogen 的 Max 應能送 xhigh。
+- #13684：把 Gemini 4 Neon 加入 canonical model catalog，讓 provider/model metadata 與 reasoning efforts 可被解析。
+- #13736：在 Databricks v2 model-service 路徑，選擇 Max 時仍應將 Gemini 4 Neon 的 thinking_level 設為 xhigh，而不是 high；同時保留使用者明確傳入的 thinking_config override。
+
+這三個目標有關聯，但不是同一個 T。#13673／#13684 的完成不能自動代表 #13736 完成。
+
+### I：問題轉譯及證據
+- #13673 PR 使用 catalog reasoning_efforts 對應模型可用等級；新增 xhigh，涵蓋 Google provider 與共用 formatter。
+- #13684 新增 23 個 Gemini 4 Neon catalog entries，並加入 Databricks service name 映射及 Max→xhigh 測試。
+- #13736 的報告者檢查 Databricks v2 原始碼後指出：model service FQN 路徑會先將 model name 換成 placeholder `model-service` 再呼叫 OpenAI formatter；因此 formatter 無法取得 Neon catalog reasoning_efforts，Max fallback 成 high，之後被映射到 Gemini thinking_level。
+- 本輪直接讀取目前 main 的 `crates/oi-kit-providers/src/databricks_v2.rs`，SHA `8dcb05b7a0fc3ccc2620f3567122329a4faae494`；第 404 行仍將 `format_config.model_name` 設為 `model-service`，後續 Gemini mapping 仍把 reasoning effort 轉為 thinking_level。這支持目前 repository source path 尚未改掉該 placeholder 根因。
+- Issue #13736 仍 Open；目前只有一則留言，志願者表示等 Ready 後願意做 local gateway request test，並明確說尚未在 Databricks workspace 驗證。未找到 implementation PR。
+
+### A：實際成果及 CI 邊界
+- PR #13673 merge commit `42055e73fda21edd8f3056a5eef682d08589aef0`；CI、unused-dependency、MCP conformance 成功，但 Live Provider Tests skipped。PR 自述 739 unit tests、fmt、clippy 通過；未做 live Google xhigh request。
+- PR #13684 merge commit `ea5dded738a46e1eac591642316ca8500a1e8158`；CI、MCP conformance、Live Provider Tests 成功；catalog tests 包括 Databricks service name 映射及 Max→xhigh，但不是 Databricks workspace 真實服務驗收。
+- PR #12105（同一 GOOSE 樣本的另一事件）本輪核對 exact-head Actions：CI、Live Provider Tests、MCP conformance、Documentation Site Preview 成功；這只補強該 PR 自身證據，不代表 #13736。
+- #13736 沒有修復 artifact、gateway regression test、live Databricks request 或 issue closure。
+
+### 完成差判定
+- **#13673 T↔A：** 支持 aligned（限 PR 定義的通用 Gemini 3+ formatter/unit test 範圍）；Live Provider Tests skipped，故不宣稱 live Google provider 完成驗收。
+- **#13684 T↔A：** 支持 aligned（限 catalog entry 與其自動化測試）；Live Provider Tests 成功，但不等同 Databricks workspace 端到端驗收。
+- **#13736 T↔A：** gap_confirmed at repository-source level：當前 main 仍保留已被指出的 placeholder model path，Issue Open，沒有實作 artifact。實際 Databricks runtime request 的錯誤是否在使用者 workspace 發生，仍缺 live evidence。
+- **G1/G2：** #13673/#13684 各自的 T 有完成；#13736 暴露跨層整合缺口。不能僅因前兩個 PR 已合併就推斷原本設計完整；目前沒有足夠完整的 agent execution trace 去把 placeholder 選擇歸因給某個模型或單一實作者。
+- **G3：** #13673/#13684 的局部 tests 並未檢出 #13736 的整合路徑缺口；這說明測試範圍／Oracle 覆蓋有限，不足以單獨證明 evaluator false pass，除非明確聲稱那些 tests 已驗證 Databricks v2 的 Max→xhigh。
+- **C：** PR 文字限定在其各自變更範圍；目前未見把 #13673/#13684 宣稱成 #13736 已修復的證據。
+
+### 本案研究價值
+這是跨層整合缺失的真實候選案例：provider formatter 與 catalog 各自有局部測試，但特定 provider 的 model-service placeholder 使模型能力資訊在路由中遺失。完成差不一定發生在單一程式碼函式，也可能出現在兩個已完成子目標的整合路徑上；但最終判斷仍然只有 T↔A，無須新增完成差類型。
+
+**下一步：** 追蹤 #13736 是否轉 Ready、是否建立 PR、是否加入保留 user override 的 gateway request test，以及是否取得 Databricks workspace 真實請求證據。
