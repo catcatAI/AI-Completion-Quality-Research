@@ -2667,3 +2667,14 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 未找到可核驗的明確 no-AI author-process statement；部分命中只是描述中出現相同字詞，不能作為人類主導證據。
 - 這不是完整全文稽核，也不能證明沒有 human-led work。未披露／未命中仍為 U，不得改標 H；目前沒有合格 human-led control candidate，故不做 AI-vs-human 成功率比較。
 - 已將限制與下一步寫入研究綜整及 current status。
+
+
+### 2026-12-11 — GHACT 12 event rows episode／T 去重收斂
+- 重新讀取 GHACT register 與 12 個原始 Issue／PR，另追讀 Goose #13672、Quantum-algos #350 兩個被引用的原始目標，以及 Qwen #11929、Goose #13736、Quantum-algos #536 的完整留言。
+- 建立 `case_studies/GHACT_EPISODE_AND_TARGET_CROSSWALK_2026-12-11.md`：原 12 event rows 對應 14 個可辨認的 bounded T claims；14 不是統計獨立樣本，不得計算成功率。
+- 修正 Qwen #11929 與 PR #16669 的合併列：原始閃屏症狀與 troubleshooting 文件是不同 T；WT 1.24 欄位仍是未填選項模板，PR 明言未在真實 WT 重現。
+- Goose #13672／PR #13673、#13684 catalog、#13736 Databricks v2 placeholder 分開驗收；上游 formatter/catalog 成果不替代 Databricks runtime 驗證。
+- Quantum-algos #350 父層 audit 與 #536 map 子任務分開驗收；#536 有 exact-SHA CI、negative control 與獨立 observer 證據，#350 仍 open。
+- MERIT #1005 僅判定 regression-test coverage gap，不宣稱 production PDF leak；MERIT #219 的 298 comments 保留為 state trace，不換算成獨立 run 數。
+- 四組高資訊候選供下一階段盲化重評：QALGO #536、QWEN #11929／#16669、GOOSE #13736、MERIT #1005。若無真正獨立評估者，盲評階段不得宣稱執行。
+- 本輪階段停止條件達成：12 rows 已盤點、每個 T 有來源或明確缺口、每個 A 有證據或缺失標記、每個判定有邊界；下一步改為封存證據包與獨立重評準備，不擴大樣本。
