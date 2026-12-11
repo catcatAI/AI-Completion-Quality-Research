@@ -2410,3 +2410,16 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 同一來源的 claim units 可能互補、前後相依或位於不同層級，不能自動視為獨立樣本或獨立成功案例。
 - 此結果支持來源層／完成主張層兩層資料模型，但只是作者側探索性拆分；尚未逐項回鏈全部原文段落，沒有獨立編碼或專家裁決。
 - 下一步為 10 個 claim units 補上原文定位與證據鏈，並建立 END／OUTCOME、CONF／VALID、ACCEPT／CONT 的正例、反例及邊界案例。
+
+
+## 2026-12-11 — AI／Agent 完成判定定義第一輪蒐集與比較（R-MAIN-02）
+
+- 回到跨領域完成定義研究主線，直接檢查 AI／Agent benchmark 如何定義 task success、grader／Oracle、stop condition、partial success、retry、human approval、environment state 與 deployment outcome；本輪不擴建 Runner。
+- 新增 [AI／Agent 完成判定定義比較](../research/AI_AGENT_COMPLETION_CRITERIA_COMPARISON_2026-12-11.md)，納入 AI-002 SWE-bench、AI-003 OSWorld、AI-004 WebArena、AI-005 METR Task-Completion Time Horizons、AI-006 OpenAI Evaluation Best Practices，以及 AI-007／AI-008 兩項 SWE-bench evaluator／資料品質批判。
+- 原始來源核對：SWE-bench ICLR 2024 論文 §2.2；OSWorld arXiv 原文環境與 evaluator 章節；WebArena arXiv 原文 §§3.2、baseline instructions；METR 官方方法頁；OpenAI 官方 evaluation best practices。
+- 比較發現：SWE-bench 的 resolved 是 patch apply + 指定 tests pass；OSWorld 使用 task-specific getter 與 evaluator 檢查最終桌面狀態，15-step 是 baseline 限制；WebArena 使用答案比對／網站狀態 validator，並將不可完成任務的正確識別與停止列為合格行為；METR horizon 衡量任務難度與成功機率而非自主運作時間；OpenAI eval 指南強調任務化成功準則、grader、人類校準與持續評估。
+- 本輪將 stop、execution state、outcome、approval、deployment 分離；停止不等於成功，benchmark pass 不等於真實部署或長期使用結果。人工標註／校準不等於使用者授權。
+- evaluator 有效性亦需被研究：SWE-bench 後續研究指出測試通過仍可能與開發者預期不一致；所報比例只適用該研究樣本與方法。
+- 新增候選欄位 task_intent、task_contract、oracle_type、oracle_coverage、stop_reason、execution_state、outcome_state、retry_policy、human_role、approval_state、environment_state、deployment_state、post_deployment_validity。這些仍是候選資料模型，不是強制通用標準。
+- **研究判定：** R-MAIN-02 第一輪部分完成；來源抽取與比較完成，原始 evaluator 程式碼抽查、更多 benchmark 類型、部署後實務證據及獨立評估者審查未完成。
+- 已更新完成定義總登錄表及索引、research README、根 README、DOCUMENT_MAP、RESEARCH_CURRENT_STATUS。PILOT-10 gate 不變。
