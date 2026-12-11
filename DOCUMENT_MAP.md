@@ -57,6 +57,7 @@
 | [完成定義總登錄表索引](research/COMPLETION_DEFINITION_REGISTER_INDEX.md) | 定義索引 | Active | 第一輪來源及第二輪新增來源的行號／章節定位 |
 | [完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md) | 定義資料庫 | Exploratory | 第一輪 12 筆來源及第二輪新增 5 筆來源；非完整普查 |\n| [跨領域完成定義第二輪蒐集與主線綜合分析](research/CROSS_DOMAIN_COMPLETION_DEFINITION_SYNTHESIS_2026-12-11.md) | 跨領域研究分析 | Exploratory | 建築、教育、醫療、AI lifecycle 新來源；候選完成主張模型與主線下一步 |
 | [完成主張分類架構第一輪試編碼](research/COMPLETION_CLAIM_SCHEMA_PILOT_2026-12-11.md) | 概念操作化試編碼 | Exploratory | 16 筆來源作者側編碼；提出來源層／完成主張層兩層模型，非獨立一致性證據 |
+| [AI／Agent 完成判定定義比較](research/AI_AGENT_COMPLETION_CRITERIA_COMPARISON_2026-12-11.md) | AI／Agent claim-level 比較 | Exploratory | SWE-bench、OSWorld、WebArena、METR、OpenAI eval；含 evaluator 有效性限制 |
 | [多主張來源拆分試點](research/MULTI_CLAIM_SOURCE_DECOMPOSITION_PILOT_2026-12-11.md) | Claim-level 拆分試點 | Exploratory | NASA V&V、PM²、ART-001、MED-002 拆成 10 個主張單位；作者側分析，非獨立編碼 |
 | [ACQJ-R01 第一輪重新蒐集索引](research/ACQJ_RECOLLECTION_ROUND_01_REGISTER_INDEX.md) | 來源索引 | Active | 20 個來源項目的行號定位 |
 | [ACQJ-R01 第一輪重新蒐集登錄表](research/ACQJ_RECOLLECTION_ROUND_01_REGISTER.md) | 來源登錄 | Exploratory | 第一輪探索性來源蒐集；非代表性普查 |
