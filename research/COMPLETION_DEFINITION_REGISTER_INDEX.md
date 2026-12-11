@@ -48,12 +48,12 @@
 
 | ID | 項目 | 原始登錄位置 |
 |---|---|---|
-| AI-002 | SWE-bench issue resolved | [第 14 節](COMPLETION_DEFINITION_REGISTER.md#L0) |
-| AI-003 | OSWorld 桌面環境任務成功 | [第 14 節](COMPLETION_DEFINITION_REGISTER.md#L0) |
-| AI-004 | WebArena 網頁任務功能正確性 | [第 14 節](COMPLETION_DEFINITION_REGISTER.md#L0) |
-| AI-005 | METR Task-Completion Time Horizons | [第 14 節](COMPLETION_DEFINITION_REGISTER.md#L0) |
-| AI-006 | OpenAI Evaluation Best Practices | [第 14 節](COMPLETION_DEFINITION_REGISTER.md#L0) |
-| AI-007 | SWE-bench solved issue correctness study | [第 14 節](COMPLETION_DEFINITION_REGISTER.md#L0) |
-| AI-008 | SWE-Bench+ evaluator/data quality analysis | [第 14 節](COMPLETION_DEFINITION_REGISTER.md#L0) |
+| AI-002 | SWE-bench issue resolved | [第 14 節](COMPLETION_DEFINITION_REGISTER.md#L616) |
+| AI-003 | OSWorld 桌面環境任務成功 | [第 14 節](COMPLETION_DEFINITION_REGISTER.md#L616) |
+| AI-004 | WebArena 網頁任務功能正確性 | [第 14 節](COMPLETION_DEFINITION_REGISTER.md#L616) |
+| AI-005 | METR Task-Completion Time Horizons | [第 14 節](COMPLETION_DEFINITION_REGISTER.md#L616) |
+| AI-006 | OpenAI Evaluation Best Practices | [第 14 節](COMPLETION_DEFINITION_REGISTER.md#L616) |
+| AI-007 | SWE-bench solved issue correctness study | [第 14 節](COMPLETION_DEFINITION_REGISTER.md#L616) |
+| AI-008 | SWE-Bench+ evaluator/data quality analysis | [第 14 節](COMPLETION_DEFINITION_REGISTER.md#L616) |
 
 完整 claim-level 抽取與比較：[AI／Agent 完成判定定義比較](AI_AGENT_COMPLETION_CRITERIA_COMPARISON_2026-12-11.md)。
