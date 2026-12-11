@@ -311,3 +311,10 @@ Runner 0.4 preflight 的 20/20 CI 通過仍然成立，但只證明限定程式�
 - PR #65 Verify workflow success，但 Deferred verification full-ready job failure；相同前述 package/build/static/tooling/security/probe steps 成功，Runtime suites 有 19 個 Storybook/browser failures。
 - PR #65 作者明確表示 package tests at 100% coverage、pre-commit、五個 mutation checks 執行；persisted integration suites 未執行。不能把 package tests 或 Verify success 當成 persisted integration suite 通過。
 - 兩個 PR 的 browser failures 都不能僅憑目前證據歸因於 PR diff，也不能把 full-ready job 宣稱全綠。已讀取原始 job logs，修正舊摘要的 CI 證據邊界。
+
+
+### 2026-12-11 — GHACT 樣本單位修正
+- 後續分析以有界 T episode 作為結果判定單位；Issue／PR／Commit／review／CI／release 是 trace events，不直接各自計為獨立任務。
+- 同一鏈中不同 T（如 GOOSE formatter、catalog、Databricks integration）分開判定，但保留 episode 關聯；QWEN 原始症狀 T 與 docs-only PR T 也分開判定。
+- Open、失敗、撤回、部分交付、未驗證事件均納入；AI provenance 與 T↔A 結果分離。
+- 在完整抽樣框、episode 去重與可判定分母建立前，不計算成功率或工具排名。
