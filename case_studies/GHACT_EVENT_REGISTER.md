@@ -35,9 +35,9 @@
 2. **AI coder → AI reviewer → follow-up repair**：GOOSE-001 → GOOSE-002。
 3. **功能修復與多路徑覆蓋**：GOOSE-001/002 與 Issue #13736。
 4. **局部交付 vs 原始目的**：QWEN-001 與原始 Issue #11929。
-7. **上游能力補齊 vs 整合路徑缺口**：GOOSE-001/002 的 Gemini 4 thinking level 與 catalog 變更，仍未覆蓋 Databricks v2 placeholder 路徑（GOOSE-005）。
-5. **持續性 Agent 維護**：MERIT-003，需將 298 comments 聚合成獨立 scout run，而非按留言計數。
-6. **有界 UI 可及性目標的完整 T↔A 鏈**：QALGO-001，具明確量化準則、negative control、exact-SHA AI observer review 與 CI；但仍缺獨立人類專家及使用者驗收。
+5. **上游能力補齊 vs 整合路徑缺口**：GOOSE-001/002 的 Gemini 4 thinking level 與 catalog 變更，仍未覆蓋 Databricks v2 placeholder 路徑（GOOSE-005）。
+6. **持續性 Agent 維護**：MERIT-003，需將 298 comments 聚合成獨立 scout run，而非按留言計數。
+7. **有界 UI 可及性目標的完整 T↔A 鏈**：QALGO-001，具明確量化準則、negative control、exact-SHA AI observer review 與 CI；但仍缺獨立人類專家及使用者驗收。
 
 ## 不可做的推論
 
@@ -50,9 +50,9 @@
 
 ## 下一輪資料補齊優先序
 
-1. QWEN #11929：取得使用者實際重測、後續 issue 狀態及 v0.29.3 後續回報。
-2. GOOSE #13736：追蹤 Databricks v2 的後續修復。
-3. MERIT #1004/#1005：追蹤是否建立 implementation PR。
-4. MERIT #219：抽取 scout run 的開始、進展、完成、跳過與產物連結。
-5. 四個專案：取得 PR／Issue 最終 head 的 checks/workflow/jobs，區分提交者聲明與機器執行證據。
-6. 建立可直接證實人類主導的事件；未披露不是人類證據。
+1. QWEN #11929：追蹤回報者是否補上 WT 1.24 實際重測及原始 Issue 是否關閉。
+2. GOOSE #13736：追蹤是否轉 Ready、建立 implementation PR、加入 gateway request regression test，並取得 Databricks workspace 驗證。
+3. MERIT #1004/#1005：追蹤 implementation PR、修復測試及 mutation rerun。
+4. MERIT #219：將 298 state transitions 映射至可識別的 scout runs、PR／commit 產物及人類監督。
+5. 逐筆重核尚未直接重讀的 GOOSE／QWEN 事件，避免將舊登錄當作已重新驗證。
+6. 建立可直接證實人類主導的對照事件；未披露不是人類證據。
