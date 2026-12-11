@@ -261,3 +261,19 @@ Runner 0.4 preflight 的 20/20 CI 通過仍然成立，但只證明限定程式�
 - OSWorld 的 task evaluator 對 infeasible 任務將 FAIL 動作視為正確結果；多 metric 可依 AND／OR 聚合，AND 在各項非零時回傳平均、OR 回傳最大值，因此部分分數在特定設定中可能存在。Runner 在 done 或 max_steps 後仍執行 evaluator，停止與成功分離。
 - **修正前輪簡化：** 不能將 OSWorld 一概描述為二值任務評估；也不能把 WebArena 的 parsing retry 當成 task retry。兩者的 partial／retry 語義不同。
 - 限制：只抽查所列固定 commit 與檔案，未遍歷全部 task configs；SWE-bench harness 原始碼尚未核對；未在本研究環境重跑 benchmark。
+
+
+## 12. 研究主軸收斂：完成差（Completion Gap）（2026-12-11）
+
+- 依研究者修正，研究不應停留在「各領域／benchmark 有不同完成主張」的分類，而應收斂到共同研究對象：**AI 理解、宣稱、交付的狀態，與人類原始目標要求的實際達成狀態之間的完成差**。
+- 新增 [完成差核心研究模型 v0.1](../research/COMPLETION_GAP_CORE_MODEL_2026-12-11.md)，以 T（Target）、I（Interpreted task）、A（Actual outcome）、J（Judgment）作共同比較結構，另記 AI completion claim C。
+- 分析位置包括目標轉譯差、必要條件差、執行差、目標結果差、判定差、證據差、宣告差及時間／環境差。這些是同一完成差的觀察位置，不是平行完成類型，不可直接加總或重複計數。
+- 已將 [AI／Agent benchmark 比較](../research/AI_AGENT_COMPLETION_CRITERIA_COMPARISON_2026-12-11.md)重新定位為完成差觀察資料：SWE-bench、OSWorld、WebArena、METR、OpenAI eval 的來源細節只用來辨識完成差鏈條的可觀察範圍與盲點，不再作獨立研究終點。
+- **目前判定：** 核心收斂方向已修正並文件化；完成差模型仍屬候選框架。尚未完成跨領域來源重新編碼、完整案例 T→I→A→J 追蹤、反例測試及獨立審查。不可宣稱已建立正式完成差量表或普遍結論。
+
+### 下一步
+
+1. 將跨領域來源與 AI／Agent benchmark 全部重新映射到 T／I／A／J／C，記錄每個來源能觀察及不能觀察的鏈段。
+2. 尋找同一案例中 benchmark pass 但原始目標未達、停止但未完成、正確拒絕不可完成任務、交付後失效等反例。
+3. 以至少一個可追溯真實案例建立完整目標—理解—執行—判定鏈，區分根因與下游症狀。
+4. 只有在多來源證據與反例支持後，才決定完成差的正式分類與測量方式。
