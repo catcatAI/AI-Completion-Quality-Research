@@ -611,3 +611,20 @@ ART-001 的問題是創作／作品何時可被視為完成，ART-002 的問題�
 | AI-001 | AI 治理／NIST AI RMF 1.0（邊界參照） | 驗證／確認、部署、營運監測及受影響者結果分屬不同生命週期階段；不是完成定義 | 已取得 NIST 官方框架、已核對 Figure 3 |
 
 **本輪限制：** 五筆新增來源不是五個領域的完整代表樣本；AI-001 僅為生命週期邊界參照，不得計為 AI 完成定義本身。尚未取得相應機構的實際採用率或完整實務資料。
+
+
+## 14. AI／Agent 完成判定來源登錄（2026-12-11）
+
+本節新增的 AI／Agent 評估來源及 claim-level 比較見 [AI／Agent 完成判定定義比較](AI_AGENT_COMPLETION_CRITERIA_COMPARISON_2026-12-11.md)。來源涵蓋不同評估對象，不應合併成單一通用 Agent 完成定義。
+
+| ID | 領域／來源 | 完成對象與初步觀察 | 蒐集狀態 |
+|---|---|---|---|
+| AI-002 | 軟體 Agent／SWE-bench（Jimenez et al., ICLR 2024） | patch 成功套用且指定測試全部通過才算 issue resolved；測試通過不等於完整需求或部署驗收 | 已取得 ICLR 論文原文；已核對 §2.2 與評估指標 |
+| AI-003 | 電腦操作 Agent／OSWorld（Xie et al., NeurIPS 2024） | 以 task-specific getter 擷取最終桌面環境狀態，再由 evaluator 判斷；baseline 15 steps 是實驗限制，不是成功條件 | 已取得 arXiv 論文原文；已核對環境、evaluator、品質控制與 baseline 限制 |
+| AI-004 | Web Agent／WebArena（Zhou et al., ICLR 2024） | 以答案比對或網站狀態 validator 判斷功能正確性；不可完成任務可用 N/A／正確停止表示 | 已取得 arXiv 論文原文；已核對 §§3.2、baseline instructions |
+| AI-005 | Agent 任務可靠度／METR Task-Completion Time Horizons | 以人類專家任務時間與 Agent 成功機率曲線估計 horizon；不是自主運作時間 | 已取得 METR 官方方法頁；已核對任務分布、曲線定義及限制 |
+| AI-006 | AI 應用評估／OpenAI Evaluation Best Practices | 成功準則、任務資料、metrics、grader、人工校準與持續評估；不是 Agent 單次完成標準 | 已取得官方文件；已核對 eval workflow、human review 與 model grader 段落；文件持續維護 |
+| AI-007 | SWE-bench evaluator 批判／Are “Solved Issues” in SWE-bench Really Solved Correctly?（2025） | 指出測試判定 correct 的 patch 仍可能不符合開發者期望；Oracle 通過不等於完整正確 | 已取得 arXiv 摘要；全文與方法細節待進一步核對 |
+| AI-008 | SWE-Bench+（Aleithan et al., 2024） | 指出解答洩漏及測試不足可能影響 resolved rate；比例只適用該研究樣本與方法 | 已取得 arXiv 摘要；全文與方法細節待進一步核對 |
+
+**本節限制：** AI-002 至 AI-006 是不同類型的 benchmark／評估方法，不是同一層級的完成定義；AI-007／AI-008 是 evaluator 有效性批判，不是新的完成規範。上述來源沒有共同定義 human approval、retry、partial success 或 deployment outcome；未明示欄位須標記未說明，不能推論為所有 Agent 均不存在這些機制。尚未完成 evaluator 原始程式碼抽查、部署後實務配對及獨立評估者編碼。
