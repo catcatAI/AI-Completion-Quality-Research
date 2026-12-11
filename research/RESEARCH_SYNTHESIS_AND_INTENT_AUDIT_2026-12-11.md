@@ -225,3 +225,9 @@ EOD、模型學習／曝光分布、APP token 擴散、PEP/PILOT-10 等，只有
 - PR #64 的兩個檔案 diff 可直接核對；PR #65 的兩個測試檔 diff 可直接核對。這支持「實際變更存在」，但不單獨證明所有預期行為已正確。
 
 **修正後判讀：** PR #64/#65 均可確認已合併且有實際變更；PR #65 有詳細的作者側測試與 mutation 執行主張，但目前未取得可驗證的測試 CI run；PR #64 另有一筆合併後排程驗證失敗。故兩案的 T↔A 只能限定於各自 PR 的變更範圍，整體正確性仍為部分可觀察／unknown。不得將兩個 PR 標成無條件完成成功案例。
+
+
+### Actions job-level 補充
+- PR #64 merge SHA 的排程型 `Deferred verification` workflow 只有一個 `full-ready` job：Build、Static checks、Package tests、Tooling self-tests、Security checks、Source-modifying probes 均成功；`Runtime suites` 失敗，整體 workflow failure。這是合併後排程執行，不能推定失敗由 PR #64 引起；但它提供了比「整個 workflow failure」更精確的結果範圍。
+- PR #65 merge SHA 的 `Push on main` workflow 只有兩個 CodeQL 分析 job（actions、javascript-typescript），均成功；沒有 package test job 或 mutation test job。因此不能用這次 Actions 成功證明 PR #65 的功能測試。
+- 目前未取得失敗 Runtime suites 的原始 log bytes；具體失敗原因保持 unknown。
