@@ -2643,3 +2643,12 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 納入 open／failed／withdrawn／partial／unverified cases；AI provenance 與 T↔A outcome 分離；缺證據保留 unknown。
 - 目前 4 repositories／12 event rows 是目的性探索登錄，不是統計樣本；在完整抽樣框、episode 去重及可判定分母建立前，不計成功率或工具排名。
 - 已更新研究綜整與 current status。
+
+
+### QWEN #16669 final-head review chain 補核（2026-12-11）
+- PR human reviewer 於 2026-12-02 09:45 審查 head 90db7875（docs-only +6/-0），不是最後 API 回報的 head 6715ef1。
+- 後續作者留言顯示修正 tmux 版本文字、補 Risk & Scope、merge current main；最終 head 6715ef1。
+- exact-head Qwen Code CI run 46857801233 success；Managed Agent gate 46857801185 success；Windows Test、macOS tests、部分 E2E/sandbox jobs skipped。
+- exact-head Qwen Pull Request Review run 46857800851（pull_request_target）failure，review-pr job 的 Run review step failure；fallback-comment job success。
+- 因此不能聲稱 final head 有完整 human review／review workflow pass。文件內容在前一 head 獲 human review，最終 head 的 CI 有局部成功證據；PR 文件 T 可有條件支持 aligned，review chain 保留 evidence gap。原始 Issue #11929 症狀仍 unknown/unverified。
+- 已更新 QWEN-001 register row、研究綜整及 current status。
