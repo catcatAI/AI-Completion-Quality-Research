@@ -231,3 +231,56 @@ EOD、模型學習／曝光分布、APP token 擴散、PEP/PILOT-10 等，只有
 - PR #64 merge SHA 的排程型 `Deferred verification` workflow 只有一個 `full-ready` job：Build、Static checks、Package tests、Tooling self-tests、Security checks、Source-modifying probes 均成功；`Runtime suites` 失敗，整體 workflow failure。這是合併後排程執行，不能推定失敗由 PR #64 引起；但它提供了比「整個 workflow failure」更精確的結果範圍。
 - PR #65 merge SHA 的 `Push on main` workflow 只有兩個 CodeQL 分析 job（actions、javascript-typescript），均成功；沒有 package test job 或 mutation test job。因此不能用這次 Actions 成功證明 PR #65 的功能測試。
 - 目前未取得失敗 Runtime suites 的原始 log bytes；具體失敗原因保持 unknown。
+
+
+## 12. 第二個直接核驗的真實 Agent 協作案例：alinademi/quantum-algos #536
+
+**事件：** Issue #536 — “Make map input and filter boundaries distinguishable in both themes”。  
+**來源：** https://github.com/alinademi/quantum-algos/issues/536  
+**狀態：** Closed，2026-12-11；對應 main merge commit `55ede65b2fde1e1062d85c46c65d4b52e3a63fea`。
+
+### T：原始目標
+Issue 明確要求：在 light/dark 兩種主題中，讓地圖搜尋輸入、view selector 與 filter controls 的必要元件邊界可辨識；必要邊界至少達 WCAG 2.2 SC 1.4.11 3:1；保留 focus 與 selected state；涵蓋四種寬度；需人工視覺檢查及計算對比；不得 redesign。這是有界且可測量的 T。
+
+### I：可觀察的任務轉譯／協作軌跡
+- 2026-12-10，Issue comment 由 ChatGPT Codex Connector 發布：`Lock: GPT`，指定沿用既有 `--ink-2` token、保留 focus/selected 狀態，並新增四種寬度、兩種主題的 browser-computed contrast regression。
+- 同日後續 comment 由同一 connector 發布：`Unlock: GPT`，附 commit `74a13988...`，描述四種控制邊界修改及八個對比回歸測試。
+- 2026-12-11，Claude Code 接手同步主線；兩次 sync commit 保留原本限定 diff。
+- 最終 reviewer comment 自稱 Claude Fable observer，說明在 detached worktree 對 exact SHA 做獨立檢查，且未參與原始實作。
+- 這些紀錄可觀察到部分任務轉譯、實作交接及審查程序；仍不能還原模型完整內部推理，也不能把 AI 自述當作完全獨立的人類驗收。
+
+### A：實際成果
+- 最終合併 diff 的功能範圍是 `src/components/map/Finder.astro` 四處 border token 由 `--rule` 改為 `--ink-2`，以及 `scripts/browser.test.mjs` 新增八個 contrast/browser regressions。
+- Reviewer 對 15 個邊界重新計算 WCAG 對比：舊值 1.371:1 light／1.522:1 dark；新值 6.589:1 light／8.328:1 dark；對 control fill 亦達 7.236:1／8.032:1。
+- Reviewer 檢查四種寬度（320、390、768、1280）與兩種主題，共 8 個組合；另檢查 focus outline、selected state、axe、layout、keyboard interactions。
+- Reviewer 記錄 exact SHA `12a43252921e9b0e521e05ddcd87b4069ecd0e4c` 的本機驗證：3,288 tests pass、0 fail；345-page build；browser focused tests 12 pass；negative control 使用舊 `--rule` 時新測試如預期失敗。
+- GitHub Actions 對 exact SHA `12a432...` 的 Check workflow run `48728639088` 為 success，job steps 包括 type-check、math/simulation tests、build、Chromium install、browser/accessibility checks、reference checks 及 evidence regressions。
+- Issue close event 指向 merge commit `55ede65...`；該 commit 的 diff 包含上述兩個檔案變更，且 main branch 最新 merge history 已包含該 commit。
+
+### J：判定與證據
+此案比 MERIT 的兩個 PR 有更完整的可追溯驗收鏈：明確 T、GPT 執行紀錄、實際 diff、精確數值、負向對照、AI observer 的 exact-SHA review、CI success、merge 及 issue close。可支持「Issue #536 的限定範圍目標已達成」的初步判定。
+
+**限制：**
+- Claude Fable 是另一個 AI observer，不是獨立人類專家；獨立性是工作區／角色分離的程序性主張，仍非外部評估者效度證據。
+- 主要視覺驗收由 owner comment 及 AI observer 報告；未取得真實終端使用者研究或外部可及性專家審查。
+- 此案只支持指定地圖控制邊界，不代表整個網站或所有元件均符合 WCAG。
+- 不應因 Issue 已關閉就推論長期使用者結果。
+
+### 完成差判定
+- **T↔A：** 在該 Issue 明確範圍內，現有證據支持 `aligned`。
+- **G1：** 未見可確認的目標轉譯偏差；I 記錄不完整，因此不宣稱已證明沒有 G1。
+- **G2：** 實際 diff、測試及 exact-SHA CI 支持限定範圍實現達標；不外推未測行為。
+- **G3：** 此案例的 AI observer／CI／作者評估大致一致，但不能以同一事件內的 AI review 證明通用 evaluator 效度。
+- **C：** Issue close 與交付範圍相符；不能擴大宣告至整體網站可及性。
+
+## 13. GHACT 既有樣本盤點修正
+
+本輪讀取既有 `case_studies/GHACT_EVENT_REGISTER.md` 後，發現此前綜整只強調 merit，漏列了已登錄的其他公開專案。現有登錄表在本次新增前已包含：
+- `dmprav/merit`：5 個事件。
+- `aaif-goose/goose`：4 個事件（3 個 merged PR、1 個 open issue）。
+- `QwenLM/qwen-code`：1 個事件。
+合計 3 個 repositories、10 個事件登錄。另新增 `alinademi/quantum-algos` Issue #536，現為 4 個 repositories、11 個事件登錄。
+
+**重要狀態修正：** 這不表示 11 個事件都已在本輪重新核驗。既有 GOOSE／QWEN 資料仍依原登錄文件的證據狀態使用；本輪直接重新讀取的重點為 MERIT 部分事件及 quantum-algos #536。各事件仍需補齊 exact-SHA CI、review、artifact、後續結果及人類介入證據。
+
+這次修正也改變下一步：不再把「尋找第二、第三個專案」當成未開始工作；目前已有多專案探索樣本，優先工作是**逐事件核驗及以 T↔A 重新編碼**，並對尚未核驗的事件標註其真實狀態。
