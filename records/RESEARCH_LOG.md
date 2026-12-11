@@ -2528,3 +2528,9 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 
 ### 下一步
 繼續沿真實 Agent／人機協作事件鏈蒐集 T、I、A、J、C 證據；不再擴張完成差分類，不把 Runner／文件整理當作主線成果。對 merit 的 PR #64/#65 先補 workflow jobs/logs 與實際變更後狀態，再尋找其他專案作重複案例。
+
+
+### merit Actions jobs 補充（2026-12-11）
+- PR #64 merge SHA 的排程型 Deferred verification 只有一個 full-ready job；Build、Static checks、Package tests、Tooling self-tests、Security checks、Source-modifying probes 成功，但 Runtime suites 失敗，整體 workflow failure。這是合併後排程 run，不足以歸因於 PR #64；失敗 log bytes 尚未取得，原因 unknown。
+- PR #65 merge SHA 的 Push on main 只有兩個 CodeQL 分析 jobs（actions、javascript-typescript），均成功；沒有 package tests 或 mutation tests，因此不能把該 Actions 成功當成 PR #65 功能測試證據。
+- 已將上述細節補入研究綜整文件。
