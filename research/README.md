@@ -52,3 +52,11 @@
 - [PEP Human Capability Transfer](PEP_HUMAN_CAPABILITY_TRANSFER_DEFERRED_2026-12-10.md) — 已記錄、暫緩；不阻擋 PILOT-10 主線。
 
 完整研究庫導覽見 [根目錄文件地圖](../DOCUMENT_MAP.md)。
+
+
+## 完成差主線：反例修訂後的閱讀順序
+
+1. [完成差核心研究模型 v0.2](COMPLETION_GAP_CORE_MODEL_2026-12-11.md) — 唯一結果差核心 T↔A；成因、判定及宣告分開。
+2. [成對反事實壓力測試](COMPLETION_GAP_COUNTERFACTUAL_STRESS_TEST_2026-12-11.md) — 八組合成反例及模型修訂理由。
+3. [完成差收斂與可檢驗命題](COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md) — 候選命題。
+4. [跨領域重新映射試點](COMPLETION_GAP_CROSS_DOMAIN_RECODING_PILOT_2026-12-11.md) — 作者側跨領域證據映射。
