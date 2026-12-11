@@ -479,7 +479,7 @@ Issue 明確要求：在 light/dark 兩種主題中，讓地圖搜尋輸入、vi
 
 ### 20.4 MERIT #219：狀態紀錄比單純 cursor 更豐富，但仍非完整 run trace
 - 全部 298 則留言已重新讀取；seq 1–298 連續。116 start、181 advance、1 rollback 是狀態轉移類型計數，不是 run 數。
-- state v2 snapshots 部分包含 startedAt、claim、lastRunAt、lastCommitSha、lastPrNumber；advance 留言亦包含具體掃描結果及 skipped/minor 理由。因此它確實保存部分執行狀態和成果摘要，不能簡化成「只有 298 條游標留言」。
+- state v2 snapshots 部分包含 startedAt、claim、lastRunAt、lastCommitSha、lastPrNumber；advance 留言亦包含具體掃描結果及 skipped/minor 理由。因此它確實保存部分執行狀態和成果摘要，不能簡化成「只有 298 條游標留言」。116 個 start transitions 中有 75 個帶互不重複的 claim ID；另有 41 個（seq 1–167 的舊式／多 area start 格式）沒有 per-target claim／startedAt。75 個 claim ID 是可追溯中繼資料，不等於已證明 75 個獨立 run。
 - 但狀態快照重複攜帶不同 area 的歷史資料，欄位不代表每則留言對應一個新 run。沒有 scheduler／agent raw trace、完整 tool calls、可靠 run-to-artifact mapping 及人類監督鏈，不能從留言、claim、commit 或 PR 欄位推算獨立 run 數或成功率。
 - seq 125 記錄 Haiku dispatcher runs rollback for Opus re-audit；這是回退／重審決策的可見證據，不是 Opus 已完成獨立重審的證據。
 
