@@ -269,7 +269,7 @@ Runner 0.4 preflight 的 20/20 CI 通過仍然成立，但只證明限定程式�
 - 新增 [完成差核心研究模型 v0.1](../research/COMPLETION_GAP_CORE_MODEL_2026-12-11.md)，以 T（Target）、I（Interpreted task）、A（Actual outcome）、J（Judgment）作共同比較結構，另記 AI completion claim C。
 - 分析位置包括目標轉譯差、必要條件差、執行差、目標結果差、判定差、證據差、宣告差及時間／環境差。這些是同一完成差的觀察位置，不是平行完成類型，不可直接加總或重複計數。
 - 已將 [AI／Agent benchmark 比較](../research/AI_AGENT_COMPLETION_CRITERIA_COMPARISON_2026-12-11.md)重新定位為完成差觀察資料：SWE-bench、OSWorld、WebArena、METR、OpenAI eval 的來源細節只用來辨識完成差鏈條的可觀察範圍與盲點，不再作獨立研究終點。
-- **目前判定：** 核心收斂方向已修正並文件化；完成差模型仍屬候選框架。尚未完成跨領域來源重新編碼、完整案例 T→I→A→J 追蹤、反例測試及獨立審查。不可宣稱已建立正式完成差量表或普遍結論。
+- **目前判定：** 完成差模型已進一步收斂：核心比較為 T↔A；G1（T→I）與 G2（I→A）是差距形成路徑，G3（A↔J）是判定失真，不與實際成果差混算。宣告 C 與證據強度另作可信度檢查。此為候選綜合，不是已驗證的窮盡分類或普遍結論。\n\n新增 [完成差收斂與可檢驗命題](../research/COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md)，將舊有八個觀察位置重新定位為主要差距路徑、判定問題或比較邊界，避免把研究變成完成細節分類表。
 
 ### 下一步
 
