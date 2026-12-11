@@ -9,6 +9,7 @@
 | [CIGH 事件登錄表](CIGH_EVENT_REGISTER.md) | 縱向事件 | 研究者意圖與交付差距 |
 | [CCDR 任務樣本登錄表](CCDR_TASK_SAMPLE_REGISTER.md) | 任務樣本 | ComplexBench 等任務抽樣 |
 | [GHACT 事件登錄表](GHACT_EVENT_REGISTER.md) | 協作事件 | GitHub 人類／AI 協作事件 |
+| [GHACT episode 與有界目標交叉表](GHACT_EPISODE_AND_TARGET_CROSSWALK_2026-12-11.md) | 目標交叉表 | 12 event rows 去重為 14 個有界 T claims；含 A 證據與判定邊界 |
 | [CCET 要求級事件登錄表模板](CCET_REQUIREMENT_EVENT_REGISTER_TEMPLATE.md) | 資料模板 | 未知缺失試驗的要求級紀錄 |
 
 ## 資料使用提醒
