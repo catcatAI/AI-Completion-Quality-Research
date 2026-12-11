@@ -155,6 +155,10 @@
 
 | [2026-12-11 — MERIT PR #64／#65 exact-head Deferred verification 原始 log 重新核對](RESEARCH_LOG.md#L2630) | 2630 |
 
+## 2026-12-11 GHACT 抽樣規則補充
+
+| [2026-12-11 — GHACT episode-level 樣本單位與納入規則修正](RESEARCH_LOG.md#L2639) | 2639 |
+
 ## 使用規則
 
 1. 本索引使用 GitHub 行號錨點，避免因標題文字或重複標題造成定位錯誤。
