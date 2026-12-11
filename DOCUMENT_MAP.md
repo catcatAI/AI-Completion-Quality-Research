@@ -36,7 +36,7 @@
 如果第一次進入研究庫，建議依序：
 
 1. [研究主頁](README.md) — 研究定位、範圍與目前工作階段。
-2. [研究原始意圖與執行基準（R0）](research/R0_INTENT_AND_EXECUTION_BASELINE.md) — 了解研究者原意、研究主線及執行狀態。
+2. [研究整體整理與研究意圖縱向稽核](research/RESEARCH_SYNTHESIS_AND_INTENT_AUDIT_2026-12-11.md) — 先理解唯一核心完成差、各工作流定位及研究成熟度。\n3. [研究原始意圖與執行基準（R0）](research/R0_INTENT_AND_EXECUTION_BASELINE.md) — 了解研究者原意、研究主線及執行狀態。
 3. [問題定義](research/PROBLEM_DEFINITION.md) — 研究問題的工作性定義。
 4. [完成性分類](research/COMPLETION_TAXONOMY.md) 與 [品質判斷框架](research/QUALITY_JUDGMENT.md) — 目前概念架構。
 5. [評估方法](methodology/EVALUATION_METHODS.md) 與 [證據要求](methodology/EVIDENCE_REQUIREMENTS.md) — 如何避免把宣告當成證據。
