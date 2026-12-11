@@ -2433,3 +2433,13 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - OSWorld runner 在 done 或 max_steps 後仍呼叫 env.evaluate()；WebArena 在 max_steps／parsing failure／repeating action failure 等條件停止後仍呼叫 evaluator。兩者都以程式碼證據支持 stop 與 success 分離。
 - 已在 AI／Agent 比較文件新增原始碼抽查章節，並修正 WebArena partial success、retry 與 OSWorld 部分分數的簡化描述。
 - 限制：只抽查固定 commit 與有限檔案，未遍歷全部 task configs；SWE-bench harness 尚未核對；沒有在本研究環境重跑 benchmark。
+
+
+## 2026-12-11 — 研究主軸收斂至完成差（Completion Gap）
+
+- 研究者指出，若只將不同來源拆成不同完成主張及細節，研究將停留在分類，無法形成共同研究結論。依此修正，研究主軸統一為：AI 理解、宣稱、交付的狀態，與人類原始目標要求的實際達成狀態之間的完成差。
+- 新增 [完成差核心研究模型 v0.1](../research/COMPLETION_GAP_CORE_MODEL_2026-12-11.md)，以 T（Target）、I（Interpreted task）、A（Actual outcome）、J（Judgment）作共同比較結構，另記完成宣告 C。
+- 明確規定各種差距位置（目標轉譯、必要條件、執行、目標結果、判定、證據、宣告、時間／環境）只是同一完成差的觀察維度，不是平行完成類型；可能相依或重疊，不可直接加總或重複計數。
+- 將 AI／Agent benchmark 文件重新定位為完成差觀察資料。SWE-bench、OSWorld、WebArena、METR、OpenAI eval 的 task success、grader、stop、retry、partial success 等細節，只用來辨識 T→I→A→J 鏈條中觀察到什麼、未觀察到什麼，以及判定是否足以支持目標達成主張。
+- 更新研究主頁、research README、DOCUMENT_MAP 與 current status；原始 claim-level 資料保留，不刪除，但不再作為研究終點。
+- **目前狀態：** 核心收斂方向已文件化；模型仍屬候選。尚未完成跨領域來源重新編碼、完整案例追蹤、反例測試與獨立審查，不可宣稱已建立正式量表或普遍結論。
