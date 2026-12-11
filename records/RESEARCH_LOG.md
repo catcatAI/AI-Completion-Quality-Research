@@ -2652,3 +2652,11 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - exact-head Qwen Pull Request Review run 46857800851（pull_request_target）failure，review-pr job 的 Run review step failure；fallback-comment job success。
 - 因此不能聲稱 final head 有完整 human review／review workflow pass。文件內容在前一 head 獲 human review，最終 head 的 CI 有局部成功證據；PR 文件 T 可有條件支持 aligned，review chain 保留 evidence gap。原始 Issue #11929 症狀仍 unknown/unverified。
 - 已更新 QWEN-001 register row、研究綜整及 current status。
+
+
+## 2026-12-11 — GHACT 即時重核：QWEN、GOOSE、MERIT
+- 重新讀取 QWEN #11929 的 Issue 與全部留言。回報者稱已升級 WT 1.24.11911.0，但實際結果仍留有「閃屏消失／閃屏依舊」未填模板；conhost 對照為同一回報者自述，不能當成獨立重現。#16669 明確未在真實 WT 驗證 flicker。原始症狀 T 仍 unknown。
+- 重新讀取 GOOSE #13736、全部留言及 current-main databricks_v2.rs。Issue Open 並指派 michaelneale；Luxe7 僅表示待 Ready 後願意接手，尚無 implementation PR。Current-main blob 8dcb05b7 仍將 format_config.model_name 設為 model-service；source-level gap confirmed，runtime unknown。
+- 重新讀取 MERIT #1004/#1005 與 current-main source。兩者分別於 12/9、12/10 建立，均 Open、0 comments、agent:ready。#1004 provider-request.server.ts blob 69f92fae 仍直接 attempt.record(metadata)；#1005 application-pdf.ts blob 1197d961 的兩個 access query 仍用 work_on_grants。#1005 僅判定 test-coverage gap，不宣稱 production access leak。
+- 重新讀取 MERIT #219 全部 298 comments，seq 1–298 連續；116 start、181 advance、1 rollback。部分 state v2 snapshots 帶 startedAt、claim、lastRunAt、lastCommitSha、lastPrNumber，comments 也有掃描結果摘要；但不能從狀態快照換算獨立 run 數，raw execution trace、tool calls、完整 artifact mapping、人類監督仍不足。seq 125 記錄 Haiku dispatcher rollback for Opus re-audit，不能證明 Opus 已完成獨立重審。
+- 更新 GHACT event register、research synthesis、current status；結果一律回到有界 T↔A，不新增完成差類別，不計成功率。
