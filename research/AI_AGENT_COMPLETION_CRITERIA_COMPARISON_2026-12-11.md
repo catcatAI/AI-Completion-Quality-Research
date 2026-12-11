@@ -200,7 +200,7 @@ Wang、Pradel、Liu 對 SWE-bench Verified 中被測試判定 plausible/correct 
 
 1. 逐筆將本文件 5 個主要 AI／Agent 評估來源拆成 claim units，與來源登錄表回鏈。
 2. 加入 BrowserGym／VisualWebArena、AgentBench、GAIA、RE-Bench、SWE-bench Verified 等來源，確認 benchmark 定義差異及版本演進。
-3. 直接檢查 benchmark evaluator 原始程式碼與任務資料，抽查 task-level pass/fail 是否與 paper claim 一致；若未能取得原始資料，標記未知。
+3. 已完成 WebArena、OSWorld 的有限固定 commit 原始碼抽查；下一步擴大至全 task configs，並檢查 SWE-bench harness。未能取得原始資料時標記未知。
 4. 尋找 Agent 真實部署／使用者驗收／人類批准研究，補足 benchmark 不測的部署層。
 5. 將新欄位與跨領域 claim schema 合併前，先用反例測試，避免欄位膨脹或重複。
 
