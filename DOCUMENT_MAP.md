@@ -36,7 +36,8 @@
 如果第一次進入研究庫，建議依序：
 
 1. [研究主頁](README.md) — 研究定位、範圍與目前工作階段。
-2. [研究整體整理與研究意圖縱向稽核](research/RESEARCH_SYNTHESIS_AND_INTENT_AUDIT_2026-12-11.md) — 先理解唯一核心完成差、各工作流定位及研究成熟度。\n3. [研究原始意圖與執行基準（R0）](research/R0_INTENT_AND_EXECUTION_BASELINE.md) — 了解研究者原意、研究主線及執行狀態。
+2. [研究整體整理與研究意圖縱向稽核](research/RESEARCH_SYNTHESIS_AND_INTENT_AUDIT_2026-12-11.md) — 先理解唯一核心完成差、各工作流定位及研究成熟度。
+3. [研究原始意圖與執行基準（R0）](research/R0_INTENT_AND_EXECUTION_BASELINE.md) — 了解研究者原意、研究主線及執行狀態。
 3. [問題定義](research/PROBLEM_DEFINITION.md) — 研究問題的工作性定義。
 4. [完成差核心模型](research/COMPLETION_GAP_CORE_MODEL_2026-12-11.md) 與 [品質判斷框架](research/QUALITY_JUDGMENT.md) — 以 T↔A 為唯一結果核心；舊 [完成性分類](research/COMPLETION_TAXONOMY.md) 保留為歷史候選，不是目前研究終點。
 5. [評估方法](methodology/EVALUATION_METHODS.md) 與 [證據要求](methodology/EVIDENCE_REQUIREMENTS.md) — 如何避免把宣告當成證據。
@@ -45,7 +46,8 @@
 
 ## 🟦 研究核心（Research）
 
-| [完成差（Completion Gap）核心研究模型](research/COMPLETION_GAP_CORE_MODEL_2026-12-11.md) | 核心研究模型 | Candidate | 以 T↔A 作唯一結果核心；I／J 只作過程診斷與判定分析 |\n| [完成差收斂與可檢驗命題](research/COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md) | 核心研究綜合 | Candidate | 將完成差收斂為 T↔A；以目標轉譯、執行實現、判定失真三段解釋差距並提出反例命題 |
+| [完成差（Completion Gap）核心研究模型](research/COMPLETION_GAP_CORE_MODEL_2026-12-11.md) | 核心研究模型 | Candidate | 以 T↔A 作唯一結果核心；I／J 只作過程診斷與判定分析 |
+| [完成差收斂與可檢驗命題](research/COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md) | 核心研究綜合 | Candidate | 將完成差收斂為 T↔A；以目標轉譯、執行實現、判定失真三段解釋差距並提出反例命題 |
 | [完成差跨領域重新映射試點](research/COMPLETION_GAP_CROSS_DOMAIN_RECODING_PILOT_2026-12-11.md) | 跨領域試編碼 | Exploratory | 以共同 T↔A 核心重新映射領域來源；G1／G2／G3 只作診斷，非完成類型 |
 
 本目錄索引：[research/README.md](research/README.md)。
@@ -58,7 +60,8 @@
 | [領域差異](research/DOMAIN_DIFFERENCES.md) | 領域比較 | Draft | 不同領域不可直接共用同一品質尺度 |
 | [研究問題與假設](research/RESEARCH_QUESTIONS.md) | 研究問題 | Draft | 研究問題、假設與待驗證方向 |
 | [完成定義總登錄表索引](research/COMPLETION_DEFINITION_REGISTER_INDEX.md) | 定義索引 | Active | 第一輪來源及第二輪新增來源的行號／章節定位 |
-| [完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md) | 定義資料庫 | Exploratory | 第一輪 12 筆來源及第二輪新增 5 筆來源；非完整普查 |\n| [跨領域完成定義第二輪蒐集與主線綜合分析](research/CROSS_DOMAIN_COMPLETION_DEFINITION_SYNTHESIS_2026-12-11.md) | 跨領域研究分析 | Exploratory | 建築、教育、醫療、AI lifecycle 新來源；候選完成主張模型與主線下一步 |
+| [完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md) | 定義資料庫 | Exploratory | 第一輪 12 筆來源及第二輪新增 5 筆來源；非完整普查 |
+| [跨領域完成定義第二輪蒐集與主線綜合分析](research/CROSS_DOMAIN_COMPLETION_DEFINITION_SYNTHESIS_2026-12-11.md) | 跨領域研究分析 | Exploratory | 建築、教育、醫療、AI lifecycle 新來源；候選完成主張模型與主線下一步 |
 | [完成主張分類架構第一輪試編碼](research/COMPLETION_CLAIM_SCHEMA_PILOT_2026-12-11.md) | 概念操作化試編碼 | Exploratory | 16 筆來源作者側編碼；提出來源層／完成主張層兩層模型，非獨立一致性證據 |
 | [AI／Agent 完成判定定義比較](research/AI_AGENT_COMPLETION_CRITERIA_COMPARISON_2026-12-11.md) | AI／Agent claim-level 比較 | Exploratory | SWE-bench、OSWorld、WebArena、METR、OpenAI eval；含 evaluator 有效性限制 |
 | [多主張來源拆分試點](research/MULTI_CLAIM_SOURCE_DECOMPOSITION_PILOT_2026-12-11.md) | Claim-level 拆分試點 | Exploratory | NASA V&V、PM²、ART-001、MED-002 拆成 10 個主張單位；作者側分析，非獨立編碼 |
