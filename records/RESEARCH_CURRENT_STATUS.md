@@ -318,3 +318,10 @@ Runner 0.4 preflight 的 20/20 CI 通過仍然成立，但只證明限定程式�
 - 同一鏈中不同 T（如 GOOSE formatter、catalog、Databricks integration）分開判定，但保留 episode 關聯；QWEN 原始症狀 T 與 docs-only PR T 也分開判定。
 - Open、失敗、撤回、部分交付、未驗證事件均納入；AI provenance 與 T↔A 結果分離。
 - 在完整抽樣框、episode 去重與可判定分母建立前，不計算成功率或工具排名。
+
+
+### 2026-12-11 — QWEN #16669 最終 head 審查鏈補核
+- Human reviewer 於 2026-12-02 09:45 審查的是前一個 docs-only head 90db7875；之後作者又修訂文件、補 Risk & Scope、merge main，最終 head 為 6715ef1。
+- 最終 head 的 Qwen Code CI run 46857801233 與 Managed Agent gate 46857801185 成功；Windows Test、macOS 與部分 E2E jobs skipped。
+- 但同一 exact head 的 Qwen Pull Request Review run 46857800851 失敗於 review-pr job；可見紀錄沒有顯示 human reviewer 對最終 head 再次審查。
+- 因此 PR 文件 T↔A 仍有文件內容及 CI 支持，但 final-head review evidence 不完整；原始 Issue #11929 症狀仍 unknown/unverified。
