@@ -38,15 +38,15 @@
 1. [研究主頁](README.md) — 研究定位、範圍與目前工作階段。
 2. [研究整體整理與研究意圖縱向稽核](research/RESEARCH_SYNTHESIS_AND_INTENT_AUDIT_2026-12-11.md) — 先理解唯一核心完成差、各工作流定位及研究成熟度。\n3. [研究原始意圖與執行基準（R0）](research/R0_INTENT_AND_EXECUTION_BASELINE.md) — 了解研究者原意、研究主線及執行狀態。
 3. [問題定義](research/PROBLEM_DEFINITION.md) — 研究問題的工作性定義。
-4. [完成性分類](research/COMPLETION_TAXONOMY.md) 與 [品質判斷框架](research/QUALITY_JUDGMENT.md) — 目前概念架構。
+4. [完成差核心模型](research/COMPLETION_GAP_CORE_MODEL_2026-12-11.md) 與 [品質判斷框架](research/QUALITY_JUDGMENT.md) — 以 T↔A 為唯一結果核心；舊 [完成性分類](research/COMPLETION_TAXONOMY.md) 保留為歷史候選，不是目前研究終點。
 5. [評估方法](methodology/EVALUATION_METHODS.md) 與 [證據要求](methodology/EVIDENCE_REQUIREMENTS.md) — 如何避免把宣告當成證據。
 6. [PILOT-10 開發集索引](benchmarks/development/pilot10/README.md) — 當前受控比較的資料與流程入口。
 7. [研究紀錄](records/RESEARCH_LOG.md) — 歷史執行紀錄；閱讀時須同時核對後續 correction/checkpoint。
 
 ## 🟦 研究核心（Research）
 
-| [完成差（Completion Gap）核心研究模型](research/COMPLETION_GAP_CORE_MODEL_2026-12-11.md) | 核心研究模型 | Candidate | 以 T／I／A／J 比較目標、AI 理解、實際成果與判定之間的完成差 |\n| [完成差收斂與可檢驗命題](research/COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md) | 核心研究綜合 | Candidate | 將完成差收斂為 T↔A；以目標轉譯、執行實現、判定失真三段解釋差距並提出反例命題 |
-| [完成差跨領域重新映射試點](research/COMPLETION_GAP_CROSS_DOMAIN_RECODING_PILOT_2026-12-11.md) | 跨領域試編碼 | Exploratory | 以 T↔A／G1／G2／G3 重新映射軟體、Agent、教育、醫療、建築與 NASA V&V 案例 |
+| [完成差（Completion Gap）核心研究模型](research/COMPLETION_GAP_CORE_MODEL_2026-12-11.md) | 核心研究模型 | Candidate | 以 T↔A 作唯一結果核心；I／J 只作過程診斷與判定分析 |\n| [完成差收斂與可檢驗命題](research/COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md) | 核心研究綜合 | Candidate | 將完成差收斂為 T↔A；以目標轉譯、執行實現、判定失真三段解釋差距並提出反例命題 |
+| [完成差跨領域重新映射試點](research/COMPLETION_GAP_CROSS_DOMAIN_RECODING_PILOT_2026-12-11.md) | 跨領域試編碼 | Exploratory | 以共同 T↔A 核心重新映射領域來源；G1／G2／G3 只作診斷，非完成類型 |
 
 本目錄索引：[research/README.md](research/README.md)。
 
