@@ -494,3 +494,10 @@ Issue 明確要求：在 light/dark 兩種主題中，讓地圖搜尋輸入、vi
 | MERIT-003 | recurring scout 維護及 durable cursor | 298 state transitions 與部分 structured state/result summaries；run/artifact/human chain 不完整 | unknown |
 
 本節不新增完成差類別，也不計算成功率。所有案例仍回到有界 T↔A；source-level、test-coverage、PR-local 與 runtime 必須清楚標記層級。
+
+
+### 20.6 人類主導對照候選的初步 provenance 搜尋
+- 對目前四個 GHACT repositories（dmprav/merit、aaif-goose/goose、QwenLM/qwen-code、alinademi/quantum-algos）的 PR 搜尋，嘗試明確聲明片語："without AI"、"no AI assistance"、"AI was not used"、"written by hand"。
+- 搜尋結果未提供可核驗的「該任務明確未使用 AI」作者流程聲明；部分命中只是描述中含有相同字詞，不能視為 provenance 證據。
+- 這是有限關鍵詞搜尋，不是完整全文稽核，也不能證明四個 repositories 沒有人類主導工作。當前沒有合格 H control candidate；未披露或未命中關鍵詞仍維持 U，不得轉成 H。
+- 下一步應尋找有明確作者流程聲明、可追溯 commit／review／測試鏈的同期人類主導 episode；在找到前，不做 AI-vs-human 成功率比較。
