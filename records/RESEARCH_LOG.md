@@ -2634,3 +2634,12 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - PR #65 full-ready job steps：Build、Static checks、Package tests、Tooling self-tests、Security checks、Source-modifying probes success；Runtime suites failure。原始 log 列出 19 個 Storybook/browser cases 失敗。PR body 說明兩個 package test commands at 100% coverage、pre-commit 及五個手動 mutation checks；五個 mutation 現在各會令 access test 失敗。作者同時明確說 persisted integration suites 未執行。
 - **證據更正：** Verify success 與 Deferred verification failure 是不同 workflow；不得把其中一個狀態覆蓋另一個。PR #65 局部 access unit-test 目標有支持證據，但 persisted integration suite 及 full-ready runtime suite 不可宣稱通過。PR #64 的文件局部目標可判定，但 full-ready job 仍非全綠。
 - 更新 GHACT event register 與研究綜整；保留 browser failure 是否為既存／環境問題的未知狀態，未作因果歸因。
+
+
+## 2026-12-11 — GHACT episode-level 樣本單位與納入規則修正
+- 根據 QWEN-001（原始症狀 T vs docs PR T）、GOOSE-001/002/005（同一能力鏈的三個不同 T）及 MERIT-003（298 state transitions 不是 298 runs）修正抽樣單位。
+- 後續以 bounded T episode 作為 outcome judgment unit；Issue／PR／Commit／review／CI／release 是 trace events，不自動等於獨立任務。
+- 不同 T 即使位於同一追蹤鏈仍分開判定，但保留 episode_id 關係，避免把相關任務當獨立樣本。
+- 納入 open／failed／withdrawn／partial／unverified cases；AI provenance 與 T↔A outcome 分離；缺證據保留 unknown。
+- 目前 4 repositories／12 event rows 是目的性探索登錄，不是統計樣本；在完整抽樣框、episode 去重及可判定分母建立前，不計成功率或工具排名。
+- 已更新研究綜整與 current status。
