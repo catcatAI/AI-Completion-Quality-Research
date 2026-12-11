@@ -151,6 +151,10 @@
 
 | [2026-12-11 — MERIT #1004/#1005/#219 深入核驗](RESEARCH_LOG.md#L2601) | 2601 |
 
+## 2026-12-11 MERIT CI 原始紀錄補充
+
+| [2026-12-11 — MERIT PR #64／#65 exact-head Deferred verification 原始 log 重新核對](RESEARCH_LOG.md#L2630) | 2630 |
+
 ## 使用規則
 
 1. 本索引使用 GitHub 行號錨點，避免因標題文字或重複標題造成定位錯誤。
