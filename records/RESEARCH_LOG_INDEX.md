@@ -159,6 +159,10 @@
 
 | [2026-12-11 — GHACT episode-level 樣本單位與納入規則修正](RESEARCH_LOG.md#L2639) | 2639 |
 
+## 2026-12-11 QWEN review chain 補核
+
+| [2026-12-11 — QWEN #16669 final-head review chain 補核](RESEARCH_LOG.md#L2648) | 2648 |
+
 ## 使用規則
 
 1. 本索引使用 GitHub 行號錨點，避免因標題文字或重複標題造成定位錯誤。
