@@ -252,3 +252,12 @@ Runner 0.4 preflight 的 20/20 CI 通過仍然成立，但只證明限定程式�
 2. 擴展至 BrowserGym／VisualWebArena、AgentBench、GAIA、RE-Bench、SWE-bench Verified 等不同任務族，保留版本差異。
 3. 蒐集真實部署中的使用者批准、權限、外部副作用、回滾與持續監測證據；benchmark 沒有涵蓋的部分標記未知。
 4. 以停止但未達成、部分完成、正確拒絕、重試產生重複副作用、Oracle 漏檢等反例壓測新增欄位。
+
+
+### 11.1 WebArena／OSWorld evaluator 原始碼有限抽查（2026-12-11）
+
+- 已固定 GitHub commit 並讀取 WebArena `evaluation_harness/evaluators.py`、`evaluation_harness/helper_functions.py`、`run.py`、`agent/agent.py`；以及 OSWorld `desktop_env/desktop_env.py`、`lib_run_single.py`、`run.py`。
+- WebArena 的 LLM fuzzy grader 將 partially correct 與 incorrect 都映射為 0.0；多個 evaluator 分數相乘，runner 以 score == 1 判 PASS。其 max_retry 是動作解析失敗後的 generation retry，不是整個任務重試。
+- OSWorld 的 task evaluator 對 infeasible 任務將 FAIL 動作視為正確結果；多 metric 可依 AND／OR 聚合，AND 在各項非零時回傳平均、OR 回傳最大值，因此部分分數在特定設定中可能存在。Runner 在 done 或 max_steps 後仍執行 evaluator，停止與成功分離。
+- **修正前輪簡化：** 不能將 OSWorld 一概描述為二值任務評估；也不能把 WebArena 的 parsing retry 當成 task retry。兩者的 partial／retry 語義不同。
+- 限制：只抽查所列固定 commit 與檔案，未遍歷全部 task configs；SWE-bench harness 原始碼尚未核對；未在本研究環境重跑 benchmark。
