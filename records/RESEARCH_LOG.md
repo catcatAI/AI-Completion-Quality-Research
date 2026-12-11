@@ -2625,3 +2625,12 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - #219 是持續 Agent state／cursor 記錄；留言數不能當 run 數或成果數。
 - 這三者分別檢查 runtime behavior、test coverage、persistent agent process，均回到同一 T↔A 核心，不新增完成差類別。
 - 已更新 GHACT register、研究綜整與 current status。
+
+
+### MERIT PR #64／#65 exact-head Deferred verification 原始 log 重新核對（2026-12-11）
+- PR #64 head 0d53cfb4143ed6aec88c25f70724601f95cac058；Verify run 43367439727 success；Deferred verification run 43367440138 的 full-ready job 131695065952 failure。
+- PR #64 full-ready job steps：Build、Static checks、Package tests、Tooling self-tests、Security checks、Source-modifying probes success；Runtime suites failure。原始 log 列出 20 個 Storybook/browser cases 失敗；失敗涉及日期欄位、grant-work navigation、workspace feature composition、窄版 layout 等。PR 本身是 docs-only 2 files +6/-4，不能直接把 browser failures 歸因於該 diff；也不能把 full-ready CI 稱為全綠。
+- PR #65 head a16ab667af5c5edf0cfe8c8a1c37c0fba7c5771d；Verify run 43372216619 success；Deferred verification run 43372216538 的 full-ready job 131710371956 failure。
+- PR #65 full-ready job steps：Build、Static checks、Package tests、Tooling self-tests、Security checks、Source-modifying probes success；Runtime suites failure。原始 log 列出 19 個 Storybook/browser cases 失敗。PR body 說明兩個 package test commands at 100% coverage、pre-commit 及五個手動 mutation checks；五個 mutation 現在各會令 access test 失敗。作者同時明確說 persisted integration suites 未執行。
+- **證據更正：** Verify success 與 Deferred verification failure 是不同 workflow；不得把其中一個狀態覆蓋另一個。PR #65 局部 access unit-test 目標有支持證據，但 persisted integration suite 及 full-ready runtime suite 不可宣稱通過。PR #64 的文件局部目標可判定，但 full-ready job 仍非全綠。
+- 更新 GHACT event register 與研究綜整；保留 browser failure 是否為既存／環境問題的未知狀態，未作因果歸因。
