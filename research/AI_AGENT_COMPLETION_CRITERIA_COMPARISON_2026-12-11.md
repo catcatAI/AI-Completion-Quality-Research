@@ -205,3 +205,43 @@ Wang、Pradel、Liu 對 SWE-bench Verified 中被測試判定 plausible/correct 
 5. 將新欄位與跨領域 claim schema 合併前，先用反例測試，避免欄位膨脹或重複。
 
 **本文件判定：** 已完成第一輪 AI／Agent 完成判定來源抽取與比較；R-MAIN-02 部分完成。仍缺更多 benchmark 類型、原始 evaluator 程式碼抽查、部署後實務證據及獨立編碼者審查。
+
+
+## 10. 公開 evaluator／runner 原始碼抽查（2026-12-11）
+
+本節為論文文字之外的程式碼層抽查。檢查的是下列 GitHub 固定 commit 所提供的公開檔案；它不代表已在本研究環境重跑 benchmark，也不代表所有歷史／後續版本一致。
+
+### 10.1 WebArena 原始碼（commit `dce04686a56253aefba7b18a4fa0937cf1dc987b`）
+
+- `evaluation_harness/evaluators.py`：StringEvaluator 提供 exact_match、must_include、fuzzy_match、ua_match；HTMLContentEvaluator 透過 locator 擷取頁面內容並檢查 exact_match／must_include；EvaluatorComb 將配置的 evaluator 分數相乘。
+- `evaluation_harness/helper_functions.py`：fuzzy_match 透過 GPT-4-1106-preview 作語義判斷，但 prompt 明確要求分類 correct／incorrect／partially correct；程式把「partially correct」與「incorrect」都轉為 0.0，只有 correct 轉為 1.0。因此該路徑不提供部分完成分數，部分正確仍被計為失敗。
+- `run.py`：執行循環使用 max_steps，並有 parsing failure／repeating action failure 的 early-stop 條件；`--max_retry` 在 `agent/agent.py` 中只用於動作解析失敗後重新生成，不是任務失敗後重做整個任務。停止後仍呼叫 evaluator；停止本身不構成成功。
+- **修正本文件第 3 節的簡化描述：** WebArena 的任務評估不只概念上有 answer／state validators；程式實作將多個 evaluator 結果相乘，並以 score == 1 判為 PASS。LLM fuzzy grader 的 partial correctness 明確被二值化為 0。
+
+原始碼：
+- https://github.com/web-arena-x/webarena/blob/dce04686a56253aefba7b18a4fa0937cf1dc987b/evaluation_harness/evaluators.py
+- https://github.com/web-arena-x/webarena/blob/dce04686a56253aefba7b18a4fa0937cf1dc987b/evaluation_harness/helper_functions.py
+- https://github.com/web-arena-x/webarena/blob/dce04686a56253aefba7b18a4fa0937cf1dc987b/run.py
+- https://github.com/web-arena-x/webarena/blob/dce04686a56253aefba7b18a4fa0937cf1dc987b/agent/agent.py
+
+### 10.2 OSWorld 原始碼（commit `20810f5836f645b0ab574ac998b2591f9d882da2`）
+
+- `desktop_env/desktop_env.py`：`evaluate()` 在一般可完成任務中，若最後動作是 FAIL 會回傳 0；若任務標記為 infeasible，最後動作 FAIL 反而回傳 1。這是「任務不可完成時，正確宣告失敗」作為成功評估結果的程式實作證據。
+- 同檔案允許單一或多個 metric。多 metric 可使用 `conj=and` 或 `conj=or`；AND 模式遇到任一 metric 為 0 即回傳 0，若各 metric 均非零則回傳其平均；OR 模式遇到任一 metric 為 1 即回傳 1，否則回傳最大值。因此 OSWorld 程式層**可以產生部分分數**，但其語義依各 task metric、conjunction 與資料設定而定，不能說所有 OSWorld 任務都只有二值判定。
+- `lib_run_single.py`：baseline runner 在 `done` 或達到 `max_steps` 時停止互動，之後仍呼叫 `env.evaluate()`。因此 episode 結束／步數用盡與評估成功是分離的。
+- `run.py` 預設 max_steps=15，與論文描述的 baseline 限制相符；這是 runner 的上限，不是完成定義本身。
+
+原始碼：
+- https://github.com/xlang-ai/OSWorld/blob/20810f5836f645b0ab574ac998b2591f9d882da2/desktop_env/desktop_env.py
+- https://github.com/xlang-ai/OSWorld/blob/20810f5836f645b0ab574ac998b2591f9d882da2/lib_run_single.py
+- https://github.com/xlang-ai/OSWorld/blob/20810f5836f645b0ab574ac998b2591f9d882da2/run.py
+
+### 10.3 程式碼抽查的限制與發現
+
+1. WebArena 與 OSWorld 的程式碼均支持「執行終止與成功判定分離」；這不是只從論文措辭推論。
+2. Retry 必須拆成生成／解析重試、動作層恢復、整個任務重跑、環境重置後重跑；WebArena 的 `max_retry` 是 parsing retry，不能記作 task retry。
+3. Partial success 不能只依論文摘要判斷：WebArena 的 fuzzy grader 將 partially correct 映射為 0；OSWorld 的 metric aggregation 則允許特定設定產生部分分數。兩者不是同一種語義。
+4. OSWorld 的 `infeasible` 任務將 FAIL 動作視為正確結果；這類任務的完成主張應記成「正確識別不可完成」，而不是「完成原始操作目標」。
+5. 本輪尚未抽查 SWE-bench 的 harness 程式碼，也未完整遍歷 OSWorld／WebArena 所有 task configs。以上結論僅限所列固定 commit 與檔案。
+
+**本節判定：** 完成 WebArena 與 OSWorld 的有限原始碼抽查；未完成全任務設定稽核、SWE-bench 程式碼核對或實際重跑。第 11 節後續工作仍有效。
