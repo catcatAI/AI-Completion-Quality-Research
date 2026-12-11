@@ -432,3 +432,26 @@ Issue 明確要求：在 light/dark 兩種主題中，讓地圖搜尋輸入、vi
 - gap_confirmed 可能是 runtime 行為缺口，也可能是明確要求的測試交付缺口；必須說清楚是哪一個 T，不能混成同一缺陷。
 - unknown 不是 pass，也不是 fail；表示目前 A／執行軌跡不足以判定。
 - 本樣本是公開 GitHub 軟體工程事件，且 AI provenance 有披露偏差；不能外推至全部 AI 使用、非軟體領域、未披露工作或私有專案。
+
+
+## 19. GHACT 樣本單位與納入規則修正
+
+本輪暴露一個重要抽樣問題：GitHub 的 Issue、PR、Commit、review、release 是不同記錄物件，但不一定是不同任務；反過來，同一個 PR 也可能在過程中改變目標，形成不同的 T。
+
+因此後續 GHACT 不以「GitHub 物件數」當作獨立樣本數，改用以下規則：
+
+1. **結果判定單位：有界 T episode。** 每個 episode 必須有明確目標 T、範圍、環境及時間；若同一 issue/PR 內目標被實質改變，需保留不同 T 版本，不以最後版本覆蓋原始目標。
+2. **證據事件單位：trace event。** Issue、PR、commit、review、CI、release、使用者回報是同一 episode 的證據事件；它們不能各自算成一個成功任務。
+3. **關聯鏈：episode_id。** 不同但有因果關係的 T（例如 GOOSE 通用 formatter、catalog、Databricks model-service integration）要分開判定 T↔A，但標記同一上游鏈，避免假裝相互獨立。
+4. **必須納入非成功狀態。** Open、未合併、失敗、撤回、部分交付、回歸、未驗證與被重新界定的任務都應保留；不能只抽 merged PR。
+5. **來源分類與成果判定分離。** AI disclosure、co-author、bot review、人類批准只能用於描述參與來源／角色；不能直接決定 T↔A 結果，也不能將未披露算成人類主導。
+6. **缺失證據獨立記錄。** 沒有 raw trace、實際 artifact、獨立 A、使用者回報或目標環境測試時，按其缺失欄位保留 unknown；不得將不可觀察直接當 fail，也不得把 merge 當 pass。
+7. **不計成功率，直到抽樣框可知。** 目前 4 repositories／12 event rows 是目的性探索登錄，專案、任務及 AI provenance 都有選擇偏差；沒有完整納入框、episode 去重與可判定分母前，不報 AI success rate 或工具排名。
+
+### 目前樣本的 episode 關係
+- QWEN-001：Issue #11929 的原始使用者症狀 T 與 PR #16669 的文件交付 T 必須分別判定，但保留同一追蹤鏈。
+- GOOSE-001／002／005：同一 Gemini 4／Databricks 能力鏈中的三個不同 T；局部 formatter、catalog、provider integration 分別判定，並保留上游關聯。
+- MERIT-003：Issue #219 是持續 scout 系統紀錄；298 state transitions 不是 298 個獨立任務。
+- 其他事件依根目標與後續 PR／CI 關係建立 episode link，不以每一個 GitHub 編號直接計算樣本。
+
+這項規則不是新增完成差類型，而是避免 T↔A 比較的單位錯誤。
