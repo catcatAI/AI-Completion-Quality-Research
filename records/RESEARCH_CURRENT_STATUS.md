@@ -298,3 +298,9 @@ Runner 0.4 preflight 的 20/20 CI 通過仍然成立，但只證明限定程式�
 - GOOSE #13673：CI success，但 Live Provider Tests skipped；#13684：CI、MCP conformance、Live Provider Tests success；兩者各自只支持其限定 formatter/catalog 目標。
 - GOOSE #13736：Issue 仍 Open；目前 main 的 databricks_v2.rs 仍將 model-service FQN 的 formatter model name 換成 placeholder model-service，與 issue 指出的 Max→xhigh 能力資訊遺失路徑一致；未找到實作 PR，只有志願者表示等 Ready 後願意加 local gateway request test，尚無 Databricks workspace 驗證。
 - 這輪強化了同一 A 相對不同 T 可得不同結果的證據：QWEN 文件 PR aligned，但原始使用者症狀未驗證；GOOSE 的 formatter/catalog PR 各自 aligned，但下游 provider integration 仍 gap_confirmed at repository-source level。
+
+
+### 2026-12-11 — MERIT #1004/#1005/#219 重新核驗
+- #1004：Open、agent:ready。Claude-authored commit c849ea24 僅新增 failing integration test；current main provider-request.server.ts（SHA 69f92fae…）仍直接記錄 metadata，未見修復 normalization；未找到 implementation PR。判定為 repository-source/test 層級 gap_confirmed。
+- #1005：Open、agent:ready。surviving mutation 顯示把 PDF 權限 work_on_grants 改為 read_workspace 後，既有 56 tests 仍通過；scratch probe 的非 manager 存取檢查失敗。current main application-pdf.ts（SHA 1197d961…）仍用 work_on_grants，故目前權限條件仍在；缺口是非 manager read/upload regression tests 尚未交付，不是已證實存在未授權 PDF 洩漏。
+- #219：298 則 state comments 的 seq 1–298 無缺號；116 start、181 advance、1 rollback。這些是 state transition comments，不是 298 個獨立 runs。seq 125 記錄 Haiku dispatcher runs rollback 並要求 Opus re-audit。仍缺 scheduler/runner 原始紀錄、完整 run-to-PR mapping 及人類監督證據。
