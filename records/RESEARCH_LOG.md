@@ -2596,3 +2596,32 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - PR #13673 同一 review 提出 P1：commit 自述尚無 Ready issue，repo AGENTS.md 要求 external implementation PR 先有 Ready issue 或明確 maintainer direction。PR 後來獲 maintainer approval 並合併，Issue #13672 亦關閉；但目前可見 comments/reviews 未找到該 P1 的明確 disposition 或 policy exception。
 - 狀態只標 governance disposition unknown；沒有足夠證據宣稱違規，也不能假定已解決。技術 P2 修補不等於流程 P1 已處置。
 - 已同步更新 GHACT event register 與研究綜整。
+
+
+## 2026-12-11 — MERIT #1004/#1005/#219 深入核驗
+
+### Issue #1004：partial provider usage receipt
+- Issue #1004 仍 Open、label agent:ready；沒有 comments，也未找到 implementation PR。
+- Claude-authored commit c849ea243e401f20e8419d3c853cc4637ebd9ab7（Co-Authored-By Claude Opus 5.5，含 Claude Code session URL）只新增 failing integration test，並非修復。
+- Current main provider-request.server.ts blob SHA 69f92fae99c6bfa163521a1630a035163272ad40；recordReplyMetadata 仍直接將 metadata 傳入 attempt.record，沒有 issue 提出的 missing-total normalization。
+- 判定：Issue 所要求的 settlement behavior 在 current-main source/test 證據層級 gap_confirmed；不能把 failing test commit 當成修復或已通過的測試。
+
+### Issue #1005：application PDF permission test gap
+- Issue #1005 仍 Open、label agent:ready；沒有 comments，也未找到 implementation PR。
+- Issue 所列 mutation：將 readPdfCaseAccess 的 work_on_grants 改成 read_workspace 後，現有 @merit/applications integration suite 仍 56/56 通過；scratch probe 中非 manager 讀取 PDF 失敗。Round upload mutation 同樣顯示現有 56 tests 沒有覆蓋非 manager upload denial。
+- Current main application-pdf.ts blob SHA 1197d961538c19ae10180bb084ae25d1b2043118；readPdfCaseAccess 與 readPdfRoundUploadAccess 目前仍使用 work_on_grants。現有 integration test 有 manager-to-manager／跨 case 檢查，但 issue 指出的 member/reviewer access regression test 尚未交付。
+- 判定：test-coverage T↔A gap_confirmed；不可誤報為目前已發生未授權 PDF 洩漏，因 current source 仍保留正確的 work_on_grants gate。
+
+### Issue #219：recurring scout state
+- 讀取全部 298 則 issue comments。每則均帶 merit-scout-state-v2 sequence；seq 1–298 無缺號。
+- Comment kinds：116 start、181 advance、1 roll back。它們是狀態轉換紀錄，不是 298 個獨立 run。
+- seq 125 的 rollback 註明 runs from a Haiku dispatcher，要求 re-audit on Opus；這是跨模型品質控制／重審的可觀察記錄，但不能推論所有任務均由 Opus 完成或完全自主。
+- 最後一則 seq 298（2026-12-10）仍更新 mechanism:authorization-policy 的 scout state。Cursor 記錄多個 area／mechanism 的 lastCommitSha、lastRunAt、lastPrNumber。
+- 仍缺 scheduler trigger、runner 原始紀錄、每個 run 的完整輸入／輸出、run-to-PR mapping、人類介入及 rollback 理由的完整證據。
+
+### 本輪研究判斷
+- #1004 是行為／實作尚未修復的候選 gap。
+- #1005 是測試覆蓋目標尚未完成，但目前權限 gate 仍在的案例；不能把 test gap 混成已存在 access breach。
+- #219 是持續 Agent state／cursor 記錄；留言數不能當 run 數或成果數。
+- 這三者分別檢查 runtime behavior、test coverage、persistent agent process，均回到同一 T↔A 核心，不新增完成差類別。
+- 已更新 GHACT register、研究綜整與 current status。
