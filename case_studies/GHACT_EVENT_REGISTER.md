@@ -33,7 +33,7 @@
 2. **AI coder → AI reviewer → follow-up repair**：GOOSE-001 → GOOSE-002。
 3. **功能修復與多路徑覆蓋**：GOOSE-001/002 與 Issue #13736。
 4. **局部交付 vs 原始目的**：QWEN-001 與原始 Issue #11929。
-5. **持續性 Agent 維護**：MERIT-003，需將 298 comments 聚合成獨立 scout run，而非按留言計數。
+5. **持續性 Agent 維護**：MERIT-003，需將 298 comments 聚合成獨立 scout run，而非按留言計數。\n6. **有界 UI 可及性目標的完整 T↔A 鏈**：QALGO-001，具明確量化準則、negative control、exact-SHA AI observer review 與 CI；但仍缺獨立人類專家及使用者驗收。
 
 ## 不可做的推論
 
@@ -42,7 +42,7 @@
 - 不得把 Bot review 的無 findings 等同沒有缺陷。
 - 不得把 PR merged、release、CI success 或 coverage 100% 單獨視為原始目的完成。
 - 不得將同一事件鏈的 Issue、PR、Commit、review 分別計成獨立成功案例。
-- 不得由這三個專案推論整體 AI coding 水準或因果效果。
+- 不得由這四個專案推論整體 AI coding 水準或因果效果。
 
 ## 下一輪資料補齊優先序
 
@@ -50,5 +50,5 @@
 2. GOOSE #13736：追蹤 Databricks v2 的後續修復。
 3. MERIT #1004/#1005：追蹤是否建立 implementation PR。
 4. MERIT #219：抽取 scout run 的開始、進展、完成、跳過與產物連結。
-5. 三個專案：取得 PR 最終 head 的 checks/workflow/jobs，區分提交者聲明與機器執行證據。
+5. 四個專案：取得 PR／Issue 最終 head 的 checks/workflow/jobs，區分提交者聲明與機器執行證據。
 6. 建立可直接證實人類主導的事件；未披露不是人類證據。
