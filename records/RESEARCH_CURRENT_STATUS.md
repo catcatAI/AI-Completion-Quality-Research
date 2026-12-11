@@ -269,11 +269,13 @@ Runner 0.4 preflight 的 20/20 CI 通過仍然成立，但只證明限定程式�
 - 新增 [完成差核心研究模型 v0.1](../research/COMPLETION_GAP_CORE_MODEL_2026-12-11.md)，以 T（Target）、I（Interpreted task）、A（Actual outcome）、J（Judgment）作共同比較結構，另記 AI completion claim C。
 - 分析位置包括目標轉譯差、必要條件差、執行差、目標結果差、判定差、證據差、宣告差及時間／環境差。這些是同一完成差的觀察位置，不是平行完成類型，不可直接加總或重複計數。
 - 已將 [AI／Agent benchmark 比較](../research/AI_AGENT_COMPLETION_CRITERIA_COMPARISON_2026-12-11.md)重新定位為完成差觀察資料：SWE-bench、OSWorld、WebArena、METR、OpenAI eval 的來源細節只用來辨識完成差鏈條的可觀察範圍與盲點，不再作獨立研究終點。
-- **目前判定（反例修訂後）：** 完成差唯一結果差核心為 T↔A。G1/G2 是成因診斷，G3 是判定誤差，C 是宣告可信度；不能把它們當成三種完成差或加總分數。P1 反例顯示 G1 可存在但結果差為零；P3 顯示同一 T/A 可被不同 J 判成相反結果。八組合成反例只支持概念區分，不代表獨立驗證或普遍效度。\n\n新增 [完成差收斂與可檢驗命題](../research/COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md)、[跨領域重新映射試點](../research/COMPLETION_GAP_CROSS_DOMAIN_RECODING_PILOT_2026-12-11.md)及[成對反事實壓力測試](../research/COMPLETION_GAP_COUNTERFACTUAL_STRESS_TEST_2026-12-11.md)。後者促成模型實質修訂。
+- **目前判定（反例修訂後）：** 完成差唯一結果差核心為 T↔A。G1/G2 是成因診斷，G3 是判定誤差，C 是宣告可信度；不能把它們當成三種完成差或加總分數。P1 反例顯示 G1 可存在但結果差為零；P3 顯示同一 T/A 可被不同 J 判成相反結果。八組合成反例只支持概念區分，不代表獨立驗證或普遍效度。
+
+新增 [完成差收斂與可檢驗命題](../research/COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md)、[跨領域重新映射試點](../research/COMPLETION_GAP_CROSS_DOMAIN_RECODING_PILOT_2026-12-11.md)及[成對反事實壓力測試](../research/COMPLETION_GAP_COUNTERFACTUAL_STRESS_TEST_2026-12-11.md)。後者促成模型實質修訂。
 
 ### 下一步
 
-1. 將跨領域來源與 AI／Agent benchmark 全部重新映射到 T／I／A／J／C，記錄每個來源能觀察及不能觀察的鏈段。
-2. 尋找同一案例中 benchmark pass 但原始目標未達、停止但未完成、正確拒絕不可完成任務、交付後失效等反例。
-3. 以至少一個可追溯真實案例建立完整目標—理解—執行—判定鏈，區分根因與下游症狀。
-4. 只有在多來源證據與反例支持後，才決定完成差的正式分類與測量方式。
+1. 以真實可追溯 Agent／人機協作 run trace 建立 T、I、A、J 證據鏈；沒有 I 時不得倒推 G1/G2。
+2. 取得獨立 A 參照，檢查 benchmark／evaluator 的 false pass 與 false fail。
+3. 對既有跨領域資料按 T↔A 重新編碼，G1/G2 僅作有證據支持的成因診斷，G3 作判定誤差。
+4. 只有真實反例無法被現有模型解釋時才修訂核心；不再因領域術語不同而新增完成差類別。
