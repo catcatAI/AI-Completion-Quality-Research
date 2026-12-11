@@ -2660,3 +2660,10 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 重新讀取 MERIT #1004/#1005 與 current-main source。兩者分別於 12/9、12/10 建立，均 Open、0 comments、agent:ready。#1004 provider-request.server.ts blob 69f92fae 仍直接 attempt.record(metadata)；#1005 application-pdf.ts blob 1197d961 的兩個 access query 仍用 work_on_grants。#1005 僅判定 test-coverage gap，不宣稱 production access leak。
 - 重新讀取 MERIT #219 全部 298 comments，seq 1–298 連續；116 start、181 advance、1 rollback。75 個 start transitions 帶唯一 claim ID；41 個舊式／多 area start（seq 1–167）沒有 per-target claim／startedAt。state v2 snapshots 帶部分 startedAt、claim、lastRunAt、lastCommitSha、lastPrNumber，comments 也有掃描結果摘要；這些 claim 仍不能直接換算成獨立 run 數，raw execution trace、tool calls、完整 artifact mapping、人類監督仍不足。seq 125 記錄 Haiku dispatcher rollback for Opus re-audit，不能證明 Opus 已完成獨立重審。
 - 更新 GHACT event register、research synthesis、current status；結果一律回到有界 T↔A，不新增完成差類別，不計成功率。
+
+
+### 人類主導對照候選搜尋（2026-12-11）
+- 對 dmprav/merit、aaif-goose/goose、QwenLM/qwen-code、alinademi/quantum-algos 四個 GHACT repositories 搜尋 PR 描述中的 "without AI"、"no AI assistance"、"AI was not used"、"written by hand"。
+- 未找到可核驗的明確 no-AI author-process statement；部分命中只是描述中出現相同字詞，不能作為人類主導證據。
+- 這不是完整全文稽核，也不能證明沒有 human-led work。未披露／未命中仍為 U，不得改標 H；目前沒有合格 human-led control candidate，故不做 AI-vs-human 成功率比較。
+- 已將限制與下一步寫入研究綜整及 current status。
