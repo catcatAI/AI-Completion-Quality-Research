@@ -2564,3 +2564,28 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 暫定假設：完成可觀察性／可判定性可能同時受 T 可操作化、Oracle 可執行、A 留存及產出者外部檢查影響；目前樣本小、任務不同、分工不同，不能推論因果或回答是否因模型付費層級。
 - 修正 GHACT register 為 4 repositories／11 events，並明確標示 GOOSE／QWEN 既有事件尚未在本輪逐一重核。
 - DOCUMENT_MAP 最短閱讀路徑改以完成差核心模型 v0.2 為主；舊完成性分類保留歷史候選，不再作研究終點。
+
+
+## 2026-12-11 — GHACT 第二輪逐事件重核：QWEN-001、GOOSE-005 與跨案例完成差對照
+
+### QWEN #11929 → PR #16669
+- 原始 Issue #11929 描述 Windows Terminal 1.12 下 streaming flicker；Issue 仍 Open。回報者留言的 WT 1.24 升級重測結果仍是未填的二選一 placeholder。
+- PR #16669 最終 head 6715ef1ad492997f4b3eb8b9972ddb06d4dd4f34；merge commit 5ce6007154e76d0c61de29c003d473843ae75661；最終 changed files 只有 docs/users/support/troubleshooting.md（+6/-0）；2026-12-02 合併並發布 v0.29.3。
+- PR 多輪 AI review 曾提出 Windows OS build 不等於 Windows Terminal version、WSL branch unreachable、WSL1/WSL2 pattern 錯置、Ink 7.0.3 已輸出 DECSET 2026 而新增 wrapper 形成 nested pair 等重要問題。中間程式碼及測試最終從 diff 移除；不得把它們算成最終合併 artifact 的缺陷。
+- 最終 head exact-SHA Qwen Code CI run 46857801233 success；Linux Lint/Static、build tree、Linux tests、integration tests 成功；Windows Test、macOS、部分 E2E/sandbox jobs skipped。Managed Agent gate 46857801185 success。
+- Final human review 核對 docs-only head 的文件聲明與 upstream／現有程式碼；18 個舊 review threads 因程式碼已不在最終 diff 而 resolved/dismissed。這是文件審查，不是原始 Windows 症狀的終端使用者驗收。
+- **雙 T 判定：** PR 文件 T↔A aligned；原始 Issue 使用者症狀 T↔A unknown/unverified。沒有 runtime fix、WT 1.24 實機重測結果或 post-release symptom confirmation。
+
+### GOOSE #13673 → #13684 → #13736
+- PR #13673（merge 42055e73fda21edd8f3056a5eef682d08589aef0）：CI、unused-dependency、MCP conformance success；Live Provider Tests skipped。PR 自述 unit tests/fmt/clippy 通過，未做 live Google xhigh request。
+- PR #13684（merge ea5dded738a46e1eac591642316ca8500a1e8158）：CI、MCP conformance、Live Provider Tests success；新增 Gemini 4 Neon catalog entries 與 Databricks service-name mapping tests。
+- Issue #13736 仍 Open；目標是 Databricks v2 Gemini 4 Neon 的 Max 應傳 xhigh。Issue 唯一留言是志願者表示待 Ready 後願意做 local gateway request test，並明確尚未在 Databricks workspace 驗證。
+- 直接讀取 current main 的 crates/oi-kit-providers/src/databricks_v2.rs，blob SHA 8dcb05b7a0fc3ccc2620f3567122329a4faae494；line 404 仍將 model-service FQN 的 formatter model name 替換為 placeholder model-service。後續 Gemini mapping 將 formatter reasoning effort 放入 thinking_config.thinking_level。GitHub issue search 未找到 implementation PR。
+- **限定判定：** #13673／#13684 各自 T↔A 支持 aligned；#13736 在 repository-source 層級 gap_confirmed（根因路徑仍在、無修復 artifact），但真實 Databricks workspace request 仍未驗證。
+
+### GHACT 登錄與研究綜整更新
+- GHACT register 新增 GOOSE-005（Issue #13736），樣本由 4 repositories／11 events 更新為 4 repositories／12 events。
+- 更新 QWEN-001 row，分開 PR 文件 T 與原始 Issue 症狀 T；補上 exact-head CI 與 skipped Windows test。
+- 更新 GOOSE-001／002／003 的 exact-head CI 狀態；新增 #13736 後續整合缺口。
+- 更新研究綜整、current status、README。跨案例比較明確保留局部 aligned、原始目標 unknown、下游整合 gap_confirmed 三種不同 T↔A 結果。
+- **限制：** 這是公開 repository trace 的探索性分析，不能據此估計 AI 成功率、模型差異、付費層級效應或 PEP 因果效果。
