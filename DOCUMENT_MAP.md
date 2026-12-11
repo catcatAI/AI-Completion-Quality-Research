@@ -45,6 +45,8 @@
 
 ## 🟦 研究核心（Research）
 
+| [完成差（Completion Gap）核心研究模型](research/COMPLETION_GAP_CORE_MODEL_2026-12-11.md) | 核心研究模型 | Candidate | 以 T／I／A／J 比較目標、AI 理解、實際成果與判定之間的完成差 |
+
 本目錄索引：[research/README.md](research/README.md)。
 
 | 文件 | 副類 | 狀態 | 用途 |
