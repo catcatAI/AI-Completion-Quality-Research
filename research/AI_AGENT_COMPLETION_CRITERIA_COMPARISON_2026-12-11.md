@@ -1,11 +1,13 @@
-# AI／Agent 完成判定定義比較（ACQJ-MAIN-02）
+# AI／Agent 完成差觀察資料：Benchmark 判定與實際目標落差（ACQJ-MAIN-02）
 
 **日期：** 2026-12-11  
 **狀態：** 探索性來源抽取與 claim-level 比較；非系統性文獻回顧、非完整 benchmark 普查、非通用 Agent 完成標準。  
-**主線：** R-MAIN-02 — 直接蒐集 AI／Agent benchmark 的 task success、grader、stop condition、partial success、retry、human approval、environment state 與 deployment outcome。  
+**主線：** R-MAIN-02 — 使用 AI／Agent benchmark 作為觀察資料，研究 AI 目標轉譯、執行成果、評估判定與原始目標之間的完成差。核心模型見 [完成差（Completion Gap）核心研究模型](COMPLETION_GAP_CORE_MODEL_2026-12-11.md)。  
 **資料來源原則：** 優先使用論文原文、官方 benchmark 文件及官方評估指南；未明示的欄位標記「未說明／未標準化」，不自行補值。
 
 ## 1. 研究問題與判定邊界
+
+**研究定位修正：** 本文件中的 SWE-bench、OSWorld、WebArena 等不是不同完成理論的終點，而是完成差鏈條的觀測案例。各來源的 claim type、grader、stop、retry、partial success 等資訊，只用來辨識它們觀察到完成差的哪一段、漏掉哪一段，以及其 pass／fail 能否支持更廣泛的目標達成主張。不得把本文件整理成互不相干的 benchmark 完成定義分類表。
 
 本輪要問的不是「哪個 benchmark 分數最高」，而是：
 
@@ -245,3 +247,38 @@ Wang、Pradel、Liu 對 SWE-bench Verified 中被測試判定 plausible/correct 
 5. 本輪尚未抽查 SWE-bench 的 harness 程式碼，也未完整遍歷 OSWorld／WebArena 所有 task configs。以上結論僅限所列固定 commit 與檔案。
 
 **本節判定：** 完成 WebArena 與 OSWorld 的有限原始碼抽查；未完成全任務設定稽核、SWE-bench 程式碼核對或實際重跑。第 9 節後續工作仍有效。
+
+
+## 11. 收斂至完成差：本文件的研究用途修正
+
+本文件的來源比較不是研究結論本身。研究對象統一收斂為**完成差（Completion Gap）**：在限定任務、環境、時間與基準下，AI 理解／宣稱／交付的狀態，與人類原始目標要求的實際達成狀態之間的偏離。
+
+每個 benchmark source 應回填同一比較結構：
+
+| 共同比較項 | 本研究要追問的內容 |
+|---|---|
+| T — Target | 原始目標與必要條件是什麼？benchmark 是否忠實保留？ |
+| I — Interpreted task | 任務描述、issue、instruction 或規格是否代表原始目標？ |
+| A — Actual outcome | patch、網站、桌面環境或其他交付結果實際達到什麼？ |
+| J — Judgment | evaluator／grader 測了什麼、漏了什麼、是否有 false pass／false fail？ |
+| C — Completion claim | Agent 或 benchmark 對外宣稱的完成程度，是否超過 A 與 J 的證據？ |
+
+本文件原有的 task success、Oracle、stop、partial success、retry、human approval、environment state、deployment outcome 欄位保留，但只作為解釋完成差來源與證據邊界的輔助欄位，不再各自構成獨立研究終點。
+
+### 11.1 目前來源能支持的完成差觀察
+
+- **SWE-bench：** 可觀察 issue 到 patch 的轉譯、patch apply、測試 Oracle 及 resolved 判定；測試通過仍可能與開發者真正期望有差距。其核心問題不是「SWE-bench 定義哪一種完成」，而是「測試判定與完整目標成果之間有何差距」。
+- **OSWorld：** 可觀察桌面任務、最終環境狀態與 task-specific evaluator 的關係；不可完成任務的正確 FAIL、metric 部分分數及步數停止，提供判定差與執行狀態分離的案例。
+- **WebArena：** 可觀察網頁任務、網站狀態、grader 聚合及停止後判定；fuzzy grader 將 partially correct 二值化為 0，顯示部分成果可能在最終判定中被壓平。
+- **METR：** 可觀察特定任務集上的成功機率與人類時間尺度；不能將其 horizon 誤讀為一般產品完成或自主運作時間。
+- **OpenAI eval guidance：** 提供建構判定 J 的方法線索；grader 與人工校準本身仍需驗證，不能把評估流程存在當作目標已達成。
+
+### 11.2 目前不可宣稱
+
+- 不可宣稱已證明上述差距在所有 Agent 或所有領域普遍存在。
+- 不可從 benchmark 的 pass rate 推導真實世界完成率。
+- 不可把不同 benchmark 的分數直接相減或加總成「完成差分數」。
+- 不可將 evaluator 不完整直接歸因模型；須分開記錄目標規格、任務轉譯、執行、環境、Oracle 與人類治理因素。
+- 本文件仍是來源抽取與有限原始碼觀察，未完成跨來源的完整 T→I→A→J 證據鏈。
+
+**後續工作：** 以完成差核心模型重新編碼各來源；優先尋找 evaluator pass 但目標未達、停止但未完成、正確拒絕不可完成任務、交付後失效等反例。原有來源 claim-level 資訊保留作原始資料，不再作為研究終點。
