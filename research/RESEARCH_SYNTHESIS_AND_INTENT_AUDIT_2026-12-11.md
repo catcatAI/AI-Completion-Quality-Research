@@ -405,3 +405,30 @@ Issue 明確要求：在 light/dark 兩種主題中，讓地圖搜尋輸入、vi
 - PR #13673 的 Codex review 有兩項不同性質的 findings：P2 指出 Gemini 4 Neon catalog 缺失，使 Max 仍落到 high；PR #13684 隨後新增 Neon catalog entries 並補上 Databricks model-name mapping tests，Codex 對 #13684 的 review summary 顯示 completed、no unresolved findings。這是可追蹤的缺失發現→後續修補鏈。
 - 同一 #13673 review 另提出 P1：PR 自述尚無 Ready issue，依 repo AGENTS.md 應先將 #13672 triage 到 Ready 或取得明確 maintainer direction。PR 後來獲 maintainer approval 並合併，Issue #13672 亦關閉；但本輪可見 comments／review 資料中未找到對該 P1 的明確處置或政策例外記錄。因此只能標 governance disposition unknown，不能逕稱違規，也不能假定已解決。
 - 這顯示 reviewer 能發現技術缺口，也可能發現流程授權／決策交接缺口；兩者需分別回到各自 T 與證據判定。技術 P2 後續修補不會自動解決流程 P1。
+
+
+## 18. GHACT 12-event T↔A 狀態快照（截至 2026-12-11）
+
+下表是事件級質性判定，不是成功率統計。每列只對準該事件可重建的 T；同一專案內的 Issue／PR 若屬同一因果鏈，不能當作獨立樣本重複計數。
+
+| Event | 有界目標 T | 目前 A／證據狀態 | T↔A 暫定判定 |
+|---|---|---|---|
+| MERIT-001 #1004 | partial provider usage 仍應正確 settle | failing test commit 存在；current main 未見修復 | gap_confirmed（source/test 層級） |
+| MERIT-002 #1005 | 非 manager／reviewer 不可讀取或上傳 application PDF，且需 regression tests | current source 仍有 work_on_grants gate；目標測試未交付 | gap_confirmed（test-coverage 目標；非現行資料外洩） |
+| MERIT-003 #219 | recurring scout 維護及 durable cursor | 298 state transitions 有序；run／產物／人類監督鏈不完整 | unknown |
+| MERIT-004 PR #64 | 指定文件維護 | 兩文件已合併；另有 follow-up 文件索引缺口 | aligned（僅 PR 範圍） |
+| MERIT-005 PR #65 | 指定權限測試維護 | 局部測試／mutation 證據；persisted integration suite 未執行 | partial／unknown（依未執行的必要驗收範圍） |
+| GOOSE-001 PR #13673 | Gemini 3+ thinking-level formatter | formatter/unit tests 及 CI 成功；Live Provider Tests skipped；Codex P2 後由 #13684 補 catalog | aligned（局部）；process P1 disposition unknown |
+| GOOSE-002 PR #13684 | Gemini 4 Neon catalog 與 Databricks name mapping | catalog/mapping tests、CI、Live Provider Tests 成功 | aligned（局部；不涵蓋 #13736 placeholder path） |
+| GOOSE-003 PR #12105 | GCP ADC source continuity | CI、Live Provider Tests、MCP conformance 成功；仍缺 post-release regression | aligned（PR 範圍） |
+| GOOSE-004 Issue #14143 | ACP steering interoperability proposal | Issue open，AI provenance 未披露，尚無實作成果 | unknown |
+| GOOSE-005 Issue #13736 | Databricks v2 Gemini 4 Neon Max→xhigh | current main 仍保留 model-service placeholder；無 implementation PR | gap_confirmed（repository-source）；runtime unknown |
+| QWEN-001 #11929→#16669 | 原始 T：Windows streaming flicker 消失；PR T：troubleshooting 文件交付 | docs-only PR merged/released；原 Issue open、無 runtime fix、無 reporter retest | PR T aligned；原始 T unknown/unverified |
+| QALGO-001 #536 | 指定 map controls 在兩主題／四寬度達可辨識 contrast 並保留狀態 | diff、對比數值、negative control、AI observer、CI、merge | aligned（限定 Issue 範圍） |
+
+### 快照解讀
+- 這 12 列不能加總成 12 個互相獨立的 AI 任務：GOOSE-001/002/005 是連續整合鏈；QWEN-001 包含 Issue 與 PR 的不同 T。
+- aligned 只表示指定 T 的證據支持達標，不表示產品整體品質、使用者滿意度或長期穩定性達標。
+- gap_confirmed 可能是 runtime 行為缺口，也可能是明確要求的測試交付缺口；必須說清楚是哪一個 T，不能混成同一缺陷。
+- unknown 不是 pass，也不是 fail；表示目前 A／執行軌跡不足以判定。
+- 本樣本是公開 GitHub 軟體工程事件，且 AI provenance 有披露偏差；不能外推至全部 AI 使用、非軟體領域、未披露工作或私有專案。
