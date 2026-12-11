@@ -297,3 +297,45 @@ Issue 明確要求：在 light/dark 兩種主題中，讓地圖搜尋輸入、vi
 **目前可提出的研究假設（尚未驗證）：** 真實任務的完成可觀察性與可判定性，可能不只取決於模型能力或任務難度，也取決於 T 是否可操作化、Oracle 是否可執行、A 是否留存、以及是否存在獨立於產出者的檢查。這可能是解釋案例間差異的因素，但目前案例少、任務類型不同、AI／人類分工不同，不能推論因果，也不能回答「是否因未付費」或「AI 是否太平均」。
 
 下一步應建立跨案例一致的最小 T/A/J 證據欄位，先逐案重核而非計算成功率；再選擇可比較的任務類型與失敗案例，檢查上述假設能否被反例推翻。
+
+
+## 15. QWEN-001 重新核驗：PR 合併不等於原始使用者問題完成
+
+**追蹤鏈：** QwenLM/qwen-code Issue #11929 → PR #16669 → release v0.29.3。  
+- Issue: https://github.com/QwenLM/qwen-code/issues/11929
+- PR: https://github.com/QwenLM/qwen-code/pull/16669
+- Final PR head: 6715ef1ad492997f4b3eb8b9972ddb06d4dd4f34
+- Merge commit: 5ce6007154e76d0c61de29c003d473843ae75661
+- Exact-head CI runs: Qwen Code CI 46857801233; Managed Agent gate 46857801185.
+
+### 原始 T（Issue #11929）
+使用者在 Windows Terminal 1.12、Windows 11 build 22631.5472、Qwen Code 0.23.4、Node 22.23.2 環境下，要求模型 token streaming 平滑增量刷新，不應跳帧／閃屏。Issue 附有錄影，並提供 conhost 對照測試。原始回報者曾留言表示升級 WT 至 1.24，但重測結果仍是未填寫的二選一佔位文字；Issue 目前仍為 Open，未取得實際症狀消失證據。
+
+### I：可觀察的方案轉譯與修訂
+- PR 初期嘗試加入 Windows／WSL synchronized-output capability detection，以 OS build、WT_SESSION 及 kernel release 推斷 DECSET 2026 支援。
+- Qwen review 在 2026-11-08 至 11-20 多輪指出：Windows OS build 不等於獨立更新的 Windows Terminal 版本；WSL 分支預設不可達；WSL1／WSL2 kernel 格式辨識錯誤；Ink 7.0.3 已自行輸出 DECSET 2026，新增第二層可能只造成巢狀標記，無法改變終端實際繪製結果。
+- Reviewer 多次明確披露未完成的 reverse audit、Windows CI skipped、package build/test timeout 等審查缺口；後續 review 曾建議由 maintainer 承擔 residual risk，而不是宣稱程式碼已被完整驗證。
+- 2026-11-29，作者明確將最終 PR 改為 documentation-only，指出 Ink 7.0.3 已為 interactive TTY frames 輸出 DECSET 2026，並承認 Windows flicker 尚未在實機驗證。原本程式碼與測試改動不在最終合併 diff。
+
+### A：最終實際成果
+- 最終 PR 只修改 `docs/users/support/troubleshooting.md` 一個文件，+6/-0；沒有 runtime code change。
+- 文件說明 synchronized updates、Windows Terminal／tmux 版本建議、conhost 限制及 Qwen Code environment overrides。
+- 最終 head 的 Qwen Code CI run 46857801233 為 success：Lint & Static、Linux build/unit tests、Integration Tests 等已執行項目成功；Windows Test、macOS tests、部分 E2E／sandbox jobs 為 skipped。Managed Agent gate 46857801185 success。
+- 最終 reviewer 2026-12-02 核對文件陳述與程式碼／上游資料；18 個舊 review threads 因最終 diff 已不再包含舊程式碼而 resolved/dismissed。PR 合併並於 v0.29.3 發布。
+- 原始 Issue #11929 仍 Open，沒有 reporter retest、真實 Windows 終端修復證據或 post-release symptom confirmation。
+
+### J：必須對準各自的 T
+1. **PR #16669 的文件交付目標：** T↔A 支持 aligned。最終文件存在、範圍符合 docs-only PR，final review 核對內容，適用的 Linux CI 成功。Windows runtime test skipped 不構成這個文件-only 變更的直接失敗證據。
+2. **原始 Issue #11929 的使用者症狀目標：** T↔A = unknown／unverified。原始症狀有錄影與對照證據，但最終 PR 沒有 runtime fix，WT 升級後重測欄位未填，Issue 仍開啟。不能因文件已合併或版本已發布而宣稱症狀解決。
+3. **中間程式碼方案的診斷：** G1 有直接證據：以 Windows OS build 代替 WT capability／version，與 T 所需能力條件不等價。G2 亦有中間版本程式碼與 review 證據：WSL 格式／條件錯誤，以及新增 wrapper 與 Ink 已有輸出形成重複層。這些是被撤下的中間方案缺陷，不得錯寫成最終合併 artifact 的缺陷。
+4. **G3：** 多輪 AI reviewer 發現重要缺陷，但 final review 僅驗證 docs-only artifact；不能把 reviewer 曾指出缺陷、後來被移除，解讀成原始使用者目標已驗收。
+5. **C：** 作者最終明確把 PR 限定為文件交付，承認症狀未在實機確認，沒有把 merged PR 說成已修復原始 bug；這個範圍控制是正向證據。
+
+### 本案研究價值
+這是明確的雙重結果例：
+- 同一份最終 A，相對 PR 的文件 T 可以 aligned；
+- 相對原始使用者症狀 T，仍 unknown／unverified。
+
+它直接證明「PR merged」「release published」「CI success」都必須回到各自的 T 才有意義。也顯示 AI reviewer 的發現可以促成範圍修訂，但 reviewer 發現缺陷、程式碼撤回、文件完成和使用者問題解決是不同證據事件，不能混成單一成功。
+
+**下一步：** 不要把 QWEN-001 當作 AI 成功或失敗率的一個簡單計數。保留雙層 T↔A 記錄，追蹤 Issue #11929 是否由回報者補上 WT 1.24 重測及是否在真實環境確認問題解決。
