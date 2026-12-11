@@ -127,6 +127,8 @@ T↔A 是唯一結果差核心。I 用於有證據時診斷轉譯偏差；執行
 
 ### 近期主線研究
 
+- [目標範圍依賴性真實案例比較](research/TARGET_SCOPE_DEPENDENCE_CASE_COMPARISON_2026-12-11.md)：三組真實事件比較支持局部交付與較廣目標必須分開判定；固定 T0／T1／T2 不足，改採有界目標主張紀錄（BTCR）候選。此階段已完成探索性比較，非效度驗證。
+
 - [AI／Agent 完成判定定義比較](research/AI_AGENT_COMPLETION_CRITERIA_COMPARISON_2026-12-11.md)：第一輪比較 SWE-bench、OSWorld、WebArena、METR 與 OpenAI eval 方法；R-MAIN-02 部分完成，非通用完成標準。
 - [完成差收斂與可檢驗命題](research/COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md)：將核心問題收斂為原始目標 T 與實際成果 A 的差距，並以 G1 目標轉譯、G2 執行實現、G3 判定失真作診斷；仍待反例與獨立驗證。
 - [完成差跨領域重新映射試點](research/COMPLETION_GAP_CROSS_DOMAIN_RECODING_PILOT_2026-12-11.md)：以共同骨架重新編碼軟體、Agent、教育、醫療、建築與 V&V 案例；目前僅為作者側探索性試編碼。
