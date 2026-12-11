@@ -119,6 +119,10 @@
 
 案例來源不等於研究結論；不得以單一專案直接推論所有 AI。
 
+### 近期主線研究
+
+- [AI／Agent 完成判定定義比較](research/AI_AGENT_COMPLETION_CRITERIA_COMPARISON_2026-12-11.md)：第一輪比較 SWE-bench、OSWorld、WebArena、METR 與 OpenAI eval 方法；R-MAIN-02 部分完成，非通用完成標準。
+
 ## 研究成熟度總覽
 
 | 項目 | 目前狀態 |
