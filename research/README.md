@@ -28,6 +28,8 @@
 
 ## 跨領域綜合分析
 
+- [AI／Agent 完成判定定義比較](AI_AGENT_COMPLETION_CRITERIA_COMPARISON_2026-12-11.md) — SWE-bench、OSWorld、WebArena、METR 與 OpenAI eval 方法的 claim-level 抽取；另納入 evaluator 有效性批判。R-MAIN-02 第一輪部分完成，非通用完成標準。
+
 - [完成主張分類架構第一輪試編碼](COMPLETION_CLAIM_SCHEMA_PILOT_2026-12-11.md) — 對 16 筆定義來源試編碼，發現來源層與完成主張層需分離；作者側探索性結果，非一致性證據。
 - [多主張來源拆分試點](MULTI_CLAIM_SOURCE_DECOMPOSITION_PILOT_2026-12-11.md) — 將 NASA V&V、PM²、ART-001、MED-002 拆成 10 個 claim units；顯示流程結束、結果達成、接受及後續責任不可混為一談。
 
