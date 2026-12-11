@@ -304,3 +304,10 @@ Runner 0.4 preflight 的 20/20 CI 通過仍然成立，但只證明限定程式�
 - #1004：Open、agent:ready。Claude-authored commit c849ea24 僅新增 failing integration test；current main provider-request.server.ts（SHA 69f92fae…）仍直接記錄 metadata，未見修復 normalization；未找到 implementation PR。判定為 repository-source/test 層級 gap_confirmed。
 - #1005：Open、agent:ready。surviving mutation 顯示把 PDF 權限 work_on_grants 改為 read_workspace 後，既有 56 tests 仍通過；scratch probe 的非 manager 存取檢查失敗。current main application-pdf.ts（SHA 1197d961…）仍用 work_on_grants，故目前權限條件仍在；缺口是非 manager read/upload regression tests 尚未交付，不是已證實存在未授權 PDF 洩漏。
 - #219：298 則 state comments 的 seq 1–298 無缺號；116 start、181 advance、1 rollback。這些是 state transition comments，不是 298 個獨立 runs。seq 125 記錄 Haiku dispatcher runs rollback 並要求 Opus re-audit。仍缺 scheduler/runner 原始紀錄、完整 run-to-PR mapping 及人類監督證據。
+
+
+### 2026-12-11 — MERIT PR #64/#65 exact-head CI log 修正
+- PR #64 Verify workflow success，但 Deferred verification full-ready job failure；Build、Static checks、Package tests、Tooling self-tests、Security checks、Source-modifying probes 成功，Runtime suites 有 20 個 Storybook/browser failures。
+- PR #65 Verify workflow success，但 Deferred verification full-ready job failure；相同前述 package/build/static/tooling/security/probe steps 成功，Runtime suites 有 19 個 Storybook/browser failures。
+- PR #65 作者明確表示 package tests at 100% coverage、pre-commit、五個 mutation checks 執行；persisted integration suites 未執行。不能把 package tests 或 Verify success 當成 persisted integration suite 通過。
+- 兩個 PR 的 browser failures 都不能僅憑目前證據歸因於 PR diff，也不能把 full-ready job 宣稱全綠。已讀取原始 job logs，修正舊摘要的 CI 證據邊界。
