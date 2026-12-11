@@ -2557,3 +2557,10 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 
 ### 研究判斷與下一步
 此案提供目前更完整的真實 T/I/A/J 證據鏈之一，支持以 T↔A 分析真實 Agent 協作事件具有可操作性，但仍是單一限定案例，不能推論整體 AI 完成率或 PEP 效果。下一步應逐事件核驗既有 GOOSE／QWEN 樣本與 MERIT 剩餘鏈，優先補 exact-SHA、CI logs、review、獨立 A 及人類決策證據。
+
+
+### GHACT 初步跨案例對照及索引校正（2026-12-11）
+- 對照 MERIT #1004/#1005（提案／缺口未證明修復）、MERIT PR #64/#65（限定變更已合併但 CI／測試證據邊界不等同整體目標），以及 quantum-algos #536（具體 T、量化 Oracle、實際 diff、negative control、AI observer exact-SHA review、CI 與 merge）。
+- 暫定假設：完成可觀察性／可判定性可能同時受 T 可操作化、Oracle 可執行、A 留存及產出者外部檢查影響；目前樣本小、任務不同、分工不同，不能推論因果或回答是否因模型付費層級。
+- 修正 GHACT register 為 4 repositories／11 events，並明確標示 GOOSE／QWEN 既有事件尚未在本輪逐一重核。
+- DOCUMENT_MAP 最短閱讀路徑改以完成差核心模型 v0.2 為主；舊完成性分類保留歷史候選，不再作研究終點。
