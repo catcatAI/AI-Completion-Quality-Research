@@ -19,7 +19,7 @@
 
 **本輪新增綜整：** [研究整體整理與研究意圖縱向稽核](../research/RESEARCH_SYNTHESIS_AND_INTENT_AUDIT_2026-12-11.md)。該文件區分使用者原始意圖、後續修訂、助手推導、研究方案、實際執行、產出與驗收，並記錄目前可支持及不可支持的結論。
 
-**目前優先工作已回到真實可追溯 Agent／人機協作事件鏈**，而非繼續擴張完成分類或先行增加 Runner 功能。GHACT 既有登錄已包含 merit、goose、qwen-code 三個 repositories、10 個事件；本輪新增並直接核驗 quantum-algos #536，擴為 4 個 repositories、11 個事件。merit 部分事件仍缺完整 I、獨立 A 參照及原始測試紀錄；quantum-algos #536 則有明確 T、GPT 執行紀錄、實際 diff、negative control、Claude Fable exact-SHA observer review、CI success 與 merge，可在限定 Issue 範圍內初判 aligned。此 observer 是 AI，不是獨立人類專家；其餘既有 GOOSE／QWEN 事件尚未在本輪逐一重核。
+**目前優先工作已回到真實可追溯 Agent／人機協作事件鏈**，而非繼續擴張完成分類或先行增加 Runner 功能。GHACT 登錄現有 4 repositories、12 events。本輪直接重核 QWEN #11929→PR #16669：文件 PR 自身 aligned，但原始閃屏問題仍 unknown／unverified；也重核 GOOSE #13673/#13684→#13736：兩個前置 PR 各自完成限定目標，但 Databricks v2 placeholder 路徑仍在 current main，#13736 尚無修復 PR。quantum-algos #536 仍是較完整的正向限定案例；MERIT 事件仍缺完整 I、獨立 A 參照及部分原始測試紀錄。各案均不得用 merge／release 代替原始 T↔A 判定。
 
 目前不能宣稱：
 - PEP 已被證明有效或優於一般完整性提示詞；
@@ -289,3 +289,12 @@ Runner 0.4 preflight 的 20/20 CI 通過仍然成立，但只證明限定程式�
 2. 取得獨立 A 參照，檢查 benchmark／evaluator 的 false pass 與 false fail。
 3. 對既有跨領域資料按 T↔A 重新編碼，G1/G2 僅作有證據支持的成因診斷，G3 作判定誤差。
 4. 只有真實反例無法被現有模型解釋時才修訂核心；不再因領域術語不同而新增完成差類別。
+
+
+### 2026-12-11 — GHACT 第二輪逐事件重核：QWEN 與 GOOSE
+- GHACT 登錄由 4 repositories／11 events 更新為 4 repositories／12 events，新增 GOOSE Issue #13736。
+- QWEN #11929→PR #16669：最終 PR 僅 docs-only +6/-0，2026-12-02 合併並發布 v0.29.3；final head 的 Linux CI 成功，但 Windows test skipped。PR 自身文件目標支持 aligned；原始使用者閃屏問題因 Issue 仍 Open、WT 1.24 重測欄位未填、沒有 runtime fix／實機確認，維持 unknown/unverified。
+- QWEN 中間程式碼方案的 AI review 指出 OS build 與 WT version 不等價、WSL 判斷錯誤及 Ink 重複 DECSET 層；該程式碼最終未進入合併 diff。這些是中間方案的 G1/G2 診斷，不可錯歸到 final docs artifact。
+- GOOSE #13673：CI success，但 Live Provider Tests skipped；#13684：CI、MCP conformance、Live Provider Tests success；兩者各自只支持其限定 formatter/catalog 目標。
+- GOOSE #13736：Issue 仍 Open；目前 main 的 databricks_v2.rs 仍將 model-service FQN 的 formatter model name 換成 placeholder model-service，與 issue 指出的 Max→xhigh 能力資訊遺失路徑一致；未找到實作 PR，只有志願者表示等 Ready 後願意加 local gateway request test，尚無 Databricks workspace 驗證。
+- 這輪強化了同一 A 相對不同 T 可得不同結果的證據：QWEN 文件 PR aligned，但原始使用者症狀未驗證；GOOSE 的 formatter/catalog PR 各自 aligned，但下游 provider integration 仍 gap_confirmed at repository-source level。
