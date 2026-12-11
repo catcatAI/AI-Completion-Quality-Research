@@ -455,3 +455,42 @@ Issue 明確要求：在 light/dark 兩種主題中，讓地圖搜尋輸入、vi
 - 其他事件依根目標與後續 PR／CI 關係建立 episode link，不以每一個 GitHub 編號直接計算樣本。
 
 這項規則不是新增完成差類型，而是避免 T↔A 比較的單位錯誤。
+
+
+## 20. 2026-12-11 GHACT 即時重核：QWEN、GOOSE、MERIT
+
+本節為 GitHub 原始資料的即時重讀，不把舊登錄當成最新狀態，也不把不同 trace event 算成獨立任務。
+
+### 20.1 QWEN #11929：WT 1.24 結果仍不可判定
+- Issue #11929 仍 Open。回報者 2026-09-15 留言稱已升級至 Windows Terminal 1.24.11911.0，但測試結果欄仍原樣保留「〔閃屏消失 / 閃屏依舊——按實際結果二選一〕」；這不是有效測試結果，不能編碼成 pass 或 fail。
+- 同一留言稱 conhost 也出現閃屏，是回報者自述的對照結果，沒有本輪獨立重現。可作機制線索，不能當作已驗證根因。
+- #16669 的後續留言明確表示 flicker 本身沒有在真實 Windows Terminal 驗證；該 PR 最終是文件交付。原始症狀 T↔A 維持 unknown/unverified。
+
+### 20.2 GOOSE #13736：source-level 缺口仍存在
+- Issue 仍 Open，已指派 michaelneale；唯一留言由 Luxe7 表示待 Ready 後可接手，計畫加入 Neon Max local gateway request test 並保留明確 user thinking_config override，且明示未在 Databricks workspace 驗證。
+- Current-main databricks_v2.rs blob SHA：8dcb05b7a0fc3ccc2620f3567122329a4faae494。stream_mlflow_chat_completions 仍把 model-service 的 format_config.model_name 改成 "model-service" 再建立 request payload。這支持 repository-source 層級的 gap_confirmed；live workspace runtime 仍 unknown。
+- 本輪未找到 implementation PR。不能將有人表示願意接手當成已授權／已開始／已完成實作。
+
+### 20.3 MERIT #1004／#1005：新任務尚無實作證據
+- #1004 建立於 2026-12-09，#1005 建立於 2026-12-10；截至本輪讀取兩者均 Open、0 comments、agent:ready。
+- #1004 current-main provider-request.server.ts blob SHA 69f92fae99c6bfa163521a1630a035163272ad40；recordReplyMetadata 仍直接將 metadata 傳給 attempt.record，未處理 total input 缺失時 cached input 的正規化。其 T 是 partial provider usage receipt 能正確 settle；current-source 證據支持 gap_confirmed。
+- #1005 current-main application-pdf.ts blob SHA 1197d961538c19ae10180bb084ae25d1b2043118；兩個 access query 仍以 work_on_grants 為 authority。Issue 所附 surviving mutation 顯示既有測試沒有覆蓋指定 non-manager case。其 T 是補齊 regression test，不是修復已證實的現存權限漏洞；判定限於 test-coverage gap。
+- 本輪 targeted issue/PR search 及最新 PR inventory 未找到這兩個 issue 的 implementation PR。
+
+### 20.4 MERIT #219：狀態紀錄比單純 cursor 更豐富，但仍非完整 run trace
+- 全部 298 則留言已重新讀取；seq 1–298 連續。116 start、181 advance、1 rollback 是狀態轉移類型計數，不是 run 數。
+- state v2 snapshots 部分包含 startedAt、claim、lastRunAt、lastCommitSha、lastPrNumber；advance 留言亦包含具體掃描結果及 skipped/minor 理由。因此它確實保存部分執行狀態和成果摘要，不能簡化成「只有 298 條游標留言」。
+- 但狀態快照重複攜帶不同 area 的歷史資料，欄位不代表每則留言對應一個新 run。沒有 scheduler／agent raw trace、完整 tool calls、可靠 run-to-artifact mapping 及人類監督鏈，不能從留言、claim、commit 或 PR 欄位推算獨立 run 數或成功率。
+- seq 125 記錄 Haiku dispatcher runs rollback for Opus re-audit；這是回退／重審決策的可見證據，不是 Opus 已完成獨立重審的證據。
+
+### 20.5 T↔A 判定更新
+| Episode | 有界 T | 本輪 A／證據 | 判定 |
+|---|---|---|---|
+| QWEN-001 原始 Issue | Windows Terminal 流式輸出不閃屏 | WT 1.24 結果仍是未填模板；PR 未在真實 WT 驗證 | unknown |
+| QWEN-001 文件 PR | 交付 troubleshooting 文件 | 文件已合併、釋出；final-head review evidence 仍有限 | PR-local aligned（限定文件 T） |
+| GOOSE-005 | Databricks v2 Gemini 4 Neon Max 應送 xhigh | current main placeholder path 仍在，無 implementation PR | gap_confirmed（source-level）；runtime unknown |
+| MERIT-001 | partial provider receipt 正確 settle | current main 仍直接 record metadata；無 implementation PR | gap_confirmed（source-level） |
+| MERIT-002 | 交付 non-manager PDF read/upload regression tests | current main access authority 未改；測試缺口仍存在 | gap_confirmed（test-coverage T）；不是已證實 access leak |
+| MERIT-003 | recurring scout 維護及 durable cursor | 298 state transitions 與部分 structured state/result summaries；run/artifact/human chain 不完整 | unknown |
+
+本節不新增完成差類別，也不計算成功率。所有案例仍回到有界 T↔A；source-level、test-coverage、PR-local 與 runtime 必須清楚標記層級。
