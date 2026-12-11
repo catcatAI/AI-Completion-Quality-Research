@@ -4,7 +4,7 @@
 
 ## 首先閱讀
 
-0. [完成差（Completion Gap）核心研究模型](COMPLETION_GAP_CORE_MODEL_2026-12-11.md) — 本研究收斂後的共同比較基準；各領域定義與 Agent benchmark 都應回到此模型解釋完成差。\n0.1 [完成差收斂與可檢驗命題](COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md) — 將核心比較收斂為 T↔A，並以 G1 目標轉譯、G2 執行實現、G3 判定失真解釋差距；候選命題，待反例與獨立驗證。
+0. [完成差（Completion Gap）核心研究模型](COMPLETION_GAP_CORE_MODEL_2026-12-11.md) — 本研究收斂後的共同比較基準；各領域定義與 Agent benchmark 都應回到此模型解釋完成差。\n0.1 [完成差收斂與可檢驗命題](COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md) — 以 T↔A 作唯一結果差核心；G1/G2 是成因診斷，G3 是判定誤差，C 是宣告可信度；候選命題。
 
 1. [R0 研究原始意圖與執行基準](R0_INTENT_AND_EXECUTION_BASELINE.md) — 研究主線、研究者原意、助手推論與執行狀態。
 2. [問題定義](PROBLEM_DEFINITION.md) — 研究問題的工作性邊界。
