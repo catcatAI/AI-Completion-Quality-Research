@@ -120,6 +120,8 @@
 
 | [2026-12-11 — WebArena／OSWorld evaluator 原始碼有限抽查與判定修正](RESEARCH_LOG.md#L2428) | 2428 |
 
+| [2026-12-11 — 研究主軸收斂至完成差（Completion Gap）](RESEARCH_LOG.md#L2437) | 2437 |
+
 ## 使用規則
 
 1. 本索引使用 GitHub 行號錨點，避免因標題文字或重複標題造成定位錯誤。
