@@ -320,8 +320,8 @@ Issue 明確要求：在 light/dark 兩種主題中，讓地圖搜尋輸入、vi
 ### A：最終實際成果
 - 最終 PR 只修改 `docs/users/support/troubleshooting.md` 一個文件，+6/-0；沒有 runtime code change。
 - 文件說明 synchronized updates、Windows Terminal／tmux 版本建議、conhost 限制及 Qwen Code environment overrides。
-- 最終 head 的 Qwen Code CI run 46857801233 為 success：Lint & Static、Linux build/unit tests、Integration Tests 等已執行項目成功；Windows Test、macOS tests、部分 E2E／sandbox jobs 為 skipped。Managed Agent gate 46857801185 success。
-- 最終 reviewer 2026-12-02 核對文件陳述與程式碼／上游資料；18 個舊 review threads 因最終 diff 已不再包含舊程式碼而 resolved/dismissed。PR 合併並於 v0.29.3 發布。
+- 最終 head 6715ef1 的 Qwen Code CI run 46857801233 為 success：Lint & Static、Linux build/unit tests、Integration Tests 等已執行項目成功；Windows Test、macOS tests、部分 E2E／sandbox jobs 為 skipped。Managed Agent gate 46857801185 success。但 exact-head Qwen Pull Request Review run 46857800851（pull_request_target）failure，失敗 job 為 review-pr；fallback comment 成功。故不能將先前 head 的 human approval 或 final CI success 擴張為最終 head 已通過所有 review workflow。
+- Human reviewer 於 2026-12-02 09:45 核對當時 head 90db7875（docs-only、+6/-0）及文件聲明；之後作者又調整 tmux 版本文字、補 Risk & Scope 並 merge main，最終 PR head 為 6715ef1。18 個舊 review threads 因最終 diff 已不再包含舊程式碼而 resolved/dismissed。可見紀錄未顯示 human reviewer 對最終 head 6715ef1 再次審查。
 - 原始 Issue #11929 仍 Open，沒有 reporter retest、真實 Windows 終端修復證據或 post-release symptom confirmation。
 
 ### J：必須對準各自的 T
