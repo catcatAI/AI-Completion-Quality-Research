@@ -234,3 +234,21 @@ The preflight consumes the pre-generated schedule and validates the exact expect
 ### 10.4 基礎設施工作限制
 
 Runner 0.4 preflight 的 20/20 CI 通過仍然成立，但只證明限定程式測試。下一輪不預設繼續擴建 HTTP runner；除非某個主線研究問題或已凍結的 PILOT-10 必要 Gate 明確需要，否則優先完成上述研究資料、比較及反例分析。PILOT-10 gate 狀態不因本次主線研究而改變：G10-03 partial；G10-07／G10-08 not passed；G10-12 not started。
+
+
+## 11. AI／Agent 完成判定研究第一輪（2026-12-11）
+
+- 新增 [AI／Agent 完成判定定義比較](../research/AI_AGENT_COMPLETION_CRITERIA_COMPARISON_2026-12-11.md)，抽取 SWE-bench、OSWorld、WebArena、METR Task-Completion Time Horizons、OpenAI Evaluation Best Practices，並納入 SWE-bench evaluator 有效性批判兩篇來源。
+- 主要觀察：SWE-bench 以 patch apply + tests pass 判定 issue resolved；OSWorld 以 task-specific getter/evaluator 檢查最終桌面環境狀態；WebArena 以答案比對及網站狀態 validator 判斷功能正確性，並把不可完成任務的正確停止視為合格回應；METR horizon 是任務難度與成功機率估計，不是自主運作時間；OpenAI eval guide 強調任務化成功準則、grader、人工校準及持續評估。
+- 已辨識的差異：停止不等於成功；工具／補丁執行成功不等於目標達成；benchmark pass 不等於部署、使用者接受或長期有效；人類參與 benchmark 標註不等於人類批准 Agent 的操作。
+- evaluator 本身也可能不足：SWE-bench 後續研究提出測試通過與開發者預期正確性可能不一致；該比例僅限其研究樣本與方法，不外推全體 benchmark。
+- 完成主張模型新增候選欄位：task_intent、task_contract、oracle_type、oracle_coverage、stop_reason、execution_state、outcome_state、retry_policy、human_role、approval_state、environment_state、deployment_state、post_deployment_validity。這些欄位尚待反例與其他 benchmark 測試，不強制每來源全部適用。
+- **狀態：** R-MAIN-02 第一輪部分完成。來源抽取與比較已完成；benchmark 原始 evaluator 程式碼抽查、更多 benchmark 類型、部署後實務證據及獨立評估者編碼尚未完成。不得宣稱已建立通用 Agent 完成標準。
+- PILOT-10 gate 狀態不變：G10-03 partial；G10-07／G10-08 not passed；G10-12 not started。此輪屬研究主線，不是 Runner 工程進度。
+
+### 下一步
+
+1. 抽查 SWE-bench、OSWorld、WebArena 的公開 evaluator 原始程式碼與 task records，確認論文描述與實作是否一致。
+2. 擴展至 BrowserGym／VisualWebArena、AgentBench、GAIA、RE-Bench、SWE-bench Verified 等不同任務族，保留版本差異。
+3. 蒐集真實部署中的使用者批准、權限、外部副作用、回滾與持續監測證據；benchmark 沒有涵蓋的部分標記未知。
+4. 以停止但未達成、部分完成、正確拒絕、重試產生重複副作用、Oracle 漏檢等反例壓測新增欄位。
