@@ -46,6 +46,7 @@
 ## 🟦 研究核心（Research）
 
 | [完成差（Completion Gap）核心研究模型](research/COMPLETION_GAP_CORE_MODEL_2026-12-11.md) | 核心研究模型 | Candidate | 以 T／I／A／J 比較目標、AI 理解、實際成果與判定之間的完成差 |\n| [完成差收斂與可檢驗命題](research/COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md) | 核心研究綜合 | Candidate | 將完成差收斂為 T↔A；以目標轉譯、執行實現、判定失真三段解釋差距並提出反例命題 |
+| [完成差跨領域重新映射試點](research/COMPLETION_GAP_CROSS_DOMAIN_RECODING_PILOT_2026-12-11.md) | 跨領域試編碼 | Exploratory | 以 T↔A／G1／G2／G3 重新映射軟體、Agent、教育、醫療、建築與 NASA V&V 案例 |
 
 本目錄索引：[research/README.md](research/README.md)。
 
