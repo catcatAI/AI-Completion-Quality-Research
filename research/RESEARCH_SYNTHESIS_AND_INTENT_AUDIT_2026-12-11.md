@@ -124,7 +124,7 @@ A 裸模型、B 一般完整性提示詞、C PEP 的三臂比較設計已建立�
 
 ### 5.5 GHACT 真實事件初步證據：dmprav/merit
 
-已直接讀取 GitHub Issue #1004、#1005、PR #64、#65 及相關 merge commits；另直接核驗 alinademi/quantum-algos Issue #536 的完整限定事件鏈。既有 GHACT 登錄包含 merit、goose、qwen-code 三個 repositories、10 個事件；新增 quantum-algos 後為 4 repositories、11 個事件。這些是探索性事件登錄，不代表所有事件均已重新核驗。
+已直接讀取 GitHub Issue #1004、#1005、PR #64、#65 及相關 merge commits；另直接核驗 alinademi/quantum-algos Issue #536 的完整限定事件鏈。既有 GHACT 登錄包含 merit、goose、qwen-code 三個 repositories、10 個事件；新增 quantum-algos 後為 4 repositories、11 個事件；再新增 GOOSE #13736 後為 4 repositories、12 個事件。這些是探索性事件登錄，不代表所有事件均已重新核驗。
 
 - Issue #1004：Open 提案，包含 failing integration test 與預期行為；引用的 Claude commit 僅新增 failing test，未證明修復完成。故 T 可由 issue 描述部分重建；A 顯示問題／測試被提出，但目標修復未完成或尚未由事件證明。不能把測試新增當成修復。
 - Issue #1005：Open 提案，使用 surviving mutation 說明現有測試缺口，提出測試補強；未找到對應修復 PR。應記為缺口已識別／提案未完成，不是成功交付。
@@ -143,7 +143,7 @@ A 裸模型、B 一般完整性提示詞、C PEP 的三臂比較設計已建立�
 | 完成差核心模型 v0.2 | 已有跨領域作者側映射及八組反事實合成測試 | 概念候選具初步一致性；真實效度未知 |
 | 跨領域來源蒐集 | 探索性、多來源 | 不代表系統性回顧或窮盡 |
 | AI／Agent benchmark | 第一輪來源比較 | 能比較各自 J／Oracle 邊界；缺少普遍化證據 |
-| 真實 Agent／協作 trace | 既有 4 repositories／11 events 登錄；本輪直接核驗 merit 部分事件與 quantum-algos #536；多數事件尚未逐筆重核 | 探索性真實案例；樣本量與 trace 完整度仍不足 |
+| 真實 Agent／協作 trace | 4 repositories／12 events 探索性登錄；本輪直接重核 merit 部分事件、quantum-algos #536、QWEN #11929→#16669、GOOSE #13673/#13684/#13736；其餘事件仍待逐筆重核 | 探索性真實案例；樣本量與 trace 完整度仍不足 |
 | PEP | 0.1.1-draft | 可試用候選，不是已驗證方法 |
 | PILOT-01–09 | 作者側探索性試點 | 只支持案例與方法問題辨識 |
 | PILOT-10 | 開發與 smoke 階段 | 正式 A/B/C 比較尚未開始 |
@@ -279,9 +279,9 @@ Issue 明確要求：在 light/dark 兩種主題中，讓地圖搜尋輸入、vi
 - `dmprav/merit`：5 個事件。
 - `aaif-goose/goose`：4 個事件（3 個 merged PR、1 個 open issue）。
 - `QwenLM/qwen-code`：1 個事件。
-合計 3 個 repositories、10 個事件登錄。另新增 `alinademi/quantum-algos` Issue #536，現為 4 個 repositories、11 個事件登錄。
+合計 3 個 repositories、10 個事件登錄。另新增 `alinademi/quantum-algos` Issue #536 及 `aaif-goose/goose` Issue #13736，現為 4 個 repositories、12 個事件登錄。
 
-**重要狀態修正：** 這不表示 11 個事件都已在本輪重新核驗。既有 GOOSE／QWEN 資料仍依原登錄文件的證據狀態使用；本輪直接重新讀取的重點為 MERIT 部分事件及 quantum-algos #536。各事件仍需補齊 exact-SHA CI、review、artifact、後續結果及人類介入證據。
+**重要狀態修正：** 這不表示 12 個事件都已在本輪重新核驗。本輪直接重核 MERIT 部分事件、quantum-algos #536、QWEN #11929→#16669 及 GOOSE #13673/#13684/#13736；其他事件仍依原登錄證據狀態處理。各事件仍需補齊 exact-SHA CI、review、artifact、後續結果及人類介入證據。
 
 這次修正也改變下一步：不再把「尋找第二、第三個專案」當成未開始工作；目前已有多專案探索樣本，優先工作是**逐事件核驗及以 T↔A 重新編碼**，並對尚未核驗的事件標註其真實狀態。
 
@@ -380,3 +380,22 @@ Issue 明確要求：在 light/dark 兩種主題中，讓地圖搜尋輸入、vi
 這是跨層整合缺失的真實候選案例：provider formatter 與 catalog 各自有局部測試，但特定 provider 的 model-service placeholder 使模型能力資訊在路由中遺失。完成差不一定發生在單一程式碼函式，也可能出現在兩個已完成子目標的整合路徑上；但最終判斷仍然只有 T↔A，無須新增完成差類型。
 
 **下一步：** 追蹤 #13736 是否轉 Ready、是否建立 PR、是否加入保留 user override 的 gateway request test，以及是否取得 Databricks workspace 真實請求證據。
+
+
+## 17. 第二輪真實案例對照：原始使用者目標、局部 PR 目標與整合目標
+
+本輪把 QWEN 與 GOOSE 追蹤結果加入既有 MERIT／quantum-algos 對照，得到三種不同的證據形態：
+
+1. **QWEN：局部文件交付 aligned，原始使用者症狀 unknown。** PR #16669 最終只交付 troubleshooting 文件，文件目標可判定達成；但 Issue #11929 的 Windows Terminal 閃屏沒有 runtime 修復或使用者重測。中間程式碼方案的錯誤在合併前被移除，不能歸到最終 A。
+2. **GOOSE：前置元件 PR aligned，下游整合路徑 gap_confirmed。** PR #13673 的通用 thinking-level formatter、PR #13684 的 Gemini 4 Neon catalog 各有局部測試及 CI；但 Databricks v2 將模型名換成 placeholder 的路徑仍在 current main，Issue #13736 尚無修復 artifact。這是目前 repository-source 層級的 gap，不代表已在真實 Databricks workspace 端到端重現。
+3. **quantum-algos：有界可及性 Issue 在限定範圍內 aligned。** 它有明確量化 T、diff、negative control、AI observer exact-SHA review、CI 與 merge；但缺獨立人類專家及終端使用者驗收。
+
+### 研究方法上的收斂
+
+- 對同一 A，必須先說清楚比較的是哪個 T。QWEN 的文件 PR T 與原始 bug T 不同；不能只用一個「PR 完成」標籤代替兩者。
+- 對多個子元件各自通過測試，仍要檢查原始整合路徑的 A。GOOSE #13673/#13684 的局部完成沒有消除 #13736 的 provider integration gap。
+- CI 的 success、skipped、not run、manual assertion 必須分開；只要與 T 有關的目標環境／測試未執行，就不能默認通過。
+- AI reviewer 發現缺陷是有價值的 J 證據，但 reviewer 自身也需要範圍、執行完整度、原始資料及獨立性檢查。
+- 成功、失敗與 unknown 必須同時保留。不能把未驗證的結果算成成功，也不能把缺少證據一律算成已確認失敗。
+
+**暫定結論：** 真實事件進一步支持完成差模型 v0.2 的必要性：完成狀態不能從 PR 狀態、局部測試、release 或 AI 自評直接推出；唯一結果仍是有界 T↔A。這些案例目前支持的是分析框架可用於辨識不同範圍的完成差，尚不足以估計模型整體完成率、PEP 效果或不同 AI 工具的優劣。
