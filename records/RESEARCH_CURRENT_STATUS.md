@@ -248,7 +248,7 @@ Runner 0.4 preflight 的 20/20 CI 通過仍然成立，但只證明限定程式�
 
 ### 下一步
 
-1. 抽查 SWE-bench、OSWorld、WebArena 的公開 evaluator 原始程式碼與 task records，確認論文描述與實作是否一致。
+1. 擴大 OSWorld／WebArena 原始碼抽查至 task configs，並核對 SWE-bench harness；確認論文描述、任務設定與實作是否一致。
 2. 擴展至 BrowserGym／VisualWebArena、AgentBench、GAIA、RE-Bench、SWE-bench Verified 等不同任務族，保留版本差異。
 3. 蒐集真實部署中的使用者批准、權限、外部副作用、回滾與持續監測證據；benchmark 沒有涵蓋的部分標記未知。
 4. 以停止但未達成、部分完成、正確拒絕、重試產生重複副作用、Oracle 漏檢等反例壓測新增欄位。
