@@ -2534,3 +2534,26 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - PR #64 merge SHA 的排程型 Deferred verification 只有一個 full-ready job；Build、Static checks、Package tests、Tooling self-tests、Security checks、Source-modifying probes 成功，但 Runtime suites 失敗，整體 workflow failure。這是合併後排程 run，不足以歸因於 PR #64；失敗 log bytes 尚未取得，原因 unknown。
 - PR #65 merge SHA 的 Push on main 只有兩個 CodeQL 分析 jobs（actions、javascript-typescript），均成功；沒有 package tests 或 mutation tests，因此不能把該 Actions 成功當成 PR #65 功能測試證據。
 - 已將上述細節補入研究綜整文件。
+
+
+## 2026-12-11 — GHACT 新增 quantum-algos #536 完成事件與樣本盤點修正
+
+### 本輪來源核驗
+- 直接讀取 alinademi/quantum-algos Issue #536、全部 10 則 comments、issue events、實作 commit、merge commits、branch heads、exact-SHA Actions runs/jobs。
+- Issue #536 T：地圖搜尋輸入、view selector、filter controls 的必要邊界在 light/dark 兩主題中可辨識；WCAG 2.2 SC 1.4.11 必要邊界至少 3:1；保留 focus/selected state；四種寬度；人工視覺及計算對比；不得 redesign。
+- AI 軌跡：ChatGPT Codex Connector comments 有 Lock: GPT、Unlock: GPT 及實作 commit；Claude Code 後續同步主線；Claude Fable observer 在 detached worktree 審查 exact SHA 12a43252921e9b0e521e05ddcd87b4069ecd0e4c。
+- 最終 diff：Finder.astro 四處 border token --rule → --ink-2；browser.test.mjs 新增八個 contrast/browser regressions。
+- Observer 對 15 個控制邊界計算 contrast：舊值 1.371:1 light／1.522:1 dark；新值 6.589:1／8.328:1；對 control fill 7.236:1／8.032:1。檢查 4 widths × 2 themes、focus、selected state、axe、layout、keyboard interaction。
+- Observer 記錄 3,288 tests pass、0 fail、345-page build、focused browser tests 12 pass、negative control 舊 token 如預期失敗。Exact-SHA Actions run 48728639088 success，含 typecheck、math/simulation tests、build、browser/accessibility、reference及evidence regression steps。
+- Issue close event 指向 merge commit 55ede65b2fde1e1062d85c46c65d4b52e3a63fea；main branch merge history 包含該 commit。
+- **限定判定：** T↔A 在 Issue #536 明確範圍內支持 aligned。G1 不能因無偏差證據而宣稱不存在；G2 有 diff/test/CI 支持限定實現；G3 不能由 AI observer 證明通用 evaluator 效度；C 不得擴大到整個網站或長期使用者結果。
+- **限制：** Claude Fable 是 AI observer，不是獨立人類專家；未取得真實使用者研究或外部可及性專家審查。
+
+### GHACT 樣本盤點修正
+- 既有 case_studies/GHACT_EVENT_REGISTER.md 已包含 merit 5、goose 4、qwen-code 1，共 3 repositories／10 events；此前綜整文件只強調 merit，屬摘要漏列。
+- 新增 GHACT-QALGO-001 後為 4 repositories／11 events。
+- 11 個登錄事件不代表都已在本輪重新核驗；GOOSE／QWEN 仍依原登錄的探索性證據狀態處理。
+- 更新 GHACT event register、研究綜整文件及 current status。
+
+### 研究判斷與下一步
+此案提供目前更完整的真實 T/I/A/J 證據鏈之一，支持以 T↔A 分析真實 Agent 協作事件具有可操作性，但仍是單一限定案例，不能推論整體 AI 完成率或 PEP 效果。下一步應逐事件核驗既有 GOOSE／QWEN 樣本與 MERIT 剩餘鏈，優先補 exact-SHA、CI logs、review、獨立 A 及人類決策證據。
