@@ -2423,3 +2423,13 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - 新增候選欄位 task_intent、task_contract、oracle_type、oracle_coverage、stop_reason、execution_state、outcome_state、retry_policy、human_role、approval_state、environment_state、deployment_state、post_deployment_validity。這些仍是候選資料模型，不是強制通用標準。
 - **研究判定：** R-MAIN-02 第一輪部分完成；來源抽取與比較完成，原始 evaluator 程式碼抽查、更多 benchmark 類型、部署後實務證據及獨立評估者審查未完成。
 - 已更新完成定義總登錄表及索引、research README、根 README、DOCUMENT_MAP、RESEARCH_CURRENT_STATUS。PILOT-10 gate 不變。
+
+
+## 2026-12-11 — WebArena／OSWorld evaluator 原始碼有限抽查與判定修正
+
+- 依固定 GitHub commit 讀取 WebArena `evaluation_harness/evaluators.py`、`evaluation_harness/helper_functions.py`、`run.py`、`agent/agent.py`，以及 OSWorld `desktop_env/desktop_env.py`、`lib_run_single.py`、`run.py`。
+- WebArena 的 fuzzy grader 雖要求判斷 correct／incorrect／partially correct，但程式將 partially correct 與 incorrect 均映射為 0.0；EvaluatorComb 將各 evaluator 分數相乘，runner 以 score == 1 判 PASS。其 max_retry 只處理 action parsing failure 的 generation retry，不是整個任務重跑。
+- OSWorld 的 infeasible 任務在最後動作 FAIL 時回傳 1；一般任務最後動作 FAIL 則回傳 0。多 metric 可採 AND／OR 聚合：AND 遇零即回傳零，否則回傳平均；OR 遇一即回傳一，否則回傳最大值。故部分分數在特定 task config 中可存在，不能一概描述為二值評估。
+- OSWorld runner 在 done 或 max_steps 後仍呼叫 env.evaluate()；WebArena 在 max_steps／parsing failure／repeating action failure 等條件停止後仍呼叫 evaluator。兩者都以程式碼證據支持 stop 與 success 分離。
+- 已在 AI／Agent 比較文件新增原始碼抽查章節，並修正 WebArena partial success、retry 與 OSWorld 部分分數的簡化描述。
+- 限制：只抽查固定 commit 與有限檔案，未遍歷全部 task configs；SWE-bench harness 尚未核對；沒有在本研究環境重跑 benchmark。
