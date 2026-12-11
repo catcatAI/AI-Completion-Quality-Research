@@ -130,7 +130,7 @@ T↔A 是唯一結果差核心。I 用於有證據時診斷轉譯偏差；執行
 - [AI／Agent 完成判定定義比較](research/AI_AGENT_COMPLETION_CRITERIA_COMPARISON_2026-12-11.md)：第一輪比較 SWE-bench、OSWorld、WebArena、METR 與 OpenAI eval 方法；R-MAIN-02 部分完成，非通用完成標準。
 - [完成差收斂與可檢驗命題](research/COMPLETION_GAP_CONVERGENCE_AND_TESTABLE_PROPOSITIONS_2026-12-11.md)：將核心問題收斂為原始目標 T 與實際成果 A 的差距，並以 G1 目標轉譯、G2 執行實現、G3 判定失真作診斷；仍待反例與獨立驗證。
 - [完成差跨領域重新映射試點](research/COMPLETION_GAP_CROSS_DOMAIN_RECODING_PILOT_2026-12-11.md)：以共同骨架重新編碼軟體、Agent、教育、醫療、建築與 V&V 案例；目前僅為作者側探索性試編碼。
-- [GHACT 真實協作事件登錄表](case_studies/GHACT_EVENT_REGISTER.md)：4 repositories、12 event rows 的探索性登錄；已重核 MERIT 部分事件、quantum-algos #536、QWEN #11929→#16669 及 GOOSE #13673/#13684/#13736。結果單位採有界 T episode，不把 Issue／PR／CI 各自算成獨立任務；不能計算 AI 成功率或推論因果。
+- [GHACT 真實協作事件登錄表](case_studies/GHACT_EVENT_REGISTER.md)：4 repositories、12 event rows 的探索性登錄；截至 2026-12-11 已即時重核 MERIT #1004/#1005/#219、QWEN #11929→#16669、GOOSE #13736 及其他既有事件。結果單位採有界 T episode，不把 Issue／PR／CI 各自算成獨立任務；不能計算 AI 成功率或推論因果。
 
 ## 研究成熟度總覽
 
