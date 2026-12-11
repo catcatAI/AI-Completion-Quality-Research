@@ -399,3 +399,9 @@ Issue 明確要求：在 light/dark 兩種主題中，讓地圖搜尋輸入、vi
 - 成功、失敗與 unknown 必須同時保留。不能把未驗證的結果算成成功，也不能把缺少證據一律算成已確認失敗。
 
 **暫定結論：** 真實事件進一步支持完成差模型 v0.2 的必要性：完成狀態不能從 PR 狀態、局部測試、release 或 AI 自評直接推出；唯一結果仍是有界 T↔A。這些案例目前支持的是分析框架可用於辨識不同範圍的完成差，尚不足以估計模型整體完成率、PEP 效果或不同 AI 工具的優劣。
+
+
+### GOOSE 的 reviewer 發現與決策交接補充
+- PR #13673 的 Codex review 有兩項不同性質的 findings：P2 指出 Gemini 4 Neon catalog 缺失，使 Max 仍落到 high；PR #13684 隨後新增 Neon catalog entries 並補上 Databricks model-name mapping tests，Codex 對 #13684 的 review summary 顯示 completed、no unresolved findings。這是可追蹤的缺失發現→後續修補鏈。
+- 同一 #13673 review 另提出 P1：PR 自述尚無 Ready issue，依 repo AGENTS.md 應先將 #13672 triage 到 Ready 或取得明確 maintainer direction。PR 後來獲 maintainer approval 並合併，Issue #13672 亦關閉；但本輪可見 comments／review 資料中未找到對該 P1 的明確處置或政策例外記錄。因此只能標 governance disposition unknown，不能逕稱違規，也不能假定已解決。
+- 這顯示 reviewer 能發現技術缺口，也可能發現流程授權／決策交接缺口；兩者需分別回到各自 T 與證據判定。技術 P2 後續修補不會自動解決流程 P1。
