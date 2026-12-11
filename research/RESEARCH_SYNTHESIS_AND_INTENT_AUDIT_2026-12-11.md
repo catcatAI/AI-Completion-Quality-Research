@@ -126,11 +126,11 @@ A 裸模型、B 一般完整性提示詞、C PEP 的三臂比較設計已建立�
 
 已直接讀取 GitHub Issue #1004、#1005、PR #64、#65 及相關 merge commits；另直接核驗 alinademi/quantum-algos Issue #536 的完整限定事件鏈。既有 GHACT 登錄包含 merit、goose、qwen-code 三個 repositories、10 個事件；新增 quantum-algos 後為 4 repositories、11 個事件；再新增 GOOSE #13736 後為 4 repositories、12 個事件。這些是探索性事件登錄，不代表所有事件均已重新核驗。
 
-- Issue #1004：Open 提案，包含 failing integration test 與預期行為；引用的 Claude commit 僅新增 failing test，未證明修復完成。故 T 可由 issue 描述部分重建；A 顯示問題／測試被提出，但目標修復未完成或尚未由事件證明。不能把測試新增當成修復。
-- Issue #1005：Open 提案，使用 surviving mutation 說明現有測試缺口，提出測試補強；未找到對應修復 PR。應記為缺口已識別／提案未完成，不是成功交付。
+- Issue #1004：Open、標記 agent:ready。Claude commit c849ea243e401f20e8419d3c853cc4637ebd9ab7 的 author/committer 為 claude，Co-Authored-By Claude Opus 5.5，並連結 Claude Code session；該 commit 只新增 failing integration test，沒有修復程式碼。直接讀取 current main 的 provider-request.server.ts（blob SHA 69f92fae99c6bfa163521a1630a035163272ad40），recordReplyMetadata 仍直接把 provider metadata 傳給 attempt.record，未見 issue 提出的 normalization。未找到 implementation PR。T↔A 在該 issue 的 settlement 行為目標上 gap_confirmed at repository-source/test level；不能把 failing test commit 當成修復。
+- Issue #1005：Open、標記 agent:ready。目標是建立 integration tests，證明一般 workspace member／reviewer 無法讀取或上傳 application PDF，而 program manager 可以。Issue 提供 surviving mutation：把 work_on_grants 改為 read_workspace 後，現有 56 tests 仍通過，但 scratch probe 的非 manager 讀取檢查失敗；還指出 round-upload 權限測試全由 program_manager 執行。直接讀取 current main 的 application-pdf.ts（blob SHA 1197d961538c19ae10180bb084ae25d1b2043118），兩個查詢仍使用 work_on_grants；目前程式碼權限條件未被改壞，但測試目標仍未交付。未找到 implementation PR。故此案是 test-coverage T↔A gap_confirmed，不可誤報為目前已有未授權 PDF 洩漏。
 - PR #64：已合併文件維護，Claude Code 生成披露；修改兩份文件，修正過時說明；PR 自己仍列出文件導覽缺口 follow-up。只能判定該 PR 範圍內的 T↔A，不等於整個文件系統完成。
 - PR #65：已合併測試維護，Claude Code 生成披露；調整權限測試層級，記錄 package tests、pre-commit 及五種 mutation checks；persisted integration suites 未執行。可判定所記錄的局部目標與證據，但不能升格為所有權限情境均已驗證。
-- Issue #219：長期 scout 狀態紀錄，AI 生成披露；未能獨立還原排程觸發、執行環境與人類介入程度，不能直接稱完全自主 Agent。
+- Issue #219：長期 scout 狀態紀錄，Claude Code 生成披露。本輪讀取全部 298 則 comments：298 個 state sequence 由 1 到 298 無缺號；116 個 start、181 個 advance、1 個 roll back。這些是狀態轉換留言，不是 298 個獨立 run。seq 125 明確記錄先前由 Haiku dispatcher 執行的 runs 被 rollback，要求由 Opus re-audit。latest state 更新至 2026-12-10，顯示多個 area／mechanism 的 cursor 與 lastRunAt。仍缺 scheduler／runner 原始紀錄、完整 run-to-PR mapping、各輪產物及人類監督證據，不能直接稱完全自主 Agent，也不能用留言數作成果數。
 
 **目前最重要發現：** 真實事件鏈必須把提案、測試、實作、審查、合併、未執行測試及後續事項分開。GitHub issue open／PR merged 不是完整目標完成的替代品。這些事件尚缺完整執行軌跡 I、部分原始 artifact／CI 證據及後續使用結果，故 G1/G2 不可全面歸因。
 
