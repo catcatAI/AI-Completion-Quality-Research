@@ -203,6 +203,7 @@
 |---|---|---|---|
 | [研究紀錄索引](records/RESEARCH_LOG_INDEX.md) | 歷史日誌導覽 | Active | 65 個主要章節的行號定位 |
 | [研究紀錄總表](records/RESEARCH_LOG.md) | 歷史日誌原文 | Historical | 長期工作紀錄；可能包含已被後續更正的舊快照 |
+| [2026-12-12 對話研究內容與既有 ACQJ 主線對照](records/2026-12-12_DIALOGUE_RECONCILIATION_WITH_EXISTING_COMPLETION_RESEARCH.md) | 主線去重／研究紀錄 | Historical | 將對話草案映射回既有 CCET、PILOT-05–09 與 T↔A；不建立平行理論 |
 | [2026-12-11 PILOT-10 主張單位化 checkpoint](records/2026-12-11_PILOT10_CLAIM_UNITIZATION_AND_CONFLICT_CASES.md) | 研究 checkpoint | Historical | 研究方法與案例修正 |
 | [2026-12-11 主線恢復與 llama.cpp 紀錄更正](records/2026-12-11_MAINLINE_RETURN_AND_LLAMA_LOG_CORRECTION.md) | 狀態更正 | Historical | 後續狀態優先於舊日誌快照 |
 | [2026-12-11 llama.cpp 乾淨 checkout checkpoint](records/2026-12-11_LLAMA_CPP_FRESH_CHECKOUT_CHECKPOINT.md) | 實驗 checkpoint | Verified (limited) | 同機乾淨 checkout 重建證據 |
