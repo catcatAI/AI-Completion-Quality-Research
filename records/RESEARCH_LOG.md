@@ -2678,3 +2678,13 @@ OWASP Authentication Cheat Sheet 亦不建議任意週期性密碼輪替。
 - MERIT #1005 僅判定 regression-test coverage gap，不宣稱 production PDF leak；MERIT #219 的 298 comments 保留為 state trace，不換算成獨立 run 數。
 - 四組高資訊候選供下一階段盲化重評：QALGO #536、QWEN #11929／#16669、GOOSE #13736、MERIT #1005。若無真正獨立評估者，盲評階段不得宣稱執行。
 - 本輪階段停止條件達成：12 rows 已盤點、每個 T 有來源或明確缺口、每個 A 有證據或缺失標記、每個判定有邊界；下一步改為封存證據包與獨立重評準備，不擴大樣本。
+
+
+## 2026-12-12 — 對話研究內容與既有 ACQJ 主線對照
+
+- 使用者更正研究庫位置：本研究應以 `catcatAI/AI-Completion-Quality-Research` 為準，不應歸檔至 Unified-AI-Project。
+- 核對正確研究庫後，確認本次對話提出的計算機未知必要條件、隱含要求、非必要陷阱、證據過度推論、條件敏感性及反事實測試，已分別由 CCET-01 與 PILOT-05／06／08／09 涵蓋。
+- 本次助手提出的 A–E 流程、三連續性與 D0–D3 只作對話草案；映射回既有 T↔A、I／J／C 及要求來源／必要性判定，不建立平行完成理論或新分數。
+- 文件管理應用程序推演僅記為未預註冊候選案例；未建立獨立 oracle、未執行實作或盲測，不計入任何 PILOT 樣本或結果。
+- 詳細重疊對照、概念映射及停止規則見 [2026-12-12 對話研究內容與既有 ACQJ 主線對照](2026-12-12_DIALOGUE_RECONCILIATION_WITH_EXISTING_COMPLETION_RESEARCH.md)。
+- 本輪未改變 ACQJ 核心模型 v0.2、CCET／PILOT 狀態或既有研究階段門檻；本次新增的是主線去重與對話來源追溯紀錄。
