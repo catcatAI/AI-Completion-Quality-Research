@@ -157,3 +157,8 @@ T↔A 是唯一結果差核心。I 用於有證據時診斷轉譯偏差；執行
 ## 初始限制
 
 本庫是研究起點，不是已證實的缺陷理論或已驗證的通用評分標準。分類、假設與方法都可能因資料、反例與實驗而修訂。
+
+
+## 延後支線：跨專案架構構想
+
+- [從 Skills／Connectors 到持續狀態的 AI 系統：跨專案架構構想](research/AI_SYSTEM_EXTERNALIZATION_AND_PERSISTENT_STATE_ARCHITECTURE_NOTE_2026-12-14.md) — 討論性文件，整理外部化能力、持續狀態、證據閉環與可遷移 AI 個體的候選架構；不屬於 ACQJ 完成差主線，也不是已驗證結論。
