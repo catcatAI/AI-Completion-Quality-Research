@@ -8,6 +8,7 @@
 
 - [初始研究框架](THINKING_TRACES_INITIAL_RESEARCH_FRAMEWORK_2026-12-14.md) — 研究定位、TTE 定義、候選表徵、研究問題、偏誤控制與階段規劃。
 - [來源盤點與第一批思考轉換事件](SOURCE_INVENTORY_AND_TTE_SEED_2026-12-14.md) — 可取得資料來源、限制、第一批對話事件及待補資料。
+- [Unified-AI-Project 歷史研究演化盤點](UNIFIED_AI_HISTORY_REVIEW_2026-12-14.md) — 2026-11-23 至 12-14 的 commit／研究文件抽查、TTE-012–019、反例與 TRFI 候選描述。
 
 ## 資料原則
 
