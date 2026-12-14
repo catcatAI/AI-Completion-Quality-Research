@@ -248,6 +248,7 @@
 | [研究入口](exploratory_cognition/README.md) | 研究導覽 | Exploratory | 獨立探索支線入口與資料原則 |
 | [初始研究框架](exploratory_cognition/THINKING_TRACES_INITIAL_RESEARCH_FRAMEWORK_2026-12-14.md) | 研究框架 | Exploratory / Not validated | TTE、候選表徵、研究問題、偏誤控制與階段規劃 |
 | [來源盤點與第一批 TTE 種子事件](exploratory_cognition/SOURCE_INVENTORY_AND_TTE_SEED_2026-12-14.md) | 來源盤點／事件資料 | Exploratory / Incomplete | 已檢查來源、九筆當前對話種子事件、資料缺口及後續專案核查清單 |
+| [Unified-AI-Project 歷史研究演化盤點](exploratory_cognition/UNIFIED_AI_HISTORY_REVIEW_2026-12-14.md) | 縱向歷史／TTE | Exploratory / Partial | 11/23–12/14 歷史抽查、TTE-012–019、反例與候選 TRFI 描述 |
 
 ## 導覽維護規則
 
