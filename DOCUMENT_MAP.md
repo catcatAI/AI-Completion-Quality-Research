@@ -80,6 +80,7 @@
 | [「差」存在於何處：生成鏈差異定位](research/WHERE_DIFFERENCE_EXISTS_GENERATION_CHAIN_2026-12-10.md) | 概念分析 | Draft | 表示、行為、目標及品質差異 |
 | [差異的參照基準、目標與完成判定](research/DIFFERENCE_REFERENCE_TARGET_AND_COMPLETION_CRITERIA_2026-12-10.md) | 判定概念 | Draft | 比較對象、基準、準則、目標與證據 |
 | [PEP Human Capability Transfer](research/PEP_HUMAN_CAPABILITY_TRANSFER_DEFERRED_2026-12-10.md) | 能力轉移支線 | Deferred | PEP 對使用者能力學習的可能影響；不阻擋主線 |
+| [從 Skills／Connectors 到持續狀態的 AI 系統：跨專案架構構想](research/AI_SYSTEM_EXTERNALIZATION_AND_PERSISTENT_STATE_ARCHITECTURE_NOTE_2026-12-14.md) | 跨專案架構構想 | Exploratory / Discussion-only | 外部化能力、持續狀態、證據閉環與可遷移 AI 個體；非 ACQJ 主線、非已驗證架構 |
 
 ## 🟩 方法與規程（Methodology）
 
