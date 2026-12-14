@@ -162,3 +162,5 @@ T↔A 是唯一結果差核心。I 用於有證據時診斷轉譯偏差；執行
 ## 延後支線：跨專案架構構想
 
 - [從 Skills／Connectors 到持續狀態的 AI 系統：跨專案架構構想](research/AI_SYSTEM_EXTERNALIZATION_AND_PERSISTENT_STATE_ARCHITECTURE_NOTE_2026-12-14.md) — 討論性文件，整理外部化能力、持續狀態、證據閉環與可遷移 AI 個體的候選架構；不屬於 ACQJ 完成差主線，也不是已驗證結論。
+
+- [人類思考的外部表徵與長期觀察研究](exploratory_cognition/README.md) — 獨立探索支線；目前完成初始框架、來源盤點與 2026-12-14 對話的第一批 TTE 種子事件。尚未完成歷史專案逐一核查，也不代表已證實特殊認知機制。
