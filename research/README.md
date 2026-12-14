@@ -50,6 +50,7 @@
 ## 延後支線
 
 - [PEP Human Capability Transfer](PEP_HUMAN_CAPABILITY_TRANSFER_DEFERRED_2026-12-10.md) — 已記錄、暫緩；不阻擋 PILOT-10 主線。
+- [從 Skills／Connectors 到持續狀態的 AI 系統：跨專案架構構想](AI_SYSTEM_EXTERNALIZATION_AND_PERSISTENT_STATE_ARCHITECTURE_NOTE_2026-12-14.md) — 跨專案討論整理；探索性、非 ACQJ 主線、非已驗證架構。
 
 完整研究庫導覽見 [根目錄文件地圖](../DOCUMENT_MAP.md)。
 
