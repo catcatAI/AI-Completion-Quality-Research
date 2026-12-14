@@ -19,7 +19,7 @@
 | SRC-TEIA-HADH | `methodology/TEIA_HADH_DECISION_HANDOFF.md` §11.1 | 已讀取 | 明確規定可觀察事件與心理狀態分離；未知狀態不得臆測 | 不提供本研究對象的心理狀態測量 |
 | SRC-THINKING-FRAMEWORK | 本目錄初始研究框架 | 已建立 | TTE 欄位、編碼與偏誤控制的工作規格 | 尚未經獨立評估或信度測試 |
 | SRC-CURRENT-DIALOGUE | 2026-12-14 本對話 | 當前對話可回查 | 使用者與助手訊息的先後順序、明確提出的問題與觀點 | 精確訊息時間戳、未表達的內在聯想、完整思考歷程 |
-| SRC-UNIFIED | `catcatAI/Unified-AI-Project` | 待檢查 | 預期包含 AI 架構與研究演變的專案文件、commit | 本輪未讀取，不得引用為已核實證據 |
+| SRC-UNIFIED | `catcatAI/Unified-AI-Project` | 已檢查部分：RMT v1/v2、三專案計畫、根因排程、容器審計與一筆 commit | 可支持 2026-12-13/14 的研究框架修正、跨專案協調與明確證據邊界 | 不是全 repo 稽核；文件形成過程、早期歷史及作者／助手貢獻比例仍待回查 |
 | SRC-ANGELA | Angela / EES-Angela 專案及相關文件 | 待檢查 | 預期包含個體、狀態、人格與持續性設計的歷史材料 | 本輪未逐版核對，現有摘要只作來源線索 |
 | SRC-MAINSPACE | Mainspace 設計文件與 repository | 待檢查 | 預期包含 OS、資源、權限、應用與執行環境設計歷程 | 本輪未讀取原始文件與 commit |
 | SRC-GAMEBOX | `catcatAI/game-BOX` | 待檢查 | 預期包含遊戲設計、互動、關卡與修訂歷程 | 本輪未檢查 repo、issue 或 commit |
@@ -128,7 +128,7 @@ ACQJ 的 TEIA／HADH 方法文件 §11.1 也已明確要求將可觀察事件與
 - [x] 檢查研究庫根 README、R0 事件登錄、研究綜整與 TEIA／HADH 心理狀態分離規則。
 - [x] 建立當前對話第一批 TTE 種子事件。
 - [x] 記錄目前可見資料缺口與待檢查 repository。
-- [ ] 逐一檢查 Unified-AI-Project 的歷史文件與 commit。
+- [ ] 擴大檢查 Unified-AI-Project 的歷史文件與 commit（已完成首批取樣，尚未全庫）。
 - [ ] 檢查 Angela／EES-Angela 原始版本與設計文件。
 - [ ] 檢查 Mainspace 設計與決策時間線。
 - [ ] 檢查 Game-BOX 歷史文件與 commit。
