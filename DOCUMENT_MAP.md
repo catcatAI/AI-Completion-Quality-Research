@@ -239,6 +239,15 @@
 | [prompts/](prompts/) | 🟪 提示詞與工具 | 提示詞 | 可直接閱讀／試用的提示詞 |
 | [records/](records/) | ⬜ 紀錄與決策 | 歷史紀錄 | 執行、修訂與 checkpoint |
 | [research/](research/) | 🟦 研究核心 | 研究文件 | 問題、定義、理論與相關研究 |
+| [exploratory_cognition/](exploratory_cognition/) | 🟫 延後支線 | 思考表徵觀察 | 人類思考的外部表徵、TTE 事件與縱向觀察；非 ACQJ 主線 |
+
+## 🟫 延後支線：人類思考外部表徵觀察
+
+| 文件 | 副類 | 狀態 | 用途 |
+|---|---|---|---|
+| [研究入口](exploratory_cognition/README.md) | 研究導覽 | Exploratory | 獨立探索支線入口與資料原則 |
+| [初始研究框架](exploratory_cognition/THINKING_TRACES_INITIAL_RESEARCH_FRAMEWORK_2026-12-14.md) | 研究框架 | Exploratory / Not validated | TTE、候選表徵、研究問題、偏誤控制與階段規劃 |
+| [來源盤點與第一批 TTE 種子事件](exploratory_cognition/SOURCE_INVENTORY_AND_TTE_SEED_2026-12-14.md) | 來源盤點／事件資料 | Exploratory / Incomplete | 已檢查來源、九筆當前對話種子事件、資料缺口及後續專案核查清單 |
 
 ## 導覽維護規則
 
