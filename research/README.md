@@ -51,6 +51,7 @@
 
 - [文本空間表示與 UI 自我檢查探索性試點](TEXTUAL_SPATIAL_UI_SELF_REVIEW_EXPLORATORY_PILOT_2026-12-18.md)
 - [UI 自我檢查三種表示方案對照試點](TEXTUAL_SPATIAL_UI_THREE_WAY_COMPARISON_PILOT_2026-12-18.md) — 在同一 Mainspace 拖曳任務與三項錯誤注入下，對照程式碼、幾何規格、TSR 的自查路徑、優缺點及證據限制。 — 記錄文字位置與框線作為 UI 中間表示的探索，包含 AI 無使用者錯誤提示的多輪自我檢查示範；目前僅為探索性觀察，未經獨立評估或實際渲染驗證。
+- [UI 自我檢查三種表示方案第二階段受控比較規程](TEXTUAL_SPATIAL_UI_CONTROLLED_COMPARISON_PROTOCOL_2026-12-18.md) — 規劃 20 個案例、A／B／C 等價輸入、獨立上下文、盲評、負向控制及真實渲染驗收；目前為規程草案，尚未執行。
 
 ## 延後支線
 
