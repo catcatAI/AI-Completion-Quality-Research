@@ -56,4 +56,4 @@ The test suite has 12 tests:
 
 ## Evidence status
 
-The tests were executed locally in the current working environment and passed (10/10). This is a prototype implementation test, not an independent model evaluation, external review, or cross-renderer compatibility test.
+The tests were executed locally in the current working environment and passed (12/12). This is a prototype implementation test, not an independent model evaluation, external review, or cross-renderer compatibility test.
