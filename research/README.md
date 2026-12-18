@@ -59,7 +59,7 @@
 - [E1-01～E1-06：桌面資料夾拖入聊天視窗的六方向轉換演練](UI_TRI_REPRESENTATION_E1_SIX_DIRECTION_CONVERSION_PILOT_2026-12-18.md) — 對 TSR、幾何與傳統實作的六條單向轉換逐項記錄保留、推定及損失；作者側手工演練，未做盲測或可執行 UI 驗收。
 - [E2-01：TSR → 幾何布局規格 → TSR 往返保真試點](UI_TRI_REPRESENTATION_E2_01_TSR_GEOMETRY_ROUNDTRIP_PILOT_2026-12-18.md) — 固定格位 TSR 在作者側手工演練中完成結構往返；自由空白格式出現座標歧義。非盲測、非自動解析器測試、非真實渲染驗收。
 - [E2-01c：TSR 固定格位解析失敗模式試點](UI_TRI_REPRESENTATION_E2_01C_TSR_PARSER_FAILURE_MODES_2026-12-18.md) — 建立九類對抗案例及 Parser 驗收要求；作者側案例設計，尚未執行真實解析器或獨立盲測。
-- [E2-01d：TSR-F0 最小解析器原型與測試結果](UI_TRI_REPRESENTATION_E2_01D_MINIMAL_PARSER_IMPLEMENTATION_2026-12-18.md) — 建立 ASCII 固定格位子集 Parser／Renderer，10 項單元測試通過；僅是嚴格受限原型，非一般 TSR 解析器、非 AI 盲測、非真實 UI 渲染。
+- [E2-01d：TSR-F0 最小解析器原型與測試結果](UI_TRI_REPRESENTATION_E2_01D_MINIMAL_PARSER_IMPLEMENTATION_2026-12-18.md) — 建立 ASCII 固定格位子集 Parser／Renderer，12 項單元測試通過；僅是嚴格受限原型，非一般 TSR 解析器、非 AI 盲測、非真實 UI 渲染。\n- [E2-01d-2：TSR-F0 Parser／Renderer 對抗性程式碼審查](UI_TRI_REPRESENTATION_E2_01D2_ADVERSARIAL_CODE_AUDIT_2026-12-18.md) — 隔離重跑原有 12 項測試並重現標籤驗證、巢狀框輸出、文字換行資訊損失等問題；作者側第二輪審查，非第三方獨立審查。
 - [UI 自我檢查三種表示方案第二階段受控比較規程](TEXTUAL_SPATIAL_UI_CONTROLLED_COMPARISON_PROTOCOL_2026-12-18.md) — 規劃 20 個案例、A／B／C 等價輸入、獨立上下文、盲評、負向控制及真實渲染驗收；目前為規程草案，尚未執行。
 - [U01–U03 UI 自我檢查流程演練材料](../benchmarks/development/ui-self-review/README.md) — 三個案例各有 A／B／C 輸入；僅為開發演練材料，尚未完成獨立等價審查、盲化封存或真實渲染驗收。
 - [U01–U03 輸入材料作者側結構等價稽核](../benchmarks/development/ui-self-review/U01_U03_INPUT_EQUIVALENCE_AUDIT_2026-12-18.md) — 記錄共同任務字串比對、TSR 尺寸檢查及材料修正；非獨立審查。
