@@ -30,6 +30,7 @@
 | 理解研究問題 | [問題定義](research/PROBLEM_DEFINITION.md) | 🟦 核心定義 |
 | 查看完成定義蒐集 | [完成定義總登錄表](research/COMPLETION_DEFINITION_REGISTER.md) | 🟦 定義資料 |
 | 查看評估與證據規則 | [評估方法](methodology/EVALUATION_METHODS.md) · [證據要求](methodology/EVIDENCE_REQUIREMENTS.md) | 🟩 方法 |
+| 探索 AI 自我檢查 UI | [文本空間表示與 UI 自我檢查探索性試點](research/TEXTUAL_SPATIAL_UI_SELF_REVIEW_EXPLORATORY_PILOT_2026-12-18.md) | 🟦 探索性試點 |
 | **直接使用提示詞執行包** | **[AI Completion Execution Pack（PEP）0.1.1-draft](prompts/AI_COMPLETION_EXECUTION_PACK.md)** | 🟪 提示詞執行包 |
 | 了解 PEP 比較實驗 | [PILOT-10 開發集索引](benchmarks/development/pilot10/README.md) | 🟧 實驗資料入口 |
 | 定位歷史研究紀錄 | [研究紀錄索引](records/RESEARCH_LOG_INDEX.md) | ⬜ 歷史日誌索引 |
