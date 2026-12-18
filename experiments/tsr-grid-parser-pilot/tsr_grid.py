@@ -45,6 +45,7 @@ def parse(source: str) -> tuple[int, int, list[str], list[Rect]]:
     rects = []
     used_corners = set()
     used_border = set()
+    used_content = set()
     pluses = {
         (x, y)
         for y, row in enumerate(rows)
@@ -94,6 +95,11 @@ def parse(source: str) -> tuple[int, int, list[str], list[Rect]]:
             label_rows = []
             for y in range(y1 + 1, y2):
                 text = rows[y][x1 + 1:x2]
+                used_content |= {
+                    (x, y)
+                    for x in range(x1 + 1, x2)
+                    if rows[y][x] != "."
+                }
                 label_rows.append(text.rstrip(".").replace(".", " ").strip())
             label = " ".join(part for part in label_rows if part)
             rects.append(Rect(x1, y1, x2 - x1 + 1, y2 - y1 + 1, label))
@@ -115,6 +121,16 @@ def parse(source: str) -> tuple[int, int, list[str], list[Rect]]:
         raise TSRParseError(f"orphan border symbol at ({x},{y})")
     if not rects:
         raise TSRParseError("no closed rectangular frame found")
+
+    text_cells = {
+        (x, y)
+        for y, row in enumerate(rows)
+        for x, char in enumerate(row)
+        if char not in ".+-|"
+    }
+    if text_cells - used_content:
+        x, y = sorted(text_cells - used_content, key=lambda point: (point[1], point[0]))[0]
+        raise TSRParseError(f"orphan text outside a rectangle at ({x},{y})")
 
     return width, height, rows, sorted(rects, key=lambda rect: (rect.y, rect.x))
 
