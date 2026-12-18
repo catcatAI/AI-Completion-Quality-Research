@@ -69,7 +69,8 @@
 | [TSR for UI 的可視化性：第二項研究假設與測量方案](research/TSR_UI_VISUAL_READABILITY_HYPOTHESIS_2026-12-18.md) | UI 可讀性假設 | Hypothesis | 將近似簡略圖片的直接畫面理解列為獨立研究面向；尚無獨立測量結果 |
 | [TSR for UI：圖片回譯、直接迭代與實作驗收閉環](research/TSR_UI_IMAGE_ROUNDTRIP_AND_ITERATION_LOOP_2026-12-18.md) | UI 圖片回譯／迭代假設 | Hypothesis | 圖片→TSR、TSR 直接迭代、實作截圖回譯與分階段驗證；尚無獨立實驗結果 |
 | [UI 三表示互通：TSR ⇋ 幾何布局規格 ⇋ 傳統實作](research/UI_TRI_REPRESENTATION_INTEROPERABILITY_2026-12-18.md) | UI 三表示互通架構 | Draft | 定義三表示職責、六條轉換邊、資訊損失紀錄與 H8–H11 實驗路線 |
-| [三表示互通 E0 桌上型演練：聊天附件面板](research/UI_TRI_REPRESENTATION_E0_TABLETOP_PILOT_2026-12-18.md) | UI 三表示互通試點 | Exploratory | 一個簡化案例的作者側轉換演練；非獨立評估、非真實渲染測試 |\n| [UI 自我檢查三種表示方案第二階段受控比較規程](research/TEXTUAL_SPATIAL_UI_CONTROLLED_COMPARISON_PROTOCOL_2026-12-18.md) | UI 自我檢查實驗規程 | Draft | 20 案例、A／B／C 等價輸入、盲化、評分與實際渲染驗收；尚未執行 |
+| [三表示互通 E0 桌上型演練：聊天附件面板](research/UI_TRI_REPRESENTATION_E0_TABLETOP_PILOT_2026-12-18.md) | UI 三表示互通試點 | Exploratory | 一個簡化案例的作者側轉換演練；非獨立評估、非真實渲染測試 |
+| [三表示互通 E0-02：桌面系統列、禁用按鈕與附件來源保留](research/UI_TRI_REPRESENTATION_E0_02_CROSS_CHECK_PILOT_2026-12-18.md) | UI 三表示交叉檢查試點 | Exploratory | 第二個作者側案例，分析遮擋、命中區、disabled 狀態及資料副作用；非盲測／非真實渲染 |\n| [UI 自我檢查三種表示方案第二階段受控比較規程](research/TEXTUAL_SPATIAL_UI_CONTROLLED_COMPARISON_PROTOCOL_2026-12-18.md) | UI 自我檢查實驗規程 | Draft | 20 案例、A／B／C 等價輸入、盲化、評分與實際渲染驗收；尚未執行 |
 | [U01–U03 UI 自我檢查流程演練材料](benchmarks/development/ui-self-review/README.md) | UI 自我檢查開發案例 | Development / Pending audit | 三案例九份 A／B／C 輸入；尚未完成獨立等價審查、盲化封存與渲染驗收 |
 | [多主張來源拆分試點](research/MULTI_CLAIM_SOURCE_DECOMPOSITION_PILOT_2026-12-11.md) | Claim-level 拆分試點 | Exploratory | NASA V&V、PM²、ART-001、MED-002 拆成 10 個主張單位；作者側分析，非獨立編碼 |
 | [ACQJ-R01 第一輪重新蒐集索引](research/ACQJ_RECOLLECTION_ROUND_01_REGISTER_INDEX.md) | 來源索引 | Active | 20 個來源項目的行號定位 |
