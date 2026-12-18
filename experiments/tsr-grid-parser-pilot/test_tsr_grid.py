@@ -49,13 +49,15 @@ class ParserTests(unittest.TestCase):
 
     def test_reject_open_frame(self):
         source = (
-            "TSR-F0 width=10 height=4\n"
+            "TSR-F0 width=10 height=3\n"
             "..........\n"
-            ".+------+..\n"
-            ".|TITLE..|.\n"
-            ".+------+.."
+            ".+------+ .\n"
+            ".|TITLE..."
         )
-        with self.assertRaises(TSRParseError):
+        header, *rows = source.split("\n")
+        rows = [row.replace(" ", "") for row in rows]
+        source = "\n".join([header, *rows])
+        with self.assertRaisesRegex(TSRParseError, "unmatched or open corner"):
             parse(source)
 
     def test_reject_nested_frame(self):
