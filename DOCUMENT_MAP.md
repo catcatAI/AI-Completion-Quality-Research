@@ -66,7 +66,8 @@
 | [AI／Agent 完成判定定義比較](research/AI_AGENT_COMPLETION_CRITERIA_COMPARISON_2026-12-11.md) | AI／Agent claim-level 比較 | Exploratory | SWE-bench、OSWorld、WebArena、METR、OpenAI eval；含 evaluator 有效性限制 |
 | [文本空間表示與 UI 自我檢查探索性試點](research/TEXTUAL_SPATIAL_UI_SELF_REVIEW_EXPLORATORY_PILOT_2026-12-18.md) | UI 自我檢查試點 | Exploratory | 記錄文本空間表示、一項任務中的多輪自行發現與修正示範及驗證限制 |
 | [UI 自我檢查三種表示方案對照試點](research/TEXTUAL_SPATIAL_UI_THREE_WAY_COMPARISON_PILOT_2026-12-18.md) | UI 自我檢查比較 | Exploratory | 同一任務比較傳統程式碼、幾何布局規格、TSR for UI；單案例作者側試點 |
-| [TSR for UI 的可視化性：第二項研究假設與測量方案](research/TSR_UI_VISUAL_READABILITY_HYPOTHESIS_2026-12-18.md) | UI 可讀性假設 | Hypothesis | 將近似簡略圖片的直接畫面理解列為獨立研究面向；尚無獨立測量結果 |\n| [UI 自我檢查三種表示方案第二階段受控比較規程](research/TEXTUAL_SPATIAL_UI_CONTROLLED_COMPARISON_PROTOCOL_2026-12-18.md) | UI 自我檢查實驗規程 | Draft | 20 案例、A／B／C 等價輸入、盲化、評分與實際渲染驗收；尚未執行 |
+| [TSR for UI 的可視化性：第二項研究假設與測量方案](research/TSR_UI_VISUAL_READABILITY_HYPOTHESIS_2026-12-18.md) | UI 可讀性假設 | Hypothesis | 將近似簡略圖片的直接畫面理解列為獨立研究面向；尚無獨立測量結果 |
+| [TSR for UI：圖片回譯、直接迭代與實作驗收閉環](research/TSR_UI_IMAGE_ROUNDTRIP_AND_ITERATION_LOOP_2026-12-18.md) | UI 圖片回譯／迭代假設 | Hypothesis | 圖片→TSR、TSR 直接迭代、實作截圖回譯與分階段驗證；尚無獨立實驗結果 |\n| [UI 自我檢查三種表示方案第二階段受控比較規程](research/TEXTUAL_SPATIAL_UI_CONTROLLED_COMPARISON_PROTOCOL_2026-12-18.md) | UI 自我檢查實驗規程 | Draft | 20 案例、A／B／C 等價輸入、盲化、評分與實際渲染驗收；尚未執行 |
 | [U01–U03 UI 自我檢查流程演練材料](benchmarks/development/ui-self-review/README.md) | UI 自我檢查開發案例 | Development / Pending audit | 三案例九份 A／B／C 輸入；尚未完成獨立等價審查、盲化封存與渲染驗收 |
 | [多主張來源拆分試點](research/MULTI_CLAIM_SOURCE_DECOMPOSITION_PILOT_2026-12-11.md) | Claim-level 拆分試點 | Exploratory | NASA V&V、PM²、ART-001、MED-002 拆成 10 個主張單位；作者側分析，非獨立編碼 |
 | [ACQJ-R01 第一輪重新蒐集索引](research/ACQJ_RECOLLECTION_ROUND_01_REGISTER_INDEX.md) | 來源索引 | Active | 20 個來源項目的行號定位 |
