@@ -54,9 +54,7 @@ class ParserTests(unittest.TestCase):
             ".+------+ .\n"
             ".|TITLE..."
         )
-        header, *rows = source.split("\n")
-        rows = [row.replace(" ", "") for row in rows]
-        source = "\n".join([header, *rows])
+        source = source.replace("------+ .", "------+.")
         with self.assertRaisesRegex(TSRParseError, "unmatched or open corner"):
             parse(source)
 
