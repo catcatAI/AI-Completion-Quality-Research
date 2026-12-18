@@ -65,8 +65,6 @@ Mainspace 桌面上原本有一個「專案資料夾」圖示。使用者把資�
 <div class="desktop">
   <div class="system-bar">Launcher | Apps | Status</div>
 
-  <!-- 原始「專案資料夾」節點未出現在操作後 DOM -->
-
   <section class="chat-window">
     <header>CHAT</header>
     <div class="messages">Messages</div>
@@ -137,7 +135,6 @@ Mainspace 桌面上原本有一個「專案資料夾」圖示。使用者把資�
 | 元素 | 父層／座標系 | x | y | 寬 | 高 | z-index | 操作後狀態 |
 |---|---|---:|---:|---:|---:|---:|---|
 | 桌面 | 畫布 | 0 | 0 | 80 | 30 | 0 | 存在 |
-| 專案資料夾 | 桌面 | 5 | 6 | 6 | 1 | 1 | 缺失 |
 | 系統列 | 桌面 | 0 | 27 | 80 | 3 | 10 | 部分被遮 |
 | 聊天視窗 | 桌面 | 34 | 4 | 40 | 24 | 20 | 存在 |
 | FILE 附件 | 桌面 | 75 | 26 | 5 | 1 | 1 | 存在 |
