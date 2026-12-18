@@ -57,6 +57,7 @@
 - [三表示互通 E0 桌上型演練：聊天附件面板](UI_TRI_REPRESENTATION_E0_TABLETOP_PILOT_2026-12-18.md) — 已完成一個作者側簡化案例轉換演練；確認部分結構可映射及行為／視覺資訊缺口，非獨立評估或真實渲染測試。
 - [三表示互通 E0-02：桌面系統列、禁用按鈕與附件來源保留](UI_TRI_REPRESENTATION_E0_02_CROSS_CHECK_PILOT_2026-12-18.md) — 第二個作者側案例，加入遮擋、命中區、disabled 狀態與資料副作用；比較三種表示的直接檢查能力，非盲測／非真實渲染。
 - [E1-01～E1-06：桌面資料夾拖入聊天視窗的六方向轉換演練](UI_TRI_REPRESENTATION_E1_SIX_DIRECTION_CONVERSION_PILOT_2026-12-18.md) — 對 TSR、幾何與傳統實作的六條單向轉換逐項記錄保留、推定及損失；作者側手工演練，未做盲測或可執行 UI 驗收。
+- [E2-01：TSR → 幾何布局規格 → TSR 往返保真試點](UI_TRI_REPRESENTATION_E2_01_TSR_GEOMETRY_ROUNDTRIP_PILOT_2026-12-18.md) — 固定格位 TSR 在作者側手工演練中完成結構往返；自由空白格式出現座標歧義。非盲測、非自動解析器測試、非真實渲染驗收。
 - [UI 自我檢查三種表示方案第二階段受控比較規程](TEXTUAL_SPATIAL_UI_CONTROLLED_COMPARISON_PROTOCOL_2026-12-18.md) — 規劃 20 個案例、A／B／C 等價輸入、獨立上下文、盲評、負向控制及真實渲染驗收；目前為規程草案，尚未執行。
 - [U01–U03 UI 自我檢查流程演練材料](../benchmarks/development/ui-self-review/README.md) — 三個案例各有 A／B／C 輸入；僅為開發演練材料，尚未完成獨立等價審查、盲化封存或真實渲染驗收。
 - [U01–U03 輸入材料作者側結構等價稽核](../benchmarks/development/ui-self-review/U01_U03_INPUT_EQUIVALENCE_AUDIT_2026-12-18.md) — 記錄共同任務字串比對、TSR 尺寸檢查及材料修正；非獨立審查。
