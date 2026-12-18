@@ -53,6 +53,8 @@
 - [UI 自我檢查三種表示方案對照試點](TEXTUAL_SPATIAL_UI_THREE_WAY_COMPARISON_PILOT_2026-12-18.md) — 在同一 Mainspace 拖曳任務與三項錯誤注入下，對照程式碼、幾何規格、TSR 的自查路徑、優缺點及證據限制。 — 記錄文字位置與框線作為 UI 中間表示的探索，包含 AI 無使用者錯誤提示的多輪自我檢查示範；目前僅為探索性觀察，未經獨立評估或實際渲染驗證。
 - [TSR for UI 的可視化性：第二項研究假設與測量方案](TSR_UI_VISUAL_READABILITY_HYPOTHESIS_2026-12-18.md) — 將「近似簡略圖片、可直接閱讀畫面」列為獨立假設，提出理解正確率、完全理解率、作答時間與格式解碼錯誤等測量；尚無獨立測量結果。
 - [TSR for UI：圖片回譯、直接迭代與實作驗收閉環](TSR_UI_IMAGE_ROUNDTRIP_AND_ITERATION_LOOP_2026-12-18.md) — 提出圖片→TSR、TSR 直接修改、自查，以及實作截圖→TSR→設計差異比對的分階段研究；H5–H7 均待驗證。
+- [UI 三表示互通：TSR ⇋ 幾何布局規格 ⇋ 傳統實作](UI_TRI_REPRESENTATION_INTEROPERABILITY_2026-12-18.md) — 定義三種表示的職責、六條轉換邊、資訊損失紀錄與 H8–H11 實驗路線；目前為草案。
+- [三表示互通 E0 桌上型演練：聊天附件面板](UI_TRI_REPRESENTATION_E0_TABLETOP_PILOT_2026-12-18.md) — 已完成一個作者側簡化案例轉換演練；確認部分結構可映射及行為／視覺資訊缺口，非獨立評估或真實渲染測試。
 - [UI 自我檢查三種表示方案第二階段受控比較規程](TEXTUAL_SPATIAL_UI_CONTROLLED_COMPARISON_PROTOCOL_2026-12-18.md) — 規劃 20 個案例、A／B／C 等價輸入、獨立上下文、盲評、負向控制及真實渲染驗收；目前為規程草案，尚未執行。
 - [U01–U03 UI 自我檢查流程演練材料](../benchmarks/development/ui-self-review/README.md) — 三個案例各有 A／B／C 輸入；僅為開發演練材料，尚未完成獨立等價審查、盲化封存或真實渲染驗收。
 - [U01–U03 輸入材料作者側結構等價稽核](../benchmarks/development/ui-self-review/U01_U03_INPUT_EQUIVALENCE_AUDIT_2026-12-18.md) — 記錄共同任務字串比對、TSR 尺寸檢查及材料修正；非獨立審查。
