@@ -47,6 +47,10 @@
 | [需求發現、開發代理、環境準備與評估者一致性](RELATED_WORK_REQUIREMENTS_AGENTS_AND_RELIABILITY_2026-12-10.md) | 外部研究整理 | 需求工程、Agent、可靠性 |
 | [主張－來源－證據抽查矩陣](CLAIM_EVIDENCE_AUDIT_R0_01C.md) | 證據稽核 | 研究主張可追溯性 |
 
+## UI 自我檢查探索支線
+
+- [文本空間表示與 UI 自我檢查探索性試點](TEXTUAL_SPATIAL_UI_SELF_REVIEW_EXPLORATORY_PILOT_2026-12-18.md) — 記錄文字位置與框線作為 UI 中間表示的探索，包含 AI 無使用者錯誤提示的自我檢查示範；目前僅為探索性觀察，未經獨立評估或實際渲染驗證。
+
 ## 延後支線
 
 - [PEP Human Capability Transfer](PEP_HUMAN_CAPABILITY_TRANSFER_DEFERRED_2026-12-10.md) — 已記錄、暫緩；不阻擋 PILOT-10 主線。
