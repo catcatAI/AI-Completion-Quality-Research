@@ -74,6 +74,7 @@
 | [E1-01～E1-06：桌面資料夾拖入聊天視窗的六方向轉換演練](research/UI_TRI_REPRESENTATION_E1_SIX_DIRECTION_CONVERSION_PILOT_2026-12-18.md) | UI 三表示六方向轉換試點 | Exploratory | 六條轉換的作者側手工演練，記錄資訊保留、推定與損失；非盲測／非可執行 UI 驗收 |\n| [UI 自我檢查三種表示方案第二階段受控比較規程](research/TEXTUAL_SPATIAL_UI_CONTROLLED_COMPARISON_PROTOCOL_2026-12-18.md) | UI 自我檢查實驗規程 | Draft | 20 案例、A／B／C 等價輸入、盲化、評分與實際渲染驗收；尚未執行 |
 | [E2-01：TSR → 幾何布局規格 → TSR 往返保真試點](research/UI_TRI_REPRESENTATION_E2_01_TSR_GEOMETRY_ROUNDTRIP_PILOT_2026-12-18.md) | UI 三表示往返試點 | Exploratory | 固定格位 TSR 的手工結構往返與自由空白歧義分析；非盲測／非自動解析器／非真實渲染驗收 |
 | [E2-01c：TSR 固定格位解析失敗模式試點](research/UI_TRI_REPRESENTATION_E2_01C_TSR_PARSER_FAILURE_MODES_2026-12-18.md) | UI 三表示解析失敗模式 | Exploratory | 九類對抗案例與 Parser 驗收要求；尚未執行真實解析器或獨立盲測 |
+| [E2-01d：TSR-F0 最小解析器原型與測試結果](research/UI_TRI_REPRESENTATION_E2_01D_MINIMAL_PARSER_IMPLEMENTATION_2026-12-18.md) | UI 三表示最小解析器 | Prototype | TSR-F0 最小子集 Parser／Renderer；10 項單元測試通過，限制與未驗證範圍已記錄 |
 | [U01–U03 UI 自我檢查流程演練材料](benchmarks/development/ui-self-review/README.md) | UI 自我檢查開發案例 | Development / Pending audit | 三案例九份 A／B／C 輸入；尚未完成獨立等價審查、盲化封存與渲染驗收 |
 | [多主張來源拆分試點](research/MULTI_CLAIM_SOURCE_DECOMPOSITION_PILOT_2026-12-11.md) | Claim-level 拆分試點 | Exploratory | NASA V&V、PM²、ART-001、MED-002 拆成 10 個主張單位；作者側分析，非獨立編碼 |
 | [ACQJ-R01 第一輪重新蒐集索引](research/ACQJ_RECOLLECTION_ROUND_01_REGISTER_INDEX.md) | 來源索引 | Active | 20 個來源項目的行號定位 |
