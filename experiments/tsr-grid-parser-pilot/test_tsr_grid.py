@@ -68,6 +68,30 @@ class ParserTests(unittest.TestCase):
         with self.assertRaisesRegex(TSRParseError, "nested or overlapping"):
             parse(source)
 
+    def test_reject_orphan_text(self):
+        source = (
+            "TSR-F0 width=12 height=5\n"
+            "..OUTSIDE...\n"
+            ".+--------+.\n"
+            ".|PANEL...|.\n"
+            ".+--------+.\n"
+            "............"
+        )
+        with self.assertRaisesRegex(TSRParseError, "orphan text outside"):
+            parse(source)
+
+    def test_reject_orphan_border(self):
+        source = (
+            "TSR-F0 width=12 height=5\n"
+            "............\n"
+            ".+--------+.\n"
+            ".|PANEL...|.\n"
+            ".+--------+.\n"
+            "...|........"
+        )
+        with self.assertRaisesRegex(TSRParseError, "orphan border symbol"):
+            parse(source)
+
     def test_reject_out_of_bounds_render(self):
         with self.assertRaisesRegex(TSRParseError, "out of bounds"):
             render(8, 5, [Rect(1, 1, 10, 3, "X")])
