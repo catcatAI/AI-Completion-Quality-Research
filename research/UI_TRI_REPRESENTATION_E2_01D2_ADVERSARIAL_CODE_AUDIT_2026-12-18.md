@@ -28,7 +28,7 @@
 最小反例：
 ```python
 rows = render(12, 5, [Rect(1, 1, 10, 3, "lower")])
-parse("TSR-F0 width=12 height=5\\n" + "\\n".join(rows))
+parse("TSR-F0 width=12 height=5\n" + "\n".join(rows))
 ```
 
 實際結果：Renderer 接受並輸出小寫字母；Parser 隨後以 unsupported character 拒絕。對 `A!B`、Unicode、含換行標籤及含框線符號的標籤，也觀察到 Parser 拒絕或將輸出拆成錯誤列／誤判為框線。
@@ -63,7 +63,7 @@ rows = render(16, 8, [
     Rect(1, 1, 14, 6, "OUTER"),
     Rect(4, 3, 8, 3, "INNER"),
 ])
-parse("TSR-F0 width=16 height=8\\n" + "\\n".join(rows))
+parse("TSR-F0 width=16 height=8\n" + "\n".join(rows))
 ```
 
 實際結果：Renderer 能生成巢狀框線；Parser 以 nested or overlapping 拒絕。現有巢狀框負向測試正是利用 Renderer 產生此輸入，故該測試可測到 Parser 的拒絕路徑，但同時暴露 Renderer 本身能輸出不符合格式契約的內容。
