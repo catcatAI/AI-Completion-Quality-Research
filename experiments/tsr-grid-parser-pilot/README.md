@@ -32,7 +32,7 @@ python -m unittest -v
 
 ## Current test coverage
 
-The test suite has 10 tests:
+The test suite has 12 tests:
 
 - one rectangle parse;
 - two separate rectangles;
