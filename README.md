@@ -32,6 +32,7 @@
 | 查看評估與證據規則 | [評估方法](methodology/EVALUATION_METHODS.md) · [證據要求](methodology/EVIDENCE_REQUIREMENTS.md) | 🟩 方法 |
 | 比較 UI 自我檢查表示方案 | [三種表示方案對照試點](research/TEXTUAL_SPATIAL_UI_THREE_WAY_COMPARISON_PILOT_2026-12-18.md) | 🟦 探索性比較 |
 | 查看 UI 自我檢查第二階段規程 | [20 案例受控比較規程](research/TEXTUAL_SPATIAL_UI_CONTROLLED_COMPARISON_PROTOCOL_2026-12-18.md) | 🟩 尚未執行 |
+| 查看 U01–U03 流程演練輸入 | [三案例 A／B／C 材料](benchmarks/development/ui-self-review/README.md) | 🟧 待審查 |
 | 探索 AI 自我檢查 UI | [文本空間表示與 UI 自我檢查探索性試點](research/TEXTUAL_SPATIAL_UI_SELF_REVIEW_EXPLORATORY_PILOT_2026-12-18.md) | 🟦 探索性試點 |
 | **直接使用提示詞執行包** | **[AI Completion Execution Pack（PEP）0.1.1-draft](prompts/AI_COMPLETION_EXECUTION_PACK.md)** | 🟪 提示詞執行包 |
 | 了解 PEP 比較實驗 | [PILOT-10 開發集索引](benchmarks/development/pilot10/README.md) | 🟧 實驗資料入口 |
